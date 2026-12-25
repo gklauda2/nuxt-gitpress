@@ -4,7 +4,8 @@ const route = useRoute()
 
 <template>
   <TermPage
-    kind="category"
+    kind="tag"
     :slug="String(route.params.slug)"
+    :page="1"
   />
 </template>
