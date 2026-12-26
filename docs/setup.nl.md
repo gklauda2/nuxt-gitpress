@@ -10,7 +10,7 @@ Aan het eind heb je:
 
 De stappen gebruiken GitHub voor de repository en Vercel voor de hosting, beide in het gratis abonnement. Alleen een eigen domein kost geld, en dat is optioneel. Andere hosts werken ook: de openbare site bestaat uit gewone statische bestanden, de beheeromgeving heeft een host nodig die Node uitvoert.
 
-Reken op ongeveer een uur. Voor deel 2 en deel 3 moet je overweg kunnen met een terminal; alles daarna gebeurt in de browser.
+Reken op ongeveer een uur. Voor deel 2 tot en met 4 moet je overweg kunnen met een terminal; alles daarna gebeurt in de browser.
 
 De namen van knoppen en menu's staan hier zoals GitHub en Vercel ze in het Engels tonen.
 
@@ -39,31 +39,30 @@ Schrijven meerdere mensen voor het blog, dan heeft ieder een eigen account nodig
 
 ## Deel 2: Het blog op je computer aanmaken
 
-1. Haal de software op en installeer de pakketten:
+1. Maak je blog aan. `myblog` is de naam van de map waarin het komt te staan; gebruik kleine letters, cijfers en koppeltekens:
 
    ```bash
-   git clone <adres van deze repository> blog
-   cd blog
+   npx nuxt-gitpress new myblog
+   ```
+
+   Dit maakt de map `myblog` aan met alles wat een blog nodig heeft, gevuld met de voorbeeldinhoud.
+
+2. Installeer de software. Je blog noemt die als afhankelijkheid in zijn `package.json`:
+
+   ```bash
+   cd myblog
    npm install
    ```
-
-2. Maak je blog aan. De naam is alleen de naam van de map; gebruik kleine letters, cijfers en koppeltekens:
-
-   ```bash
-   node scripts/site.mjs new myblog
-   ```
-
-   Dit maakt `sites/myblog` aan met alles wat een blog nodig heeft, gevuld met de voorbeeldinhoud.
 
 3. Start het:
 
    ```bash
-   npm run dev -- myblog
+   npm run dev
    ```
 
    Het blog staat op <http://localhost:3200>, de beheeromgeving op <http://localhost:3200/admin>. Zolang er geen repository is ingesteld, toont de beheeromgeving de inhoud alleen en slaat ze niets op. Stop de server met Ctrl+C.
 
-4. Maak het blog van jou, in `sites/myblog`:
+4. Maak het blog van jou:
 
    | Bestand | Wat je wijzigt |
    |---|---|
@@ -78,12 +77,12 @@ Schrijven meerdere mensen voor het blog, dan heeft ieder een eigen account nodig
 
 1. In WordPress: “Gereedschap” → “Exporteren” → “Alle inhoud” → “Exportbestand downloaden”. Je krijgt één XML-bestand.
 2. Kopieer de map `wp-content/uploads` van de server van het oude blog naar je computer (via SFTP of via het bestandsbeheer van je host). Zonder die map worden de teksten geïmporteerd, maar blijven de afbeeldingen naar het oude blog verwijzen.
-3. Verwijder de voorbeeldberichten en -pagina's (`sites/myblog/content/posts/*`, `sites/myblog/content/pages/*`), tenzij je ze wilt houden.
-4. Kijk eerst wat er zou gebeuren en importeer daarna:
+3. Verwijder de voorbeeldberichten en -pagina's (`content/posts/*`, `content/pages/*`), tenzij je ze wilt houden.
+4. Kijk in de map van je blog eerst wat er zou gebeuren en importeer daarna:
 
    ```bash
-   node scripts/site.mjs import myblog pad/naar/export.xml --uploads pad/naar/uploads --dry-run
-   node scripts/site.mjs import myblog pad/naar/export.xml --uploads pad/naar/uploads
+   npm run import -- pad/naar/export.xml --uploads pad/naar/uploads --dry-run
+   npm run import -- pad/naar/export.xml --uploads pad/naar/uploads
    ```
 
 Wat de import doet:
@@ -101,19 +100,18 @@ Wat de import niet doet:
 - Shortcodes van plugins (formulieren, sliders en dergelijke) blijven in de tekst staan zoals ze zijn. `[caption]` en `[gallery]` worden omgezet.
 - Ingesloten spelers worden een gewone link naar de video.
 
-Lees daarna `sites/myblog/.data/import-report.txt`: daarin staan ontbrekende bestanden, teksten met overgebleven shortcodes en alles wat is overgeslagen. Start dan het blog (`npm run dev -- myblog`) en loop het door.
+Lees daarna `.data/import-report.txt`: daarin staan ontbrekende bestanden, teksten met overgebleven shortcodes en alles wat is overgeslagen. Start dan het blog (`npm run dev`) en loop het door.
 
 Had het oude blog een ander adresschema dan `/<nummer>/<slug>/`, dan vinden oude links vanaf andere sites de berichten niet meer. Omleidingen daarvoor zijn een zaak van de host (bij Vercel: `redirects` in `vercel.json`).
 
 ## Deel 4: Het blog in een eigen repository zetten
 
-Je blog en de software zijn aparte repository's. De software negeert alles onder `sites/` behalve het voorbeeld, dus `sites/myblog` kan een eigen repository zijn.
+De map van je blog wordt een repository. Ze bevat je inhoud en een paar kleine configuratiebestanden; de software maakt er geen deel van uit en wordt alleen genoemd in `package.json`.
 
 1. Op GitHub: “+” → “New repository”. Geef de repository een naam, kies **Private** of Public en maak ze aan **zonder** README, `.gitignore` of licentie. Een privérepository houdt concepten en de geschiedenis van je teksten voor jezelf.
-2. In een terminal:
+2. In een terminal, in de map van je blog:
 
    ```bash
-   cd sites/myblog
    git init -b main
    git add .
    git commit -m "Begin van het blog"
@@ -137,9 +135,8 @@ Een repository op GitHub hoort onder ongeveer 1 GB te blijven, een enkel bestand
    | Framework Preset | Other |
    | Build Command | `npm run build` |
    | Output Directory | `.output/public` |
-   | Environment Variables | `BLOG_SOFTWARE_REPO` = het adres van de softwarerepository (die je in deel 2 hebt gekloond) |
 
-4. “Deploy”. De build haalt de software op, bouwt daarmee je blog en duurt een paar minuten; een groot geïmporteerd blog duurt langer.
+4. “Deploy”. De build installeert de software, bouwt daarmee je blog en duurt een paar minuten; een groot geïmporteerd blog duurt langer.
 5. De site staat nu op `https://<projectnaam>.vercel.app`. Vul dat adres in als `url` in `content/settings.yml`, commit en push. De pagina's hebben het nodig voor hun canonieke adres en voor de afbeeldingen die worden getoond wanneer een link wordt gedeeld.
 6. “Settings” → “Git” → “Ignored Build Step” → “Custom”: `node ignore-build.mjs`. Vanaf dan wordt de site niet opnieuw gebouwd wanneer een concept wordt opgeslagen of een afbeelding wordt geüpload.
 
@@ -179,20 +176,18 @@ Een tweede project bij Vercel, uit dezelfde repository.
 
    | Variabele | Waarde |
    |---|---|
-   | `BLOG_SOFTWARE_REPO` | het adres van de softwarerepository |
    | `NUXT_PUBLIC_EDITOR_REPOSITORY` | `<account>/<repository>` van je blog |
    | `NUXT_OAUTH_GITHUB_CLIENT_ID` | de client ID van de GitHub App |
    | `NUXT_OAUTH_GITHUB_CLIENT_SECRET` | het client secret van de GitHub App |
-   | `NUXT_SESSION_PASSWORD` | een willekeurige tekenreeks van minstens 32 tekens |
-   | `NUXT_APP_SECRET` | een andere willekeurige tekenreeks van minstens 32 tekens |
+   | `NUXT_APP_SECRET` | een willekeurige tekenreeks van minstens 32 tekens |
 
-   Een willekeurige tekenreeks krijg je met `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`. Voer de opdracht twee keer uit, zodat de twee van elkaar verschillen.
+   Een willekeurige tekenreeks krijg je met `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`.
 
 4. “Deploy”.
 5. “Settings” → “Git” → “Ignored Build Step” → “Custom”:
 
    ```bash
-   git diff --quiet HEAD^ HEAD -- build.mjs nuxt.config.ts content.config.ts package.json vercel.json theme software.json
+   git diff --quiet HEAD^ HEAD -- nuxt.config.ts content.config.ts package.json package-lock.json vercel.json theme
    ```
 
    De beheeromgeving leest en schrijft de teksten rechtstreeks bij GitHub en hoeft niet opnieuw te worden gebouwd wanneer je opslaat.
@@ -224,15 +219,15 @@ De beheeromgeving kan haar `.vercel.app`-adres houden. Wijzig je het, wijzig dan
 
 ## Up-to-date blijven
 
-- **Nieuwe versie van de software:** de openbare site neemt die mee bij haar volgende build. De beheeromgeving wordt niet vanzelf opnieuw gebouwd: open in haar Vercel-project de laatste deployment → “Redeploy”. De beheeromgeving merkt een nieuwe versie zelf op: wie is aangemeld, ziet een melding met een knop. De knop schrijft de nieuwe stand naar `software.json` van je blog, en die commit bouwt de beheeromgeving opnieuw; het bestand hoort daarom in de lijst van haar “Ignored Build Step” (deel 7).
-- **Lokaal werken:** bewaar de kloon van de software, met je blog onder `sites/`. `git pull` in allebei. Om je lokaal aan te melden kopieer je `.env.example` van je blog naar `.env` en vul je het in.
-- **Een eigen uiterlijk:** kopieer `themes/default` van de software als `theme/` naar je blog en noem het in `nuxt.config.ts` (de opmerking daar zegt hoe). Het README-gedeelte “Creating a theme” somt op wat een thema levert.
+- **Nieuwe versie van de software:** de beheeromgeving merkt die op. Wie is aangemeld, ziet een melding met een knop; de knop verhoogt de versie in de `package.json` van je blog, en die commit bouwt de openbare site en de beheeromgeving daarmee opnieuw. Met de hand is het `npm install nuxt-gitpress@latest` in de map van je blog, daarna commit en push. Tot een van de twee gebeurt, blijft je blog op de versie die het heeft.
+- **Lokaal werken:** `git pull`, daarna `npm install`, zodat je computer de versie van de software heeft die de repository noemt. Om je lokaal aan te melden kopieer je `.env.example` naar `.env` en vul je het in.
+- **Een eigen uiterlijk:** kopieer de map `node_modules/nuxt-gitpress/themes/default` als `theme/` naar je blog en noem het in `nuxt.config.ts` (de opmerking daar zegt hoe). Wijzig in `theme/app/assets/css/main.css` de regel `@source "../../../../../layers";` in `@source "../../../../node_modules/nuxt-gitpress/layers";`: die vertelt de stylesheet waar de componenten van de software staan. Het README-gedeelte “Creating a theme” somt op wat een thema levert.
 
 ## Als er iets misgaat
 
 | Wat je ziet | Oorzaak |
 |---|---|
-| De build mislukt met “BLOG_SOFTWARE_REPO is missing” | de omgevingsvariabele is in dat Vercel-project niet ingesteld |
+| `npm run dev` meldt dat “gitpress” niet is gevonden | `npm install` is niet uitgevoerd in de map van het blog |
 | Het aanmelden eindigt met “redirect_uri is not associated with this application” | de callback URL in de GitHub App is niet precies `https://<adres van de beheeromgeving>/auth/github` |
 | Elke pagina van de beheeromgeving toont een serverfout, in het logboek staat `appSecret is not set` | `NUXT_APP_SECRET` ontbreekt |
 | “Not allowed” bij het laden van de berichten | `NUXT_PUBLIC_EDITOR_REPOSITORY` noemt een andere repository dan die waarvoor de GitHub App is geïnstalleerd, of het account mag er niet naar schrijven |

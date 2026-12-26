@@ -12,7 +12,7 @@ At the end you have:
 
 The steps use GitHub for the repository and Vercel for hosting, both in their free plans. What costs money is only a domain of your own, and that is optional. Other hosts work too; the public site is plain static files, the administration needs a host that runs Node.
 
-Plan about an hour. You need to be comfortable with a terminal for part 2 and part 3; everything after that happens in the browser.
+Plan about an hour. You need to be comfortable with a terminal for parts 2 to 4; everything after that happens in the browser.
 
 ## What you need
 
@@ -39,31 +39,30 @@ If several people write for the blog, each of them needs an account of their own
 
 ## Part 2: Create the blog on your computer
 
-1. Fetch the software and install its packages:
+1. Create your blog. `myblog` is the name of the folder it is put in; use lower case letters, digits and hyphens:
 
    ```bash
-   git clone <address of this repository> blog
-   cd blog
+   npx nuxt-gitpress new myblog
+   ```
+
+   This creates the folder `myblog` with everything a blog needs, filled with the example content.
+
+2. Install the software. Your blog names it as a dependency in its `package.json`:
+
+   ```bash
+   cd myblog
    npm install
    ```
-
-2. Create your blog. The name is only the name of the folder; use lower case letters, digits and hyphens:
-
-   ```bash
-   node scripts/site.mjs new myblog
-   ```
-
-   This creates `sites/myblog` with everything a blog needs, filled with the example content.
 
 3. Start it:
 
    ```bash
-   npm run dev -- myblog
+   npm run dev
    ```
 
    The blog is at <http://localhost:3200>, the administration at <http://localhost:3200/admin>. Without a repository configured, the administration only shows the content and does not save. Stop the server with Ctrl+C.
 
-4. Make it yours, in `sites/myblog`:
+4. Make it yours:
 
    | File | What to change |
    |---|---|
@@ -78,12 +77,12 @@ If several people write for the blog, each of them needs an account of their own
 
 1. In WordPress: "Tools" → "Export" → "All content" → "Download Export File". You get one XML file.
 2. Copy the folder `wp-content/uploads` from the server of the old blog to your computer (by SFTP, or through the file manager of your host). Without it the texts are imported, but the images keep pointing at the old blog.
-3. Remove the example posts and pages (`sites/myblog/content/posts/*`, `sites/myblog/content/pages/*`), unless you want to keep them.
-4. Look first at what would happen, then import:
+3. Remove the example posts and pages (`content/posts/*`, `content/pages/*`), unless you want to keep them.
+4. In the folder of your blog, look first at what would happen, then import:
 
    ```bash
-   node scripts/site.mjs import myblog path/to/export.xml --uploads path/to/uploads --dry-run
-   node scripts/site.mjs import myblog path/to/export.xml --uploads path/to/uploads
+   npm run import -- path/to/export.xml --uploads path/to/uploads --dry-run
+   npm run import -- path/to/export.xml --uploads path/to/uploads
    ```
 
 What the import does:
@@ -101,19 +100,18 @@ What it does not do:
 - Shortcodes of plugins (forms, sliders and the like) stay in the text as they are. `[caption]` and `[gallery]` are converted.
 - Embedded players become a plain link to the video.
 
-Afterwards read `sites/myblog/.data/import-report.txt`: it lists missing files, texts with leftover shortcodes and everything that was skipped. Then start the blog (`npm run dev -- myblog`) and look through it.
+Afterwards read `.data/import-report.txt`: it lists missing files, texts with leftover shortcodes and everything that was skipped. Then start the blog (`npm run dev`) and look through it.
 
 If the old blog had a different address scheme than `/<number>/<slug>/`, old links from other sites will not find the posts any more. Redirects for them are a matter of the host (on Vercel: `redirects` in `vercel.json`).
 
 ## Part 4: Put the blog into its own repository
 
-Your blog and the software are separate repositories. The software ignores everything under `sites/` except the example, so `sites/myblog` can be a repository of its own.
+The folder of your blog becomes a repository. It holds your content and a few small files of configuration; the software is not part of it, only named in `package.json`.
 
 1. On GitHub: "+" → "New repository". Give it a name, choose **Private** or Public, and create it **without** README, `.gitignore` or license. A private repository keeps drafts and the history of your texts to yourself.
-2. In a terminal:
+2. In a terminal, in the folder of your blog:
 
    ```bash
-   cd sites/myblog
    git init -b main
    git add .
    git commit -m "Start of the blog"
@@ -137,9 +135,8 @@ A repository on GitHub should stay below about 1 GB, and a single file below 100
    | Framework Preset | Other |
    | Build Command | `npm run build` |
    | Output Directory | `.output/public` |
-   | Environment Variables | `BLOG_SOFTWARE_REPO` = the address of the software repository (the one you cloned in part 2) |
 
-4. "Deploy". The build fetches the software, builds your blog with it and takes a few minutes; a large imported blog takes longer.
+4. "Deploy". The build installs the software, builds your blog with it and takes a few minutes; a large imported blog takes longer.
 5. The site is now at `https://<project name>.vercel.app`. Enter that address as `url` in `content/settings.yml`, commit and push. The pages need it for their canonical address and for the pictures shown when a link is shared.
 6. "Settings" → "Git" → "Ignored Build Step" → "Custom": `node ignore-build.mjs`. From then on saving a draft or uploading an image does not rebuild the site.
 
@@ -179,20 +176,18 @@ A second project at Vercel, from the same repository.
 
    | Variable | Value |
    |---|---|
-   | `BLOG_SOFTWARE_REPO` | the address of the software repository |
    | `NUXT_PUBLIC_EDITOR_REPOSITORY` | `<account>/<repository>` of your blog |
    | `NUXT_OAUTH_GITHUB_CLIENT_ID` | the client ID of the GitHub App |
    | `NUXT_OAUTH_GITHUB_CLIENT_SECRET` | the client secret of the GitHub App |
-   | `NUXT_SESSION_PASSWORD` | a random string of at least 32 characters |
-   | `NUXT_APP_SECRET` | another random string of at least 32 characters |
+   | `NUXT_APP_SECRET` | a random string of at least 32 characters |
 
-   A random string comes from `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`. Run it twice, so that the two differ.
+   A random string comes from `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`.
 
 4. "Deploy".
 5. "Settings" → "Git" → "Ignored Build Step" → "Custom":
 
    ```bash
-   git diff --quiet HEAD^ HEAD -- build.mjs nuxt.config.ts content.config.ts package.json vercel.json theme software.json
+   git diff --quiet HEAD^ HEAD -- nuxt.config.ts content.config.ts package.json package-lock.json vercel.json theme
    ```
 
    The administration reads and writes the texts at GitHub directly and does not have to be rebuilt when you save.
@@ -224,15 +219,15 @@ The administration can keep its `.vercel.app` address. If you change it, change 
 
 ## Keeping it up to date
 
-- **New version of the software:** the public site picks it up with its next build. The administration does not rebuild on its own: in its Vercel project, open the latest deployment → "Redeploy". The administration notices a new version itself: whoever is signed in sees a notice with a button. The button writes the new state into `software.json` of your blog, and that commit rebuilds the administration; the file therefore belongs in the list of its "Ignored Build Step" (part 7).
-- **Working locally:** keep the clone of the software, and your blog under `sites/`. `git pull` in both. For signing in locally, copy `.env.example` of your blog to `.env` and fill it in.
-- **A look of your own:** copy `themes/default` of the software into your blog as `theme/` and name it in `nuxt.config.ts` (the comment there says how). The README section "Creating a theme" lists what a theme provides.
+- **New version of the software:** the administration notices it. Whoever is signed in sees a notice with a button; the button raises the version in the `package.json` of your blog, and that commit rebuilds the public site and the administration with it. By hand it is `npm install nuxt-gitpress@latest` in the folder of your blog, then commit and push. Until one of the two happens, your blog stays on the version it has.
+- **Working locally:** `git pull`, then `npm install`, so that your computer has the version of the software the repository names. For signing in locally, copy `.env.example` to `.env` and fill it in.
+- **A look of your own:** copy the folder `node_modules/nuxt-gitpress/themes/default` into your blog as `theme/` and name it in `nuxt.config.ts` (the comment there says how). In `theme/app/assets/css/main.css`, change the line `@source "../../../../../layers";` to `@source "../../../../node_modules/nuxt-gitpress/layers";`: it tells the stylesheet where the components of the software are. The README section "Creating a theme" lists what a theme provides.
 
 ## When something goes wrong
 
 | What you see | Cause |
 |---|---|
-| Build fails with "BLOG_SOFTWARE_REPO is missing" | the environment variable is not set in that Vercel project |
+| `npm run dev` says "gitpress" is not found | `npm install` has not been run in the folder of the blog |
 | Sign-in ends with "redirect_uri is not associated with this application" | the callback URL in the GitHub App is not exactly `https://<address of the administration>/auth/github` |
 | Every page of the administration shows a server error, the log says `appSecret is not set` | `NUXT_APP_SECRET` is missing |
 | "Not allowed" when loading the posts | `NUXT_PUBLIC_EDITOR_REPOSITORY` names another repository than the one the GitHub App is installed for, or the account cannot write to it |

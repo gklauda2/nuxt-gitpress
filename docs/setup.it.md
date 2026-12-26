@@ -10,7 +10,7 @@ Alla fine hai:
 
 I passaggi usano GitHub per il repository e Vercel per l’hosting, entrambi nel piano gratuito. A costare è soltanto un dominio tuo, ed è facoltativo. Vanno bene anche altri host: il sito pubblico è fatto di semplici file statici, l’amministrazione ha bisogno di un host che esegua Node.
 
-Metti in conto circa un’ora. Per la parte 2 e la parte 3 devi avere dimestichezza con un terminale; tutto il resto avviene nel browser.
+Metti in conto circa un’ora. Per le parti da 2 a 4 devi avere dimestichezza con un terminale; tutto il resto avviene nel browser.
 
 I nomi di pulsanti e menu sono riportati qui così come GitHub e Vercel li mostrano, in inglese.
 
@@ -39,31 +39,30 @@ Se più persone scrivono per il blog, ognuna ha bisogno di un account proprio. V
 
 ## Parte 2: Creare il blog sul tuo computer
 
-1. Scarica il software e installa i suoi pacchetti:
+1. Crea il tuo blog. `myblog` è il nome della cartella in cui viene messo; usa lettere minuscole, cifre e trattini:
 
    ```bash
-   git clone <indirizzo di questo repository> blog
-   cd blog
+   npx nuxt-gitpress new myblog
+   ```
+
+   Questo crea la cartella `myblog` con tutto ciò che serve a un blog, riempita con i contenuti di esempio.
+
+2. Installa il software. Il tuo blog lo indica come dipendenza nel suo `package.json`:
+
+   ```bash
+   cd myblog
    npm install
    ```
-
-2. Crea il tuo blog. Il nome è soltanto il nome della cartella; usa lettere minuscole, cifre e trattini:
-
-   ```bash
-   node scripts/site.mjs new myblog
-   ```
-
-   Questo crea `sites/myblog` con tutto ciò che serve a un blog, riempito con i contenuti di esempio.
 
 3. Avvialo:
 
    ```bash
-   npm run dev -- myblog
+   npm run dev
    ```
 
    Il blog si trova all’indirizzo <http://localhost:3200>, l’amministrazione all’indirizzo <http://localhost:3200/admin>. Finché non è configurato un repository, l’amministrazione mostra soltanto i contenuti e non salva. Ferma il server con Ctrl+C.
 
-4. Adattalo alle tue esigenze, in `sites/myblog`:
+4. Adattalo alle tue esigenze:
 
    | File | Che cosa modificare |
    |---|---|
@@ -78,12 +77,12 @@ Se più persone scrivono per il blog, ognuna ha bisogno di un account proprio. V
 
 1. In WordPress: «Strumenti» → «Esporta» → «Tutti i contenuti» → «Scarica il file di esportazione». Ottieni un file XML.
 2. Copia la cartella `wp-content/uploads` dal server del vecchio blog sul tuo computer (via SFTP, oppure con il file manager del tuo host). Senza di essa i testi vengono importati, ma le immagini continuano a puntare al vecchio blog.
-3. Rimuovi gli articoli e le pagine di esempio (`sites/myblog/content/posts/*`, `sites/myblog/content/pages/*`), a meno che tu non voglia tenerli.
-4. Guarda prima che cosa succederebbe, poi importa:
+3. Rimuovi gli articoli e le pagine di esempio (`content/posts/*`, `content/pages/*`), a meno che tu non voglia tenerli.
+4. Nella cartella del tuo blog, guarda prima che cosa succederebbe, poi importa:
 
    ```bash
-   node scripts/site.mjs import myblog percorso/di/export.xml --uploads percorso/di/uploads --dry-run
-   node scripts/site.mjs import myblog percorso/di/export.xml --uploads percorso/di/uploads
+   npm run import -- percorso/di/export.xml --uploads percorso/di/uploads --dry-run
+   npm run import -- percorso/di/export.xml --uploads percorso/di/uploads
    ```
 
 Che cosa fa l’importazione:
@@ -101,19 +100,18 @@ Che cosa non fa:
 - Gli shortcode dei plugin (moduli, slider e simili) restano nel testo così come sono. `[caption]` e `[gallery]` vengono convertiti.
 - I player incorporati diventano un semplice link al video.
 
-Dopo, leggi `sites/myblog/.data/import-report.txt`: elenca i file mancanti, i testi con shortcode rimasti e tutto ciò che è stato saltato. Poi avvia il blog (`npm run dev -- myblog`) e scorrilo.
+Dopo, leggi `.data/import-report.txt`: elenca i file mancanti, i testi con shortcode rimasti e tutto ciò che è stato saltato. Poi avvia il blog (`npm run dev`) e scorrilo.
 
 Se il vecchio blog aveva uno schema di indirizzi diverso da `/<numero>/<slug>/`, i vecchi link da altri siti non troveranno più gli articoli. I reindirizzamenti per questi link sono compito dell’host (su Vercel: `redirects` in `vercel.json`).
 
 ## Parte 4: Mettere il blog in un repository proprio
 
-Il tuo blog e il software sono repository separati. Il software ignora tutto ciò che sta sotto `sites/` tranne l’esempio, quindi `sites/myblog` può essere un repository a sé.
+La cartella del tuo blog diventa un repository. Contiene i tuoi contenuti e alcuni piccoli file di configurazione; il software non ne fa parte, è soltanto indicato in `package.json`.
 
 1. Su GitHub: «+» → «New repository». Dagli un nome, scegli **Private** o Public e crealo **senza** README, `.gitignore` e licenza. Un repository privato tiene per te le bozze e la cronologia dei tuoi testi.
-2. In un terminale:
+2. In un terminale, nella cartella del tuo blog:
 
    ```bash
-   cd sites/myblog
    git init -b main
    git add .
    git commit -m "Inizio del blog"
@@ -137,9 +135,8 @@ Un repository su GitHub dovrebbe restare sotto circa 1 GB, e un singolo file sot
    | Framework Preset | Other |
    | Build Command | `npm run build` |
    | Output Directory | `.output/public` |
-   | Environment Variables | `BLOG_SOFTWARE_REPO` = l’indirizzo del repository del software (quello che hai clonato nella parte 2) |
 
-4. «Deploy». La build scarica il software, costruisce con esso il tuo blog e richiede qualche minuto; un grande blog importato richiede più tempo.
+4. «Deploy». La build installa il software, costruisce con esso il tuo blog e richiede qualche minuto; un grande blog importato richiede più tempo.
 5. Il sito ora si trova all’indirizzo `https://<nome del progetto>.vercel.app`. Inserisci questo indirizzo come `url` in `content/settings.yml`, fai un commit e un push. Le pagine ne hanno bisogno per il loro indirizzo canonico e per le immagini mostrate quando un link viene condiviso.
 6. «Settings» → «Git» → «Ignored Build Step» → «Custom»: `node ignore-build.mjs`. Da quel momento salvare una bozza o caricare un’immagine non ricostruisce più il sito.
 
@@ -179,20 +176,18 @@ Un secondo progetto su Vercel, dallo stesso repository.
 
    | Variabile | Valore |
    |---|---|
-   | `BLOG_SOFTWARE_REPO` | l’indirizzo del repository del software |
    | `NUXT_PUBLIC_EDITOR_REPOSITORY` | `<account>/<repository>` del tuo blog |
    | `NUXT_OAUTH_GITHUB_CLIENT_ID` | il Client ID della GitHub App |
    | `NUXT_OAUTH_GITHUB_CLIENT_SECRET` | il client secret della GitHub App |
-   | `NUXT_SESSION_PASSWORD` | una stringa casuale di almeno 32 caratteri |
-   | `NUXT_APP_SECRET` | un’altra stringa casuale di almeno 32 caratteri |
+   | `NUXT_APP_SECRET` | una stringa casuale di almeno 32 caratteri |
 
-   Una stringa casuale si ottiene con `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`. Esegui il comando due volte, in modo che le due stringhe siano diverse.
+   Una stringa casuale si ottiene con `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`.
 
 4. «Deploy».
 5. «Settings» → «Git» → «Ignored Build Step» → «Custom»:
 
    ```bash
-   git diff --quiet HEAD^ HEAD -- build.mjs nuxt.config.ts content.config.ts package.json vercel.json theme software.json
+   git diff --quiet HEAD^ HEAD -- nuxt.config.ts content.config.ts package.json package-lock.json vercel.json theme
    ```
 
    L’amministrazione legge e scrive i testi direttamente su GitHub e non deve essere ricostruita quando salvi.
@@ -224,15 +219,15 @@ L’amministrazione può tenere il suo indirizzo `.vercel.app`. Se lo cambi, cam
 
 ## Tenerlo aggiornato
 
-- **Nuova versione del software:** il sito pubblico la riprende con la sua prossima build. L’amministrazione non si ricostruisce da sola: nel suo progetto Vercel apri l’ultimo deployment → «Redeploy». L’amministrazione si accorge da sola di una nuova versione: chi ha effettuato l’accesso vede un avviso con un pulsante. Il pulsante scrive il nuovo stato in `software.json` del tuo blog, e quel commit ricostruisce l’amministrazione; il file deve quindi comparire nell’elenco del suo «Ignored Build Step» (parte 7).
-- **Lavorare in locale:** tieni il clone del software, e il tuo blog sotto `sites/`. `git pull` in entrambi. Per accedere in locale, copia `.env.example` del tuo blog in `.env` e compilalo.
-- **Un aspetto tuo:** copia `themes/default` del software nel tuo blog come `theme/` e indicalo in `nuxt.config.ts` (il commento lì spiega come). La sezione «Creating a theme» del README elenca ciò che un tema fornisce.
+- **Nuova versione del software:** l’amministrazione se ne accorge. Chi ha effettuato l’accesso vede un avviso con un pulsante; il pulsante alza la versione nel `package.json` del tuo blog, e quel commit ricostruisce il sito pubblico e con esso l’amministrazione. A mano si fa con `npm install nuxt-gitpress@latest` nella cartella del tuo blog, poi un commit e un push. Finché non avviene una delle due cose, il tuo blog resta alla versione che ha.
+- **Lavorare in locale:** `git pull`, poi `npm install`, in modo che il tuo computer abbia la versione del software indicata dal repository. Per accedere in locale, copia `.env.example` in `.env` e compilalo.
+- **Un aspetto tuo:** copia la cartella `node_modules/nuxt-gitpress/themes/default` nel tuo blog come `theme/` e indicala in `nuxt.config.ts` (il commento lì spiega come). In `theme/app/assets/css/main.css`, cambia la riga `@source "../../../../../layers";` in `@source "../../../../node_modules/nuxt-gitpress/layers";`: dice al foglio di stile dove si trovano i componenti del software. La sezione «Creating a theme» del README elenca ciò che un tema fornisce.
 
 ## Quando qualcosa va storto
 
 | Che cosa vedi | Causa |
 |---|---|
-| La build fallisce con «BLOG_SOFTWARE_REPO is missing» | la variabile d’ambiente non è impostata in quel progetto Vercel |
+| `npm run dev` dice che «gitpress» non è stato trovato | `npm install` non è stato eseguito nella cartella del blog |
 | L’accesso termina con «redirect_uri is not associated with this application» | la Callback URL nella GitHub App non è esattamente `https://<indirizzo dell’amministrazione>/auth/github` |
 | Ogni pagina dell’amministrazione mostra un errore del server, il log riporta `appSecret is not set` | manca `NUXT_APP_SECRET` |
 | «Not allowed» al caricamento degli articoli | `NUXT_PUBLIC_EDITOR_REPOSITORY` indica un repository diverso da quello per cui è installata la GitHub App, oppure l’account non può scrivervi |

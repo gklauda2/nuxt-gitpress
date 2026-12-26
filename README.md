@@ -286,9 +286,7 @@ Sign-in runs through a GitHub App (`nuxt-auth-utils`); the sign-in page is `/adm
 | `NUXT_PUBLIC_EDITOR_PUBLIC_PATH` | Folder of the served files in the repository of the blog. Default `public`. The media library stores images below it. |
 | `NUXT_OAUTH_GITHUB_CLIENT_ID` | Client ID of the GitHub App. |
 | `NUXT_OAUTH_GITHUB_CLIENT_SECRET` | Client secret of the GitHub App. |
-| `NUXT_SESSION_PASSWORD` | Key of the session cookie, at least 32 random characters. Required outside development, where one is generated. |
-| `NUXT_APP_SECRET` | Key the server signs its own data with, at least 32 random characters. Required outside development, where one is generated; without it every request to the admin instance fails. |
-| `NUXT_APP_SECRET` | Secret for the session cookie, at least 32 characters (`openssl rand -base64 32`). In development Nuxt generates it itself, a build does not. |
+| `NUXT_APP_SECRET` | Key the server signs its own data with and seals the session cookie with, at least 32 random characters. Required outside development, where one is generated; without it every request to the admin instance fails. |
 | `NUXT_EDITOR_ALLOWED_USERS` | Optional: allowed GitHub accounts, separated by commas. |
 
 The defaults are in `layers/editor/nuxt.config.ts`; a site overrides paths in its own `nuxt.config.ts`. Locally the variables belong in the `.env` of the site, for example `sites/demo/.env` (not in the repository).
@@ -357,6 +355,8 @@ A theme provides in its CSS file what the core expects:
 - Text formatting under `.prose-body` and `.prose-compact`
 
 `themes/default/app/assets/css/main.css` is the template for this. A theme is a Nuxt layer of its own; it can live in this software under `themes/` or in the repository of a blog.
+
+In the repository of a blog: copy `node_modules/nuxt-gitpress/themes/default` to `theme/`, write `layers({ theme: './theme' })` in `nuxt.config.ts`, and point the stylesheet at the components of the software again. Tailwind finds classes only where a `@source` line sends it, and the line of the template is relative to its place inside the software: in `theme/app/assets/css/main.css`, `@source "../../../../../layers";` becomes `@source "../../../../node_modules/nuxt-gitpress/layers";`. Without that the build runs through without a complaint, and the classes that only components of the software use are missing from the stylesheet.
 
 ## License
 

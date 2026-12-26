@@ -10,7 +10,7 @@ Na konci máš:
 
 Kroky používají GitHub pro repozitář a Vercel pro hosting, obojí v bezplatném tarifu. Peníze stojí jen vlastní doména, a ta je volitelná. Jiné hostingy fungují také: veřejný web jsou obyčejné statické soubory, administrace potřebuje hosting, který spouští Node.
 
-Počítej zhruba s hodinou. V části 2 a 3 bys měl umět pracovat s terminálem; všechno další se odehrává v prohlížeči.
+Počítej zhruba s hodinou. V částech 2 až 4 bys měl umět pracovat s terminálem; všechno další se odehrává v prohlížeči.
 
 Názvy tlačítek a nabídek jsou tu uvedeny tak, jak je GitHub a Vercel zobrazují v angličtině.
 
@@ -39,31 +39,30 @@ Pokud pro blog píše víc lidí, každý z nich potřebuje vlastní účet. Poz
 
 ## Část 2: Vytvoř blog na svém počítači
 
-1. Stáhni software a nainstaluj jeho balíčky:
+1. Vytvoř svůj blog. `myblog` je název složky, do které se uloží; použij malá písmena, číslice a spojovníky:
 
    ```bash
-   git clone <adresa tohoto repozitáře> blog
-   cd blog
+   npx nuxt-gitpress new myblog
+   ```
+
+   Vznikne složka `myblog` se vším, co blog potřebuje, naplněná ukázkovým obsahem.
+
+2. Nainstaluj software. Tvůj blog ho uvádí jako závislost ve svém `package.json`:
+
+   ```bash
+   cd myblog
    npm install
    ```
-
-2. Vytvoř svůj blog. Název je jen název složky; použij malá písmena, číslice a spojovníky:
-
-   ```bash
-   node scripts/site.mjs new myblog
-   ```
-
-   Vznikne `sites/myblog` se vším, co blog potřebuje, naplněný ukázkovým obsahem.
 
 3. Spusť ho:
 
    ```bash
-   npm run dev -- myblog
+   npm run dev
    ```
 
    Blog je na adrese <http://localhost:3200>, administrace na <http://localhost:3200/admin>. Dokud není nastavený repozitář, administrace obsah jen zobrazuje a neukládá. Server zastavíš klávesami Ctrl+C.
 
-4. Přizpůsob si ho, v `sites/myblog`:
+4. Přizpůsob si ho:
 
    | Soubor | Co změnit |
    |---|---|
@@ -78,12 +77,12 @@ Pokud pro blog píše víc lidí, každý z nich potřebuje vlastní účet. Poz
 
 1. Ve WordPressu: „Nástroje“ → „Export“ → „Veškerý obsah“ → „Stáhnout soubor s exportem“. Dostaneš jeden soubor XML.
 2. Zkopíruj složku `wp-content/uploads` ze serveru starého blogu na svůj počítač (přes SFTP nebo přes správce souborů svého hostingu). Bez ní se texty naimportují, ale obrázky budou dál odkazovat na starý blog.
-3. Odstraň ukázkové příspěvky a stránky (`sites/myblog/content/posts/*`, `sites/myblog/content/pages/*`), pokud si je nechceš nechat.
-4. Nejdřív se podívej, co by se stalo, a pak importuj:
+3. Odstraň ukázkové příspěvky a stránky (`content/posts/*`, `content/pages/*`), pokud si je nechceš nechat.
+4. Ve složce svého blogu se nejdřív podívej, co by se stalo, a pak importuj:
 
    ```bash
-   node scripts/site.mjs import myblog cesta/k/export.xml --uploads cesta/k/uploads --dry-run
-   node scripts/site.mjs import myblog cesta/k/export.xml --uploads cesta/k/uploads
+   npm run import -- cesta/k/export.xml --uploads cesta/k/uploads --dry-run
+   npm run import -- cesta/k/export.xml --uploads cesta/k/uploads
    ```
 
 Co import dělá:
@@ -101,19 +100,18 @@ Co nedělá:
 - Zkrácené zápisy pluginů (formuláře, slidery a podobně) zůstanou v textu tak, jak jsou. `[caption]` a `[gallery]` se převedou.
 - Z vložených přehrávačů se stane obyčejný odkaz na video.
 
-Potom si přečti `sites/myblog/.data/import-report.txt`: jsou tam uvedeny chybějící soubory, texty se zbylými zkrácenými zápisy a všechno, co bylo přeskočeno. Pak blog spusť (`npm run dev -- myblog`) a projdi si ho.
+Potom si přečti `.data/import-report.txt`: jsou tam uvedeny chybějící soubory, texty se zbylými zkrácenými zápisy a všechno, co bylo přeskočeno. Pak blog spusť (`npm run dev`) a projdi si ho.
 
 Pokud měl starý blog jiné schéma adres než `/<číslo>/<slug>/`, staré odkazy z cizích webů už příspěvky nenajdou. Přesměrování pro ně je věcí hostingu (na Vercelu: `redirects` ve `vercel.json`).
 
 ## Část 4: Ulož blog do vlastního repozitáře
 
-Tvůj blog a software jsou oddělené repozitáře. Software ignoruje všechno pod `sites/` kromě ukázky, takže `sites/myblog` může být samostatný repozitář.
+Ze složky tvého blogu se stane repozitář. Obsahuje tvůj obsah a několik malých konfiguračních souborů; software jeho součástí není, je jen uveden v `package.json`.
 
 1. Na GitHubu: „+“ → „New repository“. Pojmenuj ho, zvol **Private** nebo Public a vytvoř ho **bez** README, `.gitignore` a licence. Soukromý repozitář si koncepty a historii tvých textů nechá pro sebe.
-2. V terminálu:
+2. V terminálu, ve složce svého blogu:
 
    ```bash
-   cd sites/myblog
    git init -b main
    git add .
    git commit -m "Začátek blogu"
@@ -137,9 +135,8 @@ Repozitář na GitHubu by měl zůstat zhruba pod 1 GB a jednotlivý soubor pod 
    | Framework Preset | Other |
    | Build Command | `npm run build` |
    | Output Directory | `.output/public` |
-   | Environment Variables | `BLOG_SOFTWARE_REPO` = adresa repozitáře softwaru (toho, který jsi naklonoval v části 2) |
 
-4. „Deploy“. Sestavení stáhne software, sestaví jím tvůj blog a trvá několik minut; velký importovaný blog potřebuje víc času.
+4. „Deploy“. Sestavení nainstaluje software, sestaví jím tvůj blog a trvá několik minut; velký importovaný blog potřebuje víc času.
 5. Web je teď na adrese `https://<název projektu>.vercel.app`. Zapiš tuto adresu jako `url` do `content/settings.yml`, vytvoř commit a odešli ho. Stránky ji potřebují pro svou kanonickou adresu a pro obrázky zobrazované při sdílení odkazu.
 6. „Settings“ → „Git“ → „Ignored Build Step“ → „Custom“: `node ignore-build.mjs`. Od té chvíle se web při uložení konceptu nebo nahrání obrázku znovu nesestavuje.
 
@@ -179,20 +176,18 @@ Druhý projekt na Vercelu, ze stejného repozitáře.
 
    | Proměnná | Hodnota |
    |---|---|
-   | `BLOG_SOFTWARE_REPO` | adresa repozitáře softwaru |
    | `NUXT_PUBLIC_EDITOR_REPOSITORY` | `<účet>/<repozitář>` tvého blogu |
    | `NUXT_OAUTH_GITHUB_CLIENT_ID` | Client ID aplikace GitHub App |
    | `NUXT_OAUTH_GITHUB_CLIENT_SECRET` | Client Secret aplikace GitHub App |
-   | `NUXT_SESSION_PASSWORD` | náhodný řetězec o nejméně 32 znacích |
-   | `NUXT_APP_SECRET` | jiný náhodný řetězec o nejméně 32 znacích |
+   | `NUXT_APP_SECRET` | náhodný řetězec o nejméně 32 znacích |
 
-   Náhodný řetězec získáš příkazem `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`. Spusť ho dvakrát, aby se oba řetězce lišily.
+   Náhodný řetězec získáš příkazem `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`.
 
 4. „Deploy“.
 5. „Settings“ → „Git“ → „Ignored Build Step“ → „Custom“:
 
    ```bash
-   git diff --quiet HEAD^ HEAD -- build.mjs nuxt.config.ts content.config.ts package.json vercel.json theme software.json
+   git diff --quiet HEAD^ HEAD -- nuxt.config.ts content.config.ts package.json package-lock.json vercel.json theme
    ```
 
    Administrace čte a zapisuje texty přímo na GitHubu a při ukládání se nemusí znovu sestavovat.
@@ -224,15 +219,15 @@ Administrace si může adresu `.vercel.app` ponechat. Pokud ji změníš, změň
 
 ## Udržování v aktuálním stavu
 
-- **Nová verze softwaru:** veřejný web ji převezme při příštím sestavení. Administrace se sama znovu nesestavuje: v jejím projektu na Vercelu otevři poslední nasazení → „Redeploy“. Administrace si nové verze všimne sama: kdo je přihlášen, uvidí upozornění s tlačítkem. Tlačítko zapíše nový stav do souboru `software.json` tvého blogu a tento commit administraci znovu sestaví; soubor proto patří do seznamu jejího „Ignored Build Step“ (část 7).
-- **Práce na vlastním počítači:** ponech si klon softwaru a svůj blog pod `sites/`. `git pull` v obou. Pro místní přihlašování zkopíruj `.env.example` svého blogu do `.env` a vyplň ho.
-- **Vlastní vzhled:** zkopíruj `themes/default` softwaru do svého blogu jako `theme/` a uveď ho v `nuxt.config.ts` (komentář tam říká jak). Oddíl README „Creating a theme“ vyjmenovává, co šablona poskytuje.
+- **Nová verze softwaru:** administrace si jí všimne. Kdo je přihlášen, uvidí upozornění s tlačítkem; tlačítko zvýší verzi v souboru `package.json` tvého blogu a tento commit s ní znovu sestaví veřejný web i administraci. Ručně to jde příkazem `npm install nuxt-gitpress@latest` ve složce svého blogu, potom vytvoř commit a odešli ho. Dokud se nestane jedno z toho, zůstává tvůj blog u verze, kterou má.
+- **Práce na vlastním počítači:** `git pull`, potom `npm install`, aby tvůj počítač měl tu verzi softwaru, kterou uvádí repozitář. Pro místní přihlašování zkopíruj `.env.example` do `.env` a vyplň ho.
+- **Vlastní vzhled:** zkopíruj složku `node_modules/nuxt-gitpress/themes/default` do svého blogu jako `theme/` a uveď ho v `nuxt.config.ts` (komentář tam říká jak). V souboru `theme/app/assets/css/main.css` změň řádek `@source "../../../../../layers";` na `@source "../../../../node_modules/nuxt-gitpress/layers";`: říká stylopisu, kde jsou komponenty softwaru. Oddíl README „Creating a theme“ vyjmenovává, co šablona poskytuje.
 
 ## Když se něco pokazí
 
 | Co vidíš | Příčina |
 |---|---|
-| Sestavení selže s hlášením „BLOG_SOFTWARE_REPO is missing“ | proměnná prostředí není v daném projektu na Vercelu nastavena |
+| `npm run dev` hlásí, že „gitpress“ nebylo nalezeno | ve složce blogu nebyl spuštěn `npm install` |
 | Přihlášení skončí hlášením „redirect_uri is not associated with this application“ | Callback URL v aplikaci GitHub App není přesně `https://<adresa administrace>/auth/github` |
 | Každá stránka administrace ukazuje chybu serveru, v logu je `appSecret is not set` | chybí `NUXT_APP_SECRET` |
 | „Not allowed“ při načítání příspěvků | `NUXT_PUBLIC_EDITOR_REPOSITORY` uvádí jiný repozitář než ten, pro který je aplikace GitHub App nainstalována, nebo do něj účet nemůže zapisovat |

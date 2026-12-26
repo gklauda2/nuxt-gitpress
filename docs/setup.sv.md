@@ -10,7 +10,7 @@ När du är klar har du:
 
 Stegen använder GitHub för repot och Vercel för webbhotellet, båda i gratisnivån. Det enda som kostar pengar är en egen domän, och den är valfri. Andra webbhotell fungerar också: den publika webbplatsen består av vanliga statiska filer, administrationen behöver ett webbhotell som kör Node.
 
-Räkna med ungefär en timme. För del 2 och del 3 behöver du vara van vid en terminal; allt därefter sker i webbläsaren.
+Räkna med ungefär en timme. För del 2 till 4 behöver du vara van vid en terminal; allt därefter sker i webbläsaren.
 
 Namnen på knappar och menyer står här så som GitHub och Vercel visar dem på engelska.
 
@@ -39,31 +39,30 @@ Om flera personer skriver för bloggen behöver var och en ett eget konto. De bj
 
 ## Del 2: Skapa bloggen på din dator
 
-1. Hämta programvaran och installera dess paket:
+1. Skapa din blogg. `myblog` är namnet på mappen den läggs i; använd små bokstäver, siffror och bindestreck:
 
    ```bash
-   git clone <adressen till det här repot> blog
-   cd blog
+   npx nuxt-gitpress new myblog
+   ```
+
+   Det skapar mappen `myblog` med allt en blogg behöver, fylld med exempelinnehållet.
+
+2. Installera programvaran. Din blogg anger den som ett beroende i sin `package.json`:
+
+   ```bash
+   cd myblog
    npm install
    ```
-
-2. Skapa din blogg. Namnet är bara mappens namn; använd små bokstäver, siffror och bindestreck:
-
-   ```bash
-   node scripts/site.mjs new myblog
-   ```
-
-   Det skapar `sites/myblog` med allt en blogg behöver, fylld med exempelinnehållet.
 
 3. Starta den:
 
    ```bash
-   npm run dev -- myblog
+   npm run dev
    ```
 
    Bloggen finns på <http://localhost:3200>, administrationen på <http://localhost:3200/admin>. Så länge inget repo är inställt visar administrationen bara innehållet och sparar inte. Stoppa servern med Ctrl+C.
 
-4. Gör den till din, i `sites/myblog`:
+4. Gör den till din:
 
    | Fil | Vad du ändrar |
    |---|---|
@@ -78,12 +77,12 @@ Om flera personer skriver för bloggen behöver var och en ett eget konto. De bj
 
 1. I WordPress: ”Verktyg” → ”Exportera” → ”Allt innehåll” → ”Ladda ned exportfil”. Du får en XML-fil.
 2. Kopiera mappen `wp-content/uploads` från den gamla bloggens server till din dator (via SFTP eller genom webbhotellets filhanterare). Utan den importeras texterna, men bilderna fortsätter att peka på den gamla bloggen.
-3. Ta bort exempelinläggen och exempelsidorna (`sites/myblog/content/posts/*`, `sites/myblog/content/pages/*`), om du inte vill behålla dem.
-4. Titta först på vad som skulle hända och importera sedan:
+3. Ta bort exempelinläggen och exempelsidorna (`content/posts/*`, `content/pages/*`), om du inte vill behålla dem.
+4. I din bloggs mapp tittar du först på vad som skulle hända och importerar sedan:
 
    ```bash
-   node scripts/site.mjs import myblog sökväg/till/export.xml --uploads sökväg/till/uploads --dry-run
-   node scripts/site.mjs import myblog sökväg/till/export.xml --uploads sökväg/till/uploads
+   npm run import -- sökväg/till/export.xml --uploads sökväg/till/uploads --dry-run
+   npm run import -- sökväg/till/export.xml --uploads sökväg/till/uploads
    ```
 
 Det här gör importen:
@@ -101,19 +100,18 @@ Det här gör den inte:
 - Kortkoder från tillägg (formulär, bildspel och liknande) står kvar i texten som de är. `[caption]` och `[gallery]` konverteras.
 - Inbäddade spelare blir en vanlig länk till videon.
 
-Läs sedan `sites/myblog/.data/import-report.txt`: där listas saknade filer, texter med kvarvarande kortkoder och allt som hoppades över. Starta därefter bloggen (`npm run dev -- myblog`) och gå igenom den.
+Läs sedan `.data/import-report.txt`: där listas saknade filer, texter med kvarvarande kortkoder och allt som hoppades över. Starta därefter bloggen (`npm run dev`) och gå igenom den.
 
 Om den gamla bloggen hade ett annat adresschema än `/<nummer>/<slug>/` hittar gamla länkar från andra webbplatser inte längre inläggen. Omdirigeringar för dem är en sak för webbhotellet (hos Vercel: `redirects` i `vercel.json`).
 
 ## Del 4: Lägg bloggen i ett eget repo
 
-Din blogg och programvaran är separata repon. Programvaran ignorerar allt under `sites/` utom exemplet, så `sites/myblog` kan vara ett eget repo.
+Din bloggs mapp blir ett repo. Det rymmer ditt innehåll och några små konfigurationsfiler; programvaran ingår inte i det, den anges bara i `package.json`.
 
 1. På GitHub: ”+” → ”New repository”. Ge det ett namn, välj **Private** eller Public och skapa det **utan** README, `.gitignore` eller licens. Ett privat repo håller utkast och dina texters historik för dig själv.
-2. I en terminal:
+2. I en terminal, i din bloggs mapp:
 
    ```bash
-   cd sites/myblog
    git init -b main
    git add .
    git commit -m "Bloggens början"
@@ -137,9 +135,8 @@ Ett repo på GitHub bör hålla sig under ungefär 1 GB, och en enskild fil unde
    | Framework Preset | Other |
    | Build Command | `npm run build` |
    | Output Directory | `.output/public` |
-   | Environment Variables | `BLOG_SOFTWARE_REPO` = adressen till programvarans repo (det du klonade i del 2) |
 
-4. ”Deploy”. Bygget hämtar programvaran, bygger din blogg med den och tar några minuter; en stor importerad blogg tar längre tid.
+4. ”Deploy”. Bygget installerar programvaran, bygger din blogg med den och tar några minuter; en stor importerad blogg tar längre tid.
 5. Webbplatsen finns nu på `https://<projektnamn>.vercel.app`. Ange den adressen som `url` i `content/settings.yml`, committa och pusha. Sidorna behöver den för sin kanoniska adress och för bilderna som visas när en länk delas.
 6. ”Settings” → ”Git” → ”Ignored Build Step” → ”Custom”: `node ignore-build.mjs`. Därefter byggs webbplatsen inte om när ett utkast sparas eller en bild laddas upp.
 
@@ -179,20 +176,18 @@ Ett andra projekt hos Vercel, från samma repo.
 
    | Variabel | Värde |
    |---|---|
-   | `BLOG_SOFTWARE_REPO` | adressen till programvarans repo |
    | `NUXT_PUBLIC_EDITOR_REPOSITORY` | `<konto>/<repo>` för din blogg |
    | `NUXT_OAUTH_GITHUB_CLIENT_ID` | GitHub-appens client ID |
    | `NUXT_OAUTH_GITHUB_CLIENT_SECRET` | GitHub-appens client secret |
-   | `NUXT_SESSION_PASSWORD` | en slumpmässig sträng på minst 32 tecken |
-   | `NUXT_APP_SECRET` | en annan slumpmässig sträng på minst 32 tecken |
+   | `NUXT_APP_SECRET` | en slumpmässig sträng på minst 32 tecken |
 
-   En slumpmässig sträng får du med `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`. Kör kommandot två gånger, så att de två skiljer sig åt.
+   En slumpmässig sträng får du med `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`.
 
 4. ”Deploy”.
 5. ”Settings” → ”Git” → ”Ignored Build Step” → ”Custom”:
 
    ```bash
-   git diff --quiet HEAD^ HEAD -- build.mjs nuxt.config.ts content.config.ts package.json vercel.json theme software.json
+   git diff --quiet HEAD^ HEAD -- nuxt.config.ts content.config.ts package.json package-lock.json vercel.json theme
    ```
 
    Administrationen läser och skriver texterna direkt hos GitHub och behöver inte byggas om när du sparar.
@@ -224,15 +219,15 @@ Administrationen kan behålla sin `.vercel.app`-adress. Om du ändrar den, ändr
 
 ## Hålla den uppdaterad
 
-- **Ny version av programvaran:** den publika webbplatsen får med den vid sitt nästa bygge. Administrationen byggs inte om av sig själv: öppna den senaste driftsättningen i dess Vercel-projekt → ”Redeploy”. Administrationen märker själv en ny version: den som är inloggad ser ett meddelande med en knapp. Knappen skriver det nya läget till `software.json` i din blogg, och den commiten bygger om administrationen; filen ska därför stå i listan för dess ”Ignored Build Step” (del 7).
-- **Arbeta lokalt:** behåll klonen av programvaran, med din blogg under `sites/`. `git pull` i båda. För att logga in lokalt kopierar du `.env.example` i din blogg till `.env` och fyller i den.
-- **Ett eget utseende:** kopiera `themes/default` från programvaran till din blogg som `theme/` och ange det i `nuxt.config.ts` (kommentaren där säger hur). README-avsnittet ”Creating a theme” räknar upp vad ett tema tillhandahåller.
+- **Ny version av programvaran:** administrationen märker den. Den som är inloggad ser ett meddelande med en knapp; knappen höjer versionen i din bloggs `package.json`, och den commiten bygger om den publika webbplatsen och administrationen med den. För hand är det `npm install nuxt-gitpress@latest` i din bloggs mapp, sedan committa och pusha. Tills något av de två sker stannar din blogg på den version den har.
+- **Arbeta lokalt:** `git pull`, sedan `npm install`, så att din dator har den version av programvaran som repot anger. För att logga in lokalt kopierar du `.env.example` till `.env` och fyller i den.
+- **Ett eget utseende:** kopiera mappen `node_modules/nuxt-gitpress/themes/default` till din blogg som `theme/` och ange det i `nuxt.config.ts` (kommentaren där säger hur). I `theme/app/assets/css/main.css` ändrar du raden `@source "../../../../../layers";` till `@source "../../../../node_modules/nuxt-gitpress/layers";`: den talar om för stilmallen var programvarans komponenter finns. README-avsnittet ”Creating a theme” räknar upp vad ett tema tillhandahåller.
 
 ## När något går fel
 
 | Vad du ser | Orsak |
 |---|---|
-| Bygget misslyckas med ”BLOG_SOFTWARE_REPO is missing” | miljövariabeln är inte satt i det Vercel-projektet |
+| `npm run dev` säger att ”gitpress” inte hittas | `npm install` har inte körts i bloggens mapp |
 | Inloggningen slutar med ”redirect_uri is not associated with this application” | callback URL i GitHub-appen är inte exakt `https://<administrationens adress>/auth/github` |
 | Varje sida i administrationen visar ett serverfel, i loggen står `appSecret is not set` | `NUXT_APP_SECRET` saknas |
 | ”Not allowed” när inläggen laddas | `NUXT_PUBLIC_EDITOR_REPOSITORY` anger ett annat repo än det som GitHub-appen är installerad för, eller så får kontot inte skriva till det |
