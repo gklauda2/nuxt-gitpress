@@ -87,7 +87,7 @@ Se várias pessoas escreverem para o blogue, cada uma precisa de uma conta próp
 
 O que a importação faz:
 
-- Os artigos e as páginas passam a ser ficheiros Markdown. Um artigo mantém o seu número; o seu novo endereço é `/<número>/<slug>/`. As ligações entre os teus artigos, para páginas, categorias e etiquetas são reescritas com os novos endereços.
+- Os artigos e as páginas passam a ser ficheiros Markdown. Um artigo mantém o seu número; o seu endereço fica como era: a importação lê na exportação como o blogue antigo construía os endereços e escreve-o em `content/settings.yml` (`permalinks`). Um endereço que não pode manter fica em `content/redirects.yml` e é reencaminhado para o novo. Se o blogue antigo listava as categorias ou as etiquetas sob outras palavras que não `/category/` e `/tag/`, acrescenta `--category-base <palavra>` ou `--tag-base <palavra>` ao comando. As ligações entre os teus artigos, para páginas, categorias e etiquetas são reescritas com os novos endereços.
 - Os rascunhos e as entradas privadas e agendadas passam a ser rascunhos. Os artigos fixos passam a ser artigos afixados.
 - As categorias mantêm a sua árvore (`content/categories.yml`); as etiquetas são trazidas tal como estão.
 - Cada ficheiro da biblioteca multimédia é copiado para `public/uploads/<ano>/<mês>/`. JPEG, PNG e WebP são convertidos para AVIF e recebem versões mais estreitas para ecrãs pequenos, exatamente como acontece num carregamento na administração. Com `--keep-originals` os ficheiros ficam no seu formato e só recebem as versões mais estreitas.
@@ -187,7 +187,7 @@ Um segundo projeto na Vercel, a partir do mesmo repositório.
 5. «Settings» → «Git» → «Ignored Build Step» → «Custom»:
 
    ```bash
-   git diff --quiet HEAD^ HEAD -- nuxt.config.ts content.config.ts package.json package-lock.json vercel.json theme
+   git diff --quiet HEAD^ HEAD -- nuxt.config.ts content.config.ts package.json package-lock.json vercel.json theme content/settings.yml
    ```
 
    A administração lê e escreve os textos diretamente no GitHub e não precisa de ser compilada de novo quando guardas.

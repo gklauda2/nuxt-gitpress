@@ -87,7 +87,7 @@ Si plusieurs personnes écrivent pour le blog, chacune a besoin de son propre co
 
 Ce que fait l’import :
 
-- Les articles et les pages deviennent des fichiers Markdown. Un article garde son numéro ; sa nouvelle adresse est `/<numéro>/<slug>/`. Les liens entre vos articles, vers les pages, les catégories et les étiquettes sont réécrits vers les nouvelles adresses.
+- Les articles et les pages deviennent des fichiers Markdown. Un article garde son numéro ; son adresse reste ce qu’elle était : l’import lit dans l’export comment l’ancien blog construisait ses adresses et l’écrit dans `content/settings.yml` (`permalinks`). Une adresse qu’il ne peut pas conserver est inscrite dans `content/redirects.yml` et redirigée vers la nouvelle. Si l’ancien blog rangeait les catégories ou les étiquettes sous d’autres mots que `/category/` et `/tag/`, ajoutez `--category-base <mot>` ou `--tag-base <mot>` à la commande. Les liens entre vos articles, vers les pages, les catégories et les étiquettes sont réécrits vers les nouvelles adresses.
 - Les brouillons, les entrées privées et les entrées planifiées deviennent des brouillons. Les articles mis en avant deviennent des articles épinglés.
 - Les catégories gardent leur arborescence (`content/categories.yml`) ; les étiquettes sont reprises telles quelles.
 - Chaque fichier de la médiathèque est copié dans `public/uploads/<année>/<mois>/`. Les fichiers JPEG, PNG et WebP sont convertis en AVIF et reçoivent des versions plus étroites pour les petits écrans, exactement comme lors d’un téléversement dans l’administration. Avec `--keep-originals`, les fichiers restent dans leur format et reçoivent seulement les versions plus étroites.
@@ -187,7 +187,7 @@ Un second projet chez Vercel, à partir du même dépôt.
 5. « Settings » → « Git » → « Ignored Build Step » → « Custom » :
 
    ```bash
-   git diff --quiet HEAD^ HEAD -- nuxt.config.ts content.config.ts package.json package-lock.json vercel.json theme
+   git diff --quiet HEAD^ HEAD -- nuxt.config.ts content.config.ts package.json package-lock.json vercel.json theme content/settings.yml
    ```
 
    L’administration lit et écrit les textes directement chez GitHub et n’a pas besoin d’être reconstruite quand vous enregistrez.

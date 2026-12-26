@@ -87,7 +87,7 @@ Se più persone scrivono per il blog, ognuna ha bisogno di un account proprio. V
 
 Che cosa fa l’importazione:
 
-- Articoli e pagine diventano file Markdown. Un articolo conserva il suo numero; il suo nuovo indirizzo è `/<numero>/<slug>/`. I link tra i tuoi articoli, verso pagine, categorie e tag vengono riscritti sui nuovi indirizzi.
+- Articoli e pagine diventano file Markdown. Un articolo conserva il suo numero; il suo indirizzo resta quello di prima: l’importazione legge dall’esportazione come il vecchio blog costruiva gli indirizzi e lo scrive in `content/settings.yml` (`permalinks`). Un indirizzo che non può mantenere viene elencato in `content/redirects.yml` e reindirizzato a quello nuovo. Se il vecchio blog elencava categorie o tag sotto parole diverse da `/category/` e `/tag/`, aggiungi al comando `--category-base <parola>` o `--tag-base <parola>`. I link tra i tuoi articoli, verso pagine, categorie e tag vengono riscritti sui nuovi indirizzi.
 - Le bozze, le voci private e quelle programmate diventano bozze. Gli articoli in evidenza diventano articoli fissati in alto.
 - Le categorie conservano il loro albero (`content/categories.yml`); i tag vengono ripresi così come sono.
 - Ogni file della libreria media viene copiato in `public/uploads/<anno>/<mese>/`. JPEG, PNG e WebP vengono convertiti in AVIF e ricevono versioni più strette per gli schermi piccoli, esattamente come avviene con un caricamento nell’amministrazione. Con `--keep-originals` i file restano nel loro formato e ricevono soltanto le versioni più strette.
@@ -187,7 +187,7 @@ Un secondo progetto su Vercel, dallo stesso repository.
 5. «Settings» → «Git» → «Ignored Build Step» → «Custom»:
 
    ```bash
-   git diff --quiet HEAD^ HEAD -- nuxt.config.ts content.config.ts package.json package-lock.json vercel.json theme
+   git diff --quiet HEAD^ HEAD -- nuxt.config.ts content.config.ts package.json package-lock.json vercel.json theme content/settings.yml
    ```
 
    L’amministrazione legge e scrive i testi direttamente su GitHub e non deve essere ricostruita quando salvi.

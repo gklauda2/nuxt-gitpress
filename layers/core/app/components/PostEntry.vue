@@ -1,21 +1,25 @@
 <script setup lang="ts">
+import type { PermalinkParts } from '../../shared/utils/permalinks'
 import { sharePosts } from '#build/share-images.mjs'
 
+// The single view of a post, for whatever route led to it.
+const props = defineProps<{
+  // What the route took out of the address.
+  parts: PermalinkParts
+}>()
+
 const { t } = useI18n()
-const route = useRoute()
 const settings = await useBlogSettings()
+const data = await usePostPage(props.parts)
 
-// The number in the address decides; the slug is there for readers.
-const postId = pageParam(route.params.id, 0)
-const data = postId === undefined || String(postId) !== route.params.id ? undefined : await usePostPage(postId)
-
-if (!data?.value) {
+if (!data.value) {
   throw createError({ statusCode: 404, statusMessage: t('error.postNotFound'), fatal: true })
 }
 
-// The slug in the address is free, so the same post answers under many
-// addresses. Its canonical address is the one its links use.
-const canonical = computed(() => data?.value ? canonicalUrl(settings.value.url, postPath(data.value.post)) : undefined)
+// Where the number is part of the address, the rest of it is free, and the
+// same post answers under many addresses. Its canonical address is the one
+// its links use.
+const canonical = computed(() => data.value ? canonicalUrl(settings.value.url, postPath(data.value.post)) : undefined)
 useHead({
   link: () => canonical.value ? [{ rel: 'canonical', key: 'canonical', href: canonical.value }] : []
 })

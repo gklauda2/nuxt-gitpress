@@ -87,7 +87,7 @@ Om flera personer skriver för bloggen behöver var och en ett eget konto. De bj
 
 Det här gör importen:
 
-- Inlägg och sidor blir Markdown-filer. Ett inlägg behåller sitt nummer; dess nya adress är `/<nummer>/<slug>/`. Länkar mellan dina inlägg, till sidor, kategorier och etiketter skrivs om till de nya adresserna.
+- Inlägg och sidor blir Markdown-filer. Ett inlägg behåller sitt nummer; dess adress förblir som den var: importen läser i exporten hur den gamla bloggen byggde sina adresser och skriver det i `content/settings.yml` (`permalinks`). En adress som inte kan behållas hamnar i `content/redirects.yml` och skickas vidare till den nya. Om den gamla bloggen visade kategorier eller etiketter under andra ord än `/category/` och `/tag/`, lägg till `--category-base <ord>` eller `--tag-base <ord>` i kommandot. Länkar mellan dina inlägg, till sidor, kategorier och etiketter skrivs om till de nya adresserna.
 - Utkast, privata och schemalagda poster blir utkast. Klistrade inlägg blir fästa inlägg.
 - Kategorierna behåller sitt träd (`content/categories.yml`); etiketterna tas över som de är.
 - Varje fil i mediabiblioteket kopieras till `public/uploads/<år>/<månad>/`. JPEG, PNG och WebP konverteras till AVIF och får smalare versioner för små skärmar, precis som vid en uppladdning i administrationen. Med `--keep-originals` behåller filerna sitt eget format och får bara de smalare versionerna.
@@ -187,7 +187,7 @@ Ett andra projekt hos Vercel, från samma repo.
 5. ”Settings” → ”Git” → ”Ignored Build Step” → ”Custom”:
 
    ```bash
-   git diff --quiet HEAD^ HEAD -- nuxt.config.ts content.config.ts package.json package-lock.json vercel.json theme
+   git diff --quiet HEAD^ HEAD -- nuxt.config.ts content.config.ts package.json package-lock.json vercel.json theme content/settings.yml
    ```
 
    Administrationen läser och skriver texterna direkt hos GitHub och behöver inte byggas om när du sparar.

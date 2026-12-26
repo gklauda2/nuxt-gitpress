@@ -87,7 +87,7 @@ Jeśli na blogu pisze kilka osób, każda z nich potrzebuje własnego konta. Zap
 
 Co robi import:
 
-- Wpisy i strony stają się plikami Markdown. Wpis zachowuje swój numer; jego nowy adres to `/<numer>/<slug>/`. Odnośniki między twoimi wpisami, do stron, kategorii i tagów są przepisywane na nowe adresy.
+- Wpisy i strony stają się plikami Markdown. Wpis zachowuje swój numer; jego adres pozostaje taki, jaki był: import odczytuje z eksportu, jak stary blog budował adresy, i zapisuje to w `content/settings.yml` (`permalinks`). Adres, którego nie da się zachować, trafia do `content/redirects.yml` i jest przekierowywany na nowy. Jeśli stary blog pokazywał kategorie lub tagi pod innymi słowami niż `/category/` i `/tag/`, dodaj do polecenia `--category-base <słowo>` lub `--tag-base <słowo>`. Odnośniki między twoimi wpisami, do stron, kategorii i tagów są przepisywane na nowe adresy.
 - Szkice, wpisy prywatne i zaplanowane stają się szkicami. Wpisy przyklejone stają się wpisami przypiętymi.
 - Kategorie zachowują swoje drzewo (`content/categories.yml`); tagi są przejmowane bez zmian.
 - Każdy plik z biblioteki mediów jest kopiowany do `public/uploads/<rok>/<miesiąc>/`. Pliki JPEG, PNG i WebP są konwertowane do AVIF i dostają węższe wersje dla małych ekranów, dokładnie tak jak przy przesyłaniu w panelu administracyjnym. Z opcją `--keep-originals` pliki zostają w swoim formacie i dostają tylko węższe wersje.
@@ -187,7 +187,7 @@ Drugi projekt na Vercelu, z tego samego repozytorium.
 5. „Settings” → „Git” → „Ignored Build Step” → „Custom”:
 
    ```bash
-   git diff --quiet HEAD^ HEAD -- nuxt.config.ts content.config.ts package.json package-lock.json vercel.json theme
+   git diff --quiet HEAD^ HEAD -- nuxt.config.ts content.config.ts package.json package-lock.json vercel.json theme content/settings.yml
    ```
 
    Panel administracyjny czyta i zapisuje teksty bezpośrednio na GitHubie i nie musi być budowany ponownie, gdy zapisujesz.

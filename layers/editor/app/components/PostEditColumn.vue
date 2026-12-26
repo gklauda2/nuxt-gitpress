@@ -77,7 +77,7 @@ watch(() => props.problem, (problem) => {
 
           <UFormField
             :label="t('editor.post.fields.slug')"
-            :hint="`/${draft.postId}/${draft.slug || '…'}`"
+            :hint="postPath({ postId: draft.postId, stem: postFileStem({ date: draft.date, slug: draft.slug || '…' }) })"
             :error="problem === 'slug' ? t('editor.post.problems.slug') : undefined"
             required
           >

@@ -87,7 +87,7 @@ If several people write for the blog, each of them needs an account of their own
 
 What the import does:
 
-- Posts and pages become Markdown files. A post keeps its number; its new address is `/<number>/<slug>/`. Links between your posts, to pages, categories and tags are rewritten to the new addresses.
+- Posts and pages become Markdown files. A post keeps its number; its address stays what it was: the import reads from the export how the old blog built its addresses and writes that into `content/settings.yml` (`permalinks`). An address it cannot keep is listed in `content/redirects.yml` and sent on to the new one. If the old blog listed categories or tags under other words than `/category/` and `/tag/`, add `--category-base <word>` or `--tag-base <word>` to the command. Links between your posts, to pages, categories and tags are rewritten to the new addresses.
 - Drafts, private and scheduled entries become drafts. Sticky posts become pinned posts.
 - Categories keep their tree (`content/categories.yml`); tags are taken over as they are.
 - Every file of the media library is copied to `public/uploads/<year>/<month>/`. JPEG, PNG and WebP are converted to AVIF and get narrower versions for small screens, exactly as an upload in the administration does. With `--keep-originals` the files stay in their own format and only get the narrower versions.
@@ -187,7 +187,7 @@ A second project at Vercel, from the same repository.
 5. "Settings" → "Git" → "Ignored Build Step" → "Custom":
 
    ```bash
-   git diff --quiet HEAD^ HEAD -- nuxt.config.ts content.config.ts package.json package-lock.json vercel.json theme
+   git diff --quiet HEAD^ HEAD -- nuxt.config.ts content.config.ts package.json package-lock.json vercel.json theme content/settings.yml
    ```
 
    The administration reads and writes the texts at GitHub directly and does not have to be rebuilt when you save.

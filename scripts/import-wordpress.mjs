@@ -1,6 +1,7 @@
 // Imports a WordPress blog into the blog of the current folder.
 //
 //   gitpress import <export.xml> [--uploads <folder>] [--keep-originals] [--dry-run]
+//                   [--permalink <pattern>] [--category-base <word>] [--tag-base <word>]
 //
 // (`bin/gitpress.mjs` passes the folder of the blog as the first argument.)
 //
@@ -10,8 +11,16 @@
 // What is written, all in the folder of the blog:
 //
 // - content/posts/YYYY-MM-DD-slug.md and content/pages/slug.md, the text as
-//   Markdown. A post keeps its number, so its address stays `/<id>/<slug>/`.
-//   Drafts, private and scheduled entries become drafts.
+//   Markdown. A post keeps its number. Drafts, private and scheduled entries
+//   become drafts.
+// - content/settings.yml: how the old blog built its addresses
+//   (`permalinks`), so that they stay the same. The pattern of the posts is
+//   read from the addresses in the export, the words for categories and tags
+//   from links in the texts; the three flags say it where that fails. A
+//   pattern the software cannot keep falls back to `/<id>/<slug>/`.
+// - content/redirects.yml: every old address that changed all the same
+//   (a post that did not follow the pattern, a category with another name in
+//   its address), with where it is now.
 // - content/categories.yml: the categories with their tree; what the file
 //   already holds stays.
 // - public/uploads/<year>/<month>/: every file of the media library. JPEG,
@@ -40,7 +49,8 @@ import { gfmToMarkdown } from 'mdast-util-gfm'
 import { toMarkdown } from 'mdast-util-to-markdown'
 import { parse as parseHtml } from 'parse5'
 import sharp from 'sharp'
-import { parse as parseYaml, stringify as stringifyYaml } from 'yaml'
+import { parse as parseYaml, parseDocument, stringify as stringifyYaml } from 'yaml'
+import { DEFAULT_PERMALINKS, buildPermalink, cleanBase, detectPermalink, permalinkProblem } from './permalinks.mjs'
 
 // The same values as the upload of the administration uses
 // (`layers/editor/shared/utils/mediaFile.ts`, `app/utils/imagePrepare.ts`).
@@ -56,8 +66,9 @@ const valueOf = (flag) => {
   const index = argv.indexOf(flag)
   return index === -1 ? undefined : argv[index + 1]
 }
+const VALUE_FLAGS = new Set(['--uploads', '--permalink', '--category-base', '--tag-base'])
 const uploadsDir = valueOf('--uploads')
-const positional = argv.filter((arg, index) => !arg.startsWith('--') && argv[index - 1] !== '--uploads')
+const positional = argv.filter((arg, index) => !arg.startsWith('--') && !VALUE_FLAGS.has(argv[index - 1]))
 const [siteDir, exportFile] = positional
 const keepOriginals = flags.has('--keep-originals')
 const dryRun = flags.has('--dry-run')
@@ -67,7 +78,7 @@ function fail(message) {
   process.exit(1)
 }
 
-if (!siteDir || !exportFile) fail('Usage: gitpress import <export.xml> [--uploads <folder>] [--keep-originals] [--dry-run]')
+if (!siteDir || !exportFile) fail('Usage: gitpress import <export.xml> [--uploads <folder>] [--keep-originals] [--dry-run] [--permalink <pattern>] [--category-base <word>] [--tag-base <word>]')
 if (!existsSync(join(siteDir, 'nuxt.config.ts'))) fail(`No blog in ${siteDir}: nuxt.config.ts is missing.`)
 if (!existsSync(exportFile)) fail(`No export file at ${exportFile}.`)
 if (uploadsDir && !existsSync(uploadsDir)) fail(`No folder at ${uploadsDir}.`)
@@ -168,7 +179,78 @@ const entries = items.filter(item => (item.type === 'post' || item.type === 'pag
 const slugOf = new Map()
 for (const item of entries) slugOf.set(item.id, cleanSlug(item.name) || cleanSlug(decodeHTML(item.title)) || `${item.type}-${item.id}`)
 
-const newPath = item => item.type === 'page' ? `/${slugOf.get(item.id)}/` : `/${item.id}/${slugOf.get(item.id)}/`
+// File name of every post, decided before anything is written: the address
+// of a post is built from it.
+const today = new Date().toISOString().slice(0, 10)
+const stemOf = new Map()
+{
+  const names = new Set()
+  for (const item of entries.filter(entry => entry.type === 'post').sort((a, b) => a.date.localeCompare(b.date) || Number(a.id) - Number(b.id))) {
+    // A draft that was never scheduled has no date yet.
+    const date = /^\d{4}-\d{2}-\d{2}/.test(item.date) && !item.date.startsWith('0000') ? item.date.slice(0, 10) : today
+    let name = `${date}-${slugOf.get(item.id)}`
+    if (names.has(name)) name = `${name}-${item.id}`
+    names.add(name)
+    stemOf.set(item.id, name)
+  }
+}
+
+/** Path of an address of the old blog; nothing for one that is not a plain path (`?p=12`). */
+function oldPathname(link) {
+  try {
+    const url = new URL(link)
+    return url.search ? undefined : url.pathname
+  }
+  catch {
+    return undefined
+  }
+}
+
+// What the blog says about its addresses already: a second run keeps to it.
+const settingsFile = join(siteDir, 'content', 'settings.yml')
+let storedPermalinks = {}
+try {
+  storedPermalinks = parseYaml(readFileSync(settingsFile, 'utf8'))?.permalinks ?? {}
+}
+catch {
+  // No settings yet, or not readable: nothing is known.
+}
+
+// The pattern of the post addresses: what the call says, else what the blog
+// has settled on, else what the addresses in the export follow.
+const publishedPosts = entries.filter(item => item.type === 'post' && PUBLISHED.has(item.status))
+const permalinkSamples = publishedPosts.flatMap((item) => {
+  const path = oldPathname(item.link)
+  return path ? [{ path, id: item.id, names: [item.name, slugOf.get(item.id)], date: item.date }] : []
+})
+
+let postPattern = DEFAULT_PERMALINKS.post
+let postPatternFrom = 'the default'
+if (valueOf('--permalink')) {
+  const problem = permalinkProblem(valueOf('--permalink'))
+  if (problem) fail(`--permalink ${valueOf('--permalink')} cannot be used: ${problem}.`)
+  postPattern = valueOf('--permalink')
+  postPatternFrom = 'as given'
+}
+else if (typeof storedPermalinks.post === 'string' && !permalinkProblem(storedPermalinks.post)) {
+  postPattern = storedPermalinks.post
+  postPatternFrom = 'from settings.yml'
+}
+else {
+  const found = detectPermalink(permalinkSamples)
+  if (found.pattern) {
+    postPattern = found.pattern
+    postPatternFrom = `read from the export, fits ${found.matched} of ${found.total} posts`
+  }
+  else {
+    postPatternFrom = `the default: ${found.reason}`
+  }
+}
+postPattern = postPattern.replace(/\/*$/, '/')
+
+const newPath = item => item.type === 'page'
+  ? `/${slugOf.get(item.id)}/`
+  : buildPermalink(postPattern, { postId: Number(item.id), stem: stemOf.get(item.id) })
 
 /** `/2014/05/My-Post/` → `2014/05/my-post`: how an old address is looked up. */
 function pathKey(pathname) {
@@ -218,6 +300,71 @@ for (const item of entries) {
     if (term.kind === 'post_tag' && term.slug && !tagNames.has(term.slug)) tagNames.set(term.slug, decodeHTML(term.name))
   }
 }
+
+// The word the old blog listed its categories and its tags under. The export
+// does not say it, but the texts do wherever they link to a category or a
+// tag: the part of such an address in front of the name is that word.
+const HREF = /href\s*=\s*["']([^"']+)["']/gi
+
+function linkedPaths() {
+  const paths = []
+  const take = (address) => {
+    let url
+    try {
+      url = new URL(decodeHTML(address), oldBase)
+    }
+    catch {
+      return
+    }
+    if (!isOwnHost(url.host) || url.search) return
+    const key = pathKey(url.pathname)
+    if (key && !pathOf.has(key)) paths.push(key.split('/'))
+  }
+  for (const item of items) {
+    for (const match of item.content.matchAll(HREF)) take(match[1])
+    // A menu entry with an address typed in by hand.
+    if (item.meta.get('_menu_item_url')) take(item.meta.get('_menu_item_url'))
+  }
+  return paths
+}
+
+/** The most frequent beginning of the linked addresses that end in a known name. */
+function baseVotes(paths, isName, nested) {
+  const votes = new Map()
+  for (const segments of paths) {
+    let end = segments.length
+    if (!isName(segments[end - 1])) continue
+    end--
+    // A category below another carries the names of both.
+    while (nested && end > 1 && isName(segments[end - 1])) end--
+    const base = segments.slice(0, end).join('/')
+    if (end < 1 || end > 2 || !cleanBase(base)) continue
+    votes.set(base, (votes.get(base) ?? 0) + 1)
+  }
+  return [...votes].sort((a, b) => b[1] - a[1])[0] ?? []
+}
+
+function decideBase(flag, stored, [found, votes], fallback) {
+  if (valueOf(flag)) {
+    if (!cleanBase(valueOf(flag))) fail(`${flag} ${valueOf(flag)} cannot be used: only letters, digits, hyphens and slashes between them.`)
+    return { base: cleanBase(valueOf(flag)), from: 'as given', votes: Infinity }
+  }
+  if (cleanBase(stored)) return { base: cleanBase(stored), from: 'from settings.yml', votes: Infinity }
+  if (found) return { base: found, from: `read from ${votes} links in the texts`, votes }
+  return { base: fallback, from: `the default of WordPress: no text links to one, name it with ${flag} if the old blog used another word`, votes: 0 }
+}
+
+const linked = linkedPaths()
+let categoryBaseOf = decideBase('--category-base', storedPermalinks.categoryBase, baseVotes(linked, name => categoryNames.has(name), true), DEFAULT_PERMALINKS.categoryBase)
+let tagBaseOf = decideBase('--tag-base', storedPermalinks.tagBase, baseVotes(linked, name => tagNames.has(name), false), DEFAULT_PERMALINKS.tagBase)
+// A name that is both a category and a tag votes for both: the fewer votes give way.
+if (categoryBaseOf.base === tagBaseOf.base) {
+  if (categoryBaseOf.votes >= tagBaseOf.votes) tagBaseOf = { base: DEFAULT_PERMALINKS.tagBase, from: 'the default of WordPress', votes: 0 }
+  else categoryBaseOf = { base: DEFAULT_PERMALINKS.categoryBase, from: 'the default of WordPress', votes: 0 }
+}
+if (categoryBaseOf.base === tagBaseOf.base) fail('Categories and tags cannot be listed under the same word: name two with --category-base and --tag-base.')
+const categoryBase = categoryBaseOf.base
+const tagBase = tagBaseOf.base
 
 // --- Media library -----------------------------------------------------------
 
@@ -425,10 +572,9 @@ function internalUrl(address) {
   const key = pathKey(url.pathname)
   if (!key) return `/${url.hash}`
   if (pathOf.has(key)) return `${pathOf.get(key)}${url.hash}`
-  const segments = key.split('/')
-  const last = segments.at(-1)
-  if (segments[0] === 'tag' && tagNames.has(last)) return `/tag/${cleanSlug(tagNames.get(last))}/`
-  if (segments[0] === 'category' && categoryNames.has(last)) return `/category/${cleanSlug(categoryNames.get(last))}/`
+  const last = key.split('/').at(-1)
+  if (key.startsWith(`${tagBase}/`) && tagNames.has(last)) return `/${tagBase}/${cleanSlug(tagNames.get(last))}/`
+  if (key.startsWith(`${categoryBase}/`) && categoryNames.has(last)) return `/${categoryBase}/${cleanSlug(categoryNames.get(last))}/`
   return null
 }
 
@@ -620,15 +766,12 @@ const SHORTCODE = /\[\/?[a-z][a-z0-9_-]*(?:\s[^\]\n]*)?\]/i
 function writeEntries() {
   const postIds = existingPostIds()
   const names = new Set()
-  const today = new Date().toISOString().slice(0, 10)
 
   for (const item of entries.filter(entry => entry.type === 'post').sort((a, b) => a.date.localeCompare(b.date) || Number(a.id) - Number(b.id))) {
     const draft = DRAFT.has(item.status)
     // A draft that was never scheduled has no date yet.
     const date = /^\d{4}-\d{2}-\d{2}/.test(item.date) && !item.date.startsWith('0000') ? item.date.slice(0, 10) : today
-    let name = `${date}-${slugOf.get(item.id)}`
-    if (names.has(name)) name = `${name}-${item.id}`
-    names.add(name)
+    const name = stemOf.get(item.id)
     const file = join(postsDir, `${name}.md`)
     if (existsSync(file) || (postIds.has(item.id) && postIds.get(item.id) !== `${name}.md`)) {
       count.existing++
@@ -723,6 +866,101 @@ function writeCategories() {
   return added.length
 }
 
+/** Writes how the old blog built its addresses into the settings; what the file holds otherwise stays. */
+function writePermalinks() {
+  const wanted = { post: postPattern, categoryBase, tagBase }
+  const changed = Object.keys(wanted).filter(key => wanted[key] !== (storedPermalinks[key] ?? DEFAULT_PERMALINKS[key]))
+  if (!changed.length) return false
+  if (!existsSync(settingsFile)) {
+    note(`settings.yml is missing: permalinks were not written (${JSON.stringify(wanted)})`)
+    return false
+  }
+  let doc
+  try {
+    doc = parseDocument(readFileSync(settingsFile, 'utf8'))
+    if (doc.errors.length) throw new Error(doc.errors[0].message)
+  }
+  catch {
+    note(`settings.yml could not be read: permalinks were not written (${JSON.stringify(wanted)})`)
+    return false
+  }
+  for (const key of changed) doc.setIn(['permalinks', key], wanted[key])
+  write(settingsFile, doc.toString())
+  return true
+}
+
+/** Every address of the old blog that is another one now, with where its content is. */
+function changedAddresses() {
+  const published = entries.filter(item => PUBLISHED.has(item.status))
+  const taken = new Set(published.map(item => pathKey(newPath(item))))
+  const found = new Map()
+  const add = (from, to) => {
+    let path = from
+    try {
+      path = decodeURI(from)
+    }
+    catch {
+      // Kept as it is.
+    }
+    const key = pathKey(path)
+    if (!key || key === pathKey(to) || taken.has(key) || found.has(key)) return
+    found.set(key, { from: `/${path.replace(/^\/+|\/+$/g, '')}/`, to })
+  }
+
+  for (const item of published) {
+    const path = oldPathname(item.link)
+    if (path) add(path, newPath(item))
+  }
+
+  // Categories and tags that a published post carries; a category also
+  // shows the posts of those below it.
+  const usedCategories = new Set()
+  const usedTags = new Set()
+  const parentOf = new Map(categoryTree.map(category => [category.slug, category.parent]))
+  for (const item of published) {
+    if (item.type !== 'post') continue
+    for (const term of item.terms) {
+      if (term.kind === 'post_tag') usedTags.add(term.slug)
+      if (term.kind !== 'category') continue
+      for (let slug = term.slug, depth = 0; slug && depth < 20; slug = parentOf.get(slug), depth++) usedCategories.add(slug)
+    }
+  }
+  for (const slug of usedCategories) {
+    if (!categoryNames.has(slug)) continue
+    const to = `/${categoryBase}/${cleanSlug(categoryNames.get(slug))}/`
+    const chain = [slug]
+    for (let parent = parentOf.get(slug), depth = 0; parent && depth < 20; parent = parentOf.get(parent), depth++) chain.unshift(parent)
+    add(`/${categoryBase}/${slug}/`, to)
+    if (chain.length > 1) add(`/${categoryBase}/${chain.join('/')}/`, to)
+  }
+  for (const slug of usedTags) {
+    if (tagNames.has(slug)) add(`/${tagBase}/${slug}/`, `/${tagBase}/${cleanSlug(tagNames.get(slug))}/`)
+  }
+  return [...found.values()]
+}
+
+/** Adds the changed addresses to the redirects of the site; what is listed there stays. */
+function writeRedirects() {
+  const file = join(siteDir, 'content', 'redirects.yml')
+  let current = []
+  if (existsSync(file)) {
+    try {
+      current = parseYaml(readFileSync(file, 'utf8'))?.redirects ?? []
+    }
+    catch {
+      note('redirects.yml could not be read and was left as it is')
+      return 0
+    }
+  }
+  const known = new Set(current.map(entry => pathKey(String(entry?.from ?? ''))))
+  const added = changedAddresses().filter(entry => !known.has(pathKey(entry.from)))
+  if (added.length) {
+    write(file, '# Addresses that moved: a visitor of `from` is sent on to `to`.\n'
+      + stringifyYaml({ redirects: [...current, ...added] }))
+  }
+  return added.length
+}
+
 // --- Run ---------------------------------------------------------------------
 
 if (!uploadsDir) console.log('No --uploads folder: images and files keep the addresses of the old blog.')
@@ -733,6 +971,9 @@ writeEntries()
 // Files the texts refer to that have no entry in the media library were planned while the texts were written.
 if (!dryRun) await writeAllMedia()
 const categoriesAdded = writeCategories()
+const permalinksWritten = writePermalinks()
+const redirectsAdded = writeRedirects()
+const unaddressed = publishedPosts.length - permalinkSamples.length
 
 const skippedTypes = new Map()
 for (const item of items) {
@@ -745,6 +986,12 @@ const summary = [
   dryRun ? 'Dry run: nothing was written.' : `Imported into ${siteDir}.`,
   `posts: ${count.posts}, pages: ${count.pages} (of these drafts: ${count.drafts}); already there and skipped: ${count.existing}`,
   `categories added: ${categoriesAdded}`,
+  `addresses of the posts: ${postPattern} (${postPatternFrom})`,
+  `categories under /${categoryBase}/ (${categoryBaseOf.from})`,
+  `tags under /${tagBase}/ (${tagBaseOf.from})`,
+  ...(permalinksWritten ? ['settings.yml: permalinks written'] : []),
+  `old addresses that changed and are redirected: ${redirectsAdded}`,
+  ...(unaddressed ? [`posts whose old address was no plain path (?p=…) and cannot be redirected: ${unaddressed}`] : []),
   dryRun
     ? `media library: ${[...jobs.values()].filter(Boolean).length} files would be written`
     : `media library: ${mediaCount.converted} images converted with ${mediaCount.steps} narrower versions, ${mediaCount.copied + mediaCount.failed} files copied, ${mediaCount.existing} already there`,

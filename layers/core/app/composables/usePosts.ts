@@ -1,6 +1,8 @@
 import type { PostsCollectionItem } from '@nuxt/content'
 import type { CategoryEntry } from '../../shared/utils/categoryTree'
 import type { PostIndexEntry, TermKind } from '../../shared/utils/postIndex'
+import type { PermalinkParts } from '../../shared/utils/permalinks'
+import { permalinks } from '#build/permalinks.mjs'
 
 // How the public pages get their posts
 //
@@ -125,13 +127,20 @@ export async function useTermPage(kind: TermKind, slug: string, page: number, pe
   return computed(() => data.value ?? { name: '', posts: [], total: 0 })
 }
 
-/** One post with its text, and title and address of its neighbours. */
-export async function usePostPage(postId: number) {
+/**
+ * The post an address names, with its text, and title and address of its
+ * neighbours. `parts` is what the route took out of the address; which of
+ * them identify the post is a matter of the pattern (`matchesPermalink`).
+ */
+export async function usePostPage(parts: PermalinkParts) {
   const nuxtApp = useNuxtApp()
+  const key = `post-${PERMALINK_TOKENS.map(token => parts[token] ?? '').join('|')}`
 
-  const { data } = await useAsyncData(`post-${postId}`, async () => {
-    const { found, older, newer } = postNeighbours(await fetchPostIndex(), postId)
-    if (!found) return null
+  const { data } = await useAsyncData(key, async () => {
+    const index = await fetchPostIndex()
+    const postId = index.find(post => matchesPermalink(permalinks.post, parts, post))?.postId
+    if (postId === undefined) return null
+    const { older, newer } = postNeighbours(index, postId)
 
     const post = await nuxtApp.runWithContext(() =>
       queryCollection('posts').where('postId', '=', postId).select(...POST_FIELDS).first()

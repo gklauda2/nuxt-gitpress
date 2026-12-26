@@ -1,6 +1,11 @@
+import { permalinks } from '#build/permalinks.mjs'
+import { buildPermalink } from './permalinks'
+
 export interface PostRef {
   postId: number
   stem: string
+  // Only read for a file without a date in its name (see `permalinkDate`).
+  date?: string
 }
 
 /** `posts/2026-05-06-my-post` → `my-post` */
@@ -13,9 +18,12 @@ export function postSlug(stem: string): string {
 // host serves a page as `<address>/index.html`, and links, canonical address
 // and delivered address stay one and the same form.
 
-/** Address of a post in the WordPress scheme: `/<id>/<slug>/` */
+/**
+ * Address of a post. The blog decides its form in `settings.yml`
+ * (`permalinks.post`); without a word there it is `/<id>/<slug>/`.
+ */
 export function postPath(post: PostRef): string {
-  return `/${post.postId}/${postSlug(post.stem)}/`
+  return buildPermalink(permalinks.post, post)
 }
 
 /**
@@ -68,7 +76,7 @@ export function termSlug(name: string): string {
 }
 
 export function termPath(kind: 'category' | 'tag', name: string): string {
-  return `/${kind === 'category' ? 'category' : 'tag'}/${termSlug(name)}/`
+  return `/${kind === 'category' ? permalinks.categoryBase : permalinks.tagBase}/${termSlug(name)}/`
 }
 
 export function listPath(page: number): string {

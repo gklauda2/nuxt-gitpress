@@ -13,7 +13,7 @@ export function defineBlogCollections() {
       type: 'page',
       source: 'posts/*.md',
       schema: z.object({
-        // Running number, part of the address (/<postId>/<slug>).
+        // Running number; part of the address unless the blog chose another pattern.
         postId: z.number(),
         // ISO date as text (YYYY-MM-DD), in quotation marks in the front matter.
         date: z.string(),
@@ -103,6 +103,13 @@ export function defineBlogCollections() {
         // Address of the icon the browser shows in the tab (favicon).
         icon: z.string().optional(),
         postsPerPage: z.number().default(10),
+        // How addresses are built (see `shared/utils/permalinks.ts`). Read while
+        // the site is put together (`modules/permalinks.ts`), not by the pages.
+        permalinks: z.object({
+          post: z.string().optional(),
+          categoryBase: z.string().optional(),
+          tagBase: z.string().optional()
+        }).optional(),
         menu: z.array(z.object({
           label: z.string(),
           to: z.string()

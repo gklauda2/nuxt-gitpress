@@ -87,7 +87,7 @@ Schrijven meerdere mensen voor het blog, dan heeft ieder een eigen account nodig
 
 Wat de import doet:
 
-- Berichten en pagina's worden Markdown-bestanden. Een bericht houdt zijn nummer; het nieuwe adres is `/<nummer>/<slug>/`. Links tussen je berichten, naar pagina's, categorieën en tags worden herschreven naar de nieuwe adressen.
+- Berichten en pagina's worden Markdown-bestanden. Een bericht houdt zijn nummer; het adres blijft zoals het was: de import leest uit de export hoe het oude blog zijn adressen opbouwde en schrijft dat in `content/settings.yml` (`permalinks`). Een adres dat niet behouden kan worden, komt in `content/redirects.yml` en wordt doorgestuurd naar het nieuwe. Stonden categorieën of tags in het oude blog onder andere woorden dan `/category/` en `/tag/`, voeg dan `--category-base <woord>` of `--tag-base <woord>` aan het commando toe. Links tussen je berichten, naar pagina's, categorieën en tags worden herschreven naar de nieuwe adressen.
 - Concepten, privéberichten en ingeplande berichten worden concepten. Sticky berichten worden vastgezette berichten.
 - Categorieën houden hun boomstructuur (`content/categories.yml`); tags worden overgenomen zoals ze zijn.
 - Elk bestand van de mediabibliotheek wordt gekopieerd naar `public/uploads/<jaar>/<maand>/`. JPEG, PNG en WebP worden omgezet naar AVIF en krijgen smallere versies voor kleine schermen, precies zoals bij een upload in de beheeromgeving. Met `--keep-originals` blijven de bestanden in hun eigen formaat en krijgen ze alleen de smallere versies.
@@ -187,7 +187,7 @@ Een tweede project bij Vercel, uit dezelfde repository.
 5. “Settings” → “Git” → “Ignored Build Step” → “Custom”:
 
    ```bash
-   git diff --quiet HEAD^ HEAD -- nuxt.config.ts content.config.ts package.json package-lock.json vercel.json theme
+   git diff --quiet HEAD^ HEAD -- nuxt.config.ts content.config.ts package.json package-lock.json vercel.json theme content/settings.yml
    ```
 
    De beheeromgeving leest en schrijft de teksten rechtstreeks bij GitHub en hoeft niet opnieuw te worden gebouwd wanneer je opslaat.

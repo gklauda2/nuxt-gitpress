@@ -87,7 +87,7 @@ Pokud pro blog píše víc lidí, každý z nich potřebuje vlastní účet. Poz
 
 Co import dělá:
 
-- Z příspěvků a stránek se stanou soubory Markdown. Příspěvek si ponechá své číslo; jeho nová adresa je `/<číslo>/<slug>/`. Odkazy mezi tvými příspěvky, na stránky, rubriky a štítky se přepíšou na nové adresy.
+- Z příspěvků a stránek se stanou soubory Markdown. Příspěvek si ponechá své číslo; jeho adresa zůstane, jaká byla: import z exportu vyčte, jak starý blog skládal adresy, a zapíše to do `content/settings.yml` (`permalinks`). Adresu, kterou zachovat nelze, uvede v `content/redirects.yml` a přesměruje na novou. Pokud starý blog vedl rubriky nebo štítky pod jinými slovy než `/category/` a `/tag/`, přidej k příkazu `--category-base <slovo>` nebo `--tag-base <slovo>`. Odkazy mezi tvými příspěvky, na stránky, rubriky a štítky se přepíšou na nové adresy.
 - Koncepty, soukromé a naplánované položky se stanou koncepty. Z přilepených příspěvků se stanou připnuté příspěvky.
 - Rubriky si ponechají svůj strom (`content/categories.yml`); štítky se převezmou tak, jak jsou.
 - Každý soubor z knihovny médií se zkopíruje do `public/uploads/<rok>/<měsíc>/`. Soubory JPEG, PNG a WebP se převedou do AVIF a dostanou užší verze pro malé obrazovky, přesně jako při nahrání v administraci. S volbou `--keep-originals` zůstanou soubory ve svém formátu a dostanou jen užší verze.
@@ -187,7 +187,7 @@ Druhý projekt na Vercelu, ze stejného repozitáře.
 5. „Settings“ → „Git“ → „Ignored Build Step“ → „Custom“:
 
    ```bash
-   git diff --quiet HEAD^ HEAD -- nuxt.config.ts content.config.ts package.json package-lock.json vercel.json theme
+   git diff --quiet HEAD^ HEAD -- nuxt.config.ts content.config.ts package.json package-lock.json vercel.json theme content/settings.yml
    ```
 
    Administrace čte a zapisuje texty přímo na GitHubu a při ukládání se nemusí znovu sestavovat.

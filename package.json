@@ -1,6 +1,6 @@
 {
   "name": "nuxt-gitpress",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A blog on Nuxt whose content lives in a Git repository: static public site, administration with an editor, no database.",
   "license": "MIT",
   "repository": {
@@ -52,7 +52,8 @@
     "dev:public": "node bin/gitpress.mjs dev --dir sites/demo",
     "generate": "node bin/gitpress.mjs generate --dir sites/demo",
     "build:admin": "node bin/gitpress.mjs build --admin --dir sites/demo",
-    "typecheck": "node bin/gitpress.mjs typecheck --admin --dir sites/demo"
+    "typecheck": "node bin/gitpress.mjs typecheck --admin --dir sites/demo",
+    "test": "node --test \"test/*.test.mjs\""
   },
   "dependencies": {
     "@iconify-json/lucide": "^1.2.51",

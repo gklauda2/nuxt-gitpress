@@ -57,9 +57,10 @@ The editor of an admin instance writes only to the repository of the blog; it ca
 
 ### Importing from WordPress
 
-`gitpress import <export.xml> [--uploads <folder>] [--keep-originals] [--dry-run]`, run in the folder of the blog, (`scripts/import-wordpress.mjs`) reads the export file of WordPress ("Tools" → "Export", WXR) and a copy of `wp-content/uploads`.
+`gitpress import <export.xml> [--uploads <folder>] [--keep-originals] [--dry-run] [--permalink <pattern>] [--category-base <word>] [--tag-base <word>]`, run in the folder of the blog, (`scripts/import-wordpress.mjs`) reads the export file of WordPress ("Tools" → "Export", WXR) and a copy of `wp-content/uploads`.
 
-- **Texts:** posts and pages become Markdown files with their front matter. A post keeps its number, so its address is `/<number>/<slug>/`. Drafts, private and scheduled entries become drafts, sticky posts pinned ones. Links into the old blog (posts, pages, categories, tags) are rewritten; the old addresses are taken from the export, so the permalink scheme does not matter.
+- **Texts:** posts and pages become Markdown files with their front matter. A post keeps its number. Drafts, private and scheduled entries become drafts, sticky posts pinned ones. Links into the old blog (posts, pages, categories, tags) are rewritten; the old addresses are taken from the export.
+- **Addresses:** the blog keeps the addresses it had. The pattern of the post addresses is read from the export (every address is compared with the date, the number and the name of its post, and the most frequent reading wins) and written into `settings.yml` as `permalinks.post`. The export does not say under which words categories and tags were listed; the importer takes them from links in the texts and menu entries and falls back to `category` and `tag`. `--permalink`, `--category-base` and `--tag-base` say it where that fails. A pattern the software cannot keep (one with `%category%` or `%author%`, addresses ending in `.html`) falls back to `/%post_id%/%postname%/`, and the summary says why. Every old address that is another one afterwards (a post that did not follow the pattern, all posts after a fallback, a category whose address carried another word than its name) is added to `redirects.yml`. A second run keeps to what `settings.yml` says.
 - **Categories:** their tree is added to `categories.yml`; what the file holds stays.
 - **Media library:** every file goes to `public/uploads/<year>/<month>/` under a name fit for addresses. JPEG, PNG and WebP are converted to AVIF with the narrower versions (`sharp`; the same widths and quality as the upload in the administration, which converts in the browser). `--keep-originals` leaves the files in their format and only adds the narrower versions. The scaled copies WordPress made are not taken over: a reference to one leads to its original, and where the original is gone the widest copy stands in. Without `--uploads` the texts keep the addresses of the old blog for their images.
 - **Again and again:** nothing that exists is overwritten, so an interrupted run is simply started again. `--dry-run` writes nothing.
@@ -93,11 +94,11 @@ Everything that editors change lives under `content/` of the site:
 
 ### Posts
 
-The address of a post is `/<id>/<slug>/`; the slug is the file name without the date.
+The address of a post is `/<id>/<slug>/` unless the blog chose another pattern (see "Addresses"); the slug is the file name without the date.
 
 | Field | Meaning |
 |---|---|
-| `postId` | running number, part of the address |
+| `postId` | running number, part of the address in the default pattern |
 | `title`, `description` | title and short description |
 | `date` | date as `"YYYY-MM-DD"` in quotation marks |
 | `image` | thumbnail, with the text flowing around it |
@@ -108,7 +109,36 @@ The address of a post is `/<id>/<slug>/`; the slug is the file name without the 
 
 The line `<!--more-->` in the text is the excerpt marker: the home page shows the post up to that point.
 
-Besides posts and static pages the public site has these addresses: `/page/<n>/` for the further pages of the post list, `/category/<slug>/` and `/tag/<slug>/` for the posts of a category or a tag (further pages under `/category/<slug>/page/<n>/` and `/tag/<slug>/page/<n>/`), and `/search?q=<term>` for the search.
+### Addresses
+
+A blog decides how its addresses are built, in `settings.yml`:
+
+```yaml
+permalinks:
+  post: /%year%/%monthnum%/%postname%/
+  categoryBase: topics
+  tagBase: tag
+```
+
+- **`post`** is written as WordPress writes its permalink structure, with `%year%`, `%monthnum%`, `%day%`, `%postname%` and `%post_id%`. It has to name the post by `%postname%` or `%post_id%`; text between the parts is allowed (`/archives/%post_id%/`). `%category%` and `%author%` are not supported. Without the key the pattern is `/%post_id%/%postname%/`.
+- Year, month and day come from the name of the file, not from `date` in its head, so an address does not move when a date is corrected. Renaming the file moves it.
+- Where the number is part of the address it alone decides which post is shown; the rest of the address may be anything, and the page names its real address as canonical. Without the number every part has to fit.
+- With `/%postname%/` posts and static pages share the form of their addresses. A page wins where both carry the name.
+- **`categoryBase`** and **`tagBase`** are the words categories and tags are listed under (`category` and `tag` without the keys); they may have a slash inside (`blog/topics`) and cannot be the same.
+- A value that cannot be used is reported when the site starts or builds, and the default applies.
+- The settings are read while the site is put together (`modules/permalinks.ts`): a change takes effect with the next build, in development with the next start. The admin instance builds its links the same way, so it has to be built again as well (on Vercel: name `content/settings.yml` in its "Ignored Build Step").
+
+Addresses that moved are listed in `content/redirects.yml`:
+
+```yaml
+redirects:
+  - from: /old/address/
+    to: /2014/05/my-post/
+```
+
+A server answers `from` with a permanent redirect. The static build writes a small page for it that sends the reader on at once (`<meta http-equiv="refresh">`), which search engines treat as a redirect; a host with rules of its own (Vercel: `redirects` in `vercel.json`) can answer with a real one. An entry is ignored if either side is not a path of the site. Changing `permalinks` on a blog that is already public moves every address: list the old ones here.
+
+Besides posts and static pages the public site has these addresses: `/page/<n>/` for the further pages of the post list, `/category/<slug>/` and `/tag/<slug>/` (or the words the blog chose) for the posts of a category or a tag (further pages under `/category/<slug>/page/<n>/` and `/tag/<slug>/page/<n>/`), and `/search?q=<term>` for the search.
 
 Addresses end in a slash, as in the WordPress scheme: the links the site writes have that form (`shared/utils/postRoute.ts`; a menu target `/about` is linked as `/about/`), and the static build stores a page as `<address>/index.html`. With `url` in the settings (`https://example.org`) every public page names its own address under it as `<link rel="canonical">` and `og:url`, without the query; without `url` there is neither. The host should serve the form with the slash and not redirect it away (on Vercel `"trailingSlash": true` in `vercel.json`).
 
@@ -155,7 +185,7 @@ So every page loads only what it shows (`layers/core/app/composables/usePosts.ts
 | `/`, `/page/<n>` | the posts of that page with their excerpt (the whole text only for a post without excerpt marker), and the number of all posts for the pagination |
 | home page | additionally the featured posts for the slider: title, description, images |
 | `/category/<slug>`, `/tag/<slug>` and their further pages | the same, for the posts of the term |
-| `/<id>/<slug>` | that post, and title and address of the previous and the next one |
+| the address of a post | that post, and title and address of the previous and the next one |
 | `/search` | the search index: title, description, date, address, categories and tags of all posts, without text |
 | sidebar, on every page | `recent`: title and address of five posts; `categories`: names and counts |
 

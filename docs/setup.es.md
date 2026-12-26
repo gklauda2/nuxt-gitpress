@@ -87,7 +87,7 @@ Si varias personas escriben para el blog, cada una necesita una cuenta propia. S
 
 Qué hace la importación:
 
-- Las entradas y las páginas se convierten en archivos Markdown. Una entrada conserva su número; su nueva dirección es `/<número>/<slug>/`. Los enlaces entre tus entradas, a páginas, categorías y etiquetas se reescriben con las nuevas direcciones.
+- Las entradas y las páginas se convierten en archivos Markdown. Una entrada conserva su número; su dirección sigue siendo la misma: la importación lee en la exportación cómo formaba sus direcciones el blog antiguo y lo escribe en `content/settings.yml` (`permalinks`). Una dirección que no puede mantener se anota en `content/redirects.yml` y se redirige a la nueva. Si el blog antiguo listaba las categorías o las etiquetas bajo otras palabras que `/category/` y `/tag/`, añade `--category-base <palabra>` o `--tag-base <palabra>` al comando. Los enlaces entre tus entradas, a páginas, categorías y etiquetas se reescriben con las nuevas direcciones.
 - Los borradores y las entradas privadas y programadas se convierten en borradores. Las entradas fijas se convierten en entradas ancladas.
 - Las categorías conservan su árbol (`content/categories.yml`); las etiquetas se toman tal cual.
 - Cada archivo de la biblioteca de medios se copia a `public/uploads/<año>/<mes>/`. JPEG, PNG y WebP se convierten a AVIF y reciben versiones más estrechas para pantallas pequeñas, exactamente igual que al subir un archivo en la administración. Con `--keep-originals` los archivos se quedan en su formato y solo reciben las versiones más estrechas.
@@ -187,7 +187,7 @@ Un segundo proyecto en Vercel, a partir del mismo repositorio.
 5. «Settings» → «Git» → «Ignored Build Step» → «Custom»:
 
    ```bash
-   git diff --quiet HEAD^ HEAD -- nuxt.config.ts content.config.ts package.json package-lock.json vercel.json theme
+   git diff --quiet HEAD^ HEAD -- nuxt.config.ts content.config.ts package.json package-lock.json vercel.json theme content/settings.yml
    ```
 
    La administración lee y escribe los textos directamente en GitHub y no hace falta volver a compilarla cuando guardas.

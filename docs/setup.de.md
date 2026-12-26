@@ -87,7 +87,7 @@ Schreiben mehrere Personen für den Blog, braucht jede ein eigenes Konto. Eingel
 
 Was der Import tut:
 
-- Beiträge und Seiten werden Markdown-Dateien. Ein Beitrag behält seine Nummer; seine neue Adresse ist `/<Nummer>/<Slug>/`. Verweise zwischen deinen Beiträgen, auf Seiten, Kategorien und Schlagwörter werden auf die neuen Adressen umgeschrieben.
+- Beiträge und Seiten werden Markdown-Dateien. Ein Beitrag behält seine Nummer; seine Adresse bleibt, wie sie war: Der Import liest aus dem Export, wie das alte Blog seine Adressen gebildet hat, und schreibt das in `content/settings.yml` (`permalinks`). Eine Adresse, die er nicht halten kann, steht in `content/redirects.yml` und wird auf die neue weitergeleitet. Standen Kategorien oder Schlagwörter im alten Blog unter anderen Wörtern als `/category/` und `/tag/`, ergänze den Befehl um `--category-base <Wort>` oder `--tag-base <Wort>`. Verweise zwischen deinen Beiträgen, auf Seiten, Kategorien und Schlagwörter werden auf die neuen Adressen umgeschrieben.
 - Entwürfe, private und geplante Einträge werden Entwürfe. Oben gehaltene Beiträge werden angeheftet.
 - Kategorien behalten ihren Baum (`content/categories.yml`); Schlagwörter werden übernommen, wie sie sind.
 - Jede Datei der Mediathek wird nach `public/uploads/<Jahr>/<Monat>/` kopiert. JPEG, PNG und WebP werden nach AVIF umgewandelt und bekommen schmalere Fassungen für kleine Bildschirme, genau wie beim Hochladen in der Verwaltung. Mit `--keep-originals` bleiben die Dateien in ihrem Format und bekommen nur die schmaleren Fassungen.
@@ -187,7 +187,7 @@ Ein zweites Projekt bei Vercel, aus demselben Repository.
 5. „Settings“ → „Git“ → „Ignored Build Step“ → „Custom“:
 
    ```bash
-   git diff --quiet HEAD^ HEAD -- nuxt.config.ts content.config.ts package.json package-lock.json vercel.json theme
+   git diff --quiet HEAD^ HEAD -- nuxt.config.ts content.config.ts package.json package-lock.json vercel.json theme content/settings.yml
    ```
 
    Die Verwaltung liest und schreibt die Texte direkt bei GitHub und muss beim Speichern nicht neu gebaut werden.
