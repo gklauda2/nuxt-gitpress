@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const { blog } = useAppConfig()
 import type { CategoryNode } from '../../shared/utils/categoryTree'
 
 // The categories as nested lists: a category, below it the ones that belong
@@ -11,8 +12,7 @@ defineProps<{
 
 <template>
   <ul
-    class="space-y-1 text-sm leading-snug"
-    :class="{ 'ms-4 mt-1': nested }"
+    :class="[blog.ui.links.categories, nested && blog.ui.links.nested]"
   >
     <li
       v-for="node in nodes"
@@ -20,9 +20,9 @@ defineProps<{
     >
       <NuxtLink
         :to="termPath('category', node.name)"
-        class="text-link hover:underline"
+        :class="blog.ui.links.link"
       >{{ node.name }}</NuxtLink>
-      <span class="text-muted"> ({{ node.count }})</span>
+      <span :class="blog.ui.links.count"> ({{ node.count }})</span>
       <CategoryList
         v-if="node.children.length"
         :nodes="node.children"

@@ -4,6 +4,7 @@ import { shareSite } from '#build/share-images.mjs'
 const { t } = useI18n()
 const route = useRoute()
 const settings = await useBlogSettings()
+const { blog } = useAppConfig()
 
 // Every public page names its own address, without query and with the
 // closing slash, as soon as the settings say where the site is published.
@@ -23,27 +24,29 @@ useSeoMeta({
 </script>
 
 <template>
-  <div class="min-h-screen bg-page bg-pattern-page font-body text-body text-ink lg:py-8">
+  <div :class="blog.ui.layout.root">
     <!-- First stop for the keyboard: past header and menu straight to the text. -->
     <a
       href="#content"
       class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-bar focus:px-3 focus:py-2 focus:text-bar-ink"
     >{{ t('nav.skipToContent') }}</a>
 
-    <div class="mx-auto max-w-frame shadow-frame">
+    <div :class="blog.ui.layout.frame">
       <SiteHeader />
-      <SiteNav />
 
-      <div class="grid gap-5 bg-canvas bg-pattern-canvas p-2.5 md:grid-cols-[minmax(0,1fr)_16rem] md:pt-5">
+      <UPage :ui="blog.ui.page">
         <main
           id="content"
           tabindex="-1"
-          class="min-w-0 outline-none"
+          class="outline-none"
         >
           <slot />
         </main>
-        <SidebarColumn />
-      </div>
+
+        <template #right>
+          <SidebarColumn />
+        </template>
+      </UPage>
 
       <SiteFooter />
     </div>

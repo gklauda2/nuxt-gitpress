@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const { blog } = useAppConfig()
 import type { SidebarCollectionItem } from '@nuxt/content'
 
 // The sidebar shows this many boxes on narrow screens before
@@ -28,7 +29,7 @@ const expanded = ref(false)
     <button
       v-if="(boxes?.length ?? 0) > MOBILE_VISIBLE_BOXES && !expanded"
       type="button"
-      class="w-full bg-surface px-3 py-2 text-sm font-bold text-link shadow-box md:hidden"
+      :class="blog.ui.sidebar.more"
       @click="expanded = true"
     >
       {{ $t('sidebar.showMore') }}

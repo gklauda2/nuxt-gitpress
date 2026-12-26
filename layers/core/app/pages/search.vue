@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const { blog } = useAppConfig()
 const { t } = useI18n()
 const route = useRoute()
 const settings = await useBlogSettings()
@@ -20,8 +21,8 @@ useSeoMeta({
 
 <template>
   <div>
-    <h1 class="mb-2.5 font-heading text-title">
-      <span class="text-muted">{{ $t('search.title') }}:</span> {{ term || '…' }}
+    <h1 :class="blog.ui.heading.root">
+      <span :class="blog.ui.heading.label">{{ $t('search.title') }}:</span> {{ term || '…' }}
     </h1>
     <ClientOnly>
       <!-- The results come from the index: title, date and description,
@@ -33,7 +34,7 @@ useSeoMeta({
       />
       <p
         v-if="!matching.length"
-        class="border border-line bg-surface p-5"
+        :class="blog.ui.list.empty"
       >
         {{ $t('list.empty') }}
       </p>

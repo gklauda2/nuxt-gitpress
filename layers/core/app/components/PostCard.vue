@@ -17,6 +17,7 @@ const props = defineProps<{
 if (props.lead || props.full) provide(LEAD_IMAGE, { claimed: false })
 
 const language = useBlogLanguage()
+const { blog } = useAppConfig()
 
 const to = computed(() => postPath(props.post))
 const hasMore = computed(() => !props.full && !!props.post.excerpt)
@@ -26,38 +27,36 @@ const hasMore = computed(() => !props.full && !!props.post.excerpt)
   <!-- The single view is what the search index reads (modules/prerender.ts);
        the file name goes along so that the editor can open the post a hit
        belongs to. -->
-  <article
+  <UBlogPost
+    :as="{ title: full ? 'h1' : 'h2' }"
+    :date="post.date"
+    :orientation="blog.postOrientation"
+    variant="naked"
+    :ui="blog.ui.post"
     :data-pagefind-body="full ? '' : undefined"
     :data-pagefind-meta="full ? 'kind[data-kind], stem[data-stem]' : undefined"
     :data-kind="full ? 'post' : undefined"
     :data-stem="full ? post.stem : undefined"
-    class="mb-2.5 border border-line px-2.5 pt-4 pb-2.5 sm:px-5"
-    :class="post.pinned && !full ? 'bg-surface-pinned' : 'bg-surface'"
+    :data-pinned="post.pinned && !full ? '' : undefined"
   >
-    <component
-      :is="full ? 'h1' : 'h2'"
-      class="font-heading text-title text-link"
-    >
+    <template #title>
       <template v-if="full">
         {{ post.title }}
       </template>
       <NuxtLink
         v-else
         :to="to"
-        class="hover:underline"
+        :class="blog.ui.post.titleLink"
       >
         {{ post.title }}
       </NuxtLink>
-    </component>
+    </template>
 
-    <p class="mt-0.5">
-      <time
-        :datetime="post.date"
-        class="border-b border-dotted border-ink/60 text-meta"
-      >{{ formatPostDate(post.date, language) }}</time>
-    </p>
+    <template #date>
+      {{ formatPostDate(post.date, language) }}
+    </template>
 
-    <div class="prose-body mt-3 flow-root">
+    <template #description>
       <img
         v-if="post.image"
         :src="post.imageThumb ?? post.image"
@@ -65,7 +64,7 @@ const hasMore = computed(() => !props.full && !!props.post.excerpt)
         :width="post.imageWidth"
         :height="post.imageHeight"
         :loading="lead || full ? 'eager' : 'lazy'"
-        class="mx-auto mb-3 block h-auto w-thumb bg-frame p-1.5 sm:float-left sm:mr-4 sm:mb-2"
+        :class="blog.ui.post.image"
       >
       <ContentRenderer
         :value="post"
@@ -73,24 +72,25 @@ const hasMore = computed(() => !props.full && !!props.post.excerpt)
         :prose="false"
         :components="contentComponents"
       />
-    </div>
+    </template>
 
-    <p
-      v-if="hasMore"
-      class="mt-1"
+    <template
+      v-if="hasMore || full"
+      #footer
     >
       <NuxtLink
+        v-if="hasMore"
         :to="to"
-        class="inline-block rounded-sm bg-bar bg-bar-gradient px-3 py-1.5 text-meta font-bold text-bar-ink hover:opacity-85"
+        :class="blog.ui.post.more"
       >
         {{ $t('post.readMore') }}
       </NuxtLink>
-    </p>
 
-    <PostTerms
-      v-if="full"
-      :categories="post.categories ?? []"
-      :tags="post.tags ?? []"
-    />
-  </article>
+      <PostTerms
+        v-if="full"
+        :categories="post.categories ?? []"
+        :tags="post.tags ?? []"
+      />
+    </template>
+  </UBlogPost>
 </template>

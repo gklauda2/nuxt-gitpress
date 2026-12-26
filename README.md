@@ -8,9 +8,9 @@ Four layers, so that several sites can use the same software with their own look
 
 | Folder | Purpose |
 |---|---|
-| `layers/core` | Blog logic and neutral components. Knows no colours, only variables and utility classes. |
+| `layers/core` | Blog logic and the public pages, put together from components of Nuxt UI. Has no look of its own. |
 | `layers/editor` | The editor under `/admin` with a small server part for signing in. Only part of the admin instance, not of the public site. |
-| `themes/default` | One look: colours, fonts, text formatting. Kept plain, and the template for your own themes. |
+| `themes/default` | One look: colours, fonts and text formatting in a stylesheet, the classes of every part of a page in an `app.config.ts`. Kept plain, and the template for your own themes. |
 | `sites/demo` | An example site: picks the theme and brings placeholder content and images. |
 
 A site pulls in the theme, the core and (only for the admin instance) the editor through `extends` in its `nuxt.config.ts`. The theme comes first there: if it contains a component with the same name as one in the core (for example `PostCard.vue`), the theme's component is used.
@@ -375,7 +375,11 @@ The grid (`components/MasonryGrid.vue`) puts every entry into the column that is
 
 ## Creating a theme
 
-A theme provides in its CSS file what the core expects:
+A theme is a Nuxt layer of its own with two files. It can live in this software under `themes/` or in the repository of a blog.
+
+### The stylesheet: values
+
+`app/assets/css/main.css` names the values the classes refer to:
 
 - Colours: `page`, `canvas`, `surface`, `surface-pinned`, `frame`, `line`, `ink`, `muted`, `link`, `bar`, `bar-ink`
 - Fonts: `font-body`, `font-heading`
@@ -384,9 +388,40 @@ A theme provides in its CSS file what the core expects:
 - Utility classes for backgrounds (may be empty): `bg-pattern-page`, `bg-pattern-canvas`, `bg-bar-gradient`
 - Text formatting under `.prose-body` and `.prose-compact`
 
-`themes/default/app/assets/css/main.css` is the template for this. A theme is a Nuxt layer of its own; it can live in this software under `themes/` or in the repository of a blog.
+### `app.config.ts`: the look of every part
 
-In the repository of a blog: copy `node_modules/nuxt-gitpress/themes/default` to `theme/`, write `layers({ theme: './theme' })` in `nuxt.config.ts`, and point the stylesheet at the components of the software again. Tailwind finds classes only where a `@source` line sends it, and the line of the template is relative to its place inside the software: in `theme/app/assets/css/main.css`, `@source "../../../../../layers";` becomes `@source "../../../../node_modules/nuxt-gitpress/layers";`. Without that the build runs through without a complaint, and the classes that only components of the software use are missing from the stylesheet.
+The public pages are put together from components of Nuxt UI: `UHeader` with `UNavigationMenu`, `UPage`, `UBlogPost`, `UPageCard`, `UFooter`, `UCarousel`, `UPagination`. The core gives them no look. A theme names the classes of each of their parts under `blog.ui` in `app/app.config.ts`:
+
+| Key | Part | Component |
+|---|---|---|
+| `layout` | the page as a whole and the frame around header, text and footer | |
+| `header`, `banner`, `bannerImage`, `bannerTitle` | the bar with the menu, and the picture or name of the site above it | `UHeader` |
+| `menu` | the entries of the menu, in the bar and in the panel of a narrow screen | `UNavigationMenu` |
+| `page` | text and sidebar side by side | `UPage` |
+| `post` | a post, in a list and on its own | `UBlogPost` |
+| `article` | a page | |
+| `box`, `links`, `channels`, `sidebar` | a box of the sidebar and what stands in it | `UPageCard` |
+| `slider` | the featured posts on the home page | `UCarousel` |
+| `pager`, `terms`, `heading`, `list` | links to the neighbouring posts, categories and tags, headings of lists, pagination | `UPagination` |
+| `footer` | the footer | `UFooter` |
+
+Where a key belongs to a component, its entries are the names of that component's `ui` property in the documentation of Nuxt UI (`root`, `body`, `title`, …). Two choices are not classes: `blog.menuMode` (`modal`, `slideover` or `drawer`: how the menu opens on a narrow screen) and `blog.postOrientation` (`vertical` or `horizontal`).
+
+Three things to know:
+
+- **Classes are merged, not replaced.** A component of Nuxt UI keeps its own classes and drops only those a class of the theme contradicts. A standard you do not want has to be overridden by name: the inner spacing of a post (`p-0 sm:p-0`), the balanced line breaks of titles (`text-wrap`), the sticky header (`static`).
+- **The order of the parts is a class too.** A post consists of date, title and text in this order; `order-first` on `title` puts the title on top.
+- **Names of your own for sizes and backgrounds.** Nuxt UI takes `text-…` for a colour and `bg-…` for a background colour unless it knows better, and then drops the real colour beside it. The core registers `text-title`, `text-body`, `text-meta` and the `bg-pattern-…` classes (`ui.tv.twMergeConfig` in its `app.config.ts`); a theme that adds further names registers them the same way.
+
+The classes live under `blog` and not under `ui`, where Nuxt UI reads its own settings: the editor is built from the same components and keeps their standard look. `text-muted` is a colour of Nuxt UI, not the `muted` of the stylesheet; set `--ui-text-muted` there if the two should agree.
+
+A theme can still replace a whole component of the core by a file of the same name under `app/components`, where classes are not enough.
+
+### In the repository of a blog
+
+Copy `node_modules/nuxt-gitpress/themes/default` to `theme/`, write `layers({ theme: './theme' })` in `nuxt.config.ts`, and point the stylesheet at the components of the software again. Tailwind finds classes only where a `@source` line sends it, and the line of the template is relative to its place inside the software: in `theme/app/assets/css/main.css`, `@source "../../../../../layers";` becomes `@source "../../../../node_modules/nuxt-gitpress/layers";`. Without that the build runs through without a complaint, and the classes that only components of the software use are missing from the stylesheet. The second line, `@source "../..";`, covers the theme itself and with it the classes of its `app.config.ts`.
+
+A theme from before the pages were built from Nuxt UI has only the stylesheet. It needs the `app.config.ts` of `themes/default` beside it, or every part shows the standard look of Nuxt UI.
 
 ## License
 

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const { blog } = useAppConfig()
 import type { PostLink } from '../../shared/utils/postIndex'
 
 // Only title and address of the neighbours: the page of a post does not load
@@ -11,18 +12,18 @@ defineProps<{
 
 <template>
   <nav
-    class="mb-2.5 flex flex-wrap justify-between gap-x-6 gap-y-1 text-xs text-muted"
+    :class="blog.ui.pager.root"
     :aria-label="$t('pager.label')"
   >
     <NuxtLink
       v-if="older"
       :to="postPath(older)"
-      class="hover:text-link"
+      :class="blog.ui.pager.older"
     >« {{ older.title }}</NuxtLink>
     <NuxtLink
       v-if="newer"
       :to="postPath(newer)"
-      class="ml-auto text-right hover:text-link"
+      :class="blog.ui.pager.newer"
     >{{ newer.title }} »</NuxtLink>
   </nav>
 </template>

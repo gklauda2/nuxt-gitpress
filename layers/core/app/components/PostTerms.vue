@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const { blog } = useAppConfig()
 defineProps<{
   categories: string[]
   tags: string[]
@@ -6,7 +7,7 @@ defineProps<{
 </script>
 
 <template>
-  <div class="mt-4 text-meta text-muted">
+  <div :class="blog.ui.terms.root">
     <p v-if="categories.length">
       {{ $t('post.categories') }}
       <template
@@ -15,7 +16,7 @@ defineProps<{
       >
         <NuxtLink
           :to="termPath('category', name)"
-          class="text-link hover:underline"
+          :class="blog.ui.terms.link"
         >{{ name }}</NuxtLink><span v-if="index < categories.length - 1">, </span>
       </template>
     </p>
@@ -27,7 +28,7 @@ defineProps<{
       >
         <NuxtLink
           :to="termPath('tag', name)"
-          class="text-link hover:underline"
+          :class="blog.ui.terms.link"
         >{{ name }}</NuxtLink><span v-if="index < tags.length - 1">, </span>
       </template>
     </p>

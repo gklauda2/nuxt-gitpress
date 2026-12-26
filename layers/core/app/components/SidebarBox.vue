@@ -6,21 +6,20 @@ const props = defineProps<{
 }>()
 
 const settings = await useBlogSettings()
+const { blog } = useAppConfig()
 
 // A box without text of its own (front matter only) has an empty body.
 const hasBody = computed(() => (props.box.body?.value?.length ?? 0) > 0)
 </script>
 
 <template>
-  <section class="mb-5 bg-surface shadow-box">
-    <h2
-      v-if="box.heading"
-      class="bg-bar bg-bar-gradient px-3 py-0.5 text-[0.9375rem] leading-5 text-bar-ink"
-    >
-      {{ box.heading }}
-    </h2>
-
-    <div class="px-3 py-2.5">
+  <UPageCard
+    :as="{ root: 'section', title: 'h2' }"
+    :title="box.heading || undefined"
+    variant="naked"
+    :ui="blog.ui.box"
+  >
+    <template #description>
       <ChannelLinks
         v-if="box.kind === 'channels'"
         :channels="settings.channels"
@@ -56,6 +55,6 @@ const hasBody = computed(() => (props.box.body?.value?.length ?? 0) > 0)
           />
         </div>
       </template>
-    </div>
-  </section>
+    </template>
+  </UPageCard>
 </template>

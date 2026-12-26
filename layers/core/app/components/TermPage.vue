@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const { blog } = useAppConfig()
 import type { TermKind } from '../../shared/utils/postIndex'
 
 const props = defineProps<{
@@ -28,8 +29,8 @@ useSeoMeta({
 
 <template>
   <div>
-    <h1 class="mb-2.5 font-heading text-title">
-      <span class="text-muted">{{ label }}:</span> {{ term.name }}
+    <h1 :class="blog.ui.heading.root">
+      <span :class="blog.ui.heading.label">{{ label }}:</span> {{ term.name }}
     </h1>
     <PostList
       :posts="term.posts"

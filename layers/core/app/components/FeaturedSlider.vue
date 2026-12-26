@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const { blog } = useAppConfig()
 import type { FeaturedSlide } from '../composables/usePosts'
 
 defineProps<{
@@ -24,14 +25,14 @@ const autoplay = computed(() => paused.value
 </script>
 
 <template>
-  <div class="relative mb-10">
+  <div :class="blog.ui.slider.root">
     <UButton
       :icon="paused ? 'i-lucide-play' : 'i-lucide-pause'"
       :aria-label="paused ? t('slider.play') : t('slider.pause')"
       color="neutral"
       variant="solid"
       size="xs"
-      class="absolute top-2 right-2 z-10"
+      :class="blog.ui.slider.toggle"
       @click="paused = !paused"
     />
     <UCarousel
@@ -41,16 +42,16 @@ const autoplay = computed(() => paused.value
       dots
       :autoplay="autoplay"
       :aria-label="t('slider.label')"
-      :ui="{ dot: 'bg-ink/25 data-[state=active]:bg-ink' }"
+      :ui="{ dot: blog.ui.slider.dot }"
     >
       <NuxtLink
         :to="postPath(item)"
-        class="relative block aspect-[11/5] bg-bar bg-cover bg-center"
+        :class="blog.ui.slider.slide"
         :style="item.featuredImage || item.image ? { backgroundImage: `url(${item.featuredImage || item.image})` } : undefined"
       >
-        <span class="absolute inset-x-0 bottom-0 block bg-black/80 px-2.5 py-1.5 text-white">
-          <span class="block text-lg leading-snug font-bold">{{ item.title }}</span>
-          <span class="line-clamp-2 text-sm leading-snug max-sm:hidden">{{ item.description }}</span>
+        <span :class="blog.ui.slider.caption">
+          <span :class="blog.ui.slider.title">{{ item.title }}</span>
+          <span :class="blog.ui.slider.description">{{ item.description }}</span>
         </span>
       </NuxtLink>
     </UCarousel>

@@ -1,11 +1,12 @@
 <script setup lang="ts">
+const { blog } = useAppConfig()
 defineProps<{
   channels: { label: string, icon: string, to: string }[]
 }>()
 </script>
 
 <template>
-  <ul class="flex flex-wrap gap-2">
+  <ul :class="blog.ui.channels.root">
     <li
       v-for="channel in channels"
       :key="channel.to"
@@ -15,11 +16,11 @@ defineProps<{
         :aria-label="channel.label"
         :title="channel.label"
         rel="noopener me"
-        class="block text-ink hover:text-link"
+        :class="blog.ui.channels.link"
       >
         <UIcon
           :name="channel.icon"
-          class="block size-7"
+          :class="blog.ui.channels.icon"
         />
       </a>
     </li>

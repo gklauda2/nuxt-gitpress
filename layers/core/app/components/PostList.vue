@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const { blog } = useAppConfig()
 import type { PostCardItem } from '../composables/usePosts'
 
 defineProps<{
@@ -24,7 +25,7 @@ defineProps<{
 
     <p
       v-if="!posts.length"
-      class="border border-line bg-surface p-5"
+      :class="blog.ui.list.empty"
     >
       {{ $t('list.empty') }}
     </p>
@@ -41,7 +42,7 @@ defineProps<{
       active-color="neutral"
       active-variant="solid"
       show-edges
-      class="mt-4 flex justify-center"
+      :class="blog.ui.list.pagination"
     />
   </div>
 </template>

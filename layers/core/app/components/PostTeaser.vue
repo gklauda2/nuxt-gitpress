@@ -8,31 +8,28 @@ defineProps<{
 }>()
 
 const language = useBlogLanguage()
+const { blog } = useAppConfig()
 </script>
 
 <template>
-  <article class="mb-2.5 border border-line bg-surface px-2.5 pt-4 pb-2.5 sm:px-5">
-    <h2 class="font-heading text-title text-link">
+  <UBlogPost
+    :date="post.date"
+    :description="post.description"
+    :orientation="blog.postOrientation"
+    variant="naked"
+    :ui="blog.ui.post"
+  >
+    <template #title>
       <NuxtLink
         :to="postPath(post)"
-        class="hover:underline"
+        :class="blog.ui.post.titleLink"
       >
         {{ post.title }}
       </NuxtLink>
-    </h2>
+    </template>
 
-    <p class="mt-0.5">
-      <time
-        :datetime="post.date"
-        class="border-b border-dotted border-ink/60 text-meta"
-      >{{ formatPostDate(post.date, language) }}</time>
-    </p>
-
-    <p
-      v-if="post.description"
-      class="prose-body mt-3"
-    >
-      {{ post.description }}
-    </p>
-  </article>
+    <template #date>
+      {{ formatPostDate(post.date, language) }}
+    </template>
+  </UBlogPost>
 </template>
