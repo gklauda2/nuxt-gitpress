@@ -5,11 +5,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/gklauda3/nuxt-gitpress.git"
+    "url": "git+https://github.com/gklauda2/nuxt-gitpress.git"
   },
-  "homepage": "https://github.com/gklauda3/nuxt-gitpress#readme",
+  "homepage": "https://github.com/gklauda2/nuxt-gitpress#readme",
   "bugs": {
-    "url": "https://github.com/gklauda3/nuxt-gitpress/issues"
+    "url": "https://github.com/gklauda2/nuxt-gitpress/issues"
   },
   "type": "module",
   "keywords": [
