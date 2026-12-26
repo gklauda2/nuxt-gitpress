@@ -63,10 +63,10 @@ watch([term, hasIndex], async ([value, indexed]) => {
 function editorPath(hit: SearchHit): string | undefined {
   if (hit.kind === 'page') {
     const slug = hit.url.split('/').filter(Boolean).pop()
-    return slug ? `/admin/page/${slug}` : undefined
+    return slug ? `/page/${slug}` : undefined
   }
   const stem = hit.stem?.split('/').pop()
-  return stem ? `/admin/post/${stem}` : undefined
+  return stem ? `/post/${stem}` : undefined
 }
 
 const groups = computed(() => [
@@ -88,7 +88,7 @@ const groups = computed(() => [
       label: section.heading ? `${section.title} › ${section.heading}` : section.title,
       suffix: section.text,
       icon: 'i-lucide-file-pen-line',
-      to: `/admin/post/${section.stem}`
+      to: `/post/${section.stem}`
     }))
   }
 ])

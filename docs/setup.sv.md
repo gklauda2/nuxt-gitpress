@@ -60,7 +60,7 @@ Om flera personer skriver för bloggen behöver var och en ett eget konto. De bj
    npm run dev
    ```
 
-   Bloggen finns på <http://localhost:3200>, administrationen på <http://localhost:3200/admin>. Så länge inget repo är inställt visar administrationen bara innehållet och sparar inte. Stoppa servern med Ctrl+C.
+   Administrationen finns på <http://localhost:3200>; `npm run dev:public` visar bloggen där i stället. Så länge inget repo är inställt visar administrationen bara innehållet och sparar inte. Stoppa servern med Ctrl+C.
 
 4. Gör den till din:
 
@@ -176,7 +176,7 @@ Ett andra projekt hos Vercel, från samma repo.
 
    | Variabel | Värde |
    |---|---|
-   | `NUXT_PUBLIC_EDITOR_REPOSITORY` | `<konto>/<repo>` för din blogg |
+   | `NUXT_EDITOR_REPOSITORY` | `<konto>/<repo>` för din blogg |
    | `NUXT_OAUTH_GITHUB_CLIENT_ID` | GitHub-appens client ID |
    | `NUXT_OAUTH_GITHUB_CLIENT_SECRET` | GitHub-appens client secret |
    | `NUXT_APP_SECRET` | en slumpmässig sträng på minst 32 tecken |
@@ -192,7 +192,7 @@ Ett andra projekt hos Vercel, från samma repo.
 
    Administrationen läser och skriver texterna direkt hos GitHub och behöver inte byggas om när du sparar.
 
-6. Öppna `https://<administrationens adress>/admin` och logga in med GitHub. Den som får skriva till bloggens repo kommer in.
+6. Öppna `https://<administrationens adress>` och logga in med GitHub. Den som får skriva till bloggens repo kommer in.
 
 **Fler skribenter:** i bloggens repo, ”Settings” → ”Collaborators” → ”Add people”. De loggar in i administrationen med sitt eget GitHub-konto. `NUXT_EDITOR_ALLOWED_USERS` (kontonamn, åtskilda med kommatecken) begränsar åtkomsten ytterligare.
 
@@ -230,7 +230,7 @@ Administrationen kan behålla sin `.vercel.app`-adress. Om du ändrar den, ändr
 | `npm run dev` säger att ”gitpress” inte hittas | `npm install` har inte körts i bloggens mapp |
 | Inloggningen slutar med ”redirect_uri is not associated with this application” | callback URL i GitHub-appen är inte exakt `https://<administrationens adress>/auth/github` |
 | Varje sida i administrationen visar ett serverfel, i loggen står `appSecret is not set` | `NUXT_APP_SECRET` saknas |
-| ”Not allowed” när inläggen laddas | `NUXT_PUBLIC_EDITOR_REPOSITORY` anger ett annat repo än det som GitHub-appen är installerad för, eller så får kontot inte skriva till det |
+| ”Not allowed” när inläggen laddas | `NUXT_EDITOR_REPOSITORY` anger ett annat repo än det som GitHub-appen är installerad för, eller så får kontot inte skriva till det |
 | Inläggen laddas inte i administrationen efter att `trailingSlash` har lagts till i `vercel.json` | ta bort det: det omdirigerar också de anrop som administrationen skickar till GitHub |
 | En nyligen uppladdad bild svarar med 404 på den publika webbplatsen | den kommer ut med nästa bygge, alltså när något publicerat använder den |
 | Sökningen i administrationen säger att indexet inte är tillgängligt | `url` i `settings.yml` är tom eller fel, eller så har den publika webbplatsen inte byggts sedan dess |

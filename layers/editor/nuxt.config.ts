@@ -20,7 +20,8 @@ function softwarePackage(): { name: string, version: string } {
 }
 const software = softwarePackage()
 
-// Editor under /admin, with a small server part for the sign-in via GitHub.
+// The editor, with a small server part for the sign-in via GitHub. It is the
+// whole of the administration: the pages of the blog are not part of it.
 // The public site is built without this layer; the administration is an
 // instance of its own (see `extends` in the project).
 export default defineNuxtConfig({
@@ -49,6 +50,11 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     editor: {
+      // GitHub repository of the blog as `owner/name`: NUXT_EDITOR_REPOSITORY.
+      // Empty means: the editor shows the posts from the build and cannot
+      // save. Kept on the server, so that the administration does not tell
+      // a visitor where the blog is kept (server/utils/editorRepository.ts).
+      repository: '',
       // GitHub accounts that may sign in, separated by commas. Empty: every
       // account with write permission on the repository. NUXT_EDITOR_ALLOWED_USERS
       allowedUsers: ''
@@ -66,10 +72,6 @@ export default defineNuxtConfig({
     },
     public: {
       editor: {
-        // GitHub repository as `owner/name`. Empty means: the editor shows
-        // the posts from the build and cannot save.
-        // Can be overridden with NUXT_PUBLIC_EDITOR_REPOSITORY.
-        repository: '',
         branch: 'main',
         // Content folder of the project, seen from the root of the repository.
         contentPath: 'content',
@@ -91,18 +93,24 @@ export default defineNuxtConfig({
     }
   },
 
-  // The administration belongs in no search engine, not even with the blog
-  // pages that this instance also serves for viewing.
+  // The administration belongs in no search engine and runs in the browser
+  // only. Its screens used to live under /admin: those addresses lead on.
   routeRules: {
-    '/**': { headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
-    '/admin/**': { ssr: false }
+    '/**': { ssr: false, headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
+    '/admin': { redirect: '/' },
+    '/admin/**': { redirect: '/**' }
   },
 
-  // The administration renders the blog pages when they are asked for.
-  // Writing them all in advance, as the static build of the public site
-  // does, would take a large site many minutes and put a second copy of the
-  // whole blog into this instance.
   hooks: {
+    // The pages of the blog belong to the public site, which is another
+    // instance. Here only the screens of the editor are addresses; the
+    // preview shows a post with the components of the blog, without a route.
+    'pages:resolved'(pages) {
+      const own = resolve('./app/pages').replace(/\\/g, '/')
+      const kept = pages.filter(page => page.file?.replace(/\\/g, '/').startsWith(own))
+      pages.splice(0, pages.length, ...kept)
+    },
+    // Nothing is written in advance.
     'nitro:config'(config) {
       config.prerender = { ...config.prerender, crawlLinks: false, routes: [] }
     }

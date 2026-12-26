@@ -5,8 +5,9 @@ defineProps<{
   // Title of the post or page.
   name: string
   editTo: string
-  // Public address; opens in a new tab.
-  viewTo: string
+  // Address on the public site; opens in a new tab. None as long as the
+  // settings do not say where the site is published.
+  viewTo?: string
   // Why deleting is not possible; the button is disabled as long as this is set.
   deleteDisabledHint?: string
 }>()
@@ -30,7 +31,10 @@ const { t } = useI18n()
         :aria-label="t('editor.rows.edit', { name })"
       />
     </UTooltip>
-    <UTooltip :text="t('editor.rows.viewHint')">
+    <UTooltip
+      v-if="viewTo"
+      :text="t('editor.rows.viewHint')"
+    >
       <UButton
         :to="viewTo"
         target="_blank"

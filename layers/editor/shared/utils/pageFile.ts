@@ -4,7 +4,7 @@ export const PAGES_DIR = 'pages'
 
 // First path segments the site uses itself. A page with such a slug would
 // never be reached, or would hide the route. `new` is free on the site, but
-// the editor opens a new page under `/admin/page/new`.
+// the editor opens a new page under `/page/new`.
 export const RESERVED_PAGE_SLUGS = ['admin', 'search', 'category', 'tag', 'page', 'auth', 'api', 'new'] as const
 
 /** Reads a page file. The slug is the file name. */

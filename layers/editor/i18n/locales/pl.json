@@ -27,18 +27,18 @@
     },
     "account": {
       "readOnly": "Tylko podgląd",
-      "readOnlyHint": "Nie skonfigurowano repozytorium (NUXT_PUBLIC_EDITOR_REPOSITORY): zmian nie można zapisać.",
+      "readOnlyHint": "Nie skonfigurowano repozytorium (NUXT_EDITOR_REPOSITORY): zmian nie można zapisać.",
       "signOut": "Wyloguj się",
       "signOutAs": "Wyloguj: {name}"
     },
     "login": {
       "title": "Logowanie",
-      "intro": "Edytor zapisuje wpisy i obrazki w repozytorium GitHub {repository}. Zalogować może się każdy, kto ma tam prawo zapisu.",
+      "intro": "Edytor zapisuje wpisy i obrazy w repozytorium GitHuba. Zalogować może się każdy, kto ma tam prawo zapisu.",
       "signIn": "Zaloguj się przez GitHub",
       "note": "Logowanie pozostaje na serwerze tego edytora; przeglądarka nigdy nie otrzymuje tokenu dostępu.",
       "errors": {
         "account": "To konto GitHub nie ma dostępu do edytora.",
-        "permission": "To konto GitHub nie ma prawa zapisu w repozytorium {repository} albo aplikacja GitHub App nie jest zainstalowana dla tego repozytorium.",
+        "permission": "To konto GitHuba nie może zapisywać w repozytorium bloga albo aplikacja GitHub App nie jest w nim zainstalowana.",
         "setup": "Logowanie nie jest jeszcze skonfigurowane: na serwerze brakuje identyfikatora klienta i sekretu aplikacji GitHub App.",
         "login": "Logowanie przez GitHub nie powiodło się. Spróbuj ponownie."
       }
@@ -360,7 +360,7 @@
       "uploadFailed": "Przesyłanie nie powiodło się",
       "dropHere": "Upuść tutaj, aby przesłać",
       "needsRepository": "Biblioteka mediów wymaga repozytorium",
-      "needsRepositoryDescription": "Bez skonfigurowanego repozytorium (NUXT_PUBLIC_EDITOR_REPOSITORY) i zalogowania nie ma skąd czytać ani dokąd zapisywać.",
+      "needsRepositoryDescription": "Bez skonfigurowanego repozytorium (NUXT_EDITOR_REPOSITORY) i zalogowania nie ma skąd czytać ani dokąd zapisywać.",
       "loadFailed": "Nie udało się wczytać obrazków",
       "noMatch": "Żaden obrazek nie pasuje do wyszukiwania.",
       "showMore": "Pokaż więcej",

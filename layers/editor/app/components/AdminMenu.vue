@@ -8,6 +8,7 @@ const collapsed = defineModel<boolean>('collapsed', { required: true })
 
 const route = useRoute()
 const { t } = useI18n()
+const publicAddress = await usePublicAddress()
 
 // Posts and pages each have a list and an editor screen under different paths.
 function isActive(...prefixes: string[]): boolean {
@@ -22,21 +23,27 @@ function entry(label: string, icon: string, to: string, active: boolean): Naviga
 }
 
 const areas = computed<NavigationMenuItem[]>(() => [
-  entry(t('editor.common.posts'), 'i-lucide-file-text', '/admin', route.path.replace(/\/$/, '') === '/admin' || isActive('/admin/post')),
-  entry(t('editor.common.categories'), 'i-lucide-folder-tree', '/admin/categories', isActive('/admin/categories')),
-  entry(t('editor.common.mediaLibrary'), 'i-lucide-images', '/admin/media', isActive('/admin/media')),
-  entry(t('editor.common.pages'), 'i-lucide-files', '/admin/pages', isActive('/admin/pages', '/admin/page')),
-  entry(t('editor.common.sidebar'), 'i-lucide-panel-right', '/admin/sidebar', isActive('/admin/sidebar')),
-  entry(t('editor.common.settings'), 'i-lucide-settings', '/admin/settings', isActive('/admin/settings'))
+  entry(t('editor.common.posts'), 'i-lucide-file-text', '/', route.path.replace(/\/$/, '') === '/' || isActive('/post')),
+  entry(t('editor.common.categories'), 'i-lucide-folder-tree', '/categories', isActive('/categories')),
+  entry(t('editor.common.mediaLibrary'), 'i-lucide-images', '/media', isActive('/media')),
+  entry(t('editor.common.pages'), 'i-lucide-files', '/pages', isActive('/pages', '/page')),
+  entry(t('editor.common.sidebar'), 'i-lucide-panel-right', '/sidebar', isActive('/sidebar')),
+  entry(t('editor.common.settings'), 'i-lucide-settings', '/settings', isActive('/settings'))
 ])
 
-const links = computed<NavigationMenuItem[]>(() => [{
-  'label': t('editor.menu.viewBlog'),
-  'icon': 'i-lucide-external-link',
-  'to': '/',
-  'target': '_blank',
-  'aria-label': t('editor.menu.viewBlogNewTab')
-}])
+// The way to the blog: the public site, which is another instance.
+const links = computed<NavigationMenuItem[]>(() => {
+  const blog = publicAddress('/')
+  return blog
+    ? [{
+        'label': t('editor.menu.viewBlog'),
+        'icon': 'i-lucide-external-link',
+        'to': blog,
+        'target': '_blank',
+        'aria-label': t('editor.menu.viewBlogNewTab')
+      }]
+    : []
+})
 </script>
 
 <template>

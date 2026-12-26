@@ -27,18 +27,18 @@
     },
     "account": {
       "readOnly": "Nur Ansicht",
-      "readOnlyHint": "Kein Repository eingestellt (NUXT_PUBLIC_EDITOR_REPOSITORY): Änderungen lassen sich nicht speichern.",
+      "readOnlyHint": "Kein Repository eingestellt (NUXT_EDITOR_REPOSITORY): Änderungen lassen sich nicht speichern.",
       "signOut": "Abmelden",
       "signOutAs": "{name} abmelden"
     },
     "login": {
       "title": "Anmelden",
-      "intro": "Der Editor speichert Beiträge und Bilder in das GitHub-Repository {repository}. Hinein darf, wer dort schreiben kann.",
+      "intro": "Der Editor speichert Beiträge und Bilder in ein GitHub-Repository. Hinein darf, wer dort schreiben kann.",
       "signIn": "Mit GitHub anmelden",
       "note": "Die Anmeldung bleibt auf dem Server dieses Editors; der Browser bekommt kein Zugriffstoken.",
       "errors": {
         "account": "Dieses GitHub-Konto ist für den Editor nicht freigegeben.",
-        "permission": "Dieses GitHub-Konto darf nicht in {repository} schreiben, oder die GitHub App ist für das Repository nicht installiert.",
+        "permission": "Dieses GitHub-Konto darf nicht in das Repository des Blogs schreiben, oder die GitHub App ist dafür nicht installiert.",
         "setup": "Die Anmeldung ist noch nicht eingerichtet: Client-ID und Secret der GitHub App fehlen auf dem Server.",
         "login": "Die Anmeldung bei GitHub ist fehlgeschlagen. Bitte noch einmal versuchen."
       }
@@ -360,7 +360,7 @@
       "uploadFailed": "Hochladen fehlgeschlagen",
       "dropHere": "Zum Hochladen hier ablegen",
       "needsRepository": "Die Mediathek braucht ein Repository",
-      "needsRepositoryDescription": "Ohne eingestelltes Repository (NUXT_PUBLIC_EDITOR_REPOSITORY) und Anmeldung gibt es nichts, woraus sie lesen oder wohin sie schreiben könnte.",
+      "needsRepositoryDescription": "Ohne eingestelltes Repository (NUXT_EDITOR_REPOSITORY) und Anmeldung gibt es nichts, woraus sie lesen oder wohin sie schreiben könnte.",
       "loadFailed": "Die Bilder ließen sich nicht laden",
       "noMatch": "Kein Bild passt zur Suche.",
       "showMore": "Mehr anzeigen",

@@ -3,19 +3,19 @@ definePageMeta({ layout: 'admin' })
 
 const route = useRoute()
 const { t } = useI18n()
-const { config, configured, signedIn } = useEditorSession()
+const { configured, signedIn } = useEditorSession()
 
 // Only targets within the editor, so that the address cannot lead elsewhere.
 const nextPath = computed(() => {
   const wanted = String(route.query.next ?? '')
-  return wanted.startsWith('/admin') && !wanted.startsWith('/admin/login') ? wanted : '/admin'
+  return /^\/(?![/\\])/.test(wanted) && !wanted.startsWith('/login') ? wanted : '/'
 })
 
 if (!configured.value || signedIn.value) await navigateTo(nextPath.value, { replace: true })
 
 const problems = computed<Record<string, string>>(() => ({
   account: t('editor.login.errors.account'),
-  permission: t('editor.login.errors.permission', { repository: config.repository }),
+  permission: t('editor.login.errors.permission'),
   setup: t('editor.login.errors.setup'),
   login: t('editor.login.errors.login')
 }))
@@ -39,16 +39,10 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.login.title')
     <h1 class="mb-1 text-xl font-semibold">
       {{ t('editor.login.title') }}
     </h1>
-    <i18n-t
-      keypath="editor.login.intro"
-      tag="p"
-      scope="global"
-      class="mb-5 text-muted"
-    >
-      <template #repository>
-        <strong class="text-default">{{ config.repository }}</strong>
-      </template>
-    </i18n-t>
+    <!-- Seen by everyone who finds this address: it does not say which repository. -->
+    <p class="mb-5 text-muted">
+      {{ t('editor.login.intro') }}
+    </p>
 
     <UAlert
       v-if="problem"

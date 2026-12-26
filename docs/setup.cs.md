@@ -60,7 +60,7 @@ Pokud pro blog píše víc lidí, každý z nich potřebuje vlastní účet. Poz
    npm run dev
    ```
 
-   Blog je na adrese <http://localhost:3200>, administrace na <http://localhost:3200/admin>. Dokud není nastavený repozitář, administrace obsah jen zobrazuje a neukládá. Server zastavíš klávesami Ctrl+C.
+   Administrace je na adrese <http://localhost:3200>; `npm run dev:public` tam místo ní ukáže blog. Dokud není nastavený repozitář, administrace obsah jen zobrazuje a neukládá. Server zastavíš klávesami Ctrl+C.
 
 4. Přizpůsob si ho:
 
@@ -176,7 +176,7 @@ Druhý projekt na Vercelu, ze stejného repozitáře.
 
    | Proměnná | Hodnota |
    |---|---|
-   | `NUXT_PUBLIC_EDITOR_REPOSITORY` | `<účet>/<repozitář>` tvého blogu |
+   | `NUXT_EDITOR_REPOSITORY` | `<účet>/<repozitář>` tvého blogu |
    | `NUXT_OAUTH_GITHUB_CLIENT_ID` | Client ID aplikace GitHub App |
    | `NUXT_OAUTH_GITHUB_CLIENT_SECRET` | Client Secret aplikace GitHub App |
    | `NUXT_APP_SECRET` | náhodný řetězec o nejméně 32 znacích |
@@ -192,7 +192,7 @@ Druhý projekt na Vercelu, ze stejného repozitáře.
 
    Administrace čte a zapisuje texty přímo na GitHubu a při ukládání se nemusí znovu sestavovat.
 
-6. Otevři `https://<adresa administrace>/admin` a přihlas se přes GitHub. Dovnitř se dostane každý, kdo může zapisovat do repozitáře blogu.
+6. Otevři `https://<adresa administrace>` a přihlas se přes GitHub. Dovnitř se dostane každý, kdo může zapisovat do repozitáře blogu.
 
 **Další pisatelé:** v repozitáři blogu „Settings“ → „Collaborators“ → „Add people“. V administraci se přihlašují vlastním účtem GitHubu. `NUXT_EDITOR_ALLOWED_USERS` (názvy účtů oddělené čárkami) přístup dále zužuje.
 
@@ -230,7 +230,7 @@ Administrace si může adresu `.vercel.app` ponechat. Pokud ji změníš, změň
 | `npm run dev` hlásí, že „gitpress“ nebylo nalezeno | ve složce blogu nebyl spuštěn `npm install` |
 | Přihlášení skončí hlášením „redirect_uri is not associated with this application“ | Callback URL v aplikaci GitHub App není přesně `https://<adresa administrace>/auth/github` |
 | Každá stránka administrace ukazuje chybu serveru, v logu je `appSecret is not set` | chybí `NUXT_APP_SECRET` |
-| „Not allowed“ při načítání příspěvků | `NUXT_PUBLIC_EDITOR_REPOSITORY` uvádí jiný repozitář než ten, pro který je aplikace GitHub App nainstalována, nebo do něj účet nemůže zapisovat |
+| „Not allowed“ při načítání příspěvků | `NUXT_EDITOR_REPOSITORY` uvádí jiný repozitář než ten, pro který je aplikace GitHub App nainstalována, nebo do něj účet nemůže zapisovat |
 | Příspěvky se v administraci nenačítají po přidání `trailingSlash` do `vercel.json` | odeber ho: přesměrovává i požadavky, které administrace posílá na GitHub |
 | Čerstvě nahraný obrázek odpovídá na veřejném webu kódem 404 | dostane se online s příštím sestavením, tedy až ho použije něco publikovaného |
 | Vyhledávání v administraci hlásí, že index není dostupný | `url` v `settings.yml` je prázdné nebo chybné, nebo veřejný web od té doby nebyl sestaven |

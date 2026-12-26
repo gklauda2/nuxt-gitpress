@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { FormError } from '@nuxt/ui'
-import type { StoredSettings } from '../../composables/useSettingsStore'
+import type { StoredSettings } from '../composables/useSettingsStore'
 
 // The settings of the blog: a form for `content/settings.yml`. Saving writes
 // the whole file as one commit.

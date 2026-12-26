@@ -7,10 +7,11 @@ export function useEditorSession() {
   const { loggedIn, user, clear } = useUserSession()
   const { t } = useNuxtApp().$i18n
 
-  // Without a repository there is nowhere to save to.
-  const configured = computed(() => Boolean(config.repository))
+  // Without a repository there is nowhere to save to. The server says
+  // whether there is one (plugins/editor-state.client.ts), never which.
+  const configured = useState('editor-configured', () => true)
   const signedIn = computed(() => loggedIn.value)
-  const target = computed(() => ({ repository: config.repository, branch: config.branch }))
+  const target = computed(() => ({ repository: REPOSITORY_ALIAS, branch: config.branch }))
 
   function client() {
     return createGithubClient('/api/github', {

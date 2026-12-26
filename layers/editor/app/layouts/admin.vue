@@ -18,7 +18,7 @@ const UI_LOCALES: Record<string, Locale<Messages>> = { cs, de, en, es, fr, it, n
 provide(localeContextInjectionKey, computed(() => UI_LOCALES[locale.value] ?? en))
 
 // The sign-in page stands alone; everything else gets the menu.
-const hasMenu = computed(() => route.path.replace(/\/$/, '') !== '/admin/login')
+const hasMenu = computed(() => route.path.replace(/\/$/, '') !== '/login')
 
 // Whoever is signed in learns when the software has moved on.
 const { signedIn } = useEditorSession()

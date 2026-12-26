@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useEventListener } from '@vueuse/core'
-import type { SidebarBoxEntry } from '../../composables/useSidebarStore'
+import type { SidebarBoxEntry } from '../composables/useSidebarStore'
 
 // The boxes of the sidebar, modelled on the widgets screen of WordPress: the
 // kinds that can be added on one side, the sidebar with its boxes in order on

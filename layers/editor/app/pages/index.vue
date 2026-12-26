@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import type { TableColumn } from '@nuxt/ui'
-import type { PostEntry, PostFlag, PostSummary } from '../../composables/usePostStore'
+import type { PostEntry, PostFlag, PostSummary } from '../composables/usePostStore'
 
 definePageMeta({ layout: 'admin' })
 
 const { t } = useI18n()
+const publicAddress = await usePublicAddress()
 const language = useInterfaceLanguage()
 const toast = useToast()
 
@@ -142,7 +143,7 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.posts'
     <template #actions>
       <UButton
         id="admin-new-post"
-        to="/admin/post/new"
+        to="/post/new"
         icon="i-lucide-plus"
         size="sm"
       >
@@ -202,7 +203,7 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.posts'
 
           <template #title-cell="{ row }">
             <NuxtLink
-              :to="`/admin/post/${row.original.stem}`"
+              :to="`/post/${row.original.stem}`"
               data-row-link
               class="font-medium text-highlighted hover:underline"
             >{{ nameOf(row.original) }}</NuxtLink>
@@ -232,8 +233,8 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.posts'
           <template #actions-cell="{ row }">
             <RowActions
               :name="nameOf(row.original)"
-              :edit-to="`/admin/post/${row.original.stem}`"
-              :view-to="postPath({ postId: row.original.postId, stem: row.original.stem })"
+              :edit-to="`/post/${row.original.stem}`"
+              :view-to="publicAddress(postPath({ postId: row.original.postId, stem: row.original.stem }))"
               :delete-disabled-hint="readOnlyHint"
               @delete="askDelete(row.original)"
             />

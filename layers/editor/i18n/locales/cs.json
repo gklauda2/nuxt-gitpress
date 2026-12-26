@@ -27,18 +27,18 @@
     },
     "account": {
       "readOnly": "Pouze prohlížení",
-      "readOnlyHint": "Není nastaven žádný repozitář (NUXT_PUBLIC_EDITOR_REPOSITORY): změny nelze uložit.",
+      "readOnlyHint": "Není nastaven žádný repozitář (NUXT_EDITOR_REPOSITORY): změny nelze uložit.",
       "signOut": "Odhlásit se",
       "signOutAs": "Odhlásit: {name}"
     },
     "login": {
       "title": "Přihlášení",
-      "intro": "Editor ukládá příspěvky a obrázky do repozitáře GitHub {repository}. Přihlásit se může každý, kdo tam smí zapisovat.",
+      "intro": "Editor ukládá příspěvky a obrázky do repozitáře na GitHubu. Přihlásit se může každý, kdo tam smí zapisovat.",
       "signIn": "Přihlásit se přes GitHub",
       "note": "Přihlášení zůstává na serveru tohoto editoru; prohlížeč nikdy nedostane přístupový token.",
       "errors": {
         "account": "Tento účet GitHub nemá k editoru přístup.",
-        "permission": "Tento účet GitHub nesmí zapisovat do repozitáře {repository}, nebo pro tento repozitář není nainstalována aplikace GitHub App.",
+        "permission": "Tento účet GitHubu nesmí zapisovat do repozitáře blogu, nebo pro něj není nainstalována GitHub App.",
         "setup": "Přihlášení ještě není nastaveno: na serveru chybí ID klienta a tajný klíč aplikace GitHub App.",
         "login": "Přihlášení přes GitHub se nezdařilo. Zkuste to prosím znovu."
       }
@@ -360,7 +360,7 @@
       "uploadFailed": "Nahrávání se nezdařilo",
       "dropHere": "Přetažením sem nahrajete",
       "needsRepository": "Knihovna médií potřebuje repozitář",
-      "needsRepositoryDescription": "Bez nastaveného repozitáře (NUXT_PUBLIC_EDITOR_REPOSITORY) a přihlášení není odkud číst ani kam zapisovat.",
+      "needsRepositoryDescription": "Bez nastaveného repozitáře (NUXT_EDITOR_REPOSITORY) a přihlášení není odkud číst ani kam zapisovat.",
       "loadFailed": "Obrázky se nepodařilo načíst",
       "noMatch": "Hledání neodpovídá žádný obrázek.",
       "showMore": "Zobrazit další",

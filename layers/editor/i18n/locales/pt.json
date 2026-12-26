@@ -27,18 +27,18 @@
     },
     "account": {
       "readOnly": "Apenas leitura",
-      "readOnlyHint": "Nenhum repositório configurado (NUXT_PUBLIC_EDITOR_REPOSITORY): não é possível guardar as alterações.",
+      "readOnlyHint": "Nenhum repositório configurado (NUXT_EDITOR_REPOSITORY): não é possível guardar as alterações.",
       "signOut": "Terminar sessão",
       "signOutAs": "Terminar a sessão de {name}"
     },
     "login": {
       "title": "Iniciar sessão",
-      "intro": "O editor guarda os artigos e as imagens no repositório do GitHub {repository}. Pode iniciar sessão quem tiver permissão de escrita nesse repositório.",
+      "intro": "O editor guarda artigos e imagens num repositório do GitHub. Pode entrar quem tiver permissão de escrita nele.",
       "signIn": "Iniciar sessão com o GitHub",
       "note": "O início de sessão fica no servidor deste editor; o navegador nunca recebe um token de acesso.",
       "errors": {
         "account": "Esta conta do GitHub não tem permissão para utilizar o editor.",
-        "permission": "Esta conta do GitHub não pode escrever em {repository}, ou a GitHub App não está instalada no repositório.",
+        "permission": "Esta conta do GitHub não pode escrever no repositório do blogue, ou a GitHub App não está instalada nele.",
         "setup": "O início de sessão ainda não está configurado: faltam no servidor o ID de cliente e o segredo da GitHub App.",
         "login": "Não foi possível iniciar sessão com o GitHub. Tente novamente."
       }
@@ -360,7 +360,7 @@
       "uploadFailed": "Falha no carregamento",
       "dropHere": "Largue aqui para carregar",
       "needsRepository": "A biblioteca multimédia precisa de um repositório",
-      "needsRepositoryDescription": "Sem um repositório configurado (NUXT_PUBLIC_EDITOR_REPOSITORY) e sem sessão iniciada, não há nada de onde possa ler nem onde possa escrever.",
+      "needsRepositoryDescription": "Sem um repositório configurado (NUXT_EDITOR_REPOSITORY) e sem sessão iniciada, não há nada de onde possa ler nem onde possa escrever.",
       "loadFailed": "Não foi possível obter as imagens",
       "noMatch": "Nenhuma imagem corresponde à pesquisa.",
       "showMore": "Mostrar mais",

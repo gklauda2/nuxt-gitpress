@@ -27,18 +27,18 @@
     },
     "account": {
       "readOnly": "Endast visning",
-      "readOnlyHint": "Inget repo är inställt (NUXT_PUBLIC_EDITOR_REPOSITORY): ändringar kan inte sparas.",
+      "readOnlyHint": "Inget repo är inställt (NUXT_EDITOR_REPOSITORY): ändringar kan inte sparas.",
       "signOut": "Logga ut",
       "signOutAs": "Logga ut {name}"
     },
     "login": {
       "title": "Logga in",
-      "intro": "Redigeraren sparar inlägg och bilder i GitHub-repot {repository}. Den som får skriva dit får logga in.",
+      "intro": "Redigeraren sparar inlägg och bilder i ett GitHub-repo. Den som får skriva dit får logga in.",
       "signIn": "Logga in med GitHub",
       "note": "Inloggningen stannar på redigerarens server; webbläsaren får aldrig någon åtkomsttoken.",
       "errors": {
         "account": "Det här GitHub-kontot har inte behörighet att använda redigeraren.",
-        "permission": "Det här GitHub-kontot får inte skriva till {repository}, eller så är GitHub-appen inte installerad för repot.",
+        "permission": "Det här GitHub-kontot får inte skriva till bloggens repo, eller så är GitHub-appen inte installerad för det.",
         "setup": "Inloggningen är inte konfigurerad än: GitHub-appens klient-ID och hemlighet saknas på servern.",
         "login": "Inloggningen med GitHub misslyckades. Försök igen."
       }
@@ -360,7 +360,7 @@
       "uploadFailed": "Uppladdningen misslyckades",
       "dropHere": "Släpp här för att ladda upp",
       "needsRepository": "Mediabiblioteket behöver ett repo",
-      "needsRepositoryDescription": "Utan ett inställt repo (NUXT_PUBLIC_EDITOR_REPOSITORY) och en inloggning finns det inget att läsa från eller skriva till.",
+      "needsRepositoryDescription": "Utan ett inställt repo (NUXT_EDITOR_REPOSITORY) och en inloggning finns det inget att läsa från eller skriva till.",
       "loadFailed": "Bilderna kunde inte laddas",
       "noMatch": "Ingen bild matchar sökningen.",
       "showMore": "Visa fler",

@@ -9,7 +9,7 @@ Four layers, so that several sites can use the same software with their own look
 | Folder | Purpose |
 |---|---|
 | `layers/core` | Blog logic and the public pages, put together from components of Nuxt UI. Has no look of its own. |
-| `layers/editor` | The editor under `/admin` with a small server part for signing in. Only part of the admin instance, not of the public site. |
+| `layers/editor` | The editor with a small server part for signing in. It is the admin instance; the public site has none of it. |
 | `themes/default` | One look: colours, fonts and text formatting in a stylesheet, the classes of every part of a page in an `app.config.ts`. Kept plain, and the template for your own themes. |
 | `sites/demo` | An example site: picks the theme and brings placeholder content and images. |
 
@@ -22,7 +22,7 @@ The software is a package; a blog installs it and uses its command `gitpress`:
 ```bash
 npx nuxt-gitpress new my-blog     # start a blog of your own in the folder my-blog
 cd my-blog && npm install
-npm run dev          # administration including the blog for development, port 3200
+npm run dev          # the administration (the editor) for development, port 3200
 npm run dev:public   # the public site only
 npm run build        # public site, static, into .output/public
 npm run build:admin  # administration with a server, into .output
@@ -203,16 +203,16 @@ The editor is an administration in the manner of the WordPress admin: a side men
 
 | Address | Area |
 |---|---|
-| `/admin` | Posts: table of all posts, 25 to a page. The names of the files come from the repository in one request and give the order (they begin with the date); the content is read only for the page shown. The search is a window of its own (`AdminSearch.vue`, opened by the button above the table or the keyboard shortcut on every screen): it looks through the whole text and a hit opens the post or page for editing. What is published is searched in the index of the public site (the address `url` of the settings), which every publication rewrites; drafts have no page there and are searched in the text this instance was built with, posts added since by title and categories. Without that index (no address, the host does not allow reading it) the second way covers all posts. |
-| `/admin/post/<file name>` | one post (for example `2026-08-19-my-post`); `/admin/post/new` starts a new one |
-| `/admin/categories` | the tree of the categories |
-| `/admin/media` | media library |
-| `/admin/pages` | Pages: table of the static pages |
-| `/admin/page/<slug>` | one page; `/admin/page/new` starts a new one |
-| `/admin/sidebar` | the boxes of the sidebar |
-| `/admin/settings` | form for `settings.yml` |
-| `/admin/preview` | the preview that the post and page screens show in an iframe |
-| `/admin/login` | sign-in |
+| `/` | Posts: table of all posts, 25 to a page. The names of the files come from the repository in one request and give the order (they begin with the date); the content is read only for the page shown. The search is a window of its own (`AdminSearch.vue`, opened by the button above the table or the keyboard shortcut on every screen): it looks through the whole text and a hit opens the post or page for editing. What is published is searched in the index of the public site (the address `url` of the settings), which every publication rewrites; drafts have no page there and are searched in the text this instance was built with, posts added since by title and categories. Without that index (no address, the host does not allow reading it) the second way covers all posts. |
+| `/post/<file name>` | one post (for example `2026-08-19-my-post`); `/post/new` starts a new one |
+| `/categories` | the tree of the categories |
+| `/media` | media library |
+| `/pages` | Pages: table of the static pages |
+| `/page/<slug>` | one page; `/page/new` starts a new one |
+| `/sidebar` | the boxes of the sidebar |
+| `/settings` | form for `settings.yml` |
+| `/preview` | the preview that the post and page screens show in an iframe |
+| `/login` | sign-in |
 
 - **Menu:** Posts, Media library, Pages, Sidebar, Settings; at the bottom "View blog" (new tab) and the account. It collapses to icons, and the browser remembers that. On the screens for a post or a page it starts collapsed every time, because the two columns need the width. Below a window width of 1024 pixels it is a slide-over that the button in the header opens.
 - **Every save is a commit**, and the host rebuilds the public site after it. The editor therefore writes only on an explicit action (Save, a toggle in the post list, a confirmed deletion), never while typing or navigating.
@@ -220,7 +220,7 @@ The editor is an administration in the manner of the WordPress admin: a side men
 
 ### Posts
 
-`/admin` shows the posts as a table (title, categories, date), newest first; the search window looks through the whole text of the posts.
+`/` shows the posts as a table (title, categories, date), newest first; the search window looks through the whole text of the posts.
 
 - **Star and pin:** two toggle buttons per row. The star marks a post as featured (it appears in the slider at the top of the home page), the pin keeps it at the top of the list. A click saves at once as one commit; the row shows the new state immediately and falls back if the save fails.
 - **Row actions:** Edit, View (the public address in a new tab), Delete. Deleting asks first and is a commit; there is no trash.
@@ -228,17 +228,17 @@ The editor is an administration in the manner of the WordPress admin: a side men
 The screen for a post has two columns:
 
 - **On the left** are the details of the post and the text, either visually or as Markdown source. Both views share the same text.
-- **On the right** is the preview: an iframe on `/admin/preview` that receives the current state as a message and shows it in the layout of the site, as a post page or as an entry of the list. The iframe always has the chosen width (phone 375, tablet 768, desktop 1100 pixels) and is scaled down as a whole when space is short. Only this way do the breakpoints of the theme apply as on the real device.
+- **On the right** is the preview: an iframe on `/preview` that receives the current state as a message and shows it in the layout of the site, as a post page or as an entry of the list. The iframe always has the chosen width (phone 375, tablet 768, desktop 1100 pixels) and is scaled down as a whole when space is short. Only this way do the breakpoints of the theme apply as on the real device.
 - The border between the columns can be dragged (minimum width 420 pixels per column); the browser remembers the split. Below a window width of 1024 pixels there is only one column with a switch.
 - **In the header**, next to Save, are the star and the pin again. Here they change the draft and are written with the next Save. The field for the slider image is in the details and only shown while the post is featured; a featured post without one gets a note in the header but can be saved.
 - The scissors in the toolbar set the excerpt marker. In the file this is `<!--more-->`.
 
 ### Pages
 
-`/admin/pages` lists the static pages (title, address) with Edit, View and Delete. The screen for a page is the one for a post with fewer fields: title, slug, short description and the text, with the preview rendering the page as the public site does (both use the component `PageArticle` of the core).
+`/pages` lists the static pages (title, address) with Edit, View and Delete. The screen for a page is the one for a post with fewer fields: title, slug, short description and the text, with the preview rendering the page as the public site does (both use the component `PageArticle` of the core).
 
 - The slug is the file name and the address (`/about`). Changing it on an existing page moves the file: the new one is created, then the old one is removed (two commits). Links to the old address are not adjusted.
-- A slug cannot be one of the first path segments the site uses itself (`admin`, `search`, `category`, `tag`, `page`, `auth`, `api`; also `new`, which the editor needs for `/admin/page/new`), and not the slug of another page.
+- A slug cannot be one of the first path segments the site uses itself (`admin`, `search`, `category`, `tag`, `page`, `auth`, `api`; also `new`, which the editor needs for `/page/new`), and not the slug of another page.
 
 ### Drafts
 
@@ -246,13 +246,13 @@ The details of a post and of a page have a switch “Draft”. A draft is a file
 
 ### Categories
 
-`/admin/categories` shows the categories as a tree with the number of posts. A category moves, with everything below it, by dragging it onto another one (the middle of a row puts it below that category, the upper and lower edge next to it) or with the four buttons of its row: up, down, one level up, below the category above. Every move is announced to screen readers, and the level of a row is also said in words. The tree is written as one commit that changes only `categories.yml`.
+`/categories` shows the categories as a tree with the number of posts. A category moves, with everything below it, by dragging it onto another one (the middle of a row puts it below that category, the upper and lower edge next to it) or with the four buttons of its row: up, down, one level up, below the category above. Every move is announced to screen readers, and the level of a row is also said in words. The tree is written as one commit that changes only `categories.yml`.
 
 A new category is added at the top level. A category leaves the tree only while no post carries it; the ones below it move up. Renaming a category or a tag across all posts is not part of this screen yet.
 
 ### Sidebar boxes
 
-`/admin/sidebar` follows the widgets screen of WordPress. On one side are the available kinds of boxes, each with "Add"; on the other the sidebar with its boxes in order, as cards. On narrow screens the two stack, the sidebar first.
+`/sidebar` follows the widgets screen of WordPress. On one side are the available kinds of boxes, each with "Add"; on the other the sidebar with its boxes in order, as cards. On narrow screens the two stack, the sidebar first.
 
 - **Adding:** "Add" puts a new box of that kind at the end and opens it. It becomes a file with its first Save, named with the next free number and the heading, or the kind for a box without one (`09-notice.md`, `10-search.md`).
 - **Editing:** a card opens in place, one at a time, and shows only the fields of its kind: the heading and "Visible" for all, the address for `embed`, the text for `content` and `embed`. "Save" writes this one file as one commit, "Delete" removes it after a confirmation, "Done" closes the card and keeps what was typed.
@@ -260,7 +260,7 @@ A new category is added at the top level. A category leaves the tree only while 
 
 ### Settings
 
-`/admin/settings` is a form for `content/settings.yml`: title, address of the site, tagline, header image and icon (both from the media library), posts per page, footer, the menu (rows of label and target) and the channels (rows of label, icon and target; the icon field shows the icon for the Iconify name typed). Rows can be added, removed and moved.
+`/settings` is a form for `content/settings.yml`: title, address of the site, tagline, header image and icon (both from the media library), posts per page, footer, the menu (rows of label and target) and the channels (rows of label, icon and target; the icon field shows the icon for the Iconify name typed). Rows can be added, removed and moved.
 
 The icon is what the browser shows in the tab and in bookmarks (`siteIconLinks` in `shared/utils/media.ts`); it applies to the site and to the editor. A square SVG works best. A PNG is offered as the icon for a home screen too, but has to be uploaded with “Do not convert the full-size image to AVIF” switched on, otherwise it becomes an AVIF, which Safari does not show as an icon.
 
@@ -288,15 +288,17 @@ One site produces two separate deployments:
 | Contains | blog | editor, media library, sign-in; plus the blog for viewing |
 | Address | the domain of the blog | a separate address that is linked nowhere |
 
-The admin instance writes no pages in advance: it renders a blog page when it is asked for, so its build takes minutes even for a large site. At a host that has its own output format (Vercel), Nuxt writes the admin instance in that format; the public site is plain static files everywhere.
+The admin instance is the editor and nothing else: it has no pages of the blog, so its build takes minutes even for a large site. Its screens start at the root of its address (`/` is the list of posts); the links "View" lead to the public site, whose address the settings name. The addresses under `/admin`, where the screens used to be, lead on to the new ones. At a host that has its own output format (Vercel), Nuxt writes the admin instance in that format; the public site is plain static files everywhere.
 
-The public site contains no editor code, no `/admin` and no reference to the admin instance. Separating them by address is intentional: a script that someone managed to inject into a blog page cannot reach the session of the admin instance. The admin instance sends `X-Robots-Tag: noindex, nofollow` with every response.
+The admin instance does not tell a visitor where the blog is kept: the sign-in page does not name the repository, and the editor in the browser does not know it. It asks the server under an alias (`~/~`), and the server puts the repository in (`server/api/github/[...path].ts`); before a sign-in the browser learns only whether a repository is configured (`/api/editor`).
+
+The public site contains no editor code and no reference to the admin instance. Separating them by address is intentional: a script that someone managed to inject into a blog page cannot reach the session of the admin instance. The admin instance sends `X-Robots-Tag: noindex, nofollow` with every response.
 
 At the host these are two sites from the same repository with different build commands. Saving in the editor is a commit; the host then rebuilds the public site.
 
 ### Sign-in and saving through GitHub
 
-Sign-in runs through a GitHub App (`nuxt-auth-utils`); the sign-in page is `/admin/login`. The server exchanges the code for the token and puts it into an encrypted session cookie that scripts in the browser cannot read. The editor does not talk to GitHub itself but to the proxy `/api/github` of its own server, which attaches the token.
+Sign-in runs through a GitHub App (`nuxt-auth-utils`); the sign-in page is `/login`. The server exchanges the code for the token and puts it into an encrypted session cookie that scripts in the browser cannot read. The editor does not talk to GitHub itself but to the proxy `/api/github` of its own server, which attaches the token.
 
 - **Who gets in:** whoever can write to the configured repository; the server checks this at sign-in. `NUXT_EDITOR_ALLOWED_USERS` additionally restricts access to individual GitHub accounts.
 - **The proxy** allows only the configured repository, `/user` and `/graphql`. It accepts writing requests only from its own address.
@@ -310,7 +312,7 @@ Sign-in runs through a GitHub App (`nuxt-auth-utils`); the sign-in page is `/adm
 | Environment variable | Meaning |
 |---|---|
 | `BLOG_ADMIN` | `1` builds the admin instance. Without it the public site is built. |
-| `NUXT_PUBLIC_EDITOR_REPOSITORY` | `owner/name`. Empty: the editor shows the posts from the build and does not save (view only, without sign-in). |
+| `NUXT_EDITOR_REPOSITORY` | `owner/name`. Empty: the editor shows the posts from the build and does not save (view only, without sign-in). Known to the server only, see below. `NUXT_PUBLIC_EDITOR_REPOSITORY`, its earlier name, is still read. |
 | `NUXT_PUBLIC_EDITOR_BRANCH` | Branch that is saved to. Default `main`. |
 | `NUXT_PUBLIC_EDITOR_CONTENT_PATH` | Content folder in the repository of the blog. Default `content`. |
 | `NUXT_PUBLIC_EDITOR_PUBLIC_PATH` | Folder of the served files in the repository of the blog. Default `public`. The media library stores images below it. |
@@ -360,7 +362,7 @@ On a post and on a page a click on an image opens it in full size in a layer ove
 
 ### Media library
 
-`/admin/media` shows all images of the site, that is everything under `publicPath`, as a masonry grid: most recent months first, with search and a month filter. There are no albums. The same library opens as a picker dialog from the image button of the editor and next to the fields for the thumbnail and the slider image.
+`/media` shows all images of the site, that is everything under `publicPath`, as a masonry grid: most recent months first, with search and a month filter. There are no albums. The same library opens as a picker dialog from the image button of the editor and next to the fields for the thumbnail and the slider image.
 
 - **Uploading:** through the button or by dropping files. Every image is a commit and ends up under `uploads/<year>/<month>/`; the file name is derived from the original (lower case, hyphens), with `-2` on a clash.
 - **AVIF by default:** JPEG, PNG and WebP are converted to AVIF in the browser, at their own size (`app/utils/imagePrepare.ts`, encoder `@jsquash/avif` as WebAssembly, loaded only on the first upload). SVG, GIF and AVIF stay as they are. An image may have up to 10 MB after conversion.

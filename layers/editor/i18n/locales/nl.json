@@ -27,18 +27,18 @@
     },
     "account": {
       "readOnly": "Alleen bekijken",
-      "readOnlyHint": "Geen repository ingesteld (NUXT_PUBLIC_EDITOR_REPOSITORY): wijzigingen kunnen niet worden opgeslagen.",
+      "readOnlyHint": "Geen repository ingesteld (NUXT_EDITOR_REPOSITORY): wijzigingen kunnen niet worden opgeslagen.",
       "signOut": "Uitloggen",
       "signOutAs": "{name} uitloggen"
     },
     "login": {
       "title": "Inloggen",
-      "intro": "De editor slaat berichten en afbeeldingen op in de GitHub-repository {repository}. Wie daar mag schrijven, mag inloggen.",
+      "intro": "De editor slaat berichten en afbeeldingen op in een GitHub-repository. Wie daar mag schrijven, mag zich aanmelden.",
       "signIn": "Inloggen met GitHub",
       "note": "De aanmelding blijft op de server van deze editor; de browser krijgt nooit een toegangstoken.",
       "errors": {
         "account": "Dit GitHub-account heeft geen toegang tot de editor.",
-        "permission": "Dit GitHub-account mag niet schrijven naar {repository}, of de GitHub App is niet geïnstalleerd voor de repository.",
+        "permission": "Dit GitHub-account mag niet naar de repository van het blog schrijven, of de GitHub App is er niet voor geïnstalleerd.",
         "setup": "Inloggen is nog niet ingericht: de client-ID en het secret van de GitHub App ontbreken op de server.",
         "login": "Inloggen met GitHub is mislukt. Probeer het opnieuw."
       }
@@ -360,7 +360,7 @@
       "uploadFailed": "Uploaden mislukt",
       "dropHere": "Laat hier los om te uploaden",
       "needsRepository": "De mediabibliotheek heeft een repository nodig",
-      "needsRepositoryDescription": "Zonder ingestelde repository (NUXT_PUBLIC_EDITOR_REPOSITORY) en aanmelding is er niets waaruit ze kan lezen of waarnaar ze kan schrijven.",
+      "needsRepositoryDescription": "Zonder ingestelde repository (NUXT_EDITOR_REPOSITORY) en aanmelding is er niets waaruit ze kan lezen of waarnaar ze kan schrijven.",
       "loadFailed": "De afbeeldingen konden niet worden geladen",
       "noMatch": "Geen afbeelding komt overeen met de zoekopdracht.",
       "showMore": "Meer tonen",

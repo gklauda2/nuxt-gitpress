@@ -7,7 +7,7 @@ import type { H3Event } from 'h3'
 const NEXT_COOKIE = 'editor-next'
 
 function loginPage(reason: 'account' | 'permission' | 'setup' | 'login'): string {
-  return `/admin/login?error=${reason}`
+  return `/login?error=${reason}`
 }
 
 export default defineOAuthGitHubEventHandler({
@@ -15,7 +15,7 @@ export default defineOAuthGitHubEventHandler({
     // The module describes the event with a newer type; it is the same.
     const event = received as unknown as H3Event
     const config = useRuntimeConfig(event)
-    const repository = config.public.editor.repository
+    const repository = editorRepository(event)
     const login = String(user.login ?? '')
 
     const allowed = String(config.editor.allowedUsers ?? '')
@@ -53,7 +53,7 @@ export default defineOAuthGitHubEventHandler({
     // Back to where the sign-in was demanded, but only within the editor.
     const next = getCookie(event, NEXT_COOKIE) ?? ''
     deleteCookie(event, NEXT_COOKIE, { path: '/' })
-    return sendRedirect(event, /^\/admin(\/|$|\?)/.test(next) ? next : '/admin')
+    return sendRedirect(event, /^\/(?![/\\])/.test(next) ? next : '/')
   },
 
   onError(received, error) {

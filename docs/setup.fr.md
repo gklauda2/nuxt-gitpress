@@ -60,7 +60,7 @@ Si plusieurs personnes écrivent pour le blog, chacune a besoin de son propre co
    npm run dev
    ```
 
-   Le blog se trouve à l’adresse <http://localhost:3200>, l’administration à l’adresse <http://localhost:3200/admin>. Tant qu’aucun dépôt n’est configuré, l’administration se contente d’afficher le contenu et n’enregistre rien. Arrêtez le serveur avec Ctrl+C.
+   L’administration se trouve à l’adresse <http://localhost:3200> ; `npm run dev:public` y affiche le blog à la place. Tant qu’aucun dépôt n’est configuré, l’administration se contente d’afficher le contenu et n’enregistre rien. Arrêtez le serveur avec Ctrl+C.
 
 4. Adaptez-le à vos besoins :
 
@@ -176,7 +176,7 @@ Un second projet chez Vercel, à partir du même dépôt.
 
    | Variable | Valeur |
    |---|---|
-   | `NUXT_PUBLIC_EDITOR_REPOSITORY` | `<compte>/<dépôt>` de votre blog |
+   | `NUXT_EDITOR_REPOSITORY` | `<compte>/<dépôt>` de votre blog |
    | `NUXT_OAUTH_GITHUB_CLIENT_ID` | le Client ID de la GitHub App |
    | `NUXT_OAUTH_GITHUB_CLIENT_SECRET` | le client secret de la GitHub App |
    | `NUXT_APP_SECRET` | une chaîne aléatoire d’au moins 32 caractères |
@@ -192,7 +192,7 @@ Un second projet chez Vercel, à partir du même dépôt.
 
    L’administration lit et écrit les textes directement chez GitHub et n’a pas besoin d’être reconstruite quand vous enregistrez.
 
-6. Ouvrez `https://<adresse de l’administration>/admin` et connectez-vous avec GitHub. Quiconque peut écrire dans le dépôt du blog y a accès.
+6. Ouvrez `https://<adresse de l’administration>` et connectez-vous avec GitHub. Quiconque peut écrire dans le dépôt du blog y a accès.
 
 **Autres rédacteurs :** dans le dépôt du blog, « Settings » → « Collaborators » → « Add people ». Ils se connectent à l’administration avec leur propre compte GitHub. `NUXT_EDITOR_ALLOWED_USERS` (noms de compte, séparés par des virgules) restreint encore l’accès.
 
@@ -230,7 +230,7 @@ L’administration peut garder son adresse `.vercel.app`. Si vous la changez, ch
 | `npm run dev` indique que « gitpress » est introuvable | `npm install` n’a pas été exécuté dans le dossier du blog |
 | La connexion se termine par « redirect_uri is not associated with this application » | la Callback URL dans la GitHub App n’est pas exactement `https://<adresse de l’administration>/auth/github` |
 | Chaque page de l’administration affiche une erreur de serveur, le journal indique `appSecret is not set` | `NUXT_APP_SECRET` manque |
-| « Not allowed » au chargement des articles | `NUXT_PUBLIC_EDITOR_REPOSITORY` désigne un autre dépôt que celui pour lequel la GitHub App est installée, ou le compte ne peut pas y écrire |
+| « Not allowed » au chargement des articles | `NUXT_EDITOR_REPOSITORY` désigne un autre dépôt que celui pour lequel la GitHub App est installée, ou le compte ne peut pas y écrire |
 | Les articles ne se chargent plus dans l’administration après l’ajout de `trailingSlash` dans `vercel.json` | retirez-le : il redirige aussi les requêtes que l’administration envoie à GitHub |
 | Une image tout juste téléversée répond par 404 sur le site public | elle est mise en ligne avec la prochaine construction, c’est-à-dire quand un contenu publié l’utilise |
 | La recherche de l’administration indique que l’index n’est pas disponible | `url` dans `settings.yml` est vide ou erroné, ou le site public n’a pas été construit depuis |

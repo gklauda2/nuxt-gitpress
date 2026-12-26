@@ -10,7 +10,7 @@ const { configured, user, signOut } = useEditorSession()
 
 async function leave() {
   await signOut()
-  await navigateTo('/admin/login')
+  await navigateTo('/login')
 }
 </script>
 

@@ -60,7 +60,7 @@ Schrijven meerdere mensen voor het blog, dan heeft ieder een eigen account nodig
    npm run dev
    ```
 
-   Het blog staat op <http://localhost:3200>, de beheeromgeving op <http://localhost:3200/admin>. Zolang er geen repository is ingesteld, toont de beheeromgeving de inhoud alleen en slaat ze niets op. Stop de server met Ctrl+C.
+   De beheeromgeving staat op <http://localhost:3200>; `npm run dev:public` toont daar in plaats daarvan het blog. Zolang er geen repository is ingesteld, toont de beheeromgeving de inhoud alleen en slaat ze niets op. Stop de server met Ctrl+C.
 
 4. Maak het blog van jou:
 
@@ -176,7 +176,7 @@ Een tweede project bij Vercel, uit dezelfde repository.
 
    | Variabele | Waarde |
    |---|---|
-   | `NUXT_PUBLIC_EDITOR_REPOSITORY` | `<account>/<repository>` van je blog |
+   | `NUXT_EDITOR_REPOSITORY` | `<account>/<repository>` van je blog |
    | `NUXT_OAUTH_GITHUB_CLIENT_ID` | de client ID van de GitHub App |
    | `NUXT_OAUTH_GITHUB_CLIENT_SECRET` | het client secret van de GitHub App |
    | `NUXT_APP_SECRET` | een willekeurige tekenreeks van minstens 32 tekens |
@@ -192,7 +192,7 @@ Een tweede project bij Vercel, uit dezelfde repository.
 
    De beheeromgeving leest en schrijft de teksten rechtstreeks bij GitHub en hoeft niet opnieuw te worden gebouwd wanneer je opslaat.
 
-6. Open `https://<adres van de beheeromgeving>/admin` en meld je aan met GitHub. Wie naar de repository van het blog mag schrijven, komt binnen.
+6. Open `https://<adres van de beheeromgeving>` en meld je aan met GitHub. Wie naar de repository van het blog mag schrijven, komt binnen.
 
 **Meer schrijvers:** in de repository van het blog “Settings” → “Collaborators” → “Add people”. Ze melden zich bij de beheeromgeving aan met hun eigen GitHub-account. `NUXT_EDITOR_ALLOWED_USERS` (accountnamen, gescheiden door komma's) beperkt de toegang verder.
 
@@ -230,7 +230,7 @@ De beheeromgeving kan haar `.vercel.app`-adres houden. Wijzig je het, wijzig dan
 | `npm run dev` meldt dat “gitpress” niet is gevonden | `npm install` is niet uitgevoerd in de map van het blog |
 | Het aanmelden eindigt met “redirect_uri is not associated with this application” | de callback URL in de GitHub App is niet precies `https://<adres van de beheeromgeving>/auth/github` |
 | Elke pagina van de beheeromgeving toont een serverfout, in het logboek staat `appSecret is not set` | `NUXT_APP_SECRET` ontbreekt |
-| “Not allowed” bij het laden van de berichten | `NUXT_PUBLIC_EDITOR_REPOSITORY` noemt een andere repository dan die waarvoor de GitHub App is geïnstalleerd, of het account mag er niet naar schrijven |
+| “Not allowed” bij het laden van de berichten | `NUXT_EDITOR_REPOSITORY` noemt een andere repository dan die waarvoor de GitHub App is geïnstalleerd, of het account mag er niet naar schrijven |
 | De berichten laden niet meer in de beheeromgeving nadat `trailingSlash` aan `vercel.json` is toegevoegd | verwijder het: het leidt ook de verzoeken om die de beheeromgeving naar GitHub stuurt |
 | Een pas geüploade afbeelding antwoordt op de openbare site met 404 | ze komt online met de volgende build, dus zodra iets wat gepubliceerd is haar gebruikt |
 | De zoekfunctie van de beheeromgeving meldt dat de index niet beschikbaar is | `url` in `settings.yml` is leeg of fout, of de openbare site is sindsdien niet gebouwd |

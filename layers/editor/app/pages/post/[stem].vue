@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { StoredPost } from '../../../composables/usePostStore'
+import type { StoredPost } from '../../composables/usePostStore'
 
 definePageMeta({ layout: 'admin' })
 
@@ -46,7 +46,7 @@ const { dirty, saving, saveHint, saveDisabled, save } = useDraftSession({
     const stemChanged = stored.value?.stem !== result.stem
     stored.value = result
     // The address of the editor follows the file name, without reloading the post.
-    if (stemChanged) window.history.replaceState(window.history.state, '', `/admin/post/${result.stem}`)
+    if (stemChanged) window.history.replaceState(window.history.state, '', `/post/${result.stem}`)
   }
 })
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { StoredFile } from '../../../composables/useContentFiles'
+import type { StoredFile } from '../../composables/useContentFiles'
 
 definePageMeta({ layout: 'admin' })
 
@@ -49,7 +49,7 @@ const { dirty, saving, saveHint, saveDisabled, save } = useDraftSession({
     const stemChanged = stored.value?.stem !== result.stem
     stored.value = result
     // The address of the editor follows the file name, without reloading the page.
-    if (stemChanged) window.history.replaceState(window.history.state, '', `/admin/page/${result.stem}`)
+    if (stemChanged) window.history.replaceState(window.history.state, '', `/page/${result.stem}`)
   }
 })
 

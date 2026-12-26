@@ -66,7 +66,7 @@ onBeforeUnmount(() => {
   >
     <iframe
       ref="frame"
-      src="/admin/preview"
+      src="/preview"
       :title="content.kind === 'post' ? t('editor.preview.frameTitle') : t('editor.preview.pageFrameTitle')"
       class="absolute top-0 origin-top-left border-0 bg-white shadow-lg"
       :style="frameStyle"

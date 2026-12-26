@@ -60,7 +60,7 @@ Jeśli na blogu pisze kilka osób, każda z nich potrzebuje własnego konta. Zap
    npm run dev
    ```
 
-   Blog jest pod adresem <http://localhost:3200>, panel administracyjny pod <http://localhost:3200/admin>. Dopóki nie skonfigurujesz repozytorium, panel tylko pokazuje treść i niczego nie zapisuje. Serwer zatrzymasz kombinacją Ctrl+C.
+   Panel administracyjny jest pod adresem <http://localhost:3200>; `npm run dev:public` pokazuje tam zamiast niego blog. Dopóki nie skonfigurujesz repozytorium, panel tylko pokazuje treść i niczego nie zapisuje. Serwer zatrzymasz kombinacją Ctrl+C.
 
 4. Dostosuj go do siebie:
 
@@ -176,7 +176,7 @@ Drugi projekt na Vercelu, z tego samego repozytorium.
 
    | Zmienna | Wartość |
    |---|---|
-   | `NUXT_PUBLIC_EDITOR_REPOSITORY` | `<konto>/<repozytorium>` twojego bloga |
+   | `NUXT_EDITOR_REPOSITORY` | `<konto>/<repozytorium>` twojego bloga |
    | `NUXT_OAUTH_GITHUB_CLIENT_ID` | Client ID aplikacji GitHub App |
    | `NUXT_OAUTH_GITHUB_CLIENT_SECRET` | Client Secret aplikacji GitHub App |
    | `NUXT_APP_SECRET` | losowy ciąg co najmniej 32 znaków |
@@ -192,7 +192,7 @@ Drugi projekt na Vercelu, z tego samego repozytorium.
 
    Panel administracyjny czyta i zapisuje teksty bezpośrednio na GitHubie i nie musi być budowany ponownie, gdy zapisujesz.
 
-6. Otwórz `https://<adres panelu administracyjnego>/admin` i zaloguj się przez GitHuba. Wejdzie każdy, kto może zapisywać w repozytorium bloga.
+6. Otwórz `https://<adres panelu administracyjnego>` i zaloguj się przez GitHuba. Wejdzie każdy, kto może zapisywać w repozytorium bloga.
 
 **Więcej piszących:** w repozytorium bloga „Settings” → „Collaborators” → „Add people”. Logują się w panelu administracyjnym własnym kontem GitHuba. `NUXT_EDITOR_ALLOWED_USERS` (nazwy kont oddzielone przecinkami) dodatkowo zawęża dostęp.
 
@@ -230,7 +230,7 @@ Panel administracyjny może zachować swój adres `.vercel.app`. Jeśli go zmien
 | `npm run dev` informuje, że nie znaleziono „gitpress” | w folderze bloga nie uruchomiono `npm install` |
 | Logowanie kończy się komunikatem „redirect_uri is not associated with this application” | Callback URL w aplikacji GitHub App nie brzmi dokładnie `https://<adres panelu administracyjnego>/auth/github` |
 | Każda strona panelu administracyjnego pokazuje błąd serwera, w logu jest `appSecret is not set` | brakuje `NUXT_APP_SECRET` |
-| „Not allowed” przy wczytywaniu wpisów | `NUXT_PUBLIC_EDITOR_REPOSITORY` wskazuje inne repozytorium niż to, dla którego zainstalowano aplikację GitHub App, albo konto nie może w nim zapisywać |
+| „Not allowed” przy wczytywaniu wpisów | `NUXT_EDITOR_REPOSITORY` wskazuje inne repozytorium niż to, dla którego zainstalowano aplikację GitHub App, albo konto nie może w nim zapisywać |
 | Wpisy nie wczytują się w panelu administracyjnym po dodaniu `trailingSlash` do `vercel.json` | usuń to ustawienie: przekierowuje ono także żądania, które panel administracyjny wysyła do GitHuba |
 | Świeżo przesłany obraz odpowiada na publicznej witrynie kodem 404 | pojawia się online przy następnym budowaniu, czyli wtedy, gdy używa go coś opublikowanego |
 | Wyszukiwarka panelu administracyjnego informuje, że indeks jest niedostępny | `url` w `settings.yml` jest puste albo błędne, albo publiczna witryna nie była od tego czasu budowana |

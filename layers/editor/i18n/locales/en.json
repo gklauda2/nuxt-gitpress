@@ -27,18 +27,18 @@
     },
     "account": {
       "readOnly": "View only",
-      "readOnlyHint": "No repository configured (NUXT_PUBLIC_EDITOR_REPOSITORY): changes cannot be saved.",
+      "readOnlyHint": "No repository configured (NUXT_EDITOR_REPOSITORY): changes cannot be saved.",
       "signOut": "Sign out",
       "signOutAs": "Sign out {name}"
     },
     "login": {
       "title": "Sign in",
-      "intro": "The editor saves posts and images to the GitHub repository {repository}. Whoever can write there may sign in.",
+      "intro": "The editor saves posts and images to a GitHub repository. Whoever can write there may sign in.",
       "signIn": "Sign in with GitHub",
       "note": "The sign-in stays on this editor's server; the browser never receives an access token.",
       "errors": {
         "account": "This GitHub account is not allowed to use the editor.",
-        "permission": "This GitHub account may not write to {repository}, or the GitHub App is not installed for the repository.",
+        "permission": "This GitHub account may not write to the repository of the blog, or the GitHub App is not installed for it.",
         "setup": "Sign-in is not set up yet: the client ID and secret of the GitHub App are missing on the server.",
         "login": "Signing in with GitHub failed. Please try again."
       }
@@ -360,7 +360,7 @@
       "uploadFailed": "Upload failed",
       "dropHere": "Drop here to upload",
       "needsRepository": "The media library needs a repository",
-      "needsRepositoryDescription": "Without a configured repository (NUXT_PUBLIC_EDITOR_REPOSITORY) and a sign-in there is nothing it could read from or write to.",
+      "needsRepositoryDescription": "Without a configured repository (NUXT_EDITOR_REPOSITORY) and a sign-in there is nothing it could read from or write to.",
       "loadFailed": "The images could not be loaded",
       "noMatch": "No image matches the search.",
       "showMore": "Show more",

@@ -6,11 +6,23 @@ const PREFIX = '/api/github'
 
 export default defineEventHandler(async (event) => {
   const config = useRuntimeConfig(event)
-  const repository = config.public.editor.repository
+  const repository = editorRepository(event)
   const url = getRequestURL(event)
   // A host that adds a closing slash to every address must not change the
   // address asked of GitHub.
-  const path = url.pathname.slice(PREFIX.length).replace(/\/+$/, '')
+  const asked = url.pathname.slice(PREFIX.length).replace(/\/+$/, '')
+
+  // The browser does not know the repository: it names it by an alias, and
+  // a query gets the configured repository whatever it asked for.
+  const method = event.method
+  const sent = method === 'GET' ? undefined : await readRawBody(event)
+  let path: string
+  let body: string | undefined
+  try {
+    ({ path, body } = withRepository(asked, sent, repository))
+  } catch {
+    throw createError({ statusCode: 400, statusMessage: 'Unreadable query' })
+  }
 
   // `..` would lead out of the repository path when fetching.
   const repoPath = `/repos/${repository}`
@@ -20,7 +32,6 @@ export default defineEventHandler(async (event) => {
   }
 
   // Writing calls only from the own site, not from a foreign one.
-  const method = event.method
   if (method !== 'GET') {
     const origin = getRequestHeader(event, 'origin')
     if (!origin || new URL(origin).host !== url.host) {
@@ -29,8 +40,6 @@ export default defineEventHandler(async (event) => {
   }
 
   const token = await freshAccessToken(event)
-  const body = method === 'GET' ? undefined : await readRawBody(event)
-
   let response: Response
   try {
     response = await fetch(`${config.oauth.github.apiURL}${path}${url.search}`, {

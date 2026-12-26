@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import type { TableColumn } from '@nuxt/ui'
-import type { PageSummary } from '../../composables/usePageStore'
+import type { PageSummary } from '../composables/usePageStore'
 
 definePageMeta({ layout: 'admin' })
 
 const { t } = useI18n()
+const publicAddress = await usePublicAddress()
 const language = useInterfaceLanguage()
 const toast = useToast()
 
@@ -71,7 +72,7 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.pages'
     <template #actions>
       <UButton
         id="admin-new-page"
-        to="/admin/page/new"
+        to="/page/new"
         icon="i-lucide-plus"
         size="sm"
       >
@@ -103,7 +104,7 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.pages'
       >
         <template #title-cell="{ row }">
           <NuxtLink
-            :to="`/admin/page/${row.original.stem}`"
+            :to="`/page/${row.original.stem}`"
             data-row-link
             class="font-medium text-highlighted hover:underline"
           >{{ nameOf(row.original) }}</NuxtLink>
@@ -125,8 +126,8 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.pages'
         <template #actions-cell="{ row }">
           <RowActions
             :name="nameOf(row.original)"
-            :edit-to="`/admin/page/${row.original.stem}`"
-            :view-to="`/${row.original.stem}`"
+            :edit-to="`/page/${row.original.stem}`"
+            :view-to="publicAddress(`/${row.original.stem}/`)"
             :delete-disabled-hint="readOnlyHint"
             @delete="askDelete(row.original)"
           />
