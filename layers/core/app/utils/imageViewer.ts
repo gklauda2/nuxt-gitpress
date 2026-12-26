@@ -20,3 +20,12 @@ export const IMAGE_ZOOM: InjectionKey<boolean> = Symbol('image-zoom')
 
 /** Set by a link of a text: an image inside it belongs to that link. */
 export const INSIDE_LINK: InjectionKey<boolean> = Symbol('inside-link')
+
+/**
+ * Whether opening an image in the layer shows noticeably more than the page:
+ * `full` is the width of the file, `shown` the width the image has on the
+ * page, `viewport` the width of the window, which the layer cannot exceed.
+ */
+export function worthIt(full: number, shown: number, viewport: number): boolean {
+  return Math.min(full, viewport) >= shown * 1.25
+}

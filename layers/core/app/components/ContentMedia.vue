@@ -66,6 +66,7 @@ const fileName = computed(() => {
     v-else-if="zoomable && src"
     :src="src"
     :alt="alt"
+    :width="Number($attrs.width) || undefined"
   >
     <img
       v-bind="$attrs"

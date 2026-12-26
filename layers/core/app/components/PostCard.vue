@@ -69,7 +69,7 @@ const hasMore = computed(() => !props.full && !!props.post.excerpt)
       <component
         :is="full ? ImageZoomLink : NuxtLink"
         v-if="post.image"
-        v-bind="full ? { src: post.image } : { 'to': to, 'tabindex': -1, 'aria-hidden': true }"
+        v-bind="full ? { src: post.image, width: post.imageWidth } : { 'to': to, 'tabindex': -1, 'aria-hidden': true }"
       >
         <img
           :src="post.imageThumb ?? post.image"
