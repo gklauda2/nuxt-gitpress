@@ -3,7 +3,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node build.mjs",
-    "build:admin": "node build.mjs --admin"
-  }
+    "dev": "gitpress dev --admin",
+    "dev:public": "gitpress dev",
+    "build": "gitpress generate",
+    "build:admin": "gitpress build --admin",
+    "typecheck": "gitpress typecheck --admin",
+    "import": "gitpress import"
+  },
+  "dependencies": {}
 }

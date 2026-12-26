@@ -1,14 +1,50 @@
 {
-  "name": "blog",
+  "name": "nuxt-gitpress",
   "version": "0.1.0",
-  "private": true,
+  "description": "A blog on Nuxt whose content lives in a Git repository: static public site, administration with an editor, no database.",
+  "license": "MIT",
   "type": "module",
+  "keywords": [
+    "nuxt",
+    "nuxt-layer",
+    "blog",
+    "markdown",
+    "git",
+    "static"
+  ],
+  "engines": {
+    "node": ">=22.5"
+  },
+  "bin": {
+    "gitpress": "bin/gitpress.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.mjs"
+    },
+    "./collections": "./layers/core/content/collections.ts",
+    "./package.json": "./package.json",
+    "./*": "./*"
+  },
+  "files": [
+    "bin",
+    "index.mjs",
+    "index.d.ts",
+    "layers",
+    "themes",
+    "scripts",
+    "template",
+    "sites/demo/content",
+    "sites/demo/public",
+    "docs"
+  ],
   "scripts": {
-    "dev": "node scripts/site.mjs dev --admin",
-    "dev:public": "node scripts/site.mjs dev",
-    "generate": "node scripts/site.mjs generate",
-    "build:admin": "node scripts/site.mjs build --admin",
-    "typecheck": "node scripts/site.mjs typecheck --admin"
+    "dev": "node bin/gitpress.mjs dev --admin --dir sites/demo",
+    "dev:public": "node bin/gitpress.mjs dev --dir sites/demo",
+    "generate": "node bin/gitpress.mjs generate --dir sites/demo",
+    "build:admin": "node bin/gitpress.mjs build --admin --dir sites/demo",
+    "typecheck": "node bin/gitpress.mjs typecheck --admin --dir sites/demo"
   },
   "dependencies": {
     "@iconify-json/lucide": "^1.2.51",
@@ -25,26 +61,26 @@
     "@tiptap/pm": "^3.35.3",
     "@tiptap/vue-3": "^3.35.3",
     "@vueuse/core": "^14.4.0",
-    "image-size": "^2.4.0",
-    "nuxt": "^4.7.0",
-    "nuxt-auth-utils": "^0.6.5",
-    "pagefind": "^1.6.0",
-    "sharp": "^0.34.5",
-    "tailwindcss": "^4.1.10",
-    "yaml": "^2.9.1",
-    "zod": "^4.6.7"
-  },
-  "devDependencies": {
-    "@types/node": "^26.6.12",
     "entities": "^7.0.1",
     "fast-xml-parser": "^5.12.2",
     "hast-util-from-parse5": "^8.0.4",
     "hast-util-to-mdast": "^10.1.4",
     "hast-util-to-string": "^3.0.1",
+    "image-size": "^2.4.0",
     "mdast-util-gfm": "^3.1.0",
     "mdast-util-to-markdown": "^2.2.6",
+    "nuxt": "^4.7.0",
+    "nuxt-auth-utils": "^0.6.5",
+    "pagefind": "^1.6.0",
     "parse5": "^8.1.1",
+    "sharp": "^0.34.5",
+    "tailwindcss": "^4.1.10",
     "typescript": "^5.8.3",
-    "vue-tsc": "^2.2.10"
+    "vue-tsc": "^2.2.10",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12"
   }
 }

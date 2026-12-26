@@ -44,8 +44,11 @@ export default defineNuxtConfig({
   // `nuxi generate` leaves a link `dist` to its output in the site folder.
   // Nuxt keeps `.output` out of its file watching but not that link, and
   // with the thousands of pages of a large site behind it the dev server
-  // stops answering during start-up.
-  ignore: ['dist', 'dist/**'],
+  // stops answering during start-up. The leading slash ties the entry to
+  // the folder of the site: without it, it would also hit the `dist` of
+  // every package under `node_modules` there, and Nuxt UI would lose its
+  // components without a word.
+  ignore: ['/dist', '/dist/**'],
 
   // The server adds imports for the functions of `shared/utils` to every
   // file that uses one of them, and that includes the bundled files of the

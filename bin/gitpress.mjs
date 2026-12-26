@@ -1,0 +1,101 @@
+#!/usr/bin/env node
+// The command of the software.
+//
+//   gitpress dev [--admin]         development server
+//   gitpress generate              public site, static, into .output/public
+//   gitpress build --admin         administration with a server, into .output
+//   gitpress typecheck [--admin]
+//   gitpress new <folder>          start a new blog
+//   gitpress import <export.xml> [--uploads <folder>] [--keep-originals] [--dry-run]
+//
+// All but `new` act on the blog in the current folder; `--dir <folder>`
+// names another one. `--admin` adds the editor; without it the public site
+// is meant.
+import { spawnSync } from 'node:child_process'
+import { cpSync, existsSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
+import { dirname, join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const root = dirname(dirname(fileURLToPath(import.meta.url)))
+const argv = process.argv.slice(2)
+const USAGE = `Usage:
+  gitpress dev [--admin]
+  gitpress generate
+  gitpress build --admin
+  gitpress typecheck [--admin]
+  gitpress new <folder>
+  gitpress import <export.xml> [--uploads <folder>] [--keep-originals] [--dry-run]
+
+All but "new" act on the blog in the current folder (--dir <folder> for another).`
+
+function fail(message) {
+  console.error(message)
+  process.exit(1)
+}
+
+// `--dir <folder>` is taken out; everything else goes on as it came.
+let dir = '.'
+const rest = []
+for (let index = 0; index < argv.length; index++) {
+  if (argv[index] === '--dir') dir = argv[++index] ?? fail('--dir needs a folder.')
+  else rest.push(argv[index])
+}
+const [command, ...args] = rest
+
+function newBlog(folder) {
+  if (!folder) fail('Usage: gitpress new <folder>')
+  const target = resolve(folder)
+  if (existsSync(target) && readdirSync(target).length) fail(`${folder} exists already and is not empty.`)
+
+  cpSync(join(root, 'template'), target, { recursive: true })
+  // Stored without the dot, so that they do not act on the software itself
+  // (and because npm leaves a `.gitignore` out of a package).
+  for (const file of ['gitignore', 'gitattributes']) renameSync(join(target, file), join(target, `.${file}`))
+  renameSync(join(target, 'env.example'), join(target, '.env.example'))
+  // The content and images of the example, to be replaced by your own.
+  for (const part of ['content', 'public']) cpSync(join(root, 'sites', 'demo', part), join(target, part), { recursive: true })
+
+  const own = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'))
+  const file = join(target, 'package.json')
+  const manifest = JSON.parse(readFileSync(file, 'utf8'))
+  manifest.name = target.split(/[\\/]/).pop().toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '') || 'my-blog'
+  manifest.dependencies[own.name] = `^${own.version}`
+  writeFileSync(file, `${JSON.stringify(manifest, null, 2)}\n`)
+
+  console.log(`Created ${folder}.
+
+Next:
+  cd ${folder}
+  npm install
+  npm run dev
+
+The folder becomes a repository of its own (git init); the setup guide of
+the software (docs/setup.md) goes on from there.`)
+}
+
+if (command === 'new') {
+  newBlog(args[0])
+}
+else if (command === 'import') {
+  const tool = spawnSync(process.execPath, [join(root, 'scripts', 'import-wordpress.mjs'), resolve(dir), ...args], { stdio: 'inherit' })
+  process.exit(tool.status ?? 1)
+}
+else if (['dev', 'generate', 'build', 'typecheck'].includes(command ?? '')) {
+  const site = resolve(dir)
+  if (!existsSync(join(site, 'nuxt.config.ts'))) fail(`No blog in ${site}: nuxt.config.ts is missing.`)
+  const admin = args.includes('--admin')
+  const passed = args.filter(arg => arg !== '--admin')
+  const env = { ...process.env }
+  if (admin) env.BLOG_ADMIN = '1'
+  else delete env.BLOG_ADMIN
+  // The public site is static files everywhere, so that the rules of a host
+  // for addresses apply; without this Nuxt picks the own format of a host.
+  if (command === 'generate') env.NITRO_PRESET = 'static'
+  const result = spawnSync('npx', ['nuxi', command, ...passed], { cwd: site, stdio: 'inherit', shell: true, env })
+  process.exit(result.status ?? 1)
+}
+else {
+  if (command && command !== 'help' && command !== '--help') console.error(`Unknown command: ${command}\n`)
+  console.log(USAGE)
+  process.exit(command && command !== 'help' && command !== '--help' ? 1 : 0)
+}

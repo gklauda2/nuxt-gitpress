@@ -1,5 +1,5 @@
 import { defineContentConfig } from '@nuxt/content'
-import { defineBlogCollections } from '../../layers/core/content/collections'
+import { defineBlogCollections } from 'nuxt-gitpress/collections'
 
 export default defineContentConfig({
   collections: defineBlogCollections()

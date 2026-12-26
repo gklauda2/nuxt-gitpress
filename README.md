@@ -1,4 +1,4 @@
-# Blog
+# nuxt-gitpress
 
 Blog software for statically served blogs, with an editor as a separate instance. Content is Markdown files in a Git repository; the software and the content of a blog live in separate repositories.
 
@@ -17,19 +17,21 @@ A site pulls in the theme, the core and (only for the admin instance) the editor
 
 ## Commands
 
-```bash
-npm install
-npm run dev          # admin instance including the blog for development, port 3200
-npm run dev:public   # the public site only
-npm run generate     # public site, static, into sites/demo/.output/public
-npm run build:admin  # admin instance with server, into sites/demo/.output
-npm run typecheck
+The software is a package; a blog installs it and uses its command `gitpress`:
 
-node scripts/site.mjs new myblog                      # start a blog of your own under sites/myblog
-node scripts/site.mjs import myblog export.xml --uploads <folder>   # take over a WordPress blog
+```bash
+npx nuxt-gitpress new my-blog     # start a blog of your own in the folder my-blog
+cd my-blog && npm install
+npm run dev          # administration including the blog for development, port 3200
+npm run dev:public   # the public site only
+npm run build        # public site, static, into .output/public
+npm run build:admin  # administration with a server, into .output
+npm run import -- export.xml --uploads <folder>   # take over a WordPress blog
 ```
 
-Without an argument the example site is used. Another site under `sites/` is appended: `npm run dev -- myblog`.
+The scripts call `gitpress dev|generate|build|typecheck [--admin]` and `gitpress import`; all act on the blog in the current folder (`--dir <folder>` names another one).
+
+In a checkout of this repository the same `npm run` scripts work on the example under `sites/demo` (`npm install` first).
 
 **Setting up a blog from scratch**, from the GitHub account to the running site and administration, is described step by step in [docs/setup.md](docs/setup.md). The guide exists in all ten languages of the interface ([Deutsch](docs/setup.de.md) · [Français](docs/setup.fr.md) · [Italiano](docs/setup.it.md) · [Español](docs/setup.es.md) · [Nederlands](docs/setup.nl.md) · [Polski](docs/setup.pl.md) · [Português](docs/setup.pt.md) · [Svenska](docs/setup.sv.md) · [Čeština](docs/setup.cs.md)).
 
@@ -45,22 +47,23 @@ A blog is a repository of its own with this content:
 | `content.config.ts`, `tsconfig.json` | as in the example |
 | `theme/` | optional: your own theme instead of `themes/default` |
 
-`node scripts/site.mjs new <name>` creates such a blog under `sites/<name>`: the files from `template/` (configuration, the build script `build.mjs`, `ignore-build.mjs` and `vercel.json` for the host) plus the content and images of the example `sites/demo`. The layers are referenced with relative paths (`../../layers/core`), so for development and for building a blog always sits as a folder under `sites/` of this software:
+`npx nuxt-gitpress new <folder>` creates such a blog: the files from `template/` (configuration, `ignore-build.mjs` and `vercel.json` for the host) plus the content and images of the example `sites/demo`. The blog names the software as a dependency in its `package.json`, like any other package:
 
-- **Development:** clone the repository of the blog into `sites/<name>`. `sites/*` is excluded from version control here; only the example belongs to the software.
-- **Building at the host:** the blog brings a small script that fetches this software, copies itself into `sites/` and builds. It therefore always uses the latest state of the software.
+- **`nuxt.config.ts`:** `extends: layers()`, with `layers` imported from `nuxt-gitpress`. Nuxt takes a layer from a folder and does not find one behind the name of a package, so the function returns the folders: the theme, the editor (only with `--admin`) and the core. `layers({ theme: './theme' })` puts your own theme in place of the default one.
+- **`content.config.ts`:** `defineBlogCollections` from `nuxt-gitpress/collections`.
+- **Versions:** the blog decides which version of the software it runs (`package.json` and its lockfile). A build never changes by itself; a new version arrives with a commit to the blog.
 
 The editor of an admin instance writes only to the repository of the blog; it cannot reach the software.
 
 ### Importing from WordPress
 
-`node scripts/site.mjs import <site> <export.xml> [--uploads <folder>] [--keep-originals] [--dry-run]` (`scripts/import-wordpress.mjs`) reads the export file of WordPress ("Tools" → "Export", WXR) and a copy of `wp-content/uploads`.
+`gitpress import <export.xml> [--uploads <folder>] [--keep-originals] [--dry-run]`, run in the folder of the blog, (`scripts/import-wordpress.mjs`) reads the export file of WordPress ("Tools" → "Export", WXR) and a copy of `wp-content/uploads`.
 
 - **Texts:** posts and pages become Markdown files with their front matter. A post keeps its number, so its address is `/<number>/<slug>/`. Drafts, private and scheduled entries become drafts, sticky posts pinned ones. Links into the old blog (posts, pages, categories, tags) are rewritten; the old addresses are taken from the export, so the permalink scheme does not matter.
 - **Categories:** their tree is added to `categories.yml`; what the file holds stays.
 - **Media library:** every file goes to `public/uploads/<year>/<month>/` under a name fit for addresses. JPEG, PNG and WebP are converted to AVIF with the narrower versions (`sharp`; the same widths and quality as the upload in the administration, which converts in the browser). `--keep-originals` leaves the files in their format and only adds the narrower versions. The scaled copies WordPress made are not taken over: a reference to one leads to its original, and where the original is gone the widest copy stands in. Without `--uploads` the texts keep the addresses of the old blog for their images.
 - **Again and again:** nothing that exists is overwritten, so an interrupted run is simply started again. `--dry-run` writes nothing.
-- **Report:** `sites/<site>/.data/import-report.txt` lists missing files, images that could not be converted, texts with leftover shortcodes and what was skipped.
+- **Report:** `.data/import-report.txt` lists missing files, images that could not be converted, texts with leftover shortcodes and what was skipped.
 - **Not taken over:** comments, users, menus, widgets, theme settings. Shortcodes of plugins stay in the text, except `[caption]` and `[gallery]`; embedded players become a link.
 
 Tested with a small export made for the purpose, not yet with the export of a large real blog.
@@ -305,7 +308,7 @@ The areas added with the side menu (post list with its toggles, pages, sidebar b
 
 Not built yet: a trash for deleted posts and pages.
 
-**New version of the software:** the host builds the administration from the repository of the blog and does not notice when the software moves on. The administration does (`useSoftwareUpdate`): its build notes the commit of the software it used, and the browser of a signed-in editor asks GitHub for the newest one, at most every half hour and only where the software comes from a public repository at GitHub. If they differ, a notice appears with a button. The button writes the newest commit into `software.json` at the root of the blog, a commit like any other save. The host has to rebuild the administration for that file (it belongs in the list of its "Ignored Build Step", see [docs/setup.md](docs/setup.md)) and must not rebuild the public site for it (`ignore-build.mjs` of the template skips it). The file is only that signal: every build takes the latest state of the software anyway. So far untested against a real host.
+**New version of the software:** the administration notices it (`useSoftwareUpdate`). Its build notes the name and version of the package it used, and the browser of a signed-in editor asks the npm registry for the newest published version, at most every half hour. If that one is newer, a notice appears with a button. The button raises the version in the `package.json` of the blog, a commit like any other save, and the host then builds the public site and the administration with it. The lockfile of the blog is not touched by that commit: `npm install` at the host follows the `package.json`, and the next `npm install` on your own machine brings the lockfile along. A checkout of the software under development has no version to compare and shows no notice. So far untested against a real host and a published package.
 
 Taken over from the wiki project are the list rule (`tiptap-extensions/orderedList.ts`: only digits open a numbered list, otherwise an abbreviation such as "e.g." at the start of a paragraph would become a list) and the link dialog.
 

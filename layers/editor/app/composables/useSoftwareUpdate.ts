@@ -1,28 +1,23 @@
-// Tells the editors when the administration runs an older state of the
-// software than its repository holds, and rebuilds it at the push of a button.
+// Tells the editors when a newer version of the software is published than
+// the administration runs, and updates it at the push of a button.
 //
-// The build notes the commit of the software it used (`softwareCommit`, see
-// the `nuxt.config.ts` of this layer). The browser asks GitHub for the newest
-// one; for a public repository that needs no sign-in. The answer is kept for
-// a while, so that moving through the administration does not ask again.
+// The build notes the name and version of the package it used (see the
+// `nuxt.config.ts` of this layer). The browser asks the npm registry for the
+// newest one; that needs no sign-in. The answer is kept for a while, so that
+// moving through the administration does not ask again.
 //
-// The host builds the administration from the repository of the blog and
-// only watches that one. The button therefore writes the newest commit of
-// the software into the file `software.json` there: a commit like any other
-// save, and the one change the host rebuilds the administration for (see the
-// "Ignored Build Step" in docs/setup.md). The file is only that signal; every
-// build takes the latest state of the software anyway.
+// The button raises the version in the `package.json` of the blog: a commit
+// like any other save. The host builds both the public site and the
+// administration for that file, each with the new version.
 
 const CHECK_KEY = 'blog:software-check'
-const STARTED_KEY = 'blog:software-rebuild'
+const STARTED_KEY = 'blog:software-update'
 const CHECK_EVERY_MS = 30 * 60 * 1000
-// A commit, in either of Git's formats: 40 characters (SHA-1) or 64 (SHA-256).
-const COMMIT = /^(?:[0-9a-f]{40}|[0-9a-f]{64})$/
-
-export const SOFTWARE_FILE = 'software.json'
+const VERSION = /^\d+\.\d+\.\d+$/
+const PACKAGE_NAME = /^(?:@[a-z0-9][\w.-]*\/)?[a-z0-9][\w.-]*$/
 
 interface StoredCheck {
-  sha: string
+  version: string
   at: number
 }
 
@@ -44,19 +39,28 @@ function store(key: string, value: unknown) {
   }
 }
 
-/** Newest commit of the software; nothing when GitHub cannot be asked. */
-async function latestCommit(repository: string): Promise<string | undefined> {
+/** Whether version `a` is newer than `b`; both as `1.2.3`. */
+export function isNewerVersion(a: string, b: string): boolean {
+  const left = a.split('.').map(Number)
+  const right = b.split('.').map(Number)
+  for (let index = 0; index < 3; index++) {
+    if (left[index] !== right[index]) return (left[index] ?? 0) > (right[index] ?? 0)
+  }
+  return false
+}
+
+/** Newest published version; nothing when the registry cannot be asked. */
+async function latestVersion(name: string): Promise<string | undefined> {
   const known = read<StoredCheck>(CHECK_KEY)
-  if (known && Date.now() - known.at < CHECK_EVERY_MS) return known.sha
+  if (known && Date.now() - known.at < CHECK_EVERY_MS) return known.version
   try {
-    const response = await fetch(`https://api.github.com/repos/${repository}/commits/HEAD`, {
-      headers: { Accept: 'application/vnd.github.sha' }
-    })
+    const response = await fetch(`https://registry.npmjs.org/${name}/latest`)
     if (!response.ok) return undefined
-    const sha = (await response.text()).trim()
-    if (!COMMIT.test(sha)) return undefined
-    store(CHECK_KEY, { sha, at: Date.now() })
-    return sha
+    const version = String((await response.json() as { version?: unknown }).version ?? '')
+    // Pre-releases are nothing a blog is moved to on its own.
+    if (!VERSION.test(version)) return undefined
+    store(CHECK_KEY, { version, at: Date.now() })
+    return version
   }
   catch {
     return undefined
@@ -69,13 +73,17 @@ export function useSoftwareUpdate() {
   const blogText = useBlogText()
   const toast = useToast()
 
+  const name = String(config.softwareName ?? '')
   // The file lies next to the content folder, at the root of the blog.
-  const path = [...String(config.contentPath).split('/').slice(0, -1), SOFTWARE_FILE].join('/')
+  const path = [...String(config.contentPath).split('/').slice(0, -1), 'package.json'].join('/')
 
-  async function rebuild(latest: string) {
+  async function update(latest: string) {
     try {
       const file = await client().getFile(target.value, path)
-      await client().putFile(target.value, path, `${JSON.stringify({ commit: latest }, null, 2)}\n`, blogText('editor.commit.softwareUpdated'), file?.sha)
+      const manifest = JSON.parse(file?.text ?? '') as { dependencies?: Record<string, string> }
+      if (!file || !manifest.dependencies?.[name]) throw new Error('The blog does not name the software as a dependency.')
+      manifest.dependencies[name] = `^${latest}`
+      await client().putFile(target.value, path, `${JSON.stringify(manifest, null, 2)}\n`, blogText('editor.commit.softwareUpdated'), file.sha)
       store(STARTED_KEY, latest)
       toast.add({
         title: t('editor.update.started'),
@@ -96,16 +104,15 @@ export function useSoftwareUpdate() {
     }
   }
 
-  /** Looks for a newer state once and says so; silent when there is none or it cannot tell. */
+  /** Looks for a newer version once and says so; silent when there is none or it cannot tell. */
   async function check() {
     if (!configured.value || !signedIn.value) return
-    const current = String(config.softwareCommit ?? '')
-    const repository = String(config.softwareRepository ?? '')
-    if (!COMMIT.test(current) || !/^[\w.-]+\/[\w.-]+$/.test(repository)) return
+    const current = String(config.softwareVersion ?? '')
+    if (!VERSION.test(current) || !PACKAGE_NAME.test(name)) return
 
-    const latest = await latestCommit(repository)
-    // A rebuild that was started here is on its way: no second notice for it.
-    if (!latest || latest === current || read<string>(STARTED_KEY) === latest) return
+    const latest = await latestVersion(name)
+    // An update that was started here is on its way: no second notice for it.
+    if (!latest || !isNewerVersion(latest, current) || read<string>(STARTED_KEY) === latest) return
 
     toast.add({
       title: t('editor.update.title'),
@@ -113,7 +120,7 @@ export function useSoftwareUpdate() {
       icon: 'i-lucide-refresh-cw',
       color: 'info',
       duration: 0,
-      actions: [{ label: t('editor.update.action'), onClick: () => void rebuild(latest) }]
+      actions: [{ label: t('editor.update.action'), onClick: () => void update(latest) }]
     })
   }
 

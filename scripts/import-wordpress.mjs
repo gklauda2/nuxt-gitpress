@@ -1,11 +1,13 @@
-// Imports a WordPress blog into a site under sites/.
+// Imports a WordPress blog into the blog of the current folder.
 //
-//   node scripts/site.mjs import <site> <export.xml> [--uploads <folder>] [--keep-originals] [--dry-run]
+//   gitpress import <export.xml> [--uploads <folder>] [--keep-originals] [--dry-run]
+//
+// (`bin/gitpress.mjs` passes the folder of the blog as the first argument.)
 //
 // <export.xml> is the file WordPress writes under "Tools → Export → All
 // content" (WXR). <folder> is a copy of `wp-content/uploads` of the old blog.
 //
-// What is written, all below sites/<site>:
+// What is written, all in the folder of the blog:
 //
 // - content/posts/YYYY-MM-DD-slug.md and content/pages/slug.md, the text as
 //   Markdown. A post keeps its number, so its address stays `/<id>/<slug>/`.
@@ -56,7 +58,7 @@ const valueOf = (flag) => {
 }
 const uploadsDir = valueOf('--uploads')
 const positional = argv.filter((arg, index) => !arg.startsWith('--') && argv[index - 1] !== '--uploads')
-const [site, exportFile] = positional
+const [siteDir, exportFile] = positional
 const keepOriginals = flags.has('--keep-originals')
 const dryRun = flags.has('--dry-run')
 
@@ -65,9 +67,8 @@ function fail(message) {
   process.exit(1)
 }
 
-if (!site || !exportFile) fail('Usage: node scripts/site.mjs import <site> <export.xml> [--uploads <folder>] [--keep-originals] [--dry-run]')
-const siteDir = join('sites', site)
-if (!existsSync(join(siteDir, 'nuxt.config.ts'))) fail(`No site under ${siteDir}.`)
+if (!siteDir || !exportFile) fail('Usage: gitpress import <export.xml> [--uploads <folder>] [--keep-originals] [--dry-run]')
+if (!existsSync(join(siteDir, 'nuxt.config.ts'))) fail(`No blog in ${siteDir}: nuxt.config.ts is missing.`)
 if (!existsSync(exportFile)) fail(`No export file at ${exportFile}.`)
 if (uploadsDir && !existsSync(uploadsDir)) fail(`No folder at ${uploadsDir}.`)
 

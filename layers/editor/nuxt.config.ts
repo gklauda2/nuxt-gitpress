@@ -1,24 +1,24 @@
-import { execFileSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
 import { createResolver } from 'nuxt/kit'
 
 const { resolve } = createResolver(import.meta.url)
 
-// The state of the software this instance is built from: its commit, and its
-// repository if that is one at GitHub. The administration compares the commit
-// with the newest one there and offers to rebuild itself (`useSoftwareUpdate`).
-function softwareState(): { commit: string, repository: string } {
-  const git = (...args: string[]) => execFileSync('git', args, { cwd: resolve('.'), encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
+// The software this instance is built from, where it is installed as a
+// package: its name and version. The administration compares the version
+// with the newest published one and offers to update (`useSoftwareUpdate`).
+// A checkout of the software under development has nothing to compare.
+function softwarePackage(): { name: string, version: string } {
+  const none = { name: '', version: '' }
+  if (!/[\\/]node_modules[\\/]/.test(resolve('.'))) return none
   try {
-    const commit = git('rev-parse', 'HEAD')
-    const repository = /^(?:https:\/\/|git@)github\.com[:/]([\w.-]+\/[\w.-]+?)(?:\.git)?\/?$/.exec(git('remote', 'get-url', 'origin'))?.[1] ?? ''
-    return { commit, repository }
+    const manifest = JSON.parse(readFileSync(resolve('../../package.json'), 'utf8')) as { name?: string, version?: string }
+    return { name: manifest.name ?? '', version: manifest.version ?? '' }
   }
   catch {
-    // Not a Git checkout: then there is nothing to compare.
-    return { commit: '', repository: '' }
+    return none
   }
 }
-const software = softwareState()
+const software = softwarePackage()
 
 // Editor under /admin, with a small server part for the sign-in via GitHub.
 // The public site is built without this layer; the administration is an
@@ -76,9 +76,9 @@ export default defineNuxtConfig({
         // Folder of the public files; the media library stores images in it
         // under uploads/<year>/<month>/.
         publicPath: 'public',
-        // Filled in while building, see `softwareState` above.
-        softwareCommit: software.commit,
-        softwareRepository: software.repository
+        // Filled in while building, see `softwarePackage` above.
+        softwareName: software.name,
+        softwareVersion: software.version
       }
     }
   },
