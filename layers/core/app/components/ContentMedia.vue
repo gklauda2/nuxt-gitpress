@@ -11,7 +11,14 @@ const props = defineProps<{
   alt?: string
 }>()
 
+// The attributes belong to the image, also where a link is put around it.
+defineOptions({ inheritAttrs: false })
+
 const { t } = useI18n()
+
+// On a post or a page an image opens in full size, unless the text made it a
+// link of its own or no layout is there to show it.
+const zoomable = inject(IMAGE_ZOOM, false) && !inject(INSIDE_LINK, false) && !!inject(IMAGE_VIEWER, undefined)
 
 // Images load when they come near the screen, except the first one of the
 // first post: see PostCard.
@@ -34,6 +41,7 @@ const fileName = computed(() => {
 <template>
   <span
     v-if="isAudio"
+    v-bind="$attrs"
     class="my-3 block"
   >
     <span
@@ -54,8 +62,22 @@ const fileName = computed(() => {
       class="mt-1 inline-block text-meta"
     >{{ t('media.download', { name: fileName }) }}</a>
   </span>
+  <ImageZoomLink
+    v-else-if="zoomable && src"
+    :src="src"
+    :alt="alt"
+  >
+    <img
+      v-bind="$attrs"
+      :src="src"
+      :alt="alt ?? ''"
+      :loading="isLead ? 'eager' : 'lazy'"
+      :fetchpriority="isLead ? 'high' : undefined"
+    >
+  </ImageZoomLink>
   <img
     v-else
+    v-bind="$attrs"
     :src="src"
     :alt="alt ?? ''"
     :loading="isLead ? 'eager' : 'lazy'"

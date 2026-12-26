@@ -1,4 +1,6 @@
 <script setup lang="ts">
+// A click on an image of the page opens it in full size.
+provide(IMAGE_ZOOM, true)
 const { blog } = useAppConfig()
 import type { PagesCollectionItem } from '@nuxt/content'
 

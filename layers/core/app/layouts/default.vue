@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { shareSite } from '#build/share-images.mjs'
+import type { ViewedImage } from '../utils/imageViewer'
 
 const { t } = useI18n()
 const route = useRoute()
@@ -20,6 +21,14 @@ useSeoMeta({
   ogType: 'website',
   ogImage: () => shareSite ? shareImageUrl(settings.value.url, 'site') : undefined,
   twitterCard: 'summary'
+})
+
+// A click on an image of a post or a page opens it here.
+const viewedImage = ref<ViewedImage>()
+const viewerOpen = ref(false)
+provide(IMAGE_VIEWER, (image) => {
+  viewedImage.value = image
+  viewerOpen.value = true
 })
 </script>
 
@@ -55,5 +64,12 @@ useSeoMeta({
     <ClientOnly>
       <SiteSearch />
     </ClientOnly>
+
+    <!-- The layer an image opens in; loaded with the first image asked for. -->
+    <LazyImageViewer
+      v-if="viewedImage"
+      v-model:open="viewerOpen"
+      :image="viewedImage"
+    />
   </div>
 </template>

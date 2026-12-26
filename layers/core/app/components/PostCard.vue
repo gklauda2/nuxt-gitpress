@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import type { PostCardItem } from '../composables/usePosts'
+import { NuxtLink } from '#components'
+import ImageZoomLink from './ImageZoomLink.vue'
 
 const props = defineProps<{
   // A list entry comes with its excerpt (or its text, if it has no excerpt
@@ -15,12 +17,19 @@ const props = defineProps<{
 // screen. Loaded lazily like the others, it would start late and hold the
 // page back: it is loaded at once and before the rest (see ContentMedia).
 if (props.lead || props.full) provide(LEAD_IMAGE, { claimed: false })
+// On the post itself a click on an image opens it in full size.
+if (props.full) provide(IMAGE_ZOOM, true)
 
 const language = useBlogLanguage()
 const { blog } = useAppConfig()
 
 const to = computed(() => postPath(props.post))
 const hasMore = computed(() => !props.full && !!props.post.excerpt)
+
+// In a list the picture leads to the post, like the title, and stays out of
+// the way of keyboard and screen reader, which have that title already. On
+// the post itself it opens in full size: what is shown is a small version,
+// often too small to read.
 </script>
 
 <template>
@@ -57,15 +66,20 @@ const hasMore = computed(() => !props.full && !!props.post.excerpt)
     </template>
 
     <template #description>
-      <img
+      <component
+        :is="full ? ImageZoomLink : NuxtLink"
         v-if="post.image"
-        :src="post.imageThumb ?? post.image"
-        alt=""
-        :width="post.imageWidth"
-        :height="post.imageHeight"
-        :loading="lead || full ? 'eager' : 'lazy'"
-        :class="blog.ui.post.image"
+        v-bind="full ? { src: post.image } : { 'to': to, 'tabindex': -1, 'aria-hidden': true }"
       >
+        <img
+          :src="post.imageThumb ?? post.image"
+          alt=""
+          :width="post.imageWidth"
+          :height="post.imageHeight"
+          :loading="lead || full ? 'eager' : 'lazy'"
+          :class="blog.ui.post.image"
+        >
+      </component>
       <ContentRenderer
         :value="post"
         :excerpt="!full"

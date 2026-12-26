@@ -45,6 +45,7 @@ export default defineAppConfig({
       post: {} as Record<string, string>,
       box: {} as Record<string, string>,
       footer: {} as Record<string, string>,
+      viewer: {} as Record<string, string>,
       pager: {} as Record<string, string>,
       terms: {} as Record<string, string>,
       slider: {} as Record<string, string>,

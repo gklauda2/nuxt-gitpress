@@ -344,6 +344,8 @@ Taken over from the wiki project are the list rule (`tiptap-extensions/orderedLi
 
 `![description](address)` is rendered by `components/ContentMedia.vue` (`utils/contentComponents.ts` hands it to every `ContentRenderer`, on the site and in the preview of the editor).
 
+On a post and on a page a click on an image opens it in full size in a layer over the page (`components/ImageViewer.vue`, loaded with the first click); Escape, the button or another click closes it. The image stays a link to its file, which is what works without JavaScript and for "open in a new tab". An image the text itself made a link keeps that link. In a list the picture of a post leads to the post.
+
 - **Audio:** an address that ends in an audio format (`.mp3`, also `.ogg`, `.m4a`, `.wav`) becomes the player of the browser, with the description as its title and a link to download the file. Markdown has no notation of its own for audio; this one stays valid Markdown.
 - **Smaller versions:** while the Markdown files are read, `modules/media-steps.ts` looks in `public/` for the narrower versions of every image (see the media library below) and writes them into the page as `srcset` and `sizes`, with `width` and `height` of the full image. The browser then loads the narrowest file that is enough. Nothing is loaded in the browser for this, and no image is computed during the build.
 - **Pictures for sharing:** a link shared in a messenger or a social network is shown with a picture, and the services that fetch it read far fewer formats than browsers. `modules/share-images.ts` therefore writes a JPEG of at most 1200 pixels for every post with an image into the built site (`/share/<post number>.jpg`), and one of the header image for everything else (`/share/site.jpg`). The pages name them as `og:image`, together with `og:title`, `og:description` and `og:site_name`. The pictures need the address of the site from the settings: without it, or with the address of another site, no service finds them. They are not part of the repository. `shareImages: { enabled: false }` in the `nuxt.config.ts` of a site switches them off.
@@ -390,7 +392,7 @@ A theme is a Nuxt layer of its own with two files. It can live in this software 
 
 ### `app.config.ts`: the look of every part
 
-The public pages are put together from components of Nuxt UI: `UHeader` with `UNavigationMenu`, `UPage`, `UBlogPost`, `UPageCard`, `UFooter`, `UCarousel`, `UPagination`. The core gives them no look. A theme names the classes of each of their parts under `blog.ui` in `app/app.config.ts`:
+The public pages are put together from components of Nuxt UI: `UHeader` with `UNavigationMenu`, `UPage`, `UBlogPost`, `UPageCard`, `UFooter`, `UCarousel`, `UPagination`, `UModal`. The core gives them no look. A theme names the classes of each of their parts under `blog.ui` in `app/app.config.ts`:
 
 | Key | Part | Component |
 |---|---|---|
@@ -402,6 +404,7 @@ The public pages are put together from components of Nuxt UI: `UHeader` with `UN
 | `article` | a page | |
 | `box`, `links`, `channels`, `sidebar` | a box of the sidebar and what stands in it | `UPageCard` |
 | `slider` | the featured posts on the home page | `UCarousel` |
+| `viewer` | an image opened in full size, and the link around an image | `UModal` |
 | `pager`, `terms`, `heading`, `list` | links to the neighbouring posts, categories and tags, headings of lists, pagination | `UPagination` |
 | `footer` | the footer | `UFooter` |
 

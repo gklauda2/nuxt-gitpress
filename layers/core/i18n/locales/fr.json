@@ -47,6 +47,9 @@
     "tag": "Mot-clé"
   },
   "media": {
-    "download": "Télécharger {name}"
+    "download": "Télécharger {name}",
+    "enlarge": "Ouvrir l’image en taille réelle",
+    "viewer": "Vue de l’image",
+    "close": "Fermer"
   }
 }

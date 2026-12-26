@@ -47,6 +47,9 @@
     "tag": "Etikett"
   },
   "media": {
-    "download": "Ladda ner {name}"
+    "download": "Ladda ner {name}",
+    "enlarge": "Öppna bilden i full storlek",
+    "viewer": "Bildvisning",
+    "close": "Stäng"
   }
 }

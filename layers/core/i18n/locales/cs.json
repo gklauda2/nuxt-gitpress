@@ -47,6 +47,9 @@
     "tag": "Štítek"
   },
   "media": {
-    "download": "Stáhnout {name}"
+    "download": "Stáhnout {name}",
+    "enlarge": "Otevřít obrázek v plné velikosti",
+    "viewer": "Zobrazení obrázku",
+    "close": "Zavřít"
   }
 }

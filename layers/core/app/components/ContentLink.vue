@@ -6,6 +6,9 @@ const props = defineProps<{
   href?: string
 }>()
 
+// An image inside this link leads where the link leads, not to its own file.
+provide(INSIDE_LINK, true)
+
 const target = computed(() => props.href ? sitePath(props.href) : undefined)
 </script>
 

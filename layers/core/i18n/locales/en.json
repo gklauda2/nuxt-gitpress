@@ -47,6 +47,9 @@
     "tag": "Tag"
   },
   "media": {
-    "download": "Download {name}"
+    "download": "Download {name}",
+    "enlarge": "Open image in full size",
+    "viewer": "Image view",
+    "close": "Close"
   }
 }

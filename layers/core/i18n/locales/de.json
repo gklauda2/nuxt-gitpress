@@ -47,6 +47,9 @@
     "tag": "Schlagwort"
   },
   "media": {
-    "download": "{name} herunterladen"
+    "download": "{name} herunterladen",
+    "enlarge": "Bild in voller Größe öffnen",
+    "viewer": "Bildansicht",
+    "close": "Schließen"
   }
 }

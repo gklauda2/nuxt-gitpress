@@ -47,6 +47,9 @@
     "tag": "Etiqueta"
   },
   "media": {
-    "download": "Descargar {name}"
+    "download": "Descargar {name}",
+    "enlarge": "Abrir la imagen a tamaño completo",
+    "viewer": "Vista de imagen",
+    "close": "Cerrar"
   }
 }

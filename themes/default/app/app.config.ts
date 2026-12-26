@@ -77,6 +77,16 @@ export default defineAppConfig({
         right: 'hidden'
       },
 
+      // An image opened in full size (UModal) and the link around an image.
+      viewer: {
+        link: 'cursor-zoom-in outline-none focus-visible:[&>img]:outline-2 focus-visible:[&>img]:outline-offset-2 focus-visible:[&>img]:outline-link',
+        overlay: 'bg-black/85',
+        content: 'divide-y-0 bg-transparent ring-0 shadow-none',
+        stage: 'flex size-full cursor-zoom-out items-center justify-center p-2 sm:p-6',
+        image: 'max-h-full max-w-full object-contain',
+        close: 'absolute top-2 right-2 z-10'
+      },
+
       // The links to the older and the newer post above a single post.
       pager: {
         root: 'mb-2.5 flex flex-wrap justify-between gap-x-6 gap-y-1 text-xs text-muted',
