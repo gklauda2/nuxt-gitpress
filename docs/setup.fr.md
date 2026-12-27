@@ -123,6 +123,16 @@ Le dossier de votre blog devient un dépôt. Il contient vos contenus et quelque
 
 Un dépôt sur GitHub devrait rester en dessous d’environ 1 Go, et un fichier seul en dessous de 100 Mo. Un blog comptant plusieurs milliers d’images peut atteindre cette limite ; `--keep-originals` le rend plus volumineux.
 
+### Le raccourci pour les parties 5, 7 et 9
+
+Si la CLI de Vercel est installée et connectée (`npm i -g vercel`, puis `vercel login`), une seule commande fait les parties 5, 7 et 9. Lancez-la dans le dossier du blog une fois celui-ci poussé sur GitHub (partie 4) :
+
+```bash
+npx gitpress deploy
+```
+
+Elle demande les noms des deux projets et le domaine, crée les deux projets avec leurs réglages de construction, les relie au dépôt et enregistre les variables de l’administration. Le secret de session, elle le génère elle-même ; le Client ID et le Client secret de la GitHub App (partie 6), elle les demande. Ils ne s’affichent pas à la saisie et n’apparaissent dans aucune ligne de commande. `--dry-run` montre les étapes sans rien modifier ; la commande peut être relancée sans risque. Restent à faire à la main : la GitHub App elle-même et le pointage du domaine vers Vercel chez votre registraire.
+
 ## Partie 5 : Le site public chez Vercel
 
 1. Ouvrez <https://vercel.com/signup>, choisissez l’offre **Hobby** puis « Continue with GitHub ». Autorisez Vercel à voir le dépôt de votre blog (seul celui-ci est nécessaire).

@@ -123,6 +123,16 @@ Din bloggs mapp blir ett repo. Det rymmer ditt innehåll och några små konfigu
 
 Ett repo på GitHub bör hålla sig under ungefär 1 GB, och en enskild fil under 100 MB. En blogg med många tusen bilder kan nå dit; `--keep-originals` gör den större.
 
+### Genvägen för del 5, 7 och 9
+
+Om Vercel CLI är installerat och inloggat (`npm i -g vercel`, sedan `vercel login`) sköter ett enda kommando del 5, 7 och 9. Kör det i bloggens mapp när bloggen ligger på GitHub (del 4):
+
+```bash
+npx gitpress deploy
+```
+
+Det frågar efter namnen på de två projekten och efter domänen, skapar båda projekten med deras bygginställningar, kopplar dem till arkivet och sparar administrationens variabler. Sessionshemligheten skapar det självt; Client ID och Client secret för GitHub-appen (del 6) frågar det efter. De visas inte när du skriver och finns inte i någon kommandorad. `--dry-run` visar stegen och ändrar ingenting; kommandot kan köras igen utan risk. För hand återstår själva GitHub-appen och att peka domänen till Vercel hos din registrar.
+
 ## Del 5: Den publika webbplatsen hos Vercel
 
 1. Öppna <https://vercel.com/signup>, välj nivån **Hobby** och ”Continue with GitHub”. Tillåt Vercel att se din bloggs repo (bara det behövs).

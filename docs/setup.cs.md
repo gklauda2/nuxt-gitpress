@@ -123,6 +123,16 @@ Ze složky tvého blogu se stane repozitář. Obsahuje tvůj obsah a několik ma
 
 Repozitář na GitHubu by měl zůstat zhruba pod 1 GB a jednotlivý soubor pod 100 MB. Blog s mnoha tisíci obrázků toho může dosáhnout; `--keep-originals` ho zvětšuje.
 
+### Zkratka pro části 5, 7 a 9
+
+Je-li nainstalován a přihlášen program Vercel CLI (`npm i -g vercel`, poté `vercel login`), části 5, 7 a 9 vyřídí jediný příkaz. Spusťte jej ve složce blogu, jakmile je blog na GitHubu (část 4):
+
+```bash
+npx gitpress deploy
+```
+
+Zeptá se na názvy obou projektů a na doménu, vytvoří oba projekty s jejich nastavením sestavení, propojí je s repozitářem a uloží proměnné administrace. Tajný klíč relace vytvoří sám; na Client ID a Client secret aplikace GitHub App (část 6) se zeptá. Při psaní se nezobrazují a nejsou v žádném příkazovém řádku. `--dry-run` ukáže kroky a nic nezmění; příkaz lze bezpečně spustit znovu. Ručně zůstává samotná GitHub App a nasměrování domény na Vercel u registrátora.
+
 ## Část 5: Veřejný web na Vercelu
 
 1. Otevři <https://vercel.com/signup>, zvol tarif **Hobby** a „Continue with GitHub“. Povol Vercelu vidět repozitář svého blogu (stačí jen ten).

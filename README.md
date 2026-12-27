@@ -57,6 +57,8 @@ The editor of an admin instance writes only to the repository of the blog; it ca
 
 ### Importing from WordPress
 
+`gitpress deploy [--public <name>] [--admin <name>] [--domain <name>] [--dry-run]` sets a blog up at Vercel through the Vercel CLI (installed and signed in): the two projects, public site and administration, with their build settings and the repository of the blog (read from the remote `origin`), the domain with the redirect between `www` and the bare name written into `vercel.json`, and the variables of the administration. The session secret is made up; client ID and client secret of the GitHub App are asked for, typed without echo and handed over on standard input, so that they are in no command line (`scripts/deploy.mjs`; the steps as plain data in `scripts/deploy-plan.mjs`). Nothing is deleted, and what exists is kept or set again, so the command can be repeated. `--dry-run` lists the steps.
+
 `gitpress import <export.xml> [--uploads <folder>] [--keep-originals] [--dry-run] [--permalink <pattern>] [--category-base <word>] [--tag-base <word>]`, run in the folder of the blog, (`scripts/import-wordpress.mjs`) reads the export file of WordPress ("Tools" → "Export", WXR) and a copy of `wp-content/uploads`.
 
 - **Texts:** posts and pages become Markdown files with their front matter. A post keeps its number. Drafts, private and scheduled entries become drafts, sticky posts pinned ones. Links into the old blog (posts, pages, categories, tags) are rewritten; the old addresses are taken from the export.

@@ -123,6 +123,16 @@ De map van je blog wordt een repository. Ze bevat je inhoud en een paar kleine c
 
 Een repository op GitHub hoort onder ongeveer 1 GB te blijven, een enkel bestand onder 100 MB. Een blog met vele duizenden afbeeldingen kan dat bereiken; `--keep-originals` maakt het groter.
 
+### De kortere weg voor deel 5, 7 en 9
+
+Als de Vercel-CLI is geïnstalleerd en aangemeld (`npm i -g vercel`, daarna `vercel login`), doet één opdracht de delen 5, 7 en 9. Voer die uit in de map van het blog zodra het op GitHub staat (deel 4):
+
+```bash
+npx gitpress deploy
+```
+
+De opdracht vraagt naar de namen van de twee projecten en naar het domein, maakt beide projecten aan met hun bouwinstellingen, koppelt ze aan de repository en slaat de variabelen van het beheer op. Het sessiegeheim maakt de opdracht zelf; Client ID en Client secret van de GitHub App (deel 6) worden gevraagd. Ze worden bij het typen niet getoond en staan in geen enkele opdrachtregel. `--dry-run` toont de stappen en verandert niets; de opdracht kan veilig opnieuw worden uitgevoerd. Met de hand blijven de GitHub App zelf en het laten verwijzen van het domein naar Vercel bij je registrar.
+
 ## Deel 5: De openbare site bij Vercel
 
 1. Open <https://vercel.com/signup>, kies het abonnement **Hobby** en “Continue with GitHub”. Geef Vercel toestemming om de repository van je blog te zien (alleen die is nodig).

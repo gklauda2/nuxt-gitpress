@@ -123,6 +123,16 @@ Folder twojego bloga staje się repozytorium. Zawiera twoją treść i kilka ma�
 
 Repozytorium na GitHubie powinno mieć mniej niż około 1 GB, a pojedynczy plik mniej niż 100 MB. Blog z wieloma tysiącami obrazów może do tego dojść; `--keep-originals` go powiększa.
 
+### Skrót dla części 5, 7 i 9
+
+Jeśli program Vercel CLI jest zainstalowany i zalogowany (`npm i -g vercel`, potem `vercel login`), części 5, 7 i 9 załatwia jedno polecenie. Uruchom je w folderze bloga, gdy blog jest już na GitHubie (część 4):
+
+```bash
+npx gitpress deploy
+```
+
+Polecenie pyta o nazwy obu projektów i o domenę, tworzy oba projekty z ich ustawieniami budowania, łączy je z repozytorium i zapisuje zmienne administracji. Sekret sesji tworzy samo; o Client ID i Client secret aplikacji GitHub App (część 6) pyta. Nie są pokazywane podczas wpisywania i nie występują w żadnym wierszu poleceń. `--dry-run` pokazuje kroki i niczego nie zmienia; polecenie można bezpiecznie uruchomić ponownie. Ręcznie pozostają sama GitHub App i skierowanie domeny na Vercel u rejestratora.
+
 ## Część 5: Publiczna witryna na Vercelu
 
 1. Otwórz <https://vercel.com/signup>, wybierz plan **Hobby** i „Continue with GitHub”. Pozwól Vercelowi widzieć repozytorium twojego bloga (potrzebne jest tylko ono).

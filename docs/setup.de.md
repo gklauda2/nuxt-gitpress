@@ -123,6 +123,16 @@ Der Ordner deines Blogs wird zum Repository. Es enthält deine Inhalte und ein p
 
 Ein Repository bei GitHub sollte unter etwa 1 GB bleiben, eine einzelne Datei unter 100 MB. Ein Blog mit vielen tausend Bildern kann das erreichen; `--keep-originals` macht ihn größer.
 
+### Die Abkürzung für Teil 5, 7 und 9
+
+Ist das Vercel-Programm installiert und angemeldet (`npm i -g vercel`, danach `vercel login`), erledigt ein Befehl die Teile 5, 7 und 9. Er läuft im Ordner des Blogs, sobald dieser bei GitHub liegt (Teil 4):
+
+```bash
+npx gitpress deploy
+```
+
+Er fragt nach den Namen der beiden Projekte und nach der Domain, legt beide Projekte mit ihren Bau-Einstellungen an, verbindet sie mit dem Repository und speichert die Variablen der Verwaltung. Das Sitzungs-Secret erzeugt er selbst; Client-ID und Client-Secret der GitHub App (Teil 6) fragt er ab. Sie werden beim Tippen nicht angezeigt und stehen in keiner Befehlszeile. `--dry-run` zeigt die Schritte und ändert nichts; der Befehl lässt sich gefahrlos wiederholen. Von Hand bleiben die GitHub App selbst und das Umstellen der Domain beim Anbieter.
+
 ## Teil 5: Die öffentliche Seite bei Vercel
 
 1. Öffne <https://vercel.com/signup>, wähle den Tarif **Hobby** und „Continue with GitHub“. Erlaube Vercel, das Repository deines Blogs zu sehen (nur dieses ist nötig).
