@@ -2,7 +2,16 @@
 const { blog } = useAppConfig()
 import type { PostCardItem } from '../composables/usePosts'
 
-defineProps<{
+// Handed over as a route, not as text: the buttons would rewrite a text
+// into the language of the page and drop its closing slash.
+const pageLink = (page: number) => ({ path: props.pageTo(page) })
+
+// Narrow enough for a small screen: one neighbour on each side, and no
+// buttons for the first and the last page, which stand there as numbers
+// anyway. Should it still not fit, the row breaks instead of leaving the page.
+const paginationUi = { list: 'flex-wrap justify-center', first: 'hidden', last: 'hidden' }
+
+const props = defineProps<{
   // The posts of this page only; `total` counts the whole list.
   posts: PostCardItem[]
   page: number
@@ -35,13 +44,15 @@ defineProps<{
       :page="page"
       :total="total"
       :items-per-page="perPage"
-      :to="pageTo"
+      :to="pageLink"
       size="xs"
       color="neutral"
       variant="outline"
       active-color="neutral"
       active-variant="solid"
       show-edges
+      :sibling-count="1"
+      :ui="paginationUi"
       :class="blog.ui.list.pagination"
     />
   </div>

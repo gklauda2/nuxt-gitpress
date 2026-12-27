@@ -52,8 +52,11 @@ function leave() {
       {{ link.same ? t('language.offerPage', { language: link.name }, { locale: offered }) : t('language.offerSite', { language: link.name }, { locale: offered }) }}
     </p>
     <div :class="blog.ui.language.offerActions">
+      <!-- The address names its language already: the button must not put
+           the language of this page in front of it. -->
       <UButton
         :to="link.to"
+        :locale="false"
         color="neutral"
         size="sm"
         @click="leave"

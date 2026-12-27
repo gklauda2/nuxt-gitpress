@@ -13,7 +13,10 @@ const { remember } = useLanguageChoice()
 const items = computed(() => links.value.map(link => ({
   label: link.name,
   to: link.to,
-  lang: link.code,
+  // The address already names its language. Left alone, the link would put
+  // the language of this page in front of an address of the main language,
+  // which has none.
+  locale: false as const,
   hreflang: link.code,
   onSelect: () => remember(link.code)
 })))

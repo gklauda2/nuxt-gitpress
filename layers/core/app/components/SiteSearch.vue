@@ -32,7 +32,7 @@ const groups = computed(() => [{
   ignoreFilter: true,
   items: unavailable.value
     ? [{ id: 'unavailable', label: t('search.unavailable'), disabled: true }]
-    : hits.value.map(hit => ({ id: hit.url, label: hit.title, suffix: hit.excerpt, to: hit.url }))
+    : hits.value.map(hit => ({ id: hit.url, label: hit.title, suffix: hit.excerpt, to: hit.url, locale: false as const }))
 }])
 </script>
 
