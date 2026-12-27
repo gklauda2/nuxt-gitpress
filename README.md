@@ -46,6 +46,7 @@ A blog is a repository of its own with this content:
 | `nuxt.config.ts` | pulls in the theme, the core and (for the admin instance) the editor |
 | `content.config.ts`, `tsconfig.json` | as in the example |
 | `theme/` | optional: your own theme instead of `themes/default` |
+| `themes/` | optional: further themes of your own, one folder each, to choose from in the settings |
 
 `npx nuxt-gitpress new <folder>` creates such a blog: the files from `template/` (configuration, `ignore-build.mjs` and `vercel.json` for the host) plus the content and images of the example `sites/demo`. The blog names the software as a dependency in its `package.json`, like any other package:
 
@@ -379,6 +380,35 @@ On a post and on a page a click on an image opens it in full size in a layer ove
 
 The grid (`components/MasonryGrid.vue`) puts every entry into the column that is currently the shortest. GitHub's file tree does not know the aspect ratios; the media library reads them from the loaded images and then redistributes.
 
+## What a page loads from elsewhere
+
+Nothing, by itself: nobody who reads a blog is reported to a third party.
+
+- **Fonts** are fetched once while the site is built and served by the site itself under `/_fonts`. No page links to the service they come from.
+- **Icons** come from the collections installed with the software (Lucide and Simple Icons) and are part of the site. An icon of another collection stays empty instead of being fetched from the service of Iconify. To use one, install its package (`@iconify-json/<collection>`) in the blog.
+- **Videos and audio** of other services are loaded only after a click on their placeholder.
+
+What a blog embeds on its own, an image with a foreign address in a post or in the sidebar, is loaded from there: that is the decision of the blog.
+
+## Themes
+
+The software ships four looks, each a folder under `themes/`:
+
+| Name | Look |
+|---|---|
+| `default` | plain and neutral, and the template for a theme of your own |
+| `twenty-twelve` | after the WordPress theme Twenty Twelve: a white sheet, the name of the site above a plain menu, the header image below it |
+| `graphene` | after the WordPress theme Graphene: a striped page, a dark menu bar, posts and sidebar boxes as cards |
+| `hiero` | after the WordPress theme Hiero: a dark band with the name of the site, large condensed headings in capitals |
+
+**Choosing one.** `theme:` in `content/settings.yml` names the theme the blog is built with. The settings of the administration show the themes with a picture each; saving the choice is a commit like any other, and the public site shows the new look once it has been built again. Without an entry the blog is built with its own theme (`layers({ theme: './theme' })`), or with `default` where it has none.
+
+**More themes of your own.** A blog keeps them in the folder `themes/`, one folder each (`themes/winter`, `themes/classic`); they appear in the choice beside those of the software. A theme of the blog wins over one of the software with the same name. `layers({ themes: './looks' })` names another folder.
+
+**The picture.** A file `screenshot.webp` (or `.avif`, `.png`, `.jpg`) in the folder of a theme, best 800 × 600. The administration finds the themes and their pictures while it is built, so a new theme shows in the choice after the next build of the administration; at Vercel, `themes` therefore belongs to the paths of its "Ignored Build Step" (`gitpress deploy` sets it).
+
+**Trying a look.** `GITPRESS_THEME=graphene npm run dev` builds with that theme whatever the settings say, without a commit.
+
 ## Creating a theme
 
 A theme is a Nuxt layer of its own with two files. It can live in this software under `themes/` or in the repository of a blog.
@@ -426,7 +456,7 @@ A theme can still replace a whole component of the core by a file of the same na
 
 ### In the repository of a blog
 
-Copy `node_modules/nuxt-gitpress/themes/default` to `theme/`, write `layers({ theme: './theme' })` in `nuxt.config.ts`, and point the stylesheet at the components of the software again. Tailwind finds classes only where a `@source` line sends it, and the line of the template is relative to its place inside the software: in `theme/app/assets/css/main.css`, `@source "../../../../../layers";` becomes `@source "../../../../node_modules/nuxt-gitpress/layers";`. Without that the build runs through without a complaint, and the classes that only components of the software use are missing from the stylesheet. The second line, `@source "../..";`, covers the theme itself and with it the classes of its `app.config.ts`.
+Copy `node_modules/nuxt-gitpress/themes/default` to `theme/` (or to `themes/<name>/`, see "Themes"), write `layers({ theme: './theme' })` in `nuxt.config.ts`, and point the stylesheet at the components of the software again. Tailwind finds classes only where a `@source` line sends it, and the line of the template is relative to its place inside the software: in `theme/app/assets/css/main.css`, `@source "../../../../../layers";` becomes `@source "../../../../node_modules/nuxt-gitpress/layers";`. Without that the build runs through without a complaint, and the classes that only components of the software use are missing from the stylesheet. The second line, `@source "../..";`, covers the theme itself and with it the classes of its `app.config.ts`.
 
 A theme from before the pages were built from Nuxt UI has only the stylesheet. It needs the `app.config.ts` of `themes/default` beside it, or every part shows the standard look of Nuxt UI.
 

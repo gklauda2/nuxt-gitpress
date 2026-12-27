@@ -71,6 +71,9 @@ export default defineNuxtConfig({
       }
     },
     public: {
+      // The themes the settings offer, filled while the administration is
+      // built (modules/themes.ts).
+      themes: [],
       editor: {
         branch: 'main',
         // Content folder of the project, seen from the root of the repository.

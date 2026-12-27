@@ -41,6 +41,8 @@ export default defineAppConfig({
       banner: '',
       bannerImage: '',
       bannerTitle: '',
+      // The tagline below the name, in a theme that shows it there.
+      bannerTagline: '',
       menu: {} as Record<string, string>,
       post: {} as Record<string, string>,
       box: {} as Record<string, string>,

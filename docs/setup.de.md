@@ -197,7 +197,7 @@ Ein zweites Projekt bei Vercel, aus demselben Repository.
 5. „Settings“ → „Git“ → „Ignored Build Step“ → „Custom“:
 
    ```bash
-   git diff --quiet HEAD^ HEAD -- nuxt.config.ts content.config.ts package.json package-lock.json vercel.json theme content/settings.yml
+   git diff --quiet HEAD^ HEAD -- nuxt.config.ts content.config.ts package.json package-lock.json vercel.json theme themes content/settings.yml
    ```
 
    Die Verwaltung liest und schreibt die Texte direkt bei GitHub und muss beim Speichern nicht neu gebaut werden.

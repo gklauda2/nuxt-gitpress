@@ -2,7 +2,7 @@
 // them, so that it can be shown (`--dry-run`) and tested.
 
 /** Files whose change needs a new build of the administration. */
-const ADMIN_BUILD_PATHS = 'nuxt.config.ts content.config.ts package.json package-lock.json vercel.json theme'
+const ADMIN_BUILD_PATHS = 'nuxt.config.ts content.config.ts package.json package-lock.json vercel.json theme themes'
 
 export const PUBLIC_SETTINGS = {
   framework: 'other',

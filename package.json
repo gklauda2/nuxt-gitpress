@@ -38,6 +38,7 @@
   "files": [
     "bin",
     "index.mjs",
+    "theme-choice.mjs",
     "index.d.ts",
     "layers",
     "themes",

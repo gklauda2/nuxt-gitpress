@@ -22,6 +22,8 @@ export interface SettingsDraft {
   title: string
   url: string
   tagline: string
+  // Name of the theme the blog is built with; empty for the blog's own.
+  theme: string
   headerImage: string
   icon: string
   postsPerPage: number
@@ -49,6 +51,7 @@ export function settingsDraftFromData(data: Record<string, unknown>): SettingsDr
     title: asText(data.title),
     url: asText(data.url),
     tagline: asText(data.tagline),
+    theme: asText(data.theme),
     headerImage: asText(data.headerImage),
     icon: asText(data.icon),
     postsPerPage: Number(data.postsPerPage) || DEFAULT_POSTS_PER_PAGE,
@@ -90,6 +93,7 @@ export function serializeSettings(draft: SettingsDraft, existingRaw = ''): strin
   set('title', draft.title)
   setOptional('url', draft.url.trim().replace(/\/+$/, ''))
   setOptional('tagline', draft.tagline)
+  setOptional('theme', draft.theme)
   setOptional('headerImage', draft.headerImage)
   setOptional('icon', draft.icon)
   set('postsPerPage', draft.postsPerPage)

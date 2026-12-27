@@ -197,7 +197,7 @@ Un segundo proyecto en Vercel, a partir del mismo repositorio.
 5. «Settings» → «Git» → «Ignored Build Step» → «Custom»:
 
    ```bash
-   git diff --quiet HEAD^ HEAD -- nuxt.config.ts content.config.ts package.json package-lock.json vercel.json theme content/settings.yml
+   git diff --quiet HEAD^ HEAD -- nuxt.config.ts content.config.ts package.json package-lock.json vercel.json theme themes content/settings.yml
    ```
 
    La administración lee y escribe los textos directamente en GitHub y no hace falta volver a compilarla cuando guardas.

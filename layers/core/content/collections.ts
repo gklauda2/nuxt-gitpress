@@ -95,6 +95,10 @@ export function defineBlogCollections() {
         // With it every page names its canonical address.
         url: z.string().optional(),
         tagline: z.string().optional(),
+        // Name of the folder under `themes/` the blog is built with, for a
+        // blog that keeps several themes. Read while the site is put together
+        // (`layers()` of the package), not by the pages.
+        theme: z.string().optional(),
         headerImage: z.string().optional(),
         // Size of the header image in pixels; filled while the file is read
         // (modules/media-steps.ts), not written by hand.

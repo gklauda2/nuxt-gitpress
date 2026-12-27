@@ -2,12 +2,13 @@
 // without the editor. With BLOG_ADMIN=1 the admin instance is built, a
 // separate instance with a server that runs under a different address. The
 // public site does not know it and links to it nowhere.
-const admin = process.env.BLOG_ADMIN === '1'
+import { layers } from '../../index.mjs'
 
-// A site picks its theme and brings its content. The theme comes first so
-// that its components can override those of the editor and the core.
+// A site brings its content; `layers` gives the theme its settings name (the
+// default one without an entry), the editor for the admin instance, and the
+// core. The theme comes first so that its components can override the others.
 export default defineNuxtConfig({
-  extends: ['../../themes/default', ...(admin ? ['../../layers/editor'] : []), '../../layers/core'],
+  extends: layers(),
 
   // This example lives in the repository of the software under sites/demo. A
   // site in its own repository does not need these paths: there the defaults

@@ -3,6 +3,23 @@
 export default defineNuxtConfig({
   modules: ['@nuxt/ui', '@nuxt/content', '@nuxtjs/i18n'],
 
+  // No page asks a foreign server for anything by itself: nobody who reads a
+  // blog is reported to a third party.
+  // - Icons come from the collections installed with the software and are
+  //   part of the site. An icon of a collection that is not installed stays
+  //   empty instead of being fetched from the service of Iconify, which is
+  //   what the module does unless told otherwise.
+  // - Fonts are fetched once while the site is built and served by the site
+  //   itself (`/_fonts`); a page never links to the service they come from.
+  icon: {
+    fallbackToApi: false
+  },
+  fonts: {
+    assets: {
+      prefix: '/_fonts/'
+    }
+  },
+
   // Interface texts. A blog has one language: a site sets `i18n.defaultLocale`
   // and the public pages are built in it, without language prefixes in the
   // address and without looking at the browser. Each layer brings its texts
