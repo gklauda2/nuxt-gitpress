@@ -17,6 +17,11 @@ if (props.page > pageCount(list.value.total, settings.value.postsPerPage)) {
   throw createError({ statusCode: 404, statusMessage: t('error.pageNotFound'), fatal: true })
 }
 
+// The home page exists in every language of the blog.
+if (props.page === 1) {
+  useTranslations(() => Object.fromEntries(blogLanguages.map(code => [code, '/'])), () => '/')
+}
+
 useSeoMeta({
   title: props.page > 1 ? `${t('list.pageTitle', { page: props.page })} – ${settings.value.title}` : settings.value.title,
   description: settings.value.tagline

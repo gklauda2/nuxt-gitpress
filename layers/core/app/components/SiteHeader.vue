@@ -61,6 +61,7 @@ const items = await useSiteMenu()
         :aria-label="t('nav.label')"
         :ui="blog.ui.menu"
       />
+      <MenuLanguages />
     </template>
   </UHeader>
 </template>

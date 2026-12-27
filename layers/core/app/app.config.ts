@@ -64,6 +64,8 @@ export default defineAppConfig({
         // The links to the other languages in the sidebar (box `languages`).
         list: '',
         link: '',
+        // The other languages in the menu of a small screen, below its entries.
+        menu: 'mt-3 border-t border-current/20 pt-3',
         // The line below a post or a page that names its other languages.
         also: 'mt-6 text-sm',
         alsoLink: 'underline underline-offset-2 hover:no-underline',

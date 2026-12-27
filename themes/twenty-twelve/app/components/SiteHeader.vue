@@ -53,6 +53,7 @@ const items = await useSiteMenu()
         :aria-label="t('nav.label')"
         :ui="blog.ui.menu"
       />
+      <MenuLanguages />
     </template>
 
     <!-- Decoration: the name of the site stands above as text. -->
