@@ -103,7 +103,7 @@ translations:
 - **Every other language has a folder and a prefix of its name:** `content/en/posts`, `content/en/pages`, `content/en/sidebar`, `content/en/categories.yml`, and the addresses `/en/…`.
 - **The same file name is the same text.** `content/posts/2026-06-15-a-first-post.md` and `content/en/posts/2026-06-15-a-first-post.md` are one post in two languages; they also share the `postId`. A text need not exist in every language.
 - **A name of its own in the address.** A translation keeps the file name of the main language; `slug: about-us` in its head gives it its own name in its address: `content/en/pages/ueber-uns.md` is then reached under `/en/about-us/`, and a post under `/en/<id>/<slug>/`. Without the field the address carries the file name. In the editor this is the slug field of the other languages; a menu entry of a language names the page by the address it has there (`to: /about-us`).
-- **What links the languages:** every page that exists in another language says so in its head (`hreflang`), and a line below the post or the page links to it. The sidebar box `languages` lists the other languages on every page.
+- **What links the languages:** every page that exists in another language says so in its head (`hreflang`), and a line below the post or the page links to it. On a small screen the menu lists the other languages below its entries, since the sidebar follows the whole text there. The home page names the home pages of the other languages in its head. The sidebar box `languages` lists the other languages on every page.
 - **Nobody is sent anywhere.** An address always shows the language it names. A reader whose browser asks for another language of the blog is offered it once, on the page they arrive on, and can decline; the answer is kept in their browser.
 - **Texts per language:** `translations.<code>` replaces `title`, `tagline`, `footer` and `menu` of the settings in that language. A menu entry leads into the language by itself: `/about` becomes `/en/about/`.
 - **Lists, categories, tags and the sidebar** show the posts and boxes of their language only. The search window looks through all languages.
@@ -371,6 +371,9 @@ The defaults are in `layers/editor/nuxt.config.ts`; a site overrides paths in it
 1. Build the admin instance with `NUXT_APP_BASE_URL=/admin/` (an environment variable of its project). All its pages, files and the sign-in then live under `/admin/`.
 2. Let the public site pass that path on. At Vercel, in the `vercel.json` of the blog: `"rewrites": [{ "source": "/admin/:path*", "destination": "https://<address of the admin instance>/admin/:path*" }]`.
 3. "Callback URL" of the GitHub App: `https://example.org/admin/auth/github`.
+4. Tell the admin instance that address as well: `NUXT_OAUTH_GITHUB_REDIRECT_URL=https://example.org/admin/auth/github` in its project. Behind the rewrite it sees its own host, would name that one to GitHub as the way back, and GitHub refuses an address the app does not know.
+
+At Vercel a rule with `:path*` does not catch `/admin/` with its trailing slash; use three rules, for `/admin`, `/admin/` and `/admin/:path+`.
 
 A page `admin` of the blog would be hidden by that; the editor refuses the name anyway.
 
