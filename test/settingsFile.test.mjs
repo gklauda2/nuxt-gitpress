@@ -58,3 +58,15 @@ test('a menu in another order is matched by its targets', () => {
   const draft = settingsDraftFromYaml(RAW.replace('      - label: Start\n        to: /\n', '').replace('        to: /contact/\n', '        to: /contact/\n      - label: Start\n        to: /\n'))
   assert.deepEqual(draft.translations.de.menu, ['Start', '', 'Kontakt'])
 })
+
+test('the picture for sharing is written when set and left out when empty', () => {
+  const draft = settingsDraftFromYaml(RAW)
+  assert.equal(draft.shareImage, '')
+  draft.shareImage = '/uploads/2026/12/share.jpg'
+  const saved = serializeSettings(draft, RAW)
+  assert.match(saved, /^shareImage: \/uploads\/2026\/12\/share\.jpg$/m)
+  const again = settingsDraftFromYaml(saved)
+  assert.equal(again.shareImage, '/uploads/2026/12/share.jpg')
+  again.shareImage = ''
+  assert.doesNotMatch(serializeSettings(again, saved), /shareImage/)
+})

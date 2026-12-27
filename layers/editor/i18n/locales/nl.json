@@ -257,6 +257,8 @@
         "headerImage": "Headerafbeelding",
         "siteIcon": "Pictogram van de site",
         "siteIconHelp": "Het kleine plaatje in het browsertabblad en in bladwijzers. Vierkant, het liefst als SVG. Zet voor een PNG bij het uploaden ‘Afbeelding op volledige grootte niet naar AVIF omzetten’ aan: anders wordt het een AVIF, dat niet elke browser als pictogram toont.",
+        "shareImage": "Afbeelding voor delen",
+        "shareImageHelp": "Verschijnt waar een link naar het blog wordt gedeeld, in een berichtenapp of op een sociaal netwerk. Het beste is 1200 × 630 pixels. Zonder deze afbeelding wordt de headerafbeelding of het pictogram gebruikt. Een bericht met een eigen afbeelding toont die.",
         "postsPerPage": "Berichten per pagina",
         "postsPerPageHelp": "Zoveel berichten tonen de startpagina en elke volgende pagina van de lijst.",
         "footer": "Footer",

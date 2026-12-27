@@ -257,6 +257,8 @@
         "headerImage": "Header image",
         "siteIcon": "Icon of the site",
         "siteIconHelp": "The small picture in the browser tab and in bookmarks. Square, best as SVG. For a PNG, switch on “Do not convert the full-size image to AVIF” when uploading: otherwise it becomes an AVIF, which not every browser shows as an icon.",
+        "shareImage": "Picture for sharing",
+        "shareImageHelp": "Shown where a link to the blog is shared, in a messenger or a social network. Best 1200 × 630 pixels. Without one, the header image or the icon is used. A post with an image of its own shows that one.",
         "postsPerPage": "Posts per page",
         "postsPerPageHelp": "How many posts the home page and every further list page show.",
         "footer": "Footer",

@@ -196,6 +196,14 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.settin
         </UFormField>
 
         <UFormField
+          name="shareImage"
+          :label="t('editor.settings.fields.shareImage')"
+          :help="t('editor.settings.fields.shareImageHelp')"
+        >
+          <MediaField v-model="draft.shareImage" />
+        </UFormField>
+
+        <UFormField
           name="postsPerPage"
           :label="t('editor.settings.fields.postsPerPage')"
           :help="t('editor.settings.fields.postsPerPageHelp')"

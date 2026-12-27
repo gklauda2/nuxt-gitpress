@@ -1,11 +1,14 @@
 <script setup lang="ts">
-import { shareSite } from '#build/share-images.mjs'
+import { shareSite, shareSiteLarge } from '#build/share-images.mjs'
 import type { ViewedImage } from '../utils/imageViewer'
 
 const { t } = useI18n()
 const route = useRoute()
 const settings = await useBlogSettings()
 const { blog } = useAppConfig()
+// The layout stays while the visitor moves from one language to another; the
+// sidebar reads its boxes for one language and is set up again for the next.
+const contentLanguage = useContentLanguage()
 
 // Every public page names its own address, without query and with the
 // closing slash, as soon as the settings say where the site is published.
@@ -20,7 +23,7 @@ useSeoMeta({
   ogSiteName: () => settings.value.title,
   ogType: 'website',
   ogImage: () => shareSite ? shareImageUrl(settings.value.url, 'site') : undefined,
-  twitterCard: 'summary'
+  twitterCard: shareSiteLarge ? 'summary_large_image' : 'summary'
 })
 
 // A click on an image of a post or a page opens it here.
@@ -53,7 +56,7 @@ provide(IMAGE_VIEWER, (image) => {
         </main>
 
         <template #right>
-          <SidebarColumn />
+          <SidebarColumn :key="contentLanguage" />
         </template>
       </UPage>
 

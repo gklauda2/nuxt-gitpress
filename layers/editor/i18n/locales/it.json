@@ -257,6 +257,8 @@
         "headerImage": "Immagine di testata",
         "siteIcon": "Icona del sito",
         "siteIconHelp": "La piccola immagine nella scheda del browser e nei segnalibri. Quadrata, meglio in SVG. Per un PNG attiva «Non convertire in AVIF l’immagine a grandezza piena» al caricamento: altrimenti diventa un AVIF, che non tutti i browser mostrano come icona.",
+        "shareImage": "Immagine per la condivisione",
+        "shareImageHelp": "Compare dove viene condiviso un link al blog, in un’app di messaggistica o su un social network. Meglio 1200 × 630 pixel. Senza, si usa l’immagine di testata o l’icona. Un articolo con una propria immagine mostra quella.",
         "postsPerPage": "Articoli per pagina",
         "postsPerPageHelp": "Quanti articoli mostrano la pagina iniziale e ogni pagina successiva dell’elenco.",
         "footer": "Piè di pagina",

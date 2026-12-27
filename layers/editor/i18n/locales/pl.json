@@ -257,6 +257,8 @@
         "headerImage": "Obrazek nagłówka",
         "siteIcon": "Ikona witryny",
         "siteIconHelp": "Mały obrazek na karcie przeglądarki i w zakładkach. Kwadratowy, najlepiej SVG. Dla PNG włącz przy przesyłaniu „Nie konwertuj obrazu w pełnym rozmiarze do AVIF”: w przeciwnym razie powstanie AVIF, którego nie każda przeglądarka pokazuje jako ikonę.",
+        "shareImage": "Obrazek do udostępniania",
+        "shareImageHelp": "Pojawia się tam, gdzie udostępniany jest link do bloga, w komunikatorze lub w serwisie społecznościowym. Najlepiej 1200 × 630 pikseli. Bez niego używany jest obrazek nagłówka albo ikona. Wpis z własnym obrazkiem pokazuje swój.",
         "postsPerPage": "Wpisy na stronę",
         "postsPerPageHelp": "Tyle wpisów pokazuje strona główna i każda kolejna strona listy.",
         "footer": "Stopka",

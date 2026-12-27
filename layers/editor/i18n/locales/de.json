@@ -257,6 +257,8 @@
         "headerImage": "Kopfbild",
         "siteIcon": "Icon der Website",
         "siteIconHelp": "Das kleine Bild im Browser-Tab und in Lesezeichen. Quadratisch, am besten als SVG. Für ein PNG beim Hochladen „Vollbild nicht in AVIF umwandeln“ einschalten: Sonst wird daraus ein AVIF, das nicht jeder Browser als Icon zeigt.",
+        "shareImage": "Bild zum Teilen",
+        "shareImageHelp": "Erscheint, wo ein Link zum Blog geteilt wird, in einem Messenger oder einem sozialen Netzwerk. Am besten 1200 × 630 Pixel. Ohne Angabe wird das Kopfbild oder das Symbol verwendet. Ein Beitrag mit eigenem Bild zeigt dieses.",
         "postsPerPage": "Beiträge pro Seite",
         "postsPerPageHelp": "So viele Beiträge zeigen die Startseite und jede weitere Seite der Liste.",
         "footer": "Fußzeile",

@@ -128,6 +128,9 @@ export function defineBlogCollections() {
         // (modules/media-steps.ts), not written by hand.
         headerImageWidth: z.number().optional(),
         headerImageHeight: z.number().optional(),
+        // Picture a link to the blog is shown with where it is shared; read
+        // while the site is put together (modules/share-images.ts).
+        shareImage: z.string().optional(),
         // Address of the icon the browser shows in the tab (favicon).
         icon: z.string().optional(),
         postsPerPage: z.number().default(10),

@@ -257,6 +257,8 @@
         "headerImage": "Sidhuvudsbild",
         "siteIcon": "Webbplatsens ikon",
         "siteIconHelp": "Den lilla bilden i webbläsarfliken och i bokmärken. Kvadratisk, helst som SVG. För en PNG: slå på ”Konvertera inte bilden i full storlek till AVIF” vid uppladdningen, annars blir den en AVIF som inte alla webbläsare visar som ikon.",
+        "shareImage": "Bild för delning",
+        "shareImageHelp": "Visas där en länk till bloggen delas, i en meddelandeapp eller i ett socialt nätverk. Helst 1200 × 630 pixlar. Utan den används sidhuvudsbilden eller ikonen. Ett inlägg med egen bild visar den.",
         "postsPerPage": "Inlägg per sida",
         "postsPerPageHelp": "Så många inlägg visar startsidan och varje följande sida i listan.",
         "footer": "Sidfot",

@@ -257,6 +257,8 @@
         "headerImage": "Imagem de cabeçalho",
         "siteIcon": "Ícone do site",
         "siteIconHelp": "A pequena imagem no separador do navegador e nos favoritos. Quadrada, de preferência em SVG. Para um PNG, ligue «Não converter a imagem em tamanho real para AVIF» ao carregar: caso contrário torna-se um AVIF, que nem todos os navegadores mostram como ícone.",
+        "shareImage": "Imagem para partilha",
+        "shareImageHelp": "Aparece onde uma ligação para o blogue é partilhada, numa aplicação de mensagens ou numa rede social. O ideal é 1200 × 630 píxeis. Sem ela, é usada a imagem de cabeçalho ou o ícone. Um artigo com imagem própria mostra a sua.",
         "postsPerPage": "Artigos por página",
         "postsPerPageHelp": "Quantos artigos mostram a página inicial e cada uma das páginas seguintes da lista.",
         "footer": "Rodapé",

@@ -42,6 +42,8 @@ export interface SettingsDraft {
   theme: string
   headerImage: string
   icon: string
+  // Picture a shared link to the blog is shown with; empty for the header image or the icon.
+  shareImage: string
   postsPerPage: number
   footer: string
   menu: MenuEntry[]
@@ -122,6 +124,7 @@ export function settingsDraftFromData(data: Record<string, unknown>): SettingsDr
     theme: asText(data.theme),
     headerImage: asText(data.headerImage),
     icon: asText(data.icon),
+    shareImage: asText(data.shareImage),
     postsPerPage: Number(data.postsPerPage) || DEFAULT_POSTS_PER_PAGE,
     footer: asText(data.footer),
     menu,
@@ -164,6 +167,7 @@ export function serializeSettings(draft: SettingsDraft, existingRaw = ''): strin
   setOptional('theme', draft.theme)
   setOptional('headerImage', draft.headerImage)
   setOptional('icon', draft.icon)
+  setOptional('shareImage', draft.shareImage)
   set('postsPerPage', draft.postsPerPage)
   // Rows are compared without foreign keys of a row: only a real change
   // rewrites the list.

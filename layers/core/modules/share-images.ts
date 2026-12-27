@@ -11,7 +11,8 @@ import { addTemplate, addTypeTemplate, defineNuxtModule } from 'nuxt/kit'
 // JPEG for sharing next to the built pages:
 //
 // - `/share/<post number>.jpg` for every post with an image of its own,
-// - `/share/site.jpg` from the header image (or the icon) for everything else.
+// - `/share/site.jpg` for everything else: from the picture the settings name
+//   for sharing (`shareImage`), else from the header image, else from the icon.
 //
 // The files exist only in the built site, not in the repository. Which posts
 // have one is known before the build and handed to the pages as a list, so
@@ -74,6 +75,9 @@ export default defineNuxtModule<ShareImagesOptions>({
     const sources: Source[] = []
     const posts: number[] = []
     let site = false
+    // A picture chosen for sharing is shown large; a header image or an icon
+    // was made for another place and stays a small one beside the text.
+    let siteLarge = false
 
     if (options.enabled) {
       // A blog in several languages keeps its posts in a folder per language (the main one directly under `content/`); a
@@ -96,7 +100,9 @@ export default defineNuxtModule<ShareImagesOptions>({
 
       const settingsFile = join(contentDir, 'settings.yml')
       const settings = existsSync(settingsFile) ? readFileSync(settingsFile, 'utf8') : ''
-      const file = usable(field(settings, 'headerImage')) ?? usable(field(settings, 'icon'))
+      const chosen = usable(field(settings, 'shareImage'))
+      const file = chosen ?? usable(field(settings, 'headerImage')) ?? usable(field(settings, 'icon'))
+      siteLarge = Boolean(chosen)
       if (file) {
         sources.push({ file, name: 'site' })
         site = true
@@ -105,11 +111,11 @@ export default defineNuxtModule<ShareImagesOptions>({
 
     addTemplate({
       filename: 'share-images.mjs',
-      getContents: () => `export const sharePosts = new Set(${JSON.stringify(posts)})\nexport const shareSite = ${JSON.stringify(site)}\n`
+      getContents: () => `export const sharePosts = new Set(${JSON.stringify(posts)})\nexport const shareSite = ${JSON.stringify(site)}\nexport const shareSiteLarge = ${JSON.stringify(siteLarge)}\n`
     })
     addTypeTemplate({
       filename: 'types/share-images.d.ts',
-      getContents: () => `declare module '#build/share-images.mjs' {\n  export const sharePosts: Set<number>\n  export const shareSite: boolean\n}\n`
+      getContents: () => `declare module '#build/share-images.mjs' {\n  export const sharePosts: Set<number>\n  export const shareSite: boolean\n  export const shareSiteLarge: boolean\n}\n`
     })
 
     // The development server writes no pictures: nothing fetches them there.
