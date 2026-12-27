@@ -7,6 +7,7 @@
       "mediaLibrary": "Biblioteka mediów",
       "pages": "Strony",
       "sidebar": "Panel boczny",
+      "themes": "Motywy",
       "settings": "Ustawienia",
       "actions": "Akcje",
       "edit": "Edytuj",
@@ -18,7 +19,6 @@
       "categories": "Kategorie"
     },
     "menu": {
-      "title": "Administracja",
       "label": "Menu administracji",
       "description": "Obszary administracji, blog i konto.",
       "linksLabel": "Blog",
@@ -29,7 +29,11 @@
       "readOnly": "Tylko podgląd",
       "readOnlyHint": "Nie skonfigurowano repozytorium (NUXT_EDITOR_REPOSITORY): zmian nie można zapisać.",
       "signOut": "Wyloguj się",
-      "signOutAs": "Wyloguj: {name}"
+      "menu": "Konto",
+      "menuOf": "Menu konta {name}",
+      "light": "Jasny",
+      "dark": "Ciemny",
+      "system": "Systemowy"
     },
     "login": {
       "title": "Logowanie",
@@ -248,7 +252,6 @@
         "urlHelp": "Adres, pod którym blog jest opublikowany, na przykład https://example.org. Każda strona podaje wtedy swój adres kanoniczny.",
         "tagline": "Podtytuł",
         "taglineHelp": "Krótki wiersz towarzyszący tytułowi.",
-        "theme": "Motyw",
         "themeHelp": "Wygląd, z którym budowany jest blog. Zmiana jest widoczna po ponownym zbudowaniu witryny.",
         "themeOwn": "Własny motyw bloga",
         "headerImage": "Obrazek nagłówka",

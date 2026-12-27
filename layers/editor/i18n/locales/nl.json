@@ -7,6 +7,7 @@
       "mediaLibrary": "Mediabibliotheek",
       "pages": "Pagina's",
       "sidebar": "Zijbalk",
+      "themes": "Thema’s",
       "settings": "Instellingen",
       "actions": "Acties",
       "edit": "Bewerken",
@@ -18,7 +19,6 @@
       "categories": "Categorieën"
     },
     "menu": {
-      "title": "Beheer",
       "label": "Beheermenu",
       "description": "De onderdelen van het beheer, het blog en het account.",
       "linksLabel": "Blog",
@@ -29,7 +29,11 @@
       "readOnly": "Alleen bekijken",
       "readOnlyHint": "Geen repository ingesteld (NUXT_EDITOR_REPOSITORY): wijzigingen kunnen niet worden opgeslagen.",
       "signOut": "Uitloggen",
-      "signOutAs": "{name} uitloggen"
+      "menu": "Account",
+      "menuOf": "Accountmenu van {name}",
+      "light": "Licht",
+      "dark": "Donker",
+      "system": "Systeem"
     },
     "login": {
       "title": "Inloggen",
@@ -248,7 +252,6 @@
         "urlHelp": "Het adres waarop het blog is gepubliceerd, bijvoorbeeld https://example.org. Elke pagina noemt dan haar canonieke adres.",
         "tagline": "Ondertitel",
         "taglineHelp": "Een korte regel die bij de titel hoort.",
-        "theme": "Thema",
         "themeHelp": "Het uiterlijk waarmee het blog wordt gebouwd. De wijziging is zichtbaar zodra de site opnieuw is gebouwd.",
         "themeOwn": "Het eigen thema van het blog",
         "headerImage": "Headerafbeelding",

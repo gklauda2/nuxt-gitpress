@@ -7,6 +7,7 @@
       "mediaLibrary": "Knihovna médií",
       "pages": "Stránky",
       "sidebar": "Postranní panel",
+      "themes": "Motivy",
       "settings": "Nastavení",
       "actions": "Akce",
       "edit": "Upravit",
@@ -18,7 +19,6 @@
       "categories": "Kategorie"
     },
     "menu": {
-      "title": "Administrace",
       "label": "Nabídka administrace",
       "description": "Oblasti administrace, blog a účet.",
       "linksLabel": "Blog",
@@ -29,7 +29,11 @@
       "readOnly": "Pouze prohlížení",
       "readOnlyHint": "Není nastaven žádný repozitář (NUXT_EDITOR_REPOSITORY): změny nelze uložit.",
       "signOut": "Odhlásit se",
-      "signOutAs": "Odhlásit: {name}"
+      "menu": "Účet",
+      "menuOf": "Nabídka účtu {name}",
+      "light": "Světlý",
+      "dark": "Tmavý",
+      "system": "Systém"
     },
     "login": {
       "title": "Přihlášení",
@@ -248,7 +252,6 @@
         "urlHelp": "Adresa, na které je blog zveřejněn, například https://example.org. Každá stránka pak uvádí svou kanonickou adresu.",
         "tagline": "Podtitul",
         "taglineHelp": "Krátký řádek, který patří k názvu.",
-        "theme": "Motiv",
         "themeHelp": "Vzhled, se kterým se blog sestavuje. Změna se projeví po novém sestavení webu.",
         "themeOwn": "Vlastní motiv blogu",
         "headerImage": "Obrázek v záhlaví",

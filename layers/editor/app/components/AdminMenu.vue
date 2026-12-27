@@ -9,6 +9,7 @@ const collapsed = defineModel<boolean>('collapsed', { required: true })
 const route = useRoute()
 const { t } = useI18n()
 const publicAddress = await usePublicAddress()
+const themes = useRuntimeConfig().public.themes as ThemeChoice[]
 
 // Posts and pages each have a list and an editor screen under different paths.
 function isActive(...prefixes: string[]): boolean {
@@ -28,6 +29,8 @@ const areas = computed<NavigationMenuItem[]>(() => [
   entry(t('editor.common.mediaLibrary'), 'i-lucide-images', '/media', isActive('/media')),
   entry(t('editor.common.pages'), 'i-lucide-files', '/pages', isActive('/pages', '/page')),
   entry(t('editor.common.sidebar'), 'i-lucide-panel-right', '/sidebar', isActive('/sidebar')),
+  // Only where there is a choice: a blog with one theme has nothing to pick.
+  ...(themes.length > 1 ? [entry(t('editor.common.themes'), 'i-lucide-palette', '/themes', isActive('/themes'))] : []),
   entry(t('editor.common.settings'), 'i-lucide-settings', '/settings', isActive('/settings'))
 ])
 
@@ -56,15 +59,16 @@ const links = computed<NavigationMenuItem[]>(() => {
     :ui="{ footer: 'flex-col items-stretch border-t border-default' }"
   >
     <template #header="{ collapsed: narrow }">
-      <UIcon
-        name="i-lucide-pen-line"
-        class="size-5 shrink-0 text-primary"
+      <GitpressLogo
+        class="size-6 shrink-0"
         :class="{ 'mx-auto': narrow }"
       />
+      <!-- The name of the software; the menu itself is named for screen
+           readers by its label. -->
       <span
         v-if="!narrow"
         class="truncate font-semibold text-highlighted"
-      >{{ t('editor.menu.title') }}</span>
+      ><span class="font-normal text-muted">nuxt-</span>gitpress</span>
     </template>
 
     <template #default="{ collapsed: narrow }">

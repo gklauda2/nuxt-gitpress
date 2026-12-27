@@ -1,52 +1,69 @@
 <script setup lang="ts">
-// Shows as whom the editor works, or that it only reads without a repository.
-defineProps<{
-  // In the collapsed menu there is only room for an icon.
+import type { DropdownMenuItem } from '@nuxt/ui'
+
+// The account at the foot of the menu: as whom the editor works, with the
+// picture GitHub has of that account, or that it only reads without a
+// repository. It opens a menu with the light or dark look of the
+// administration and the way out.
+const props = defineProps<{
+  // In the collapsed menu there is only room for the picture.
   collapsed?: boolean
 }>()
 
 const { t } = useI18n()
 const { configured, user, signOut } = useEditorSession()
+const colorMode = useColorMode()
 
 async function leave() {
   await signOut()
   await navigateTo('/login')
 }
+
+const name = computed(() => configured.value ? user.value?.name || user.value?.login || t('editor.account.menu') : t('editor.account.readOnly'))
+
+function look(value: 'light' | 'dark' | 'system', label: string, icon: string): DropdownMenuItem {
+  return {
+    label,
+    icon,
+    type: 'checkbox',
+    checked: colorMode.preference === value,
+    onSelect(event: Event) {
+      // The menu stays open: the change shows behind it at once.
+      event.preventDefault()
+      colorMode.preference = value
+    }
+  }
+}
+
+const items = computed<DropdownMenuItem[][]>(() => [
+  [{ type: 'label', label: configured.value ? user.value?.login ?? t('editor.account.menu') : t('editor.account.readOnly') }],
+  [
+    look('light', t('editor.account.light'), 'i-lucide-sun'),
+    look('dark', t('editor.account.dark'), 'i-lucide-moon'),
+    look('system', t('editor.account.system'), 'i-lucide-monitor')
+  ],
+  ...(configured.value ? [[{ label: t('editor.account.signOut'), icon: 'i-lucide-log-out', onSelect: leave }]] : [])
+])
 </script>
 
 <template>
-  <UTooltip
-    v-if="!configured"
-    :text="t('editor.account.readOnlyHint')"
+  <UDropdownMenu
+    :items="items"
+    :content="{ align: 'center', collisionPadding: 12 }"
+    :ui="{ content: props.collapsed ? 'w-56' : 'w-(--reka-dropdown-menu-trigger-width) min-w-56' }"
   >
-    <UBadge
-      color="warning"
-      variant="subtle"
-      icon="i-lucide-eye"
-      class="justify-center"
-      tabindex="0"
-    >
-      <span :class="{ 'sr-only': collapsed }">{{ t('editor.account.readOnly') }}</span>
-    </UBadge>
-  </UTooltip>
-  <div
-    v-else
-    class="flex items-center gap-1"
-    :class="{ 'justify-center': collapsed }"
-  >
-    <span
-      v-if="user && !collapsed"
-      class="min-w-0 flex-1 truncate px-2.5 text-muted"
-    >{{ user.login }}</span>
-    <UTooltip :text="user ? t('editor.account.signOutAs', { name: user.login }) : t('editor.account.signOut')">
-      <UButton
-        color="neutral"
-        variant="ghost"
-        size="sm"
-        icon="i-lucide-log-out"
-        :aria-label="user ? t('editor.account.signOutAs', { name: user.login }) : t('editor.account.signOut')"
-        @click="leave"
-      />
-    </UTooltip>
-  </div>
+    <UButton
+      :avatar="configured && user?.avatarUrl ? { src: user.avatarUrl, alt: '' } : undefined"
+      :icon="configured ? (user?.avatarUrl ? undefined : 'i-lucide-circle-user') : 'i-lucide-eye'"
+      :label="props.collapsed ? undefined : name"
+      :trailing-icon="props.collapsed ? undefined : 'i-lucide-chevrons-up-down'"
+      :color="configured ? 'neutral' : 'warning'"
+      :variant="configured ? 'ghost' : 'subtle'"
+      block
+      :square="props.collapsed"
+      :aria-label="configured ? t('editor.account.menuOf', { name }) : t('editor.account.readOnlyHint')"
+      class="data-[state=open]:bg-elevated"
+      :ui="{ label: 'truncate', trailingIcon: 'ms-auto text-dimmed' }"
+    />
+  </UDropdownMenu>
 </template>

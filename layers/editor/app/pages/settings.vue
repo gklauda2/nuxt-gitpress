@@ -18,28 +18,6 @@ if (loadError.value || !loaded.value) {
 
 const draft = ref<SettingsDraft>(loaded.value.draft)
 
-// The looks the blog can be built with, as the build of the administration
-// found them (modules/themes.ts): those of the software and those of the blog.
-const themes = useRuntimeConfig().public.themes as ThemeChoice[]
-const themeItems = computed(() => {
-  const known = themes.map(theme => ({
-    value: theme.name,
-    label: theme.name ? theme.label : t('editor.settings.fields.themeOwn'),
-    // A file the administration serves itself: under the path it lives at.
-    preview: theme.preview ? `${useRuntimeConfig().app.baseURL.replace(/\/+$/, '')}${theme.preview}` : ''
-  }))
-  // A name in the file that no folder answers to stays selectable, so that
-  // opening the form does not change it.
-  if (draft.value.theme && !themes.some(theme => theme.name === draft.value.theme)) {
-    known.push({ value: draft.value.theme, label: draft.value.theme, preview: '' })
-  }
-  return known
-})
-// An empty entry is the blog's own theme, or the default one where it has none.
-const chosenTheme = computed({
-  get: () => draft.value.theme || (themes.some(theme => !theme.name) ? '' : 'default'),
-  set: (name: string) => { draft.value.theme = name }
-})
 // The languages a blog can be written in, by their names in the language of
 // the interface.
 const languageNames = computed(() => new Intl.DisplayNames([useInterfaceLanguage().value], { type: 'language' }))
@@ -200,44 +178,6 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.settin
             spellcheck="false"
             class="w-full"
           />
-        </UFormField>
-
-        <UFormField
-          v-if="themeItems.length > 1"
-          name="theme"
-          :label="t('editor.settings.fields.theme')"
-          :help="t('editor.settings.fields.themeHelp')"
-        >
-          <URadioGroup
-            v-model="chosenTheme"
-            :items="themeItems"
-            variant="card"
-            orientation="horizontal"
-            :ui="{ fieldset: 'grid grid-cols-2 gap-3', item: 'items-start', wrapper: 'min-w-0', label: 'block' }"
-          >
-            <template #label="{ item }">
-              <img
-                v-if="item.preview"
-                :src="item.preview"
-                alt=""
-                width="480"
-                height="360"
-                loading="lazy"
-                class="mb-2 block aspect-[4/3] w-full rounded-sm border border-default object-cover object-top"
-              >
-              <span
-                v-else
-                class="mb-2 flex aspect-[4/3] w-full items-center justify-center rounded-sm border border-default bg-elevated text-muted"
-                aria-hidden="true"
-              >
-                <UIcon
-                  name="i-lucide-image-off"
-                  class="size-6"
-                />
-              </span>
-              <span class="block truncate">{{ item.label }}</span>
-            </template>
-          </URadioGroup>
         </UFormField>
 
         <UFormField

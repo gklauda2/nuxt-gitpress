@@ -27,6 +27,15 @@ const software = softwarePackage()
 export default defineNuxtConfig({
   modules: ['nuxt-auth-utils'],
 
+  // Nuxt Content keeps what it read of every file between runs. The public
+  // build empties the raw text and the drafts while reading
+  // (`layers/core/modules/public-content.ts`), so the administration keeps a
+  // file of its own: sharing one, the editor of a blog that was built on the
+  // same machine opened every post without its text.
+  content: {
+    _localDatabase: { type: 'sqlite', filename: '.data/content/admin.sqlite' }
+  },
+
   // Texts of the editor, merged with those of the core layer.
   i18n: {
     locales: [
@@ -44,6 +53,12 @@ export default defineNuxtConfig({
   },
 
   css: [resolve('./app/assets/css/editor.css')],
+
+  // The administration can be light or dark, as its user likes it; the blog
+  // itself has one fixed look (see the core), and so has the preview of it.
+  ui: {
+    colorMode: true
+  },
 
   // Nobody shares a link into the administration: no pictures for sharing.
   shareImages: { enabled: false },

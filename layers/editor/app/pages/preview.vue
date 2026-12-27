@@ -9,6 +9,10 @@
 import type { PagesCollectionItem, PostsCollectionItem } from '@nuxt/content'
 import { parseMarkdown } from '@nuxtjs/mdc/runtime'
 
+// The blog has one look: the preview does not follow the light or dark
+// mode of the editor around it.
+definePageMeta({ colorMode: 'light' })
+
 const { t } = useI18n()
 
 // The language of the blog the preview shows, as the editor around it names it.

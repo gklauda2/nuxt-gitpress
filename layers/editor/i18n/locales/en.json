@@ -7,6 +7,7 @@
       "mediaLibrary": "Media library",
       "pages": "Pages",
       "sidebar": "Sidebar",
+      "themes": "Themes",
       "settings": "Settings",
       "actions": "Actions",
       "edit": "Edit",
@@ -18,7 +19,6 @@
       "categories": "Categories"
     },
     "menu": {
-      "title": "Administration",
       "label": "Administration menu",
       "description": "The areas of the administration, the blog and the account.",
       "linksLabel": "Blog",
@@ -29,7 +29,11 @@
       "readOnly": "View only",
       "readOnlyHint": "No repository configured (NUXT_EDITOR_REPOSITORY): changes cannot be saved.",
       "signOut": "Sign out",
-      "signOutAs": "Sign out {name}"
+      "menu": "Account",
+      "menuOf": "Account menu of {name}",
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
     },
     "login": {
       "title": "Sign in",
@@ -248,7 +252,6 @@
         "urlHelp": "Where the blog is published, for example https://example.org. Every page then names its canonical address.",
         "tagline": "Tagline",
         "taglineHelp": "A short line that goes with the title.",
-        "theme": "Theme",
         "themeHelp": "The look the blog is built with. The change shows once the site has been built again.",
         "themeOwn": "The blog’s own theme",
         "headerImage": "Header image",

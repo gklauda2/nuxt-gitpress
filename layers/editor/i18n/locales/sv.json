@@ -7,6 +7,7 @@
       "mediaLibrary": "Mediabibliotek",
       "pages": "Sidor",
       "sidebar": "Sidofält",
+      "themes": "Teman",
       "settings": "Inställningar",
       "actions": "Åtgärder",
       "edit": "Redigera",
@@ -18,7 +19,6 @@
       "categories": "Kategorier"
     },
     "menu": {
-      "title": "Administration",
       "label": "Administrationsmeny",
       "description": "Administrationens delar, bloggen och kontot.",
       "linksLabel": "Blogg",
@@ -29,7 +29,11 @@
       "readOnly": "Endast visning",
       "readOnlyHint": "Inget repo är inställt (NUXT_EDITOR_REPOSITORY): ändringar kan inte sparas.",
       "signOut": "Logga ut",
-      "signOutAs": "Logga ut {name}"
+      "menu": "Konto",
+      "menuOf": "Kontomeny för {name}",
+      "light": "Ljust",
+      "dark": "Mörkt",
+      "system": "System"
     },
     "login": {
       "title": "Logga in",
@@ -248,7 +252,6 @@
         "urlHelp": "Adressen där bloggen är publicerad, till exempel https://example.org. Varje sida anger då sin kanoniska adress.",
         "tagline": "Slogan",
         "taglineHelp": "En kort rad som hör ihop med rubriken.",
-        "theme": "Tema",
         "themeHelp": "Utseendet som bloggen byggs med. Ändringen syns när webbplatsen har byggts om.",
         "themeOwn": "Bloggens eget tema",
         "headerImage": "Sidhuvudsbild",

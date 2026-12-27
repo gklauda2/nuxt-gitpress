@@ -14,5 +14,6 @@ const { configured } = useEditorSession()
     icon="i-lucide-eye"
     :title="t('editor.account.readOnly')"
     :description="t('editor.account.readOnlyHint')"
+    class="shrink-0"
   />
 </template>
