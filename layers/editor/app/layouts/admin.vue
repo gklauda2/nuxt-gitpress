@@ -34,7 +34,7 @@ if (import.meta.client) {
 // The screens for a post or a page need the width for their two columns: the
 // menu starts collapsed to icons there, every time one is opened. Everywhere
 // else it is as the browser last left it.
-const isEditorScreen = computed(() => /^\/admin\/(?:post|page)\//.test(route.path))
+const isEditorScreen = computed(() => /^\/(?:post|page)\//.test(route.path))
 const preferredCollapsed = useLocalStorage('blog-admin-menu-collapsed', false)
 const editorCollapsed = ref(true)
 watch(() => route.path, () => {

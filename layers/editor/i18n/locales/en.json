@@ -108,8 +108,7 @@
         "postId": "The post number is missing."
       },
       "errors": {
-        "exists": "A post with this date and slug already exists.",
-        "oldFileNotRemoved": "The post is saved, but the old file {file} could not be removed. It is now in the repository twice."
+        "exists": "A post with this date and slug already exists."
       },
       "fields": {
         "section": "Post details",
@@ -157,8 +156,7 @@
         "taken": "Another page already has this slug."
       },
       "errors": {
-        "exists": "A page with this slug already exists.",
-        "oldFileNotRemoved": "The page is saved, but the old file {file} could not be removed. It is now in the repository twice."
+        "exists": "A page with this slug already exists."
       }
     },
     "sidebar": {
@@ -451,7 +449,6 @@
       "boxDeleted": "Deleted sidebar box “{name}”",
       "sidebarReordered": "Changed order of the sidebar boxes",
       "settingsChanged": "Changed settings",
-      "oldFileRemoved": "Removed old file of “{title}”",
       "imageUploaded": "Uploaded image {name}",
       "imageDeleted": "Deleted image {name}",
       "fileUploaded": "Uploaded file {name}",

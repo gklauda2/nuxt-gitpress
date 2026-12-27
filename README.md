@@ -271,12 +271,12 @@ The screen for a post has two columns:
 
 `/pages` lists the static pages (title, address) with Edit, View and Delete. The screen for a page is the one for a post with fewer fields: title, slug, short description and the text, with the preview rendering the page as the public site does (both use the component `PageArticle` of the core).
 
-- The slug is the file name and the address (`/about`). Changing it on an existing page moves the file: the new one is created, then the old one is removed (two commits). Links to the old address are not adjusted.
+- The slug is the file name and the address (`/about`). Changing it on an existing page moves the file in one commit, together with the same page in the other languages. Links to the old address are not adjusted.
 - A slug cannot be one of the first path segments the site uses itself (`admin`, `search`, `category`, `tag`, `page`, `auth`, `api`; also `new`, which the editor needs for `/page/new`), and not the slug of another page.
 
 ### Drafts
 
-The details of a post and of a page have a switch “Draft”. A draft is a file in the repository like any other, with `draft: true`; the lists of the administration mark it. The public site leaves it out where it reads its index of posts, so no list, neighbour link, sidebar box or search knows it, and its address answers with 404.
+The details of a post and of a page have a switch “Draft”. A draft is a file in the repository like any other, with `draft: true`; the lists of the administration mark it. The public site leaves it out where it reads its index of posts, so no list, neighbour link, sidebar box or search knows it, and its address answers with 404. Nor is its text in the data of the build: the public site keeps of a draft only what places it (file, number, date), without title, description, text, pictures, categories and tags. The administration is built with everything, and hands the data of its build only to someone signed in.
 
 ### Categories
 
@@ -371,7 +371,7 @@ The defaults are in `layers/editor/nuxt.config.ts`; a site overrides paths in it
 1. Build the admin instance with `NUXT_APP_BASE_URL=/admin/` (an environment variable of its project). All its pages, files and the sign-in then live under `/admin/`.
 2. Let the public site pass that path on. At Vercel, in the `vercel.json` of the blog: `"rewrites": [{ "source": "/admin/:path*", "destination": "https://<address of the admin instance>/admin/:path*" }]`.
 3. "Callback URL" of the GitHub App: `https://example.org/admin/auth/github`.
-4. Tell the admin instance that address as well: `NUXT_OAUTH_GITHUB_REDIRECT_URL=https://example.org/admin/auth/github` in its project. Behind the rewrite it sees its own host, would name that one to GitHub as the way back, and GitHub refuses an address the app does not know.
+4. Tell the admin instance that address as well: `NUXT_OAUTH_GITHUB_REDIRECT_URL=https://example.org/admin/auth/github` in its project. Behind the rewrite it sees its own host, would name that one to GitHub as the way back, and GitHub refuses an address the app does not know. The same variable tells the instance under which host it is opened: it accepts saving from that host and from its own, and from no other.
 
 At Vercel a rule with `:path*` does not catch `/admin/` with its trailing slash; use three rules, for `/admin`, `/admin/` and `/admin/:path+`.
 

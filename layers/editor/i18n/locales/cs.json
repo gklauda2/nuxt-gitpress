@@ -108,8 +108,7 @@
         "postId": "Chybí číslo příspěvku."
       },
       "errors": {
-        "exists": "Příspěvek s tímto datem a názvem v URL už existuje.",
-        "oldFileNotRemoved": "Příspěvek je uložen, ale starý soubor {file} se nepodařilo odstranit. Příspěvek je teď v repozitáři dvakrát."
+        "exists": "Příspěvek s tímto datem a názvem v URL už existuje."
       },
       "fields": {
         "section": "Údaje o příspěvku",
@@ -157,8 +156,7 @@
         "taken": "Tento název v URL už má jiná stránka."
       },
       "errors": {
-        "exists": "Stránka s tímto názvem v URL už existuje.",
-        "oldFileNotRemoved": "Stránka je uložena, ale starý soubor {file} se nepodařilo odstranit. Stránka je teď v repozitáři dvakrát."
+        "exists": "Stránka s tímto názvem v URL už existuje."
       }
     },
     "sidebar": {
@@ -451,7 +449,6 @@
       "boxDeleted": "Smazán widget „{name}“ z postranního panelu",
       "sidebarReordered": "Změněno pořadí widgetů v postranním panelu",
       "settingsChanged": "Změněno nastavení",
-      "oldFileRemoved": "Odstraněn starý soubor: „{title}“",
       "imageUploaded": "Nahrán obrázek {name}",
       "imageDeleted": "Smazán obrázek {name}",
       "fileUploaded": "Nahrán soubor {name}",

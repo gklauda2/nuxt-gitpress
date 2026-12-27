@@ -5,6 +5,10 @@ const props = defineProps<{
   // The languages in which what the screen shows exists. Without it every
   // language counts as there (lists, categories, sidebar).
   existing?: string[]
+  // The address of the screen, where it is no longer the one the router
+  // knows: a post saved for the first time or under another name changes its
+  // address without the router (see `post/[stem].vue`).
+  path?: string
   // Why the other languages cannot be opened yet, if they cannot.
   disabledHint?: string
 }>()
@@ -30,7 +34,7 @@ const tabs = computed(() => editing.languages.map((code) => {
     hint: props.disabledHint && !current
       ? props.disabledHint
       : missing ? t('editor.languages.write', { language: nameOf(code) }) : nameOf(code),
-    to: { path: route.path, query: editing.queryOf(code) }
+    to: { path: props.path ?? route.path, query: editing.queryOf(code) }
   }
 }))
 </script>

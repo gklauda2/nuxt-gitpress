@@ -21,7 +21,7 @@ export function useSettingsStore() {
       return { draft: settingsDraftFromData({ ...settings }), stored: { raw: '', sha: '' } }
     }
 
-    const file = await client().getFile(target.value, path)
+    const file = await guard(() => client().getFile(target.value, path))
     return { draft: settingsDraftFromYaml(file?.text ?? ''), stored: { raw: file?.text ?? '', sha: file?.sha ?? '' } }
   }
 

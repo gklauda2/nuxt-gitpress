@@ -26,6 +26,11 @@ export interface SettingsTranslation {
   // The labels of the menu, one per entry of the menu and in its order;
   // an empty one keeps the label of the main language.
   menu: string[]
+  // Where each entry leads in this language, in the same order: a page can
+  // have a name of its own in the address of a language (`/about-us/`). An
+  // empty one leads where the main language does. The form does not show
+  // them; they are kept so that saving does not lose them.
+  menuTo: string[]
 }
 
 /** The settings as the form edits them. Optional texts are empty instead of missing. */
@@ -72,21 +77,35 @@ function languagesFromData(data: Record<string, unknown>): string[] {
 function translationFromData(value: unknown, menu: MenuEntry[]): SettingsTranslation {
   const data = (typeof value === 'object' && value !== null ? value : {}) as Record<string, unknown>
   const translated = asRows(data.menu).map(row => ({ label: asText(row.label), to: asText(row.to) }))
+  // An entry is found by its target, since the order of the file may differ.
+  // A page can have another address in the language: in a menu of the same
+  // length such an entry is the one at the same place, unless that row
+  // belongs to another entry by its target.
+  const sameLength = translated.length === menu.length
+  const rowFor = (entry: MenuEntry, at: number) => {
+    const byTarget = translated.find(row => row.to === entry.to)
+    if (byTarget) return byTarget
+    const here = sameLength ? translated[at] : undefined
+    return here && !menu.some(other => other.to === here.to) ? here : undefined
+  }
   return {
     title: asText(data.title),
     tagline: asText(data.tagline),
     footer: asText(data.footer),
-    // An entry is found by its target: the order of the file may differ.
-    menu: menu.map((entry) => {
-      const label = translated.find(row => row.to === entry.to)?.label ?? ''
+    menu: menu.map((entry, at) => {
+      const label = rowFor(entry, at)?.label ?? ''
       return label === entry.label ? '' : label
+    }),
+    menuTo: menu.map((entry, at) => {
+      const to = rowFor(entry, at)?.to ?? ''
+      return to === entry.to ? '' : to
     })
   }
 }
 
 /** A translation with nothing in it, for a language that was just added. */
 export function emptySettingsTranslation(menu: MenuEntry[]): SettingsTranslation {
-  return { title: '', tagline: '', footer: '', menu: menu.map(() => '') }
+  return { title: '', tagline: '', footer: '', menu: menu.map(() => ''), menuTo: menu.map(() => '') }
 }
 
 /** Builds the form state from parsed settings, with the defaults of the schema. */
@@ -171,7 +190,10 @@ export function serializeSettings(draft: SettingsDraft, existingRaw = ''): strin
       if (texts.title) entry.title = texts.title
       if (texts.tagline) entry.tagline = texts.tagline
       if (texts.footer) entry.footer = texts.footer
-      if (texts.menu.some(Boolean)) entry.menu = draft.menu.map((item, at) => ({ label: texts.menu[at] || item.label, to: item.to }))
+      const targets = texts.menuTo ?? []
+      if (texts.menu.some(Boolean) || targets.some(Boolean)) {
+        entry.menu = draft.menu.map((item, at) => ({ label: texts.menu[at] || item.label, to: targets[at] || item.to }))
+      }
       if (Object.keys(entry).length) translations[code] = entry
       else delete translations[code]
     }

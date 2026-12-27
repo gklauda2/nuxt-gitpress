@@ -1,3 +1,4 @@
+import type { GithubFileChange } from '../utils/githubClient'
 import type { FileName, StoredFile } from './useContentFiles'
 
 export interface PostSummary {
@@ -217,13 +218,15 @@ export function usePostStore() {
    * file is created, after that the old one disappears.
    */
   async function savePost(draft: PostDraft, stored: StoredPost | null): Promise<StoredPost> {
-    return await files.write(postFileStem(draft), serializePostFile(draft, stored?.raw), stored, {
+    const stem = postFileStem(draft)
+    // The same post in the other languages keeps the same file name: a
+    // rename moves them in the same commit.
+    const alongside = stored && stored.stem !== stem ? await translationMoves(stored.stem, draft) : []
+    return await files.write(stem, serializePostFile(draft, stored?.raw), stored, {
       created: blogText('editor.commit.postCreated', { title: draft.title }),
       changed: blogText('editor.commit.postChanged', { title: draft.title }),
-      oldFileRemoved: blogText('editor.commit.oldFileRemoved', { title: draft.title }),
-      exists: t('editor.post.errors.exists'),
-      oldFileNotRemoved: file => t('editor.post.errors.oldFileNotRemoved', { file })
-    })
+      exists: t('editor.post.errors.exists')
+    }, alongside)
   }
 
   /**
@@ -276,19 +279,14 @@ export function usePostStore() {
    * the other languages follows, so that they stay one post: one more
    * commit or two per language that has it.
    */
-  async function renameTranslations(oldStem: string, draft: Pick<PostDraft, 'date' | 'slug' | 'title'>): Promise<void> {
-    for (const other of otherFiles) {
+  async function translationMoves(oldStem: string, draft: Pick<PostDraft, 'date' | 'slug'>): Promise<GithubFileChange[]> {
+    const changes = await Promise.all(otherFiles.map(async (other) => {
       const stored = await other.files.load(oldStem)
-      if (!stored) continue
+      if (!stored) return []
       const translation = { ...draftFromFile(oldStem, stored.raw), date: draft.date, slug: draft.slug }
-      await other.files.write(postFileStem(translation), serializePostFile(translation, stored.raw), stored, {
-        created: blogText('editor.commit.postCreated', { title: translation.title }),
-        changed: blogText('editor.commit.postChanged', { title: translation.title }),
-        oldFileRemoved: blogText('editor.commit.oldFileRemoved', { title: translation.title }),
-        exists: t('editor.post.errors.exists'),
-        oldFileNotRemoved: file => t('editor.post.errors.oldFileNotRemoved', { file })
-      })
-    }
+      return await other.files.moves(stored, postFileStem(translation), serializePostFile(translation, stored.raw), t('editor.post.errors.exists'))
+    }))
+    return changes.flat()
   }
 
   /** Removes the file of the post as a commit, and after it the same post in the other languages. */
@@ -300,5 +298,5 @@ export function usePostStore() {
     }
   }
 
-  return { canSave: files.canSave, listPosts, listEntries, loadSummaries, searchSections, nextPostId, loadPost, loadOriginal, translationsOf, renameTranslations, savePost, setFlag, deletePost }
+  return { canSave: files.canSave, listPosts, listEntries, loadSummaries, searchSections, nextPostId, loadPost, loadOriginal, translationsOf, savePost, setFlag, deletePost }
 }

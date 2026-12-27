@@ -108,8 +108,7 @@
         "postId": "Inläggsnumret saknas."
       },
       "errors": {
-        "exists": "Det finns redan ett inlägg med det här datumet och den här sluggen.",
-        "oldFileNotRemoved": "Inlägget är sparat, men den gamla filen {file} kunde inte tas bort. Det finns nu två gånger i repot."
+        "exists": "Det finns redan ett inlägg med det här datumet och den här sluggen."
       },
       "fields": {
         "section": "Inläggsdetaljer",
@@ -157,8 +156,7 @@
         "taken": "En annan sida har redan den här sluggen."
       },
       "errors": {
-        "exists": "Det finns redan en sida med den här sluggen.",
-        "oldFileNotRemoved": "Sidan är sparad, men den gamla filen {file} kunde inte tas bort. Den finns nu två gånger i repot."
+        "exists": "Det finns redan en sida med den här sluggen."
       }
     },
     "sidebar": {
@@ -451,7 +449,6 @@
       "boxDeleted": "Sidofältswidgeten ”{name}” borttagen",
       "sidebarReordered": "Ordningen på sidofältets widgetar ändrad",
       "settingsChanged": "Inställningar ändrade",
-      "oldFileRemoved": "Gammal fil för ”{title}” borttagen",
       "imageUploaded": "Bilden {name} uppladdad",
       "imageDeleted": "Bilden {name} borttagen",
       "fileUploaded": "Laddade upp filen {name}",

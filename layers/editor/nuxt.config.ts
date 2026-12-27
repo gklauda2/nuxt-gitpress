@@ -116,6 +116,12 @@ export default defineNuxtConfig({
     // Nothing is written in advance.
     'nitro:config'(config) {
       config.prerender = { ...config.prerender, crawlLinks: false, routes: [] }
+      // Nor the data of Nuxt Content, which holds every draft: written in
+      // advance it would be a file of the host that anyone can fetch, past the
+      // sign-in in front of it (`server/middleware/content-data.ts`).
+      for (const [route, rule] of Object.entries(config.routeRules ?? {})) {
+        if (route.startsWith('/__nuxt_content/')) rule.prerender = false
+      }
     }
   },
 

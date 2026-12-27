@@ -36,6 +36,8 @@ export interface GithubFileChange {
   encoding?: 'utf-8' | 'base64'
   // Checksum of the version the change is based on; `undefined` for a new file.
   expectedSha?: string
+  // Takes the file out instead of writing it; `text` is not looked at.
+  remove?: boolean
 }
 
 function encodeBase64(text: string): string {
@@ -278,12 +280,14 @@ export function createGithubClient(apiUrl: string, messages: GithubClientMessage
           if (existing?.sha !== change.expectedSha) throw new GithubError(409, messages.changedElsewhere)
         }
 
-        const blobs = await Promise.all(changes.map(change =>
-          request<{ sha: string }>('POST', `${repo}/git/blobs`, { content: change.text, encoding: change.encoding ?? 'utf-8' })
+        const blobs = await Promise.all(changes.map(change => change.remove
+          ? undefined
+          : request<{ sha: string }>('POST', `${repo}/git/blobs`, { content: change.text, encoding: change.encoding ?? 'utf-8' })
         ))
         const tree = await request<{ sha: string }>('POST', `${repo}/git/trees`, {
           base_tree: parent.tree.sha,
-          tree: changes.map((change, index) => ({ path: change.path, mode: '100644', type: 'blob', sha: blobs[index]?.sha }))
+          // An entry without a checksum takes the file out of the tree.
+          tree: changes.map((change, index) => ({ path: change.path, mode: '100644', type: 'blob', sha: change.remove ? null : blobs[index]?.sha }))
         })
         const commit = await request<{ sha: string }>('POST', `${repo}/git/commits`, {
           message, tree: tree.sha, parents: [head.object.sha]

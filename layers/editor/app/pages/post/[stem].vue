@@ -52,8 +52,6 @@ const { dirty, saving, saveHint, saveDisabled, save } = useDraftSession({
     const result = await store.savePost(snapshot, stored.value)
     const stemChanged = before !== result.stem
     stored.value = result
-    // The same post in the other languages keeps the same file name.
-    if (before && stemChanged && editing.multilingual) await store.renameTranslations(before, snapshot)
     // The address of the editor follows the file name, without reloading the post.
     if (stemChanged) window.history.replaceState(window.history.state, '', router.resolve({ path: `/post/${result.stem}`, query: editing.queryOf(editing.code) }).href)
   }
@@ -81,6 +79,7 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: titleForLabels.value })
     <template #actions>
       <LanguageTabs
         :existing="existing"
+        :path="stored ? `/post/${stored.stem}` : undefined"
         :disabled-hint="!stored && editing.isMain ? t('editor.languages.saveFirst') : undefined"
       />
       <!-- Where WordPress has "Stick to the top of the blog": next to Save.

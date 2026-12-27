@@ -108,8 +108,7 @@
         "postId": "Le numéro de l’article est manquant."
       },
       "errors": {
-        "exists": "Un article avec cette date et ce slug existe déjà.",
-        "oldFileNotRemoved": "L’article est enregistré, mais l’ancien fichier {file} n’a pas pu être supprimé. Il figure maintenant deux fois dans le dépôt."
+        "exists": "Un article avec cette date et ce slug existe déjà."
       },
       "fields": {
         "section": "Détails de l’article",
@@ -157,8 +156,7 @@
         "taken": "Une autre page utilise déjà ce slug."
       },
       "errors": {
-        "exists": "Une page avec ce slug existe déjà.",
-        "oldFileNotRemoved": "La page est enregistrée, mais l’ancien fichier {file} n’a pas pu être supprimé. Elle figure maintenant deux fois dans le dépôt."
+        "exists": "Une page avec ce slug existe déjà."
       }
     },
     "sidebar": {
@@ -451,7 +449,6 @@
       "boxDeleted": "Widget « {name} » de la barre latérale supprimé",
       "sidebarReordered": "Ordre des widgets de la barre latérale modifié",
       "settingsChanged": "Réglages modifiés",
-      "oldFileRemoved": "Ancien fichier de « {title} » supprimé",
       "imageUploaded": "Image {name} téléversée",
       "imageDeleted": "Image {name} supprimée",
       "fileUploaded": "Fichier {name} téléversé",

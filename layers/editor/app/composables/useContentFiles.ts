@@ -1,3 +1,5 @@
+import type { GithubFileChange } from '../utils/githubClient'
+
 /** A file of the content folder together with what saving needs to know about it. */
 export interface StoredFile {
   // File name without extension: `2026-08-19-my-post`
@@ -17,12 +19,8 @@ export interface FileWriteTexts {
   created: string
   // Commit message for a changed file
   changed: string
-  // Commit message for removing the file under its old name after a rename
-  oldFileRemoved: string
   // Error: a file with the new name already exists
   exists: string
-  // Error: the file is saved under the new name, but the old one is still there
-  oldFileNotRemoved: (file: string) => string
 }
 
 /**
@@ -36,7 +34,10 @@ export function useContentRepo() {
 
   const contentDir = config.contentPath.replace(/\/+$/, '')
 
-  /** Runs a call to GitHub and translates its errors. */
+  /**
+   * Runs a call to GitHub and translates its errors. Reading goes through it
+   * as well as writing: a sign-in that ran out shows first when a list loads.
+   */
   async function guard<T>(run: () => Promise<T>): Promise<T> {
     try {
       return await run()
@@ -62,7 +63,7 @@ export function useContentRepo() {
 /**
  * The Markdown files of one folder below the content folder (posts, pages,
  * sidebar): list, load, write, remove. Every writing call is one commit,
- * except a rename, which is two.
+ * a rename included.
  *
  * In a blog with several languages it is the folder of one language: the
  * one the screen works on, or the one named.
@@ -75,7 +76,7 @@ export function useContentFiles(dir: string, language?: string) {
   const filePath = (stem: string) => `${root}/${stem}.md`
 
   async function list(): Promise<StoredFile[]> {
-    const files = await client().listFiles(target.value, root)
+    const files = await guard(() => client().listFiles(target.value, root))
     return files
       .filter(file => file.name.endsWith('.md'))
       .map(file => ({ stem: file.name.slice(0, -3), raw: file.text, sha: file.sha }))
@@ -83,7 +84,7 @@ export function useContentFiles(dir: string, language?: string) {
 
   /** The files of the folder without their content: one request, however many there are. */
   async function names(): Promise<FileName[]> {
-    const files = await client().listNames(target.value, root)
+    const files = await guard(() => client().listNames(target.value, root))
     return files
       .filter(file => file.name.endsWith('.md'))
       .map(file => ({ stem: file.name.slice(0, -3), sha: file.sha }))
@@ -91,22 +92,37 @@ export function useContentFiles(dir: string, language?: string) {
 
   /** The content of the files named, as `names` gives them. */
   async function read(entries: FileName[]): Promise<StoredFile[]> {
-    const files = await client().readFiles(target.value, entries.map(entry => ({ name: `${entry.stem}.md`, sha: entry.sha })))
+    const files = await guard(() => client().readFiles(target.value, entries.map(entry => ({ name: `${entry.stem}.md`, sha: entry.sha }))))
     return files.map(file => ({ stem: file.name.slice(0, -3), raw: file.text, sha: file.sha }))
   }
 
   /** `null` if the file does not exist. */
   async function load(stem: string): Promise<StoredFile | null> {
-    const file = await client().getFile(target.value, filePath(stem))
+    const file = await guard(() => client().getFile(target.value, filePath(stem)))
     return file ? { stem, raw: file.text, sha: file.sha } : null
   }
 
   /**
-   * Writes `raw` under `stem` as a commit. `stored` is the loaded version,
-   * `null` for a new file. If the name changed, the new file is created,
-   * after that the old one disappears.
+   * What a rename changes in this folder: the file under its new name, and
+   * the old one gone. For a commit that moves the same file in several
+   * languages at once. Throws `exists` if the new name is taken.
    */
-  async function write(stem: string, raw: string, stored: StoredFile | null, texts: FileWriteTexts): Promise<StoredFile> {
+  async function moves(stored: StoredFile, stem: string, raw: string, exists: string): Promise<GithubFileChange[]> {
+    if (await guard(() => client().getFile(target.value, filePath(stem)))) throw new Error(exists)
+    return [
+      { path: filePath(stem), text: raw },
+      { path: filePath(stored.stem), text: '', remove: true, expectedSha: stored.sha }
+    ]
+  }
+
+  /**
+   * Writes `raw` under `stem` as a commit. `stored` is the loaded version,
+   * `null` for a new file. If the name changed, the same commit creates the
+   * new file and removes the old one, so that neither a failure in between
+   * nor a build in between ever sees the file twice. `alongside` is what
+   * else belongs to that rename: the same file in the other languages.
+   */
+  async function write(stem: string, raw: string, stored: StoredFile | null, texts: FileWriteTexts, alongside: GithubFileChange[] = []): Promise<StoredFile> {
     const api = client()
     const moved = stored !== null && stored.stem !== stem
 
@@ -115,21 +131,22 @@ export function useContentFiles(dir: string, language?: string) {
         throw new Error(texts.exists)
       }
 
+      if (stored && moved) {
+        const shas = await api.commitFiles(target.value, [
+          { path: filePath(stem), text: raw },
+          { path: filePath(stored.stem), text: '', remove: true, expectedSha: stored.sha },
+          ...alongside
+        ], texts.changed)
+        return { stem, raw, sha: shas.get(filePath(stem)) ?? '' }
+      }
+
       const sha = await api.putFile(
         target.value,
         filePath(stem),
         raw,
         stored ? texts.changed : texts.created,
-        stored && !moved ? stored.sha : undefined
+        stored?.sha
       )
-
-      if (stored && moved) {
-        try {
-          await api.deleteFile(target.value, filePath(stored.stem), texts.oldFileRemoved, stored.sha)
-        } catch {
-          throw new Error(texts.oldFileNotRemoved(`${stored.stem}.md`))
-        }
-      }
 
       return { stem, raw, sha }
     })
@@ -145,5 +162,5 @@ export function useContentFiles(dir: string, language?: string) {
     await guard(() => client().deleteFile(target.value, filePath(stored.stem), message, stored.sha))
   }
 
-  return { canSave, filePath, list, names, read, load, write, update, remove, guard }
+  return { canSave, filePath, list, names, read, load, moves, write, update, remove, guard }
 }

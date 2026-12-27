@@ -32,7 +32,7 @@ export function useCategoryStore() {
     // Both are started before the first wait: a query of the build needs the
     // context it was called in.
     const file = canSave.value
-      ? client().getFile(target.value, path).then(found => ({ entries: categoriesFromYaml(found?.text ?? ''), stored: { raw: found?.text ?? '', sha: found?.sha ?? '' } }))
+      ? guard(() => client().getFile(target.value, path)).then(found => ({ entries: categoriesFromYaml(found?.text ?? ''), stored: { raw: found?.text ?? '', sha: found?.sha ?? '' } }))
       : queryCollection('categories').where('stem', '=', stem).first().then(data => ({ entries: categoriesFromData(data), stored: { raw: '', sha: '' } }))
     const [loaded, posts] = await Promise.all([file, postStore.listPosts()])
     return { ...loaded, posts: posts.map(post => ({ categories: post.categories })) }

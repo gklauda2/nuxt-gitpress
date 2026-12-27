@@ -108,8 +108,7 @@
         "postId": "Die Beitragsnummer fehlt."
       },
       "errors": {
-        "exists": "Unter diesem Datum und Adress-Teil gibt es schon einen Beitrag.",
-        "oldFileNotRemoved": "Der Beitrag ist gespeichert, aber die alte Datei {file} ließ sich nicht entfernen. Er steht jetzt doppelt im Repository."
+        "exists": "Unter diesem Datum und Adress-Teil gibt es schon einen Beitrag."
       },
       "fields": {
         "section": "Angaben zum Beitrag",
@@ -157,8 +156,7 @@
         "taken": "Diesen Adress-Teil hat schon eine andere Seite."
       },
       "errors": {
-        "exists": "Unter diesem Adress-Teil gibt es schon eine Seite.",
-        "oldFileNotRemoved": "Die Seite ist gespeichert, aber die alte Datei {file} ließ sich nicht entfernen. Sie steht jetzt doppelt im Repository."
+        "exists": "Unter diesem Adress-Teil gibt es schon eine Seite."
       }
     },
     "sidebar": {
@@ -451,7 +449,6 @@
       "boxDeleted": "Kachel „{name}“ der Seitenleiste gelöscht",
       "sidebarReordered": "Reihenfolge der Kacheln in der Seitenleiste geändert",
       "settingsChanged": "Einstellungen geändert",
-      "oldFileRemoved": "Alte Datei von „{title}“ entfernt",
       "imageUploaded": "Bild {name} hochgeladen",
       "imageDeleted": "Bild {name} gelöscht",
       "fileUploaded": "Datei {name} hochgeladen",

@@ -263,6 +263,10 @@ useEventListener('beforeunload', (event: BeforeUnloadEvent) => {
 onBeforeRouteLeave(() => {
   if (hasUnsaved.value && !window.confirm(t('editor.post.confirmLeave'))) return false
 })
+// Another language is the same screen with another query.
+onBeforeRouteUpdate((to, from) => {
+  if (to.fullPath !== from.fullPath && hasUnsaved.value && !window.confirm(t('editor.post.confirmLeave'))) return false
+})
 
 useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.sidebar') }), robots: 'noindex' })
 </script>

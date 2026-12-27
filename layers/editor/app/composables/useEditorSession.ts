@@ -4,6 +4,8 @@
  */
 export function useEditorSession() {
   const config = useRuntimeConfig().public.editor
+  // The path the administration lives under (`/admin/`), `/` otherwise.
+  const base = useRuntimeConfig().app.baseURL
   const { loggedIn, user, clear } = useUserSession()
   const { t } = useNuxtApp().$i18n
 
@@ -14,7 +16,7 @@ export function useEditorSession() {
   const target = computed(() => ({ repository: REPOSITORY_ALIAS, branch: config.branch }))
 
   function client() {
-    return createGithubClient('/api/github', {
+    return createGithubClient(`${base}api/github`, {
       unreachable: t('editor.github.unreachable'),
       queryFailed: t('editor.github.queryFailed'),
       changedElsewhere: t('editor.errors.conflict')

@@ -108,8 +108,7 @@
         "postId": "Falta el número de la entrada."
       },
       "errors": {
-        "exists": "Ya existe una entrada con esta fecha y este slug.",
-        "oldFileNotRemoved": "La entrada se ha guardado, pero no se ha podido eliminar el archivo antiguo {file}. Ahora está dos veces en el repositorio."
+        "exists": "Ya existe una entrada con esta fecha y este slug."
       },
       "fields": {
         "section": "Datos de la entrada",
@@ -157,8 +156,7 @@
         "taken": "Otra página ya tiene este slug."
       },
       "errors": {
-        "exists": "Ya existe una página con este slug.",
-        "oldFileNotRemoved": "La página se ha guardado, pero no se ha podido eliminar el archivo antiguo {file}. Ahora está dos veces en el repositorio."
+        "exists": "Ya existe una página con este slug."
       }
     },
     "sidebar": {
@@ -451,7 +449,6 @@
       "boxDeleted": "Widget «{name}» de la barra lateral borrado",
       "sidebarReordered": "Orden de los widgets de la barra lateral modificado",
       "settingsChanged": "Ajustes modificados",
-      "oldFileRemoved": "Archivo antiguo de «{title}» eliminado",
       "imageUploaded": "Imagen {name} subida",
       "imageDeleted": "Imagen {name} borrada",
       "fileUploaded": "Archivo {name} subido",

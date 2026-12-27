@@ -1,3 +1,4 @@
+import type { GithubFileChange } from '../utils/githubClient'
 import type { StoredFile } from './useContentFiles'
 
 export interface PageSummary {
@@ -63,13 +64,14 @@ export function usePageStore() {
    * after that the old one disappears.
    */
   async function savePage(draft: PageDraft, stored: StoredFile | null): Promise<StoredFile> {
+    // The same page in the other languages keeps the same file name: a
+    // rename moves them in the same commit.
+    const alongside = stored && stored.stem !== draft.slug ? await translationMoves(stored.stem, draft.slug) : []
     return await files.write(draft.slug, serializePageFile(draft, stored?.raw), stored, {
       created: blogText('editor.commit.pageCreated', { title: draft.title }),
       changed: blogText('editor.commit.pageChanged', { title: draft.title }),
-      oldFileRemoved: blogText('editor.commit.oldFileRemoved', { title: draft.title }),
-      exists: t('editor.page.errors.exists'),
-      oldFileNotRemoved: file => t('editor.page.errors.oldFileNotRemoved', { file })
-    })
+      exists: t('editor.page.errors.exists')
+    }, alongside)
   }
 
   /** Whether the page exists in the main language: only then can it be written in another one. */
@@ -90,19 +92,14 @@ export function usePageStore() {
   }
 
   /** A page that got a new slug has a new file name; the same page in the other languages follows. */
-  async function renameTranslations(oldStem: string, slug: string): Promise<void> {
-    for (const other of otherFiles) {
+  async function translationMoves(oldStem: string, slug: string): Promise<GithubFileChange[]> {
+    const changes = await Promise.all(otherFiles.map(async (other) => {
       const stored = await other.files.load(oldStem)
-      if (!stored) continue
+      if (!stored) return []
       const translation = { ...pageDraftFromFile(oldStem, stored.raw), slug }
-      await other.files.write(slug, serializePageFile(translation, stored.raw), stored, {
-        created: blogText('editor.commit.pageCreated', { title: translation.title }),
-        changed: blogText('editor.commit.pageChanged', { title: translation.title }),
-        oldFileRemoved: blogText('editor.commit.oldFileRemoved', { title: translation.title }),
-        exists: t('editor.page.errors.exists'),
-        oldFileNotRemoved: file => t('editor.page.errors.oldFileNotRemoved', { file })
-      })
-    }
+      return await other.files.moves(stored, slug, serializePageFile(translation, stored.raw), t('editor.page.errors.exists'))
+    }))
+    return changes.flat()
   }
 
   /** Removes the file of the page as a commit, and after it the same page in the other languages. */
@@ -114,5 +111,5 @@ export function usePageStore() {
     }
   }
 
-  return { canSave: files.canSave, listPages, loadPage, hasOriginal, translationsOf, renameTranslations, savePage, deletePage }
+  return { canSave: files.canSave, listPages, loadPage, hasOriginal, translationsOf, savePage, deletePage }
 }

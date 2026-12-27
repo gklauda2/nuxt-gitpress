@@ -108,8 +108,7 @@
         "postId": "Het berichtnummer ontbreekt."
       },
       "errors": {
-        "exists": "Er bestaat al een bericht met deze datum en slug.",
-        "oldFileNotRemoved": "Het bericht is opgeslagen, maar het oude bestand {file} kon niet worden verwijderd. Het staat nu dubbel in de repository."
+        "exists": "Er bestaat al een bericht met deze datum en slug."
       },
       "fields": {
         "section": "Berichtgegevens",
@@ -157,8 +156,7 @@
         "taken": "Een andere pagina heeft deze slug al."
       },
       "errors": {
-        "exists": "Er bestaat al een pagina met deze slug.",
-        "oldFileNotRemoved": "De pagina is opgeslagen, maar het oude bestand {file} kon niet worden verwijderd. Ze staat nu dubbel in de repository."
+        "exists": "Er bestaat al een pagina met deze slug."
       }
     },
     "sidebar": {
@@ -451,7 +449,6 @@
       "boxDeleted": "Zijbalkwidget “{name}” verwijderd",
       "sidebarReordered": "Volgorde van de zijbalkwidgets gewijzigd",
       "settingsChanged": "Instellingen gewijzigd",
-      "oldFileRemoved": "Oud bestand van “{title}” verwijderd",
       "imageUploaded": "Afbeelding {name} geüpload",
       "imageDeleted": "Afbeelding {name} verwijderd",
       "fileUploaded": "Bestand {name} geüpload",

@@ -55,8 +55,6 @@ const { dirty, saving, saveHint, saveDisabled, save } = useDraftSession({
     const result = await store.savePage(snapshot, stored.value)
     const stemChanged = before !== result.stem
     stored.value = result
-    // The same page in the other languages keeps the same file name.
-    if (before && stemChanged && editing.multilingual) await store.renameTranslations(before, result.stem)
     // The address of the editor follows the file name, without reloading the page.
     if (stemChanged) window.history.replaceState(window.history.state, '', router.resolve({ path: `/page/${result.stem}`, query: editing.queryOf(editing.code) }).href)
   }
@@ -83,6 +81,7 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: titleForLabels.value })
     <template #actions>
       <LanguageTabs
         :existing="existing"
+        :path="stored ? `/page/${stored.stem}` : undefined"
         :disabled-hint="!stored && editing.isMain ? t('editor.languages.saveFirst') : undefined"
       />
     </template>

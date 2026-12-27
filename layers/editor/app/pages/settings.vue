@@ -70,6 +70,9 @@ watchEffect(() => {
     const texts = draft.value.translations[code] ??= emptySettingsTranslation(menu)
     while (texts.menu.length < menu.length) texts.menu.push('')
     if (texts.menu.length > menu.length) texts.menu.length = menu.length
+    texts.menuTo ??= []
+    while (texts.menuTo.length < menu.length) texts.menuTo.push('')
+    if (texts.menuTo.length > menu.length) texts.menuTo.length = menu.length
   }
 })
 // The languages the administration was built with: a change shows after the next build.

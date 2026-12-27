@@ -57,7 +57,7 @@ export default defineOAuthGitHubEventHandler({
     // Back to where the sign-in was demanded, but only within the editor.
     const next = getCookie(event, NEXT_COOKIE) ?? ''
     deleteCookie(event, NEXT_COOKIE, { path: '/' })
-    return sendRedirect(event, inApp(event, /^\/(?![/\\])/.test(next) ? next : '/'))
+    return sendRedirect(event, inApp(event, isInternalPath(next) ? next : '/'))
   },
 
   onError(received, error) {

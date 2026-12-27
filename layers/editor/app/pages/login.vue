@@ -8,7 +8,7 @@ const { configured, signedIn } = useEditorSession()
 // Only targets within the editor, so that the address cannot lead elsewhere.
 const nextPath = computed(() => {
   const wanted = String(route.query.next ?? '')
-  return /^\/(?![/\\])/.test(wanted) && !wanted.startsWith('/login') ? wanted : '/'
+  return isInternalPath(wanted) && !wanted.startsWith('/login') ? wanted : '/'
 })
 
 if (!configured.value || signedIn.value) await navigateTo(nextPath.value, { replace: true })

@@ -108,8 +108,7 @@
         "postId": "Brakuje numeru wpisu."
       },
       "errors": {
-        "exists": "Wpis z tą datą i uproszczoną nazwą już istnieje.",
-        "oldFileNotRemoved": "Wpis został zapisany, ale nie udało się usunąć starego pliku {file}. Wpis znajduje się teraz w repozytorium dwukrotnie."
+        "exists": "Wpis z tą datą i uproszczoną nazwą już istnieje."
       },
       "fields": {
         "section": "Szczegóły wpisu",
@@ -157,8 +156,7 @@
         "taken": "Inna strona ma już tę uproszczoną nazwę."
       },
       "errors": {
-        "exists": "Strona z tą uproszczoną nazwą już istnieje.",
-        "oldFileNotRemoved": "Strona została zapisana, ale nie udało się usunąć starego pliku {file}. Strona znajduje się teraz w repozytorium dwukrotnie."
+        "exists": "Strona z tą uproszczoną nazwą już istnieje."
       }
     },
     "sidebar": {
@@ -451,7 +449,6 @@
       "boxDeleted": "Usunięto widget „{name}” z panelu bocznego",
       "sidebarReordered": "Zmieniono kolejność widgetów w panelu bocznym",
       "settingsChanged": "Zmieniono ustawienia",
-      "oldFileRemoved": "Usunięto stary plik: „{title}”",
       "imageUploaded": "Przesłano obrazek {name}",
       "imageDeleted": "Usunięto obrazek {name}",
       "fileUploaded": "Przesłano plik {name}",
