@@ -29,3 +29,9 @@ export const INSIDE_LINK: InjectionKey<boolean> = Symbol('inside-link')
 export function worthIt(full: number, shown: number, viewport: number): boolean {
   return Math.min(full, viewport) >= shown * 1.25
 }
+
+/**
+ * Address of the full image, given by the link the build put around an image
+ * with smaller steps. The image itself may show one of the steps.
+ */
+export const FULL_IMAGE: InjectionKey<string> = Symbol('full-image')

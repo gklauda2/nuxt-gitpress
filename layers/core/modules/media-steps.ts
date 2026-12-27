@@ -185,7 +185,9 @@ export default defineNuxtModule<MediaStepsOptions>({
             // An image without a description gives the link around it no
             // name: the file name stands in for it.
             const name = steps.full.split('/').pop() ?? steps.full
-            nodes[index] = ['a', props.alt ? { href: steps.full } : { 'href': steps.full, 'aria-label': name }, node]
+            // `data-full-image` tells the link apart from one the text made:
+            // on a post the layer takes its place (ContentLink).
+            nodes[index] = ['a', props.alt ? { 'href': steps.full, 'data-full-image': '' } : { 'href': steps.full, 'aria-label': name, 'data-full-image': '' }, node]
           }
           changed = true
           continue

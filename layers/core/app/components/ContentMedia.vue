@@ -18,6 +18,8 @@ const { t } = useI18n()
 
 // On a post or a page an image opens in full size, unless the text made it a
 // link of its own or no layout is there to show it.
+// The full file, where the image shows one of its smaller steps.
+const full = inject(FULL_IMAGE, undefined)
 const zoomable = inject(IMAGE_ZOOM, false) && !inject(INSIDE_LINK, false) && !!inject(IMAGE_VIEWER, undefined)
 
 // Images load when they come near the screen, except the first one of the
@@ -64,7 +66,7 @@ const fileName = computed(() => {
   </span>
   <ImageZoomLink
     v-else-if="zoomable && src"
-    :src="src"
+    :src="full ?? src"
     :alt="alt"
     :width="Number($attrs.width) || undefined"
   >
