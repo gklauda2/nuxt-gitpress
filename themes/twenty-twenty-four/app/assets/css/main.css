@@ -1,0 +1,179 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+/* Tailwind looks for classes only where it is pointed to: all layers
+   (core, editor) and the theme itself. */
+@source "../../../../../layers";
+@source "../..";
+
+/* Body text and titles grow a little from tablet width up. */
+:root {
+  --body-size: 1.0625rem;
+  --body-leading: 1.6;
+  --title-size: 1.75rem;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --body-size: 1.125rem;
+    --body-leading: 1.55;
+    --title-size: 2.25rem;
+  }
+}
+
+@theme {
+  /* Fonts: a serif for headings, a grotesque for everything else */
+  --font-body: 'Inter', system-ui, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --font-heading: 'Cardo', Georgia, 'Times New Roman', serif;
+  --font-sans: var(--font-body);
+
+  /* Surfaces */
+  --color-page: #f9f9f9;
+  --color-surface: #ffffff;
+  --color-line: #dddbd5;
+  --color-sand: #cfcabe;
+
+  /* Text */
+  --color-ink: #111111;
+  --color-muted: #636363;
+  --color-link: #111111;
+  --color-accent: #b84a26;
+
+  /* Measures */
+  --container-frame: 76rem;
+  --spacing-thumb: 11rem;
+
+  /* Type sizes */
+  --text-title: var(--title-size);
+  --text-title--line-height: 1.2;
+  --text-body: var(--body-size);
+  --text-body--line-height: var(--body-leading);
+  --text-meta: 0.875rem;
+  --text-meta--line-height: 1.4;
+}
+
+/* Text of a post: plain HTML elements from the Markdown. */
+.prose-body {
+  overflow-wrap: anywhere;
+}
+
+.prose-body > div > :last-child,
+.prose-body > :last-child {
+  margin-bottom: 0;
+}
+
+.prose-body p,
+.prose-body ul,
+.prose-body ol,
+.prose-body blockquote {
+  margin: 0 0 1.25em;
+}
+
+/* Links in a text are underlined: not everybody tells them by colour. */
+.prose-body a {
+  color: var(--color-link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.prose-body a:hover {
+  text-decoration: none;
+}
+
+.prose-body h2,
+.prose-body h3,
+.prose-body h4 {
+  margin: 1.6em 0 0.6em;
+  font-family: var(--font-heading);
+  font-weight: 400;
+  line-height: 1.2;
+  /* A heading starts below the picture of the post, not beside it. */
+  clear: both;
+}
+
+.prose-body h2 {
+  font-size: 1.75rem;
+}
+
+.prose-body h3 {
+  font-size: 1.4rem;
+}
+
+.prose-body h4 {
+  font-size: 1.2rem;
+}
+
+.prose-body h2 a,
+.prose-body h3 a,
+.prose-body h4 a {
+  color: inherit;
+}
+
+.prose-body ul {
+  list-style: disc outside;
+  padding-left: 1.5em;
+}
+
+.prose-body ol {
+  list-style: decimal outside;
+  padding-left: 1.5em;
+}
+
+.prose-body blockquote {
+  border-left: 1px solid var(--color-ink);
+  padding-left: 1.25em;
+  font-family: var(--font-heading);
+  font-size: 1.2em;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.prose-body img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+}
+
+.prose-body pre {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 0 0 1.25em;
+  border-radius: 0.5rem;
+  background: var(--color-ink);
+  color: var(--color-page);
+  padding: 1.25rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.prose-body hr {
+  margin: 2em 0;
+  border-color: var(--color-line);
+}
+
+/* Parts of the sidebar: a little smaller. */
+.prose-compact {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.prose-compact p {
+  margin-bottom: 0.75rem;
+}
+
+/* A link on a line of its own needs room around it: links that stand close
+   below each other are hard to hit with a finger. */
+.prose-compact a {
+  display: inline-block;
+  padding-block: 0.2rem;
+}
+
+/* The accent colour of the controls (search window, focus rings) follows
+   the ink of the text instead of the green of Nuxt UI, and its muted text
+   is the grey of this theme. */
+:root,
+.dark {
+  --ui-primary: var(--color-ink);
+  --ui-text-muted: var(--color-muted);
+}

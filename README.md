@@ -2,6 +2,8 @@
 
 Blog software for statically served blogs, with an editor as a separate instance. Content is Markdown files in a Git repository; the software and the content of a blog live in separate repositories.
 
+**Demo:** [nuxt-gitpress.vercel.app](https://nuxt-gitpress.vercel.app) is a blog built with this software, in ten languages; its content is the repository [gitpress-demo](https://github.com/gklauda2/gitpress-demo).
+
 ## Layout
 
 Four layers, so that several sites can use the same software with their own look and their own content:
@@ -46,7 +48,7 @@ A blog is a repository of its own with this content:
 | `nuxt.config.ts` | pulls in the theme, the core and (for the admin instance) the editor |
 | `content.config.ts`, `tsconfig.json` | as in the example |
 | `theme/` | optional: your own theme instead of `themes/default` |
-| `themes/` | optional: further themes of your own, one folder each, to choose from in the settings |
+| `themes/` | optional: further themes of your own, one folder each, to choose from in the administration |
 
 `npx nuxt-gitpress new <folder>` creates such a blog: the files from `template/` (configuration, `ignore-build.mjs` and `vercel.json` for the host) plus the content and images of the example `sites/demo`. The blog names the software as a dependency in its `package.json`, like any other package:
 
@@ -434,17 +436,18 @@ What a blog embeds on its own, an image with a foreign address in a post or in t
 
 ## Themes
 
-The software ships four looks, each a folder under `themes/`:
+The software ships six looks, each a folder under `themes/`:
 
 | Name | Look |
 |---|---|
 | `default` | plain and neutral, and the template for a theme of your own |
 | `twenty-twelve` | after the WordPress theme Twenty Twelve: a white sheet, the name of the site above a plain menu, the header image below it |
+| `twenty-twenty-four` | after the WordPress theme Twenty Twenty-Four: an off-white page without a frame, the name of the site and the menu in one bar, headings in a serif, hairlines instead of boxes. The icon of the site stands beside its name (`SiteTitle.vue`, which a blog replaces by a file of the same name under `app/components` to show a word mark), and the channels of the settings are icons at the end of the bar. |
 | `graphene` | after the WordPress theme Graphene: a striped page, a dark menu bar, posts and sidebar boxes as cards |
 | `hiero` | after the WordPress theme Hiero: a dark band with the name of the site, large condensed headings in capitals |
 | `mh-magazine` | after the WordPress theme MH Magazine in its dark colours: light text on a dark page, a menu in red capitals, posts with their picture beside the text |
 
-**Choosing one.** `theme:` in `content/settings.yml` names the theme the blog is built with. The settings of the administration show the themes with a picture each; saving the choice is a commit like any other, and the public site shows the new look once it has been built again. Without an entry the blog is built with its own theme (`layers({ theme: './theme' })`), or with `default` where it has none.
+**Choosing one.** `theme:` in `content/settings.yml` names the theme the blog is built with. The administration has a screen “Themes” that shows them with a picture each; saving the choice is a commit like any other, and the public site shows the new look once it has been built again. Without an entry the blog is built with its own theme (`layers({ theme: './theme' })`), or with `default` where it has none.
 
 **More themes of your own.** A blog keeps them in the folder `themes/`, one folder each (`themes/winter`, `themes/classic`); they appear in the choice beside those of the software. A theme of the blog wins over one of the software with the same name. `layers({ themes: './looks' })` names another folder.
 
@@ -513,6 +516,6 @@ This program is distributed in the hope that it will be useful, but WITHOUT ANY 
 
 Versions up to 0.4.1 were published under the MIT license and stay available under it.
 
-The themes `twenty-twelve`, `graphene`, `hiero` and `mh-magazine` follow the look of the WordPress themes of the same names, which are licensed under the GPL. They are written anew for this software and contain no file of those themes.
+The themes `twenty-twelve`, `twenty-twenty-four`, `graphene`, `hiero` and `mh-magazine` follow the look of the WordPress themes of the same names, which are licensed under the GPL. They are written anew for this software and contain no file of those themes.
 
 What you write with the software, the content and images of your blog, is yours: the license covers the program, not what is made with it.
