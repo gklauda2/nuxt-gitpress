@@ -514,7 +514,7 @@
       "label": "Sprachen des Blogs",
       "write": "Auf {language} schreiben",
       "saveFirst": "Erst speichern; danach lässt sich der Text in den anderen Sprachen schreiben.",
-      "linkedHelp": "Datum und Slug sind die der Hauptsprache: Der gleiche Dateiname macht daraus einen Text in mehreren Sprachen."
+      "linkedHelp": "Das Datum ist das der Hauptsprache: Der gleiche Dateiname macht daraus einen Text in mehreren Sprachen. Ein Slug hier benennt den Text nur in der Adresse dieser Sprache; leer gilt der der Hauptsprache."
     }
   }
 }

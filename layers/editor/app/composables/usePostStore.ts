@@ -191,6 +191,7 @@ export function usePostStore() {
       const draft: PostDraft = {
         postId: post.postId,
         slug: postSlug(post.stem),
+        addressSlug: post.slug ?? '',
         title: post.title ?? '',
         description: post.description ?? '',
         date: post.date,

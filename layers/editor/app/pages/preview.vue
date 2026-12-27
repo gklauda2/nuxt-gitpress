@@ -58,6 +58,7 @@ async function render(message: PreviewUpdateMessage) {
     post: {
       id: 'preview',
       stem: `posts/${post.date}-${post.slug || 'preview'}`,
+      slug: post.addressSlug || undefined,
       path: '',
       title: post.title || t('editor.preview.untitled'),
       description: post.description,

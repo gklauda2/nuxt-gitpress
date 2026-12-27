@@ -20,6 +20,7 @@ export function draftFromFile(stem: string, raw: string): PostDraft {
   return {
     postId: Number(data.postId) || 0,
     slug: name?.[2] ?? stem,
+    addressSlug: asText(data.slug),
     title: asText(data.title),
     description: asText(data.description),
     date: asText(data.date) || name?.[1] || '',
@@ -38,6 +39,7 @@ export function draftFromFile(stem: string, raw: string): PostDraft {
 export function serializePostFile(draft: PostDraft, existingRaw = ''): string {
   return writeContentFile(existingRaw, draft.markdown, (fields) => {
     fields.set('postId', draft.postId)
+    fields.setOptional('slug', draft.addressSlug, !draft.addressSlug || draft.addressSlug === draft.slug)
     fields.set('title', draft.title)
     fields.setOptional('description', draft.description, !draft.description)
     // The date is in quotation marks: without them YAML would read a date value
@@ -63,6 +65,7 @@ export function draftProblem(draft: PostDraft): DraftProblem | undefined {
   if (!draft.title.trim()) return 'title'
   if (!DATE_PATTERN.test(draft.date)) return 'date'
   if (!SLUG_PATTERN.test(draft.slug)) return 'slug'
+  if (draft.addressSlug && !SLUG_PATTERN.test(draft.addressSlug)) return 'slug'
   if (!Number.isInteger(draft.postId) || draft.postId < 1) return 'postId'
   return undefined
 }

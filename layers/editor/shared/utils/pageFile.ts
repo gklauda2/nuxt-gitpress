@@ -12,6 +12,7 @@ export function pageDraftFromFile(stem: string, raw: string): PageDraft {
   const { data, markdown } = readContentFile(raw)
   return {
     slug: stem,
+    addressSlug: asText(data.slug),
     title: asText(data.title),
     description: asText(data.description),
     isDraft: data.draft === true,
@@ -23,6 +24,7 @@ export function pageDraftFromFile(stem: string, raw: string): PageDraft {
 export function serializePageFile(draft: PageDraft, existingRaw = ''): string {
   return writeContentFile(existingRaw, draft.markdown, (fields) => {
     fields.set('title', draft.title)
+    fields.setOptional('slug', draft.addressSlug, !draft.addressSlug || draft.addressSlug === draft.slug)
     fields.setOptional('description', draft.description, !draft.description)
     fields.setOptional('draft', true, !draft.isDraft)
   })
@@ -38,7 +40,8 @@ export type PageDraftProblem = 'title' | 'slug' | 'reserved' | 'taken'
 export function pageDraftProblem(draft: PageDraft, otherSlugs: readonly string[] = []): PageDraftProblem | undefined {
   if (!draft.title.trim()) return 'title'
   if (!SLUG_PATTERN.test(draft.slug)) return 'slug'
-  if ((RESERVED_PAGE_SLUGS as readonly string[]).includes(draft.slug)) return 'reserved'
+  if (draft.addressSlug && !SLUG_PATTERN.test(draft.addressSlug)) return 'slug'
+  if ((RESERVED_PAGE_SLUGS as readonly string[]).includes(draft.addressSlug || draft.slug)) return 'reserved'
   if (otherSlugs.includes(draft.slug)) return 'taken'
   return undefined
 }

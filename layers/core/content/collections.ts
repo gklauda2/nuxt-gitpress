@@ -21,6 +21,9 @@ export function defineBlogCollections() {
       schema: z.object({
         // Running number; part of the address unless the blog chose another pattern.
         postId: z.number(),
+        // The name of the post in its address, where it is not the one of the
+        // file: a translation keeps the file name of the main language.
+        slug: z.string().optional(),
         // ISO date as text (YYYY-MM-DD), in quotation marks in the front matter.
         date: z.string(),
         // Thumbnail, with the text flowing around it.
@@ -55,6 +58,8 @@ export function defineBlogCollections() {
       source: [{ include: 'pages/*.md' }, { include: '*/pages/*.md' }],
       schema: z.object({
         // As for posts: a draft has no address on the public site.
+        // The name of the page in its address, where it is not the file name.
+        slug: z.string().optional(),
         draft: z.boolean().default(false),
         // Raw text of the file for the editor, as for posts. The public page
         // does not query the field.

@@ -514,7 +514,7 @@
       "label": "Languages of the blog",
       "write": "Write in {language}",
       "saveFirst": "Save the post first; then it can be written in the other languages.",
-      "linkedHelp": "Date and slug are those of the main language: the same file name is what makes it one text in several languages."
+      "linkedHelp": "The date is that of the main language: the same file name is what makes it one text in several languages. A slug here names the text in the address of this language only; empty, it is the one of the main language."
     }
   }
 }

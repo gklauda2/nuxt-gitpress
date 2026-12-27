@@ -514,7 +514,7 @@
       "label": "Lingue del blog",
       "write": "Scrivi in {language}",
       "saveFirst": "Salva prima; poi il testo si potrà scrivere nelle altre lingue.",
-      "linkedHelp": "Data e slug sono quelli della lingua principale: è lo stesso nome di file a farne un unico testo in più lingue."
+      "linkedHelp": "La data è quella della lingua principale: è lo stesso nome di file a farne un unico testo in più lingue. Uno slug qui dà il nome al testo solo nell’indirizzo di questa lingua; vuoto, vale quello della lingua principale."
     }
   }
 }

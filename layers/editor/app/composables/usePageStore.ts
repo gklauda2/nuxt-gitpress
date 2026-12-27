@@ -40,10 +40,11 @@ export function usePageStore() {
   /** `null` if the page does not exist. */
   async function loadPage(stem: string): Promise<{ draft: PageDraft, stored: StoredFile } | null> {
     if (!files.canSave.value) {
-      const page = await queryCollection('pages').where('stem', '=', `${dir}/${stem}`).select('title', 'description', 'draft', 'rawbody').first()
+      const page = await queryCollection('pages').where('stem', '=', `${dir}/${stem}`).select('title', 'slug', 'description', 'draft', 'rawbody').first()
       if (!page) return null
       const draft: PageDraft = {
         slug: stem,
+        addressSlug: page.slug ?? '',
         title: page.title ?? '',
         description: page.description ?? '',
         isDraft: page.draft,

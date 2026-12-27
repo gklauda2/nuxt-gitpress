@@ -514,7 +514,7 @@
       "label": "Talen van het blog",
       "write": "Schrijven in het {language}",
       "saveFirst": "Sla eerst op; daarna kan de tekst in de andere talen worden geschreven.",
-      "linkedHelp": "Datum en slug zijn die van de hoofdtaal: dezelfde bestandsnaam maakt er één tekst in meerdere talen van."
+      "linkedHelp": "De datum is die van de hoofdtaal: dezelfde bestandsnaam maakt er één tekst in meerdere talen van. Een slug hier benoemt de tekst alleen in het adres van deze taal; leeg geldt die van de hoofdtaal."
     }
   }
 }

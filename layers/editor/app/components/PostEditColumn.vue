@@ -6,8 +6,9 @@ const draft = defineModel<PostDraft>({ required: true })
 
 const props = defineProps<{
   isNew: boolean
-  // The post in another language than the main one: date and slug are those
-  // of the main language, because the file name is what makes them one post.
+  // The post in another language than the main one: the date is that of the
+  // main language, because the file name is what makes them one post. The
+  // slug field then names the post in the address of this language only.
   linked?: boolean
   // The field that keeps the post from being saved; the message appears at it.
   problem?: DraftProblem
@@ -19,6 +20,13 @@ const { t } = useI18n()
 // After the first save it is fixed: it is part of the file name and of the
 // public address.
 const slugEdited = ref(!props.isNew || !!props.linked)
+const slugField = computed({
+  get: () => (props.linked ? draft.value.addressSlug : draft.value.slug),
+  set: (value: string) => {
+    if (props.linked) draft.value.addressSlug = value.trim()
+    else draft.value.slug = value
+  }
+})
 watch(() => draft.value.title, (title) => {
   if (!slugEdited.value) draft.value.slug = termSlug(title)
 })
@@ -81,14 +89,14 @@ watch(() => props.problem, (problem) => {
 
           <UFormField
             :label="t('editor.post.fields.slug')"
-            :hint="postPath({ postId: draft.postId, stem: postFileStem({ date: draft.date, slug: draft.slug || '…' }) })"
+            :hint="postPath({ postId: draft.postId, slug: draft.addressSlug, stem: postFileStem({ date: draft.date, slug: draft.slug || '…' }) })"
             :error="problem === 'slug' ? t('editor.post.problems.slug') : undefined"
             :help="linked ? t('editor.languages.linkedHelp') : undefined"
-            required
+            :required="!linked"
           >
             <UInput
-              v-model="draft.slug"
-              :disabled="linked"
+              v-model="slugField"
+              :placeholder="linked ? draft.slug : undefined"
               class="w-full"
               @update:model-value="slugEdited = true"
             />

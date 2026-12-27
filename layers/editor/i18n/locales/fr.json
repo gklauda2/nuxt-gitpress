@@ -514,7 +514,7 @@
       "label": "Langues du blog",
       "write": "Écrire en {language}",
       "saveFirst": "Enregistrez d’abord ; le texte pourra ensuite être écrit dans les autres langues.",
-      "linkedHelp": "La date et le slug sont ceux de la langue principale : c’est le même nom de fichier qui en fait un seul texte en plusieurs langues."
+      "linkedHelp": "La date est celle de la langue principale : c’est le même nom de fichier qui en fait un seul texte en plusieurs langues. Un slug saisi ici ne nomme le texte que dans l’adresse de cette langue ; vide, c’est celui de la langue principale."
     }
   }
 }

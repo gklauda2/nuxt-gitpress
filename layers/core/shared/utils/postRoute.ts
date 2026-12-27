@@ -6,6 +6,8 @@ export interface PostRef {
   stem: string
   // Only read for a file without a date in its name (see `permalinkDate`).
   date?: string
+  // The name in the address, if the file says one; the file name otherwise.
+  slug?: string | null
 }
 
 /** `posts/2026-05-06-my-post` → `my-post` */

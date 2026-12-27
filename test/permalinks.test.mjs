@@ -197,3 +197,16 @@ test('the copy of the importer agrees with the site', async () => {
   for (const entry of samples) assert.equal(copy.patternOfSample(entry), patternOfSample(entry), entry.path)
   for (const set of [[], samples, samples.slice(0, 2), samples.slice(2, 4)]) assert.deepEqual(copy.detectPermalink(set), detectPermalink(set))
 })
+
+test('a name of its own: the file says how the post is called in its address', () => {
+  const translated = { ...post, stem: 'en/posts/2014-03-28-my-post', slug: 'mein-beitrag' }
+  assert.equal(buildPermalink('/%post_id%/%postname%/', translated), '/374/mein-beitrag/')
+  assert.equal(buildPermalink('/%year%/%postname%/', translated), '/2014/mein-beitrag/')
+  assert.equal(buildPermalink('/%postname%/', { ...post, slug: '' }), '/my-post/')
+})
+
+test('a name of its own: the address is found under it, not under the file name', () => {
+  const translated = { ...post, slug: 'mein-beitrag' }
+  assert.equal(matchesPermalink('/%postname%/', { postname: 'mein-beitrag' }, translated), true)
+  assert.equal(matchesPermalink('/%postname%/', { postname: 'my-post' }, translated), false)
+})

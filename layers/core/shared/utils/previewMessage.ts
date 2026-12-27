@@ -10,6 +10,9 @@ export type PreviewView = 'post' | 'list'
 export interface PostDraft {
   postId: number
   slug: string
+  // The name in the address, where it is not the one of the file (`slug:` in
+  // the file): a translation keeps the file name of the main language.
+  addressSlug: string
   title: string
   description: string
   date: string
@@ -28,6 +31,8 @@ export interface PostDraft {
 export interface PageDraft {
   // File name without extension and public address: `/about`
   slug: string
+  // The name in the address, where it is not the file name (`slug:` in the file).
+  addressSlug: string
   title: string
   description: string
   // Not on the public site yet (`draft: true` in the file).
@@ -55,13 +60,14 @@ export function stripFrontmatter(raw: string): string {
 }
 
 export function emptyPageDraft(): PageDraft {
-  return { slug: '', title: '', description: '', isDraft: false, markdown: '' }
+  return { slug: '', addressSlug: '', title: '', description: '', isDraft: false, markdown: '' }
 }
 
 export function emptyDraft(postId: number, date: string): PostDraft {
   return {
     postId,
     slug: '',
+    addressSlug: '',
     title: '',
     description: '',
     date,

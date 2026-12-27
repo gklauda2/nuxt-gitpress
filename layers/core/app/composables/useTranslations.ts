@@ -20,18 +20,18 @@ interface Translations {
 const useTranslationState = () => useState<Translations>('translations', () => ({ route: '', links: {} }))
 
 /**
- * Says in which other languages the page exists. `path` is its address
- * without a language, the same in all of them.
+ * Says in which other languages the page exists: `paths` is its address
+ * there, by language and without the language in it. `path` is its own.
  */
-export function useTranslations(languages: () => string[], path: () => string) {
+export function useTranslations(paths: () => Record<string, string>, path: () => string) {
   if (!isMultilingual) return
   const route = useRoute()
   const state = useTranslationState()
   const settings = useNuxtData<{ url?: string }>('blog-settings')
   const own = useLanguageCode()
-  const addressIn = (code: string) => inLanguage(path(), languageFolderName(code), blogLanguages)
+  const addressIn = (code: string, to: string) => inLanguage(to, languageFolderName(code), blogLanguages)
 
-  const links = computed(() => Object.fromEntries(languages().map(code => [code, addressIn(code)])))
+  const links = computed(() => Object.fromEntries(Object.entries(paths()).map(([code, to]) => [code, addressIn(code, to)])))
   watchEffect(() => {
     state.value = { route: route.path, links: links.value }
   })
@@ -39,7 +39,7 @@ export function useTranslations(languages: () => string[], path: () => string) {
   // Search engines learn that the versions belong together; each also names itself.
   useHead({
     link: () => {
-      const all = { ...links.value, [own.value]: addressIn(own.value) }
+      const all = { ...links.value, [own.value]: addressIn(own.value, path()) }
       if (Object.keys(all).length < 2) return []
       const entries = Object.entries(all).map(([code, to]) => ({ code, href: canonicalUrl(settings.data.value?.url, to) }))
       const fallback = entries.find(entry => entry.code === mainLanguage) ?? entries[0]

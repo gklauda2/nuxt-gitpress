@@ -514,7 +514,7 @@
       "label": "Języki bloga",
       "write": "Napisz w języku: {language}",
       "saveFirst": "Najpierw zapisz; potem tekst można napisać w pozostałych językach.",
-      "linkedHelp": "Data i slug pochodzą z języka głównego: ta sama nazwa pliku sprawia, że to jeden tekst w kilku językach."
+      "linkedHelp": "Data pochodzi z języka głównego: ta sama nazwa pliku sprawia, że to jeden tekst w kilku językach. Slug podany tutaj nazywa tekst tylko w adresie tego języka; pusty oznacza slug języka głównego."
     }
   }
 }

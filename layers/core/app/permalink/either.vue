@@ -10,7 +10,7 @@ const slug = String(route.params.slug)
 const language = useContentLanguage().value
 
 const { data: isPage } = await useAsyncData(`is-page-${language}-${slug}`, async () =>
-  !!(await queryCollection('pages').path(`/${languageFolder(language, 'pages')}/${slug}`).where('draft', '=', false).select('title').first())
+  (await pageNames(languageFolder(language, 'pages'))).some(page => pageAddressName(page) === slug)
 )
 </script>
 

@@ -55,7 +55,7 @@ export function buildPermalink(pattern, post) {
     year: match?.[1] ?? '0000',
     monthnum: match?.[2] ?? '00',
     day: match?.[3] ?? '00',
-    postname: fileName.replace(/^\d{4}-\d{2}-\d{2}-/, ''),
+    postname: post.slug || fileName.replace(/^\d{4}-\d{2}-\d{2}-/, ''),
     post_id: String(post.postId)
   }
   return pattern.replace(TOKEN, (_all, token) => parts[token] ?? '').replace(/\/*$/, '/')

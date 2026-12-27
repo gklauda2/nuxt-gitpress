@@ -514,7 +514,7 @@
       "label": "Bloggens språk",
       "write": "Skriv på {language}",
       "saveFirst": "Spara först; sedan kan texten skrivas på de andra språken.",
-      "linkedHelp": "Datum och slug är huvudspråkets: samma filnamn gör det till en text på flera språk."
+      "linkedHelp": "Datumet är huvudspråkets: samma filnamn gör det till en text på flera språk. En slug här namnger texten bara i adressen för det här språket; tom gäller huvudspråkets."
     }
   }
 }

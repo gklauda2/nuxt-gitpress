@@ -31,7 +31,9 @@ export default defineNuxtModule({
           const text = readFileSync(join(dir, file), 'utf8').replace(/^\uFEFF/, '')
           const head = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text)?.[1] ?? ''
           if (/^draft:\s*true\s*(?:#.*)?$/m.test(head)) continue
-          routes.add(`${language ? `/${language}` : ''}/${file.slice(0, -'.md'.length)}/`)
+          // The page may carry another name in its address than its file (`slug:`).
+          const own = /^slug:[ \t]*(['"]?)([a-z0-9-]+)\1[ \t]*(?:#.*)?$/m.exec(head)?.[2]
+          routes.add(`${language ? `/${language}` : ''}/${own || file.slice(0, -'.md'.length)}/`)
         }
       }
     })

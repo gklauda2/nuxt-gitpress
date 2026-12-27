@@ -29,7 +29,7 @@ export interface TermCount {
 }
 
 export function toPostLink(post: PostLink): PostLink {
-  return { postId: post.postId, stem: post.stem, title: post.title }
+  return { postId: post.postId, stem: post.stem, slug: post.slug, title: post.title }
 }
 
 function termNames(post: Pick<PostIndexEntry, 'categories' | 'tags'>, kind: TermKind): string[] {

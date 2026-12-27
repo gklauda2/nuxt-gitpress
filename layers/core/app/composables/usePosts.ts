@@ -30,21 +30,21 @@ import { languageFolder } from '../../../../languages.mjs'
 // a post, the sidebar and the search are worked out from the index, and a
 // post that is not in it has no page.
 
-const INDEX_FIELDS = ['postId', 'stem', 'title', 'description', 'date', 'pinned', 'featured', 'categories', 'tags'] as const
-const LIST_FIELDS = ['postId', 'stem', 'title', 'date', 'image', 'imageThumb', 'imageWidth', 'imageHeight', 'pinned', 'body', 'excerpt'] as const
-const POST_FIELDS = ['postId', 'stem', 'title', 'description', 'date', 'image', 'imageThumb', 'imageWidth', 'imageHeight', 'pinned', 'categories', 'tags', 'body'] as const
-const SLIDE_FIELDS = ['postId', 'stem', 'title', 'description', 'date', 'image', 'featuredImage'] as const
+const INDEX_FIELDS = ['postId', 'stem', 'slug', 'title', 'description', 'date', 'pinned', 'featured', 'categories', 'tags'] as const
+const LIST_FIELDS = ['postId', 'stem', 'slug', 'title', 'date', 'image', 'imageThumb', 'imageWidth', 'imageHeight', 'pinned', 'body', 'excerpt'] as const
+const POST_FIELDS = ['postId', 'stem', 'slug', 'title', 'description', 'date', 'image', 'imageThumb', 'imageWidth', 'imageHeight', 'pinned', 'categories', 'tags', 'body'] as const
+const SLIDE_FIELDS = ['postId', 'stem', 'slug', 'title', 'description', 'date', 'image', 'featuredImage'] as const
 
 /** What `PostCard` renders: an entry of a list (excerpt, or the text if there is none) or a whole post. */
 export type PostCardItem
   = Pick<PostsCollectionItem, 'postId' | 'stem' | 'title' | 'date'>
-    & Partial<Pick<PostsCollectionItem, 'image' | 'imageThumb' | 'imageWidth' | 'imageHeight' | 'pinned' | 'categories' | 'tags' | 'body' | 'excerpt'>>
+    & Partial<Pick<PostsCollectionItem, 'slug' | 'image' | 'imageThumb' | 'imageWidth' | 'imageHeight' | 'pinned' | 'categories' | 'tags' | 'body' | 'excerpt'>>
 
 /** What a slide of the slider renders. */
-export type FeaturedSlide = Pick<PostsCollectionItem, 'postId' | 'stem' | 'title' | 'description' | 'image' | 'featuredImage'>
+export type FeaturedSlide = Pick<PostsCollectionItem, 'postId' | 'stem' | 'title' | 'description' | 'image' | 'featuredImage'> & Partial<Pick<PostsCollectionItem, 'slug'>>
 
 /** An entry of the search index and of the search results. */
-export type SearchEntry = Pick<PostIndexEntry, 'postId' | 'stem' | 'title' | 'description' | 'date' | 'categories' | 'tags'>
+export type SearchEntry = Pick<PostIndexEntry, 'postId' | 'stem' | 'slug' | 'title' | 'description' | 'date' | 'categories' | 'tags'>
 
 export interface PostPageData {
   posts: PostCardItem[]
@@ -171,9 +171,14 @@ export async function usePostPage(parts: PermalinkParts) {
     const postId = found.postId
     const { older, newer } = postNeighbours(index!, postId)
 
-    // The same file name in the folder of another language is this post there.
+    // The same file name in the folder of another language is this post
+    // there; its address may carry another name.
     const fileName = found.stem.split('/').pop()
-    const translations = others.filter((_other, at) => indexes[at]!.some(post => post.stem.split('/').pop() === fileName)).map(other => other.code)
+    const translations: Record<string, string> = {}
+    others.forEach((other, at) => {
+      const same = indexes[at]!.find(post => post.stem.split('/').pop() === fileName)
+      if (same) translations[other.code] = postPath(same)
+    })
 
     const post = await nuxtApp.runWithContext(() =>
       postsOf(language).where('postId', '=', postId).select(...POST_FIELDS).first()
@@ -220,6 +225,7 @@ export async function useSearchIndex() {
     sortByDate(await fetchPostIndex(language)).map(post => ({
       postId: post.postId,
       stem: post.stem,
+      slug: post.slug,
       title: post.title,
       description: post.description,
       date: post.date,

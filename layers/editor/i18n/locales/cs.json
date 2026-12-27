@@ -514,7 +514,7 @@
       "label": "Jazyky blogu",
       "write": "Psát v jazyce: {language}",
       "saveFirst": "Nejprve uložte; poté lze text napsat v ostatních jazycích.",
-      "linkedHelp": "Datum a slug jsou převzaty z hlavního jazyka: stejný název souboru z nich dělá jeden text ve více jazycích."
+      "linkedHelp": "Datum je převzato z hlavního jazyka: stejný název souboru z nich dělá jeden text ve více jazycích. Slug zadaný zde pojmenuje text jen v adrese tohoto jazyka; prázdný znamená slug hlavního jazyka."
     }
   }
 }

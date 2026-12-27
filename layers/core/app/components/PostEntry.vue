@@ -27,7 +27,7 @@ useHead({
   link: () => canonical.value ? [{ rel: 'canonical', key: 'canonical', href: canonical.value }] : []
 })
 
-useTranslations(() => data.value?.translations ?? [], () => data.value ? postPath(data.value.post) : '/')
+useTranslations(() => data.value?.translations ?? {}, () => data.value ? postPath(data.value.post) : '/')
 
 useSeoMeta({
   title: () => `${data.value?.post.title} – ${settings.value.title}`,

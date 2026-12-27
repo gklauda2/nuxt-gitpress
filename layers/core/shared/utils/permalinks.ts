@@ -43,6 +43,8 @@ export interface PermalinkPost {
   stem: string
   // ISO date; used when the file name carries none.
   date?: string
+  // The name in the address, if the file says one (`slug:`); the file name otherwise.
+  slug?: string | null
 }
 
 const TOKEN = /%([a-z_]+)%/g
@@ -147,7 +149,7 @@ export function permalinkDate(post: Pick<PermalinkPost, 'stem' | 'date'>): { yea
 
 /** The parts a post puts into its address. */
 export function permalinkParts(post: PermalinkPost): Required<PermalinkParts> {
-  return { ...permalinkDate(post), postname: slugOfStem(post.stem), post_id: String(post.postId) }
+  return { ...permalinkDate(post), postname: post.slug || slugOfStem(post.stem), post_id: String(post.postId) }
 }
 
 /** Address of a post under a pattern, with the closing slash every address of the site has. */
