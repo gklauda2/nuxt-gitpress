@@ -1,0 +1,30 @@
+<script setup lang="ts">
+// Below a post or a page: the same text in the other languages it exists in.
+const { blog } = useAppConfig()
+const { t } = useI18n()
+const links = useLanguageLinks()
+const { remember } = useLanguageChoice()
+const same = computed(() => links.value.filter(link => link.same))
+</script>
+
+<template>
+  <p
+    v-if="same.length"
+    :class="blog.ui.language.also"
+  >
+    {{ t('language.also') }}
+    <template
+      v-for="(link, at) in same"
+      :key="link.code"
+    >
+      <template v-if="at">, </template>
+      <NuxtLink
+        :to="link.to"
+        :lang="link.code"
+        :hreflang="link.code"
+        :class="blog.ui.language.alsoLink"
+        @click="remember(link.code)"
+      >{{ link.name }}</NuxtLink>
+    </template>
+  </p>
+</template>

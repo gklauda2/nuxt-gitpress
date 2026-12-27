@@ -1,4 +1,5 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs'
+import { languageFolder, languagesOfSettings } from '../../../languages.mjs'
 import { join } from 'node:path'
 import { imageSize } from 'image-size'
 import { addTemplate, addTypeTemplate, defineNuxtModule } from 'nuxt/kit'
@@ -75,13 +76,20 @@ export default defineNuxtModule<ShareImagesOptions>({
     let site = false
 
     if (options.enabled) {
-      const postsDir = join(contentDir, 'posts')
-      for (const name of existsSync(postsDir) ? readdirSync(postsDir) : []) {
+      // A blog in several languages keeps its posts in a folder per language (the main one directly under `content/`); a
+      // post has one number and one picture in all of them.
+      const settingsText = existsSync(join(contentDir, 'settings.yml')) ? readFileSync(join(contentDir, 'settings.yml'), 'utf8') : ''
+      const { languages, main } = languagesOfSettings(settingsText)
+      const postFiles = (languages.length ? languages.map(code => (code === main ? '' : code)) : ['']).flatMap((language) => {
+        const dir = join(contentDir, ...languageFolder(language, 'posts').split('/'))
+        return existsSync(dir) ? readdirSync(dir).map(name => join(dir, name)) : []
+      })
+      for (const name of postFiles) {
         if (!name.endsWith('.md')) continue
-        const head = readFileSync(join(postsDir, name), 'utf8').split(/^---[ \t]*$/m)[1] ?? ''
+        const head = readFileSync(name, 'utf8').split(/^---[ \t]*$/m)[1] ?? ''
         const postId = Number(field(head, 'postId'))
         const file = usable(field(head, 'image'))
-        if (!Number.isInteger(postId) || postId <= 0 || !file || field(head, 'draft') === 'true') continue
+        if (!Number.isInteger(postId) || postId <= 0 || !file || field(head, 'draft') === 'true' || posts.includes(postId)) continue
         sources.push({ file, name: String(postId) })
         posts.push(postId)
       }

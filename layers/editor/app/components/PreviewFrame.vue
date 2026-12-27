@@ -10,6 +10,10 @@ const props = defineProps<{
 
 const { t } = useI18n()
 
+// The preview shows the language of the blog the screen works on.
+const editing = useEditingLanguage()
+const previewAddress = useRouter().resolve({ path: '/preview', query: editing.queryOf(editing.code) }).fullPath
+
 // This is how long the preview waits after the last input.
 const UPDATE_DELAY_MS = 250
 
@@ -66,7 +70,7 @@ onBeforeUnmount(() => {
   >
     <iframe
       ref="frame"
-      src="/preview"
+      :src="previewAddress"
       :title="content.kind === 'post' ? t('editor.preview.frameTitle') : t('editor.preview.pageFrameTitle')"
       class="absolute top-0 origin-top-left border-0 bg-white shadow-lg"
       :style="frameStyle"

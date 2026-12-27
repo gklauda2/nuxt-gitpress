@@ -1,0 +1,63 @@
+{
+  "embed": {
+    "playerTitle": "Player {provider}",
+    "load": "Încarcă {provider}",
+    "privacyNote": "Datele sunt trimise către {provider} abia după aceea.",
+    "openAt": "Deschide pe {provider}"
+  },
+  "error": {
+    "pageNotFound": "Pagina nu a fost găsită",
+    "postNotFound": "Articolul nu a fost găsit"
+  },
+  "list": {
+    "empty": "Nu s-au găsit articole.",
+    "pageTitle": "Pagina {page}"
+  },
+  "nav": {
+    "label": "Meniu principal",
+    "menu": "Meniu",
+    "skipToContent": "Sari la conținut"
+  },
+  "pager": {
+    "label": "Articole învecinate"
+  },
+  "post": {
+    "readMore": "Citește mai departe »",
+    "categories": "Categorii:",
+    "tags": "Etichete:"
+  },
+  "search": {
+    "title": "Căutare",
+    "label": "Termen de căutare",
+    "placeholder": "Caută",
+    "posts": "Articole",
+    "unavailable": "Căutarea este disponibilă doar pe site-ul publicat."
+  },
+  "sidebar": {
+    "label": "Bară laterală",
+    "showMore": "Arată mai mult"
+  },
+  "slider": {
+    "label": "Articole evidențiate",
+    "pause": "Oprește derularea",
+    "play": "Pornește derularea"
+  },
+  "term": {
+    "category": "Categorie",
+    "tag": "Etichetă"
+  },
+  "media": {
+    "download": "Descarcă {name}",
+    "enlarge": "Deschide imaginea la dimensiune completă",
+    "viewer": "Vizualizare imagine",
+    "close": "Închide"
+  },
+  "language": {
+    "label": "Limbi",
+    "offerPage": "Această pagină este disponibilă și în {language}.",
+    "offerSite": "Acest site este disponibil și în {language}.",
+    "change": "Citește în {language}",
+    "stay": "Rămân aici",
+    "also": "Disponibil și în:"
+  }
+}

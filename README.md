@@ -76,12 +76,41 @@ Tested with a small export made for the purpose, not yet with the export of a la
 
 The interface texts (labels, "Read more", search, date format and so on) come from `@nuxtjs/i18n`.
 
-- A blog has one language. Set it with `i18n: { defaultLocale: 'de' }` in the `nuxt.config.ts` of the site. English is the default.
+- A blog has one language unless its settings name several (see [A blog in several languages](#a-blog-in-several-languages)). Set the one language with `i18n: { defaultLocale: 'de' }` in the `nuxt.config.ts` of the site. English is the default.
 - Shipped languages: English (`en`), German (`de`), French (`fr`), Italian (`it`), Spanish (`es`), Dutch (`nl`), Polish (`pl`), Portuguese (`pt`), Swedish (`sv`) and Czech (`cs`). English and German are maintained by the author. The others are machine translations that no native speaker has reviewed yet; corrections are welcome. A text missing in a language falls back to English.
 - The public pages are built in that language, regardless of the language of the browser. Addresses carry no language prefix.
+- The public pages also have their texts in Romanian (`ro`), Turkish (`tr`) and Vietnamese (`vi`), so that a blog can be written in them; the editor does not speak these three. They are machine translations as well.
 - The app fetches the texts when it starts, from an address that changes whenever a text changes. A page opened before such a build went online would not find them any more and show keys (`embed.load`) instead of labels. `app/plugins/locale-guard.client.ts` therefore reloads the page once when the texts are missing; if they still are, a page that came complete from the server is left as it is, with its texts and plain links, and the app does not start.
 - The editor follows the language of the browser.
 - Each layer keeps its texts in `i18n/locales/<code>.json`. A site or a theme can add a language or override single texts by shipping its own files there.
+
+## A blog in several languages
+
+`languages:` in `content/settings.yml` names the languages a blog is written in. The first one is the main language.
+
+```yaml
+languages: [de, en]
+translations:
+  en:
+    title: Example Blog
+    tagline: Placeholder content
+    menu:
+      - label: About
+        to: /about
+```
+
+- **The main language stays where it is.** Its files lie directly under `content/` and its addresses have no prefix, exactly as in a blog with one language. Switching a blog to several languages moves nothing and changes no address.
+- **Every other language has a folder and a prefix of its name:** `content/en/posts`, `content/en/pages`, `content/en/sidebar`, `content/en/categories.yml`, and the addresses `/en/…`.
+- **The same file name is the same text.** `content/posts/2026-06-15-a-first-post.md` and `content/en/posts/2026-06-15-a-first-post.md` are one post in two languages; they also share the `postId`. A text need not exist in every language.
+- **What links the languages:** every page that exists in another language says so in its head (`hreflang`), and a line below the post or the page links to it. The sidebar box `languages` lists the other languages on every page.
+- **Nobody is sent anywhere.** An address always shows the language it names. A reader whose browser asks for another language of the blog is offered it once, on the page they arrive on, and can decline; the answer is kept in their browser.
+- **Texts per language:** `translations.<code>` replaces `title`, `tagline`, `footer` and `menu` of the settings in that language. A menu entry leads into the language by itself: `/about` becomes `/en/about/`.
+- **Lists, categories, tags and the sidebar** show the posts and boxes of their language only. The search window looks through all languages.
+- `language: en` names a main language other than the first of the list. With several languages do not set `i18n.defaultLocale` in the site: the main language is the default.
+
+In the editor the languages and the main language are chosen in the settings, with the texts per language below them. A change takes effect with the next build of both instances. The list of posts shows the main language. The screen of a post or a page has a tab per language: a tab with a plus writes the text in that language for the first time, under the same file name, so date and slug are those of the main language there. A post that gets a new date or slug in the main language takes its other languages along. Categories and sidebar have the same tabs.
+
+Deleting a post or a page in its list deletes it in every language. A single language of a text cannot be deleted in the editor yet; remove its file in the repository.
 
 ## Content of a site
 
@@ -176,6 +205,7 @@ Every box is a file. `order` sets the sequence, `visible: false` hides the box, 
 | `search` | button that opens the search window |
 | `recent` | the most recent posts |
 | `categories` | categories with their post count |
+| `languages` | links to the other languages of the blog; shows nothing in a blog with one |
 
 ## How the pages load their data
 
@@ -400,6 +430,7 @@ The software ships four looks, each a folder under `themes/`:
 | `twenty-twelve` | after the WordPress theme Twenty Twelve: a white sheet, the name of the site above a plain menu, the header image below it |
 | `graphene` | after the WordPress theme Graphene: a striped page, a dark menu bar, posts and sidebar boxes as cards |
 | `hiero` | after the WordPress theme Hiero: a dark band with the name of the site, large condensed headings in capitals |
+| `mh-magazine` | after the WordPress theme MH Magazine in its dark colours: light text on a dark page, a menu in red capitals, posts with their picture beside the text |
 
 **Choosing one.** `theme:` in `content/settings.yml` names the theme the blog is built with. The settings of the administration show the themes with a picture each; saving the choice is a commit like any other, and the public site shows the new look once it has been built again. Without an entry the blog is built with its own theme (`layers({ theme: './theme' })`), or with `default` where it has none.
 
@@ -470,6 +501,6 @@ This program is distributed in the hope that it will be useful, but WITHOUT ANY 
 
 Versions up to 0.4.1 were published under the MIT license and stay available under it.
 
-The themes `twenty-twelve`, `graphene` and `hiero` follow the look of the WordPress themes of the same names, which are licensed under the GPL. They are written anew for this software and contain no file of those themes.
+The themes `twenty-twelve`, `graphene`, `hiero` and `mh-magazine` follow the look of the WordPress themes of the same names, which are licensed under the GPL. They are written anew for this software and contain no file of those themes.
 
 What you write with the software, the content and images of your blog, is yours: the license covers the program, not what is made with it.

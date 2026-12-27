@@ -6,6 +6,9 @@ const draft = defineModel<PostDraft>({ required: true })
 
 const props = defineProps<{
   isNew: boolean
+  // The post in another language than the main one: date and slug are those
+  // of the main language, because the file name is what makes them one post.
+  linked?: boolean
   // The field that keeps the post from being saved; the message appears at it.
   problem?: DraftProblem
 }>()
@@ -15,7 +18,7 @@ const { t } = useI18n()
 // For a new post the slug follows the title until it is changed by hand.
 // After the first save it is fixed: it is part of the file name and of the
 // public address.
-const slugEdited = ref(!props.isNew)
+const slugEdited = ref(!props.isNew || !!props.linked)
 watch(() => draft.value.title, (title) => {
   if (!slugEdited.value) draft.value.slug = termSlug(title)
 })
@@ -71,6 +74,7 @@ watch(() => props.problem, (problem) => {
             <UInput
               v-model="draft.date"
               type="date"
+              :disabled="linked"
               class="w-full"
             />
           </UFormField>
@@ -79,10 +83,12 @@ watch(() => props.problem, (problem) => {
             :label="t('editor.post.fields.slug')"
             :hint="postPath({ postId: draft.postId, stem: postFileStem({ date: draft.date, slug: draft.slug || '…' }) })"
             :error="problem === 'slug' ? t('editor.post.problems.slug') : undefined"
+            :help="linked ? t('editor.languages.linkedHelp') : undefined"
             required
           >
             <UInput
               v-model="draft.slug"
+              :disabled="linked"
               class="w-full"
               @update:model-value="slugEdited = true"
             />

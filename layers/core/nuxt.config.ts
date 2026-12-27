@@ -1,5 +1,38 @@
 // Core: blog logic and neutral components. Knows no look of its own, only
 // the variables and utility classes that a theme provides.
+import { existsSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { languagesOfSettings } from '../../languages.mjs'
+
+// The languages of the blog, from its settings (see `modules/languages.ts`).
+// Nuxt is started in the folder of the blog.
+const settingsFile = join(process.cwd(), 'content', 'settings.yml')
+const blog = languagesOfSettings(existsSync(settingsFile) ? readFileSync(settingsFile, 'utf8') : '')
+
+// Only the public site has an address per language.
+const prefixed = !!blog.main && process.env.BLOG_ADMIN !== '1'
+
+const LOCALES = [
+  { code: 'en', language: 'en-US', name: 'English', file: 'en.json' },
+  { code: 'de', language: 'de-DE', name: 'Deutsch', file: 'de.json' },
+  { code: 'fr', language: 'fr-FR', name: 'Français', file: 'fr.json' },
+  { code: 'it', language: 'it-IT', name: 'Italiano', file: 'it.json' },
+  { code: 'es', language: 'es-ES', name: 'Español', file: 'es.json' },
+  { code: 'nl', language: 'nl-NL', name: 'Nederlands', file: 'nl.json' },
+  { code: 'pl', language: 'pl-PL', name: 'Polski', file: 'pl.json' },
+  { code: 'pt', language: 'pt-PT', name: 'Português', file: 'pt.json' },
+  { code: 'sv', language: 'sv-SE', name: 'Svenska', file: 'sv.json' },
+  { code: 'cs', language: 'cs-CZ', name: 'Čeština', file: 'cs.json' }
+] as const
+
+// Languages a blog can be written in beyond those: the public pages have
+// their texts, the administration does not.
+const CONTENT_LOCALES = [
+  { code: 'ro', language: 'ro-RO', name: 'Română', file: 'ro.json' },
+  { code: 'tr', language: 'tr-TR', name: 'Türkçe', file: 'tr.json' },
+  { code: 'vi', language: 'vi-VN', name: 'Tiếng Việt', file: 'vi.json' }
+] as const
+
 export default defineNuxtConfig({
   modules: ['@nuxt/ui', '@nuxt/content', '@nuxtjs/i18n'],
 
@@ -25,21 +58,13 @@ export default defineNuxtConfig({
   // address and without looking at the browser. Each layer brings its texts
   // under `i18n/locales`; texts of the same language are merged.
   i18n: {
-    strategy: 'no_prefix',
-    defaultLocale: 'en',
+    // A blog in several languages has its main language without a prefix and
+    // every other one under its own (`/en/…`). The administration
+    // has one set of pages and shows them in the language of its user.
+    strategy: prefixed ? 'prefix_except_default' : 'no_prefix',
+    defaultLocale: blog.main ?? 'en',
     detectBrowserLanguage: false,
-    locales: [
-      { code: 'en', language: 'en-US', name: 'English', file: 'en.json' },
-      { code: 'de', language: 'de-DE', name: 'Deutsch', file: 'de.json' },
-      { code: 'fr', language: 'fr-FR', name: 'Français', file: 'fr.json' },
-      { code: 'it', language: 'it-IT', name: 'Italiano', file: 'it.json' },
-      { code: 'es', language: 'es-ES', name: 'Español', file: 'es.json' },
-      { code: 'nl', language: 'nl-NL', name: 'Nederlands', file: 'nl.json' },
-      { code: 'pl', language: 'pl-PL', name: 'Polski', file: 'pl.json' },
-      { code: 'pt', language: 'pt-PT', name: 'Português', file: 'pt.json' },
-      { code: 'sv', language: 'sv-SE', name: 'Svenska', file: 'sv.json' },
-      { code: 'cs', language: 'cs-CZ', name: 'Čeština', file: 'cs.json' }
-    ]
+    locales: prefixed ? [...LOCALES, ...CONTENT_LOCALES].filter(locale => blog.languages.includes(locale.code)) : [...LOCALES]
   },
 
   // The blog has one fixed look per theme, no light/dark switch.

@@ -1,4 +1,7 @@
 <script setup lang="ts">
+// Addresses of the site, in the language of the page.
+const inSite = useSitePath()
+
 import type { PostLink } from '../../shared/utils/postIndex'
 
 // A post without its text: title, date and short description. Used where a
@@ -21,7 +24,7 @@ const { blog } = useAppConfig()
   >
     <template #title>
       <NuxtLink
-        :to="postPath(post)"
+        :to="inSite(postPath(post))"
         :class="blog.ui.post.titleLink"
       >
         {{ post.title }}

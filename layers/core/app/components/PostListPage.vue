@@ -1,4 +1,7 @@
 <script setup lang="ts">
+// Addresses of the site, in the language of the page.
+const inSite = useSitePath()
+
 const props = defineProps<{
   page: number
 }>()
@@ -31,7 +34,7 @@ useSeoMeta({
       :page="page"
       :per-page="settings.postsPerPage"
       :total="list.total"
-      :page-to="listPath"
+      :page-to="(target: number) => inSite(listPath(target))"
     />
   </div>
 </template>

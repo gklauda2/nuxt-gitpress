@@ -234,6 +234,10 @@
         "categories": {
           "label": "Categories",
           "description": "All categories with their number of posts."
+        },
+        "languages": {
+          "label": "Languages",
+          "description": "Links to the other languages of the blog"
         }
       }
     },
@@ -283,6 +287,18 @@
         "icon": "An icon name looks like i-simple-icons-mastodon.",
         "url": "The address looks like https://example.org, without a path.",
         "summary": "One field still needs attention. | {count} fields still need attention."
+      },
+      "languages": {
+        "title": "Languages",
+        "help": "A blog can be written in several languages. The main language keeps the addresses and files the blog has now; every other language gets a prefix in its addresses (/en/…) and a folder of its own. A post is written in another language with the language tabs of its editor.",
+        "languages": "Languages of the blog",
+        "none": "One language only",
+        "needTwo": "Choose at least two languages, or none.",
+        "main": "Main language",
+        "mainHelp": "The posts list and the search of the administration show this language. Changing it later moves no files: the texts of the old main language would have to be moved by hand.",
+        "afterBuild": "The new languages are available in the administration after the next build.",
+        "textsIn": "Texts in {language}",
+        "menuLabel": "Menu entry “{label}”"
       }
     },
     "rowList": {
@@ -493,6 +509,12 @@
       "startedHint": "Reload this page in a few minutes. Save your work before you do.",
       "failed": "The rebuild could not be started",
       "failedHint": "Try again, or redeploy the administration at your host."
+    },
+    "languages": {
+      "label": "Languages of the blog",
+      "write": "Write in {language}",
+      "saveFirst": "Save the post first; then it can be written in the other languages.",
+      "linkedHelp": "Date and slug are those of the main language: the same file name is what makes it one text in several languages."
     }
   }
 }

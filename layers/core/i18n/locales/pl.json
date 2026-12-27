@@ -51,5 +51,13 @@
     "enlarge": "Otwórz obraz w pełnym rozmiarze",
     "viewer": "Podgląd obrazu",
     "close": "Zamknij"
+  },
+  "language": {
+    "label": "Języki",
+    "offerPage": "Ta strona jest też dostępna w języku: {language}.",
+    "offerSite": "Ta witryna jest też dostępna w języku: {language}.",
+    "change": "Czytaj w języku: {language}",
+    "stay": "Zostań tutaj",
+    "also": "Dostępne także w języku:"
   }
 }

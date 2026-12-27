@@ -11,6 +11,9 @@ import { parseMarkdown } from '@nuxtjs/mdc/runtime'
 
 const { t } = useI18n()
 
+// The language of the blog the preview shows, as the editor around it names it.
+useEditingLanguage()
+
 // The site does not serve freshly uploaded images yet: the preview fetches
 // them from the repository like the editor.
 useMediaFallback()

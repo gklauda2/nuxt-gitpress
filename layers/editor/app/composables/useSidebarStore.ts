@@ -23,6 +23,8 @@ export function boxFingerprint(draft: SidebarBoxDraft): string {
  */
 export function useSidebarStore() {
   const files = useContentFiles(SIDEBAR_DIR)
+  // Every language has its own boxes, in its folder.
+  const dir = useEditingLanguage().dirOf(SIDEBAR_DIR)
   const { target, client } = useContentRepo()
   const blogText = useBlogText()
 
@@ -33,9 +35,9 @@ export function useSidebarStore() {
   async function listBoxes(): Promise<SidebarBoxEntry[]> {
     let entries: SidebarBoxEntry[]
     if (!files.canSave.value) {
-      const boxes = await queryCollection('sidebar').select('stem', 'kind', 'order', 'visible', 'heading', 'url', 'rawbody').all()
+      const boxes = await queryCollection('sidebar').where('stem', 'LIKE', `${dir}/%`).select('stem', 'kind', 'order', 'visible', 'heading', 'url', 'rawbody').all()
       entries = boxes.map((box) => {
-        const stem = box.stem.replace(`${SIDEBAR_DIR}/`, '')
+        const stem = box.stem.slice(box.stem.lastIndexOf('/') + 1)
         const draft: SidebarBoxDraft = {
           kind: box.kind,
           order: box.order,

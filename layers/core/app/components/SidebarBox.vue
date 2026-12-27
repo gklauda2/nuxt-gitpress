@@ -38,6 +38,8 @@ const hasBody = computed(() => (props.box.body?.value?.length ?? 0) > 0)
 
       <SidebarCategories v-else-if="box.kind === 'categories'" />
 
+      <SidebarLanguages v-else-if="box.kind === 'languages'" />
+
       <template v-else>
         <EmbedPlayer
           v-if="box.kind === 'embed' && box.url"

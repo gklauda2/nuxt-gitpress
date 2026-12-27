@@ -51,5 +51,13 @@
     "enlarge": "Otevřít obrázek v plné velikosti",
     "viewer": "Zobrazení obrázku",
     "close": "Zavřít"
+  },
+  "language": {
+    "label": "Jazyky",
+    "offerPage": "Tato stránka je k dispozici také v jazyce: {language}.",
+    "offerSite": "Tento web je k dispozici také v jazyce: {language}.",
+    "change": "Číst v jazyce: {language}",
+    "stay": "Zůstat zde",
+    "also": "K dispozici také v jazyce:"
   }
 }

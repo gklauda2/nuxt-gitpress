@@ -1,9 +1,12 @@
 <script setup lang="ts">
 import type { StoredFile } from '../../composables/useContentFiles'
 
-definePageMeta({ layout: 'admin' })
+// The language is part of the address (`?lang=en`): another language is another screen.
+definePageMeta({ layout: 'admin', key: route => route.fullPath })
 
 const route = useRoute()
+const router = useRouter()
+const editing = useEditingLanguage()
 const store = usePageStore()
 const { t } = useI18n()
 
@@ -12,19 +15,22 @@ const isNew = stemParam === 'new'
 
 // The other pages are loaded along: two pages cannot share a slug, and the
 // form says so before the save fails on it.
-const { data: loaded, error: loadError } = await useAsyncData(`admin-page-${stemParam}`, async () => {
+const { data: loaded, error: loadError } = await useAsyncData(`admin-page-${editing.code}-${stemParam}`, async () => {
   const [page, pages] = await Promise.all([isNew ? null : store.loadPage(stemParam), store.listPages()])
-  return { page, slugs: pages.map(entry => entry.stem) }
+  // A page that does not exist in this language yet is written for the first
+  // time, under the slug it has in the main language.
+  const fresh = !isNew && !page && !editing.isMain && await store.hasOriginal(stemParam)
+  return { page, fresh, slugs: pages.map(entry => entry.stem) }
 })
 
 if (loadError.value) {
   throw createError({ statusCode: 502, statusMessage: t('editor.page.notLoadable'), message: loadError.value.message, fatal: true })
 }
-if (!isNew && !loaded.value?.page) {
+if (!isNew && !loaded.value?.page && !loaded.value?.fresh) {
   throw createError({ statusCode: 404, statusMessage: t('editor.page.notFound'), fatal: true })
 }
 
-const draft = ref<PageDraft>(loaded.value?.page?.draft ?? emptyPageDraft())
+const draft = ref<PageDraft>(loaded.value?.page?.draft ?? { ...emptyPageDraft(), slug: loaded.value?.fresh ? stemParam : '' })
 // The version the draft is based on; `null` as long as the page is new.
 const stored = ref<StoredFile | null>(loaded.value?.page?.stored ?? null)
 
@@ -45,13 +51,20 @@ const { dirty, saving, saveHint, saveDisabled, save } = useDraftSession({
   problem: () => problem.value && problemTexts.value[problem.value],
   async save(snapshot) {
     // A changed slug moves the file: the store creates the new one and removes the old one.
+    const before = stored.value?.stem
     const result = await store.savePage(snapshot, stored.value)
-    const stemChanged = stored.value?.stem !== result.stem
+    const stemChanged = before !== result.stem
     stored.value = result
+    // The same page in the other languages keeps the same file name.
+    if (before && stemChanged && editing.multilingual) await store.renameTranslations(before, result.stem)
     // The address of the editor follows the file name, without reloading the page.
-    if (stemChanged) window.history.replaceState(window.history.state, '', `/page/${result.stem}`)
+    if (stemChanged) window.history.replaceState(window.history.state, '', router.resolve({ path: `/page/${result.stem}`, query: editing.queryOf(editing.code) }).fullPath)
   }
 })
+
+// In which other languages the page exists: asked for after the screen is there.
+const { data: translations } = useLazyAsyncData(`admin-page-languages-${editing.code}-${stemParam}`, () => isNew || !editing.multilingual ? Promise.resolve([] as string[]) : store.translationsOf(stemParam), { default: () => [] as string[], server: false })
+const existing = computed(() => [...translations.value, ...(stored.value ? [editing.code] : [])])
 
 const titleForLabels = computed(() => draft.value.title || t('editor.pages.new'))
 
@@ -67,12 +80,20 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: titleForLabels.value })
     :save-disabled="saveDisabled"
     @save="save"
   >
+    <template #actions>
+      <LanguageTabs
+        :existing="existing"
+        :disabled-hint="!stored && editing.isMain ? t('editor.languages.saveFirst') : undefined"
+      />
+    </template>
+
     <template #edit>
       <!-- A new page would otherwise open with complaints about fields nobody
            has had the chance to fill yet. -->
       <PageEditColumn
         v-model="draft"
         :is-new="!stored"
+        :linked="!editing.isMain"
         :problem="dirty ? problem : undefined"
       />
     </template>

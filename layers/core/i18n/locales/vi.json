@@ -1,0 +1,63 @@
+{
+  "embed": {
+    "playerTitle": "Trình phát {provider}",
+    "load": "Tải {provider}",
+    "privacyNote": "Dữ liệu chỉ được gửi tới {provider} sau khi bạn bấm.",
+    "openAt": "Mở trên {provider}"
+  },
+  "error": {
+    "pageNotFound": "Không tìm thấy trang",
+    "postNotFound": "Không tìm thấy bài viết"
+  },
+  "list": {
+    "empty": "Không tìm thấy bài viết nào.",
+    "pageTitle": "Trang {page}"
+  },
+  "nav": {
+    "label": "Trình đơn chính",
+    "menu": "Trình đơn",
+    "skipToContent": "Chuyển đến nội dung"
+  },
+  "pager": {
+    "label": "Bài viết liền kề"
+  },
+  "post": {
+    "readMore": "Đọc tiếp »",
+    "categories": "Chuyên mục:",
+    "tags": "Thẻ:"
+  },
+  "search": {
+    "title": "Tìm kiếm",
+    "label": "Từ khóa",
+    "placeholder": "Tìm kiếm",
+    "posts": "Bài viết",
+    "unavailable": "Chức năng tìm kiếm chỉ có trên trang đã xuất bản."
+  },
+  "sidebar": {
+    "label": "Thanh bên",
+    "showMore": "Xem thêm"
+  },
+  "slider": {
+    "label": "Bài viết nổi bật",
+    "pause": "Tạm dừng trình chiếu",
+    "play": "Chạy trình chiếu"
+  },
+  "term": {
+    "category": "Chuyên mục",
+    "tag": "Thẻ"
+  },
+  "media": {
+    "download": "Tải xuống {name}",
+    "enlarge": "Mở ảnh ở kích thước đầy đủ",
+    "viewer": "Xem ảnh",
+    "close": "Đóng"
+  },
+  "language": {
+    "label": "Ngôn ngữ",
+    "offerPage": "Trang này cũng có bằng {language}.",
+    "offerSite": "Trang web này cũng có bằng {language}.",
+    "change": "Đọc bằng {language}",
+    "stay": "Ở lại đây",
+    "also": "Cũng có bằng:"
+  }
+}

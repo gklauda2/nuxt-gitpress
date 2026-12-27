@@ -69,6 +69,10 @@ export function useDraftSession<T>(options: {
   onBeforeRouteLeave(() => {
     if (dirty.value && !window.confirm(t('editor.post.confirmLeave'))) return false
   })
+  // Another language of the same post is the same route with another query.
+  onBeforeRouteUpdate((to, from) => {
+    if (to.fullPath !== from.fullPath && dirty.value && !window.confirm(t('editor.post.confirmLeave'))) return false
+  })
 
   return { dirty, saving, saveHint, saveDisabled, save }
 }

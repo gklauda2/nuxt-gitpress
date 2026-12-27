@@ -1,19 +1,18 @@
 <script setup lang="ts">
-import type { NavigationMenuItem } from '@nuxt/ui'
+// Addresses of the site, in the language of the page.
+const inSite = useSitePath()
 
 const settings = await useBlogSettings()
 const { blog } = useAppConfig()
 const { t } = useI18n()
 
-const items = computed<NavigationMenuItem[]>(() =>
-  (settings.value.menu ?? []).map(item => ({ label: item.label, to: sitePath(item.to), exact: true }))
-)
+const items = await useSiteMenu()
 </script>
 
 <template>
   <UHeader
     :title="settings.title"
-    to="/"
+    :to="inSite('/')"
     :mode="blog.menuMode"
     toggle-side="left"
     :toggle="{ label: t('nav.menu'), color: 'neutral', variant: 'link' }"
@@ -22,7 +21,7 @@ const items = computed<NavigationMenuItem[]>(() =>
     <!-- Picture or name of the site, above the bar with the menu. -->
     <template #top>
       <NuxtLink
-        to="/"
+        :to="inSite('/')"
         :class="blog.ui.banner"
         :aria-label="settings.title"
       >
@@ -34,10 +33,14 @@ const items = computed<NavigationMenuItem[]>(() =>
           :height="settings.headerImageHeight"
           :class="blog.ui.bannerImage"
         >
-        <span
-          v-else
-          :class="blog.ui.bannerTitle"
-        >{{ settings.title }}</span>
+        <template v-else>
+          <span :class="blog.ui.bannerTitle">{{ settings.title }}</span>
+          <!-- Only in a theme that gives the tagline a look. -->
+          <span
+            v-if="blog.ui.bannerTagline && settings.tagline"
+            :class="blog.ui.bannerTagline"
+          >{{ settings.tagline }}</span>
+        </template>
       </NuxtLink>
     </template>
 

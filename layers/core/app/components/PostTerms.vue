@@ -1,4 +1,7 @@
 <script setup lang="ts">
+// Addresses of the site, in the language of the page.
+const inSite = useSitePath()
+
 const { blog } = useAppConfig()
 defineProps<{
   categories: string[]
@@ -15,7 +18,7 @@ defineProps<{
         :key="name"
       >
         <NuxtLink
-          :to="termPath('category', name)"
+          :to="inSite(termPath('category', name))"
           :class="blog.ui.terms.link"
         >{{ name }}</NuxtLink><span v-if="index < categories.length - 1">, </span>
       </template>
@@ -27,7 +30,7 @@ defineProps<{
         :key="name"
       >
         <NuxtLink
-          :to="termPath('tag', name)"
+          :to="inSite(termPath('tag', name))"
           :class="blog.ui.terms.link"
         >{{ name }}</NuxtLink><span v-if="index < tags.length - 1">, </span>
       </template>

@@ -63,11 +63,15 @@ export function useContentRepo() {
  * The Markdown files of one folder below the content folder (posts, pages,
  * sidebar): list, load, write, remove. Every writing call is one commit,
  * except a rename, which is two.
+ *
+ * In a blog with several languages it is the folder of one language: the
+ * one the screen works on, or the one named.
  */
-export function useContentFiles(dir: string) {
+export function useContentFiles(dir: string, language?: string) {
   const { contentDir, canSave, target, client, guard } = useContentRepo()
+  const editing = useEditingLanguage()
 
-  const root = `${contentDir}/${dir}`
+  const root = `${contentDir}/${editing.dirOf(dir, language ?? editing.code)}`
   const filePath = (stem: string) => `${root}/${stem}.md`
 
   async function list(): Promise<StoredFile[]> {

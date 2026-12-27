@@ -234,6 +234,10 @@
         "categories": {
           "label": "Kategorien",
           "description": "Alle Kategorien mit der Zahl ihrer Beiträge."
+        },
+        "languages": {
+          "label": "Sprachen",
+          "description": "Links zu den anderen Sprachen des Blogs"
         }
       }
     },
@@ -283,6 +287,18 @@
         "icon": "Ein Symbolname sieht aus wie i-simple-icons-mastodon.",
         "url": "Die Adresse sieht aus wie https://example.org, ohne Pfad.",
         "summary": "Ein Feld ist noch nicht in Ordnung. | {count} Felder sind noch nicht in Ordnung."
+      },
+      "languages": {
+        "title": "Sprachen",
+        "help": "Ein Blog kann in mehreren Sprachen geschrieben werden. Die Hauptsprache behält die Adressen und Dateien, die der Blog jetzt hat; jede weitere Sprache bekommt einen Vorsatz in ihren Adressen (/en/…) und einen eigenen Ordner. Ein Beitrag wird über die Sprachreiter seines Editors in einer weiteren Sprache geschrieben.",
+        "languages": "Sprachen des Blogs",
+        "none": "Nur eine Sprache",
+        "needTwo": "Bitte mindestens zwei Sprachen wählen, oder keine.",
+        "main": "Hauptsprache",
+        "mainHelp": "Die Beitragsliste und die Suche der Verwaltung zeigen diese Sprache. Ein späterer Wechsel verschiebt keine Dateien: Die Texte der bisherigen Hauptsprache müssten von Hand umziehen.",
+        "afterBuild": "Die neuen Sprachen stehen in der Verwaltung nach dem nächsten Bau zur Verfügung.",
+        "textsIn": "Texte auf {language}",
+        "menuLabel": "Menüeintrag „{label}“"
       }
     },
     "rowList": {
@@ -493,6 +509,12 @@
       "startedHint": "Lade diese Seite in einigen Minuten neu. Speichere vorher deine Arbeit.",
       "failed": "Der Neubau ließ sich nicht starten",
       "failedHint": "Versuche es noch einmal oder stoße beim Hoster eine neue Auslieferung der Verwaltung an."
+    },
+    "languages": {
+      "label": "Sprachen des Blogs",
+      "write": "Auf {language} schreiben",
+      "saveFirst": "Erst speichern; danach lässt sich der Text in den anderen Sprachen schreiben.",
+      "linkedHelp": "Datum und Slug sind die der Hauptsprache: Der gleiche Dateiname macht daraus einen Text in mehreren Sprachen."
     }
   }
 }

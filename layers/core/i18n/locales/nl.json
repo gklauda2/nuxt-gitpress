@@ -51,5 +51,13 @@
     "enlarge": "Afbeelding op volledige grootte openen",
     "viewer": "Afbeeldingsweergave",
     "close": "Sluiten"
+  },
+  "language": {
+    "label": "Talen",
+    "offerPage": "Deze pagina is er ook in het {language}.",
+    "offerSite": "Deze site is er ook in het {language}.",
+    "change": "Lezen in het {language}",
+    "stay": "Hier blijven",
+    "also": "Ook beschikbaar in:"
   }
 }

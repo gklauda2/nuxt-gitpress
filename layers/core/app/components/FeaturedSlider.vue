@@ -1,4 +1,7 @@
 <script setup lang="ts">
+// Addresses of the site, in the language of the page.
+const inSite = useSitePath()
+
 const { blog } = useAppConfig()
 import type { FeaturedSlide } from '../composables/usePosts'
 
@@ -45,7 +48,7 @@ const autoplay = computed(() => paused.value
       :ui="{ dot: blog.ui.slider.dot }"
     >
       <NuxtLink
-        :to="postPath(item)"
+        :to="inSite(postPath(item))"
         :class="blog.ui.slider.slide"
         :style="item.featuredImage || item.image ? { backgroundImage: `url(${item.featuredImage || item.image})` } : undefined"
       >

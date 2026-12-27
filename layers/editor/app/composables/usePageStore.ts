@@ -15,15 +15,19 @@ export interface PageSummary {
  * rules as for posts, see `usePostStore`.
  */
 export function usePageStore() {
+  const editing = useEditingLanguage()
   const files = useContentFiles(PAGES_DIR)
+  const dir = editing.dirOf(PAGES_DIR)
+  // The same page in the other languages has the same file name there.
+  const otherFiles = editing.others.map(language => ({ language, dir: editing.dirOf(PAGES_DIR, language), files: useContentFiles(PAGES_DIR, language) }))
   const { t } = useNuxtApp().$i18n
   const blogText = useBlogText()
 
-  const stemOf = (stem: string) => stem.replace(`${PAGES_DIR}/`, '')
+  const stemOf = (stem: string) => stem.slice(stem.lastIndexOf('/') + 1)
 
   async function listPages(): Promise<PageSummary[]> {
     if (!files.canSave.value) {
-      const pages = await queryCollection('pages').select('stem', 'title', 'draft').all()
+      const pages = await queryCollection('pages').where('stem', 'LIKE', `${dir}/%`).select('stem', 'title', 'draft').all()
       return pages.map(page => ({ stem: stemOf(page.stem), title: page.title ?? '', isDraft: page.draft, stored: { stem: stemOf(page.stem), raw: '', sha: '' } }))
     }
 
@@ -36,7 +40,7 @@ export function usePageStore() {
   /** `null` if the page does not exist. */
   async function loadPage(stem: string): Promise<{ draft: PageDraft, stored: StoredFile } | null> {
     if (!files.canSave.value) {
-      const page = await queryCollection('pages').where('stem', '=', `${PAGES_DIR}/${stem}`).select('title', 'description', 'draft', 'rawbody').first()
+      const page = await queryCollection('pages').where('stem', '=', `${dir}/${stem}`).select('title', 'description', 'draft', 'rawbody').first()
       if (!page) return null
       const draft: PageDraft = {
         slug: stem,
@@ -67,10 +71,47 @@ export function usePageStore() {
     })
   }
 
-  /** Removes the file of the page as a commit. */
-  async function deletePage(stored: StoredFile, title: string): Promise<void> {
-    await files.remove(stored, blogText('editor.commit.pageDeleted', { title }))
+  /** Whether the page exists in the main language: only then can it be written in another one. */
+  async function hasOriginal(stem: string): Promise<boolean> {
+    const original = otherFiles.find(other => other.language === editing.main)
+    if (!original) return false
+    if (!files.canSave.value) return !!(await queryCollection('pages').where('stem', '=', `${original.dir}/${stem}`).select('stem').first())
+    return !!(await original.files.load(stem))
   }
 
-  return { canSave: files.canSave, listPages, loadPage, savePage, deletePage }
+  /** In which of the other languages the page exists. */
+  async function translationsOf(stem: string): Promise<string[]> {
+    const found = await Promise.all(otherFiles.map(async (other) => {
+      if (!files.canSave.value) return !!(await queryCollection('pages').where('stem', '=', `${other.dir}/${stem}`).select('stem').first())
+      return !!(await other.files.load(stem))
+    }))
+    return otherFiles.filter((_other, at) => found[at]).map(other => other.language)
+  }
+
+  /** A page that got a new slug has a new file name; the same page in the other languages follows. */
+  async function renameTranslations(oldStem: string, slug: string): Promise<void> {
+    for (const other of otherFiles) {
+      const stored = await other.files.load(oldStem)
+      if (!stored) continue
+      const translation = { ...pageDraftFromFile(oldStem, stored.raw), slug }
+      await other.files.write(slug, serializePageFile(translation, stored.raw), stored, {
+        created: blogText('editor.commit.pageCreated', { title: translation.title }),
+        changed: blogText('editor.commit.pageChanged', { title: translation.title }),
+        oldFileRemoved: blogText('editor.commit.oldFileRemoved', { title: translation.title }),
+        exists: t('editor.page.errors.exists'),
+        oldFileNotRemoved: file => t('editor.page.errors.oldFileNotRemoved', { file })
+      })
+    }
+  }
+
+  /** Removes the file of the page as a commit, and after it the same page in the other languages. */
+  async function deletePage(stored: StoredFile, title: string): Promise<void> {
+    await files.remove(stored, blogText('editor.commit.pageDeleted', { title }))
+    for (const other of otherFiles) {
+      const translation = await other.files.load(stored.stem)
+      if (translation) await other.files.remove(translation, blogText('editor.commit.pageDeleted', { title: pageDraftFromFile(stored.stem, translation.raw).title || title }))
+    }
+  }
+
+  return { canSave: files.canSave, listPages, loadPage, hasOriginal, translationsOf, renameTranslations, savePage, deletePage }
 }

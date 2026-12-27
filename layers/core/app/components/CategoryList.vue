@@ -1,4 +1,7 @@
 <script setup lang="ts">
+// Addresses of the site, in the language of the page.
+const inSite = useSitePath()
+
 const { blog } = useAppConfig()
 import type { CategoryNode } from '../../shared/utils/categoryTree'
 
@@ -19,7 +22,7 @@ defineProps<{
       :key="node.name"
     >
       <NuxtLink
-        :to="termPath('category', node.name)"
+        :to="inSite(termPath('category', node.name))"
         :class="blog.ui.links.link"
       >{{ node.name }}</NuxtLink>
       <span :class="blog.ui.links.count"> ({{ node.count }})</span>

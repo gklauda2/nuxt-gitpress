@@ -234,6 +234,10 @@
         "categories": {
           "label": "Categorieën",
           "description": "Alle categorieën met hun aantal berichten."
+        },
+        "languages": {
+          "label": "Talen",
+          "description": "Links naar de andere talen van het blog"
         }
       }
     },
@@ -283,6 +287,18 @@
         "icon": "Een pictogramnaam ziet eruit als i-simple-icons-mastodon.",
         "url": "Het adres ziet eruit als https://example.org, zonder pad.",
         "summary": "Eén veld vraagt nog aandacht. | {count} velden vragen nog aandacht."
+      },
+      "languages": {
+        "title": "Talen",
+        "help": "Een blog kan in meerdere talen worden geschreven. De hoofdtaal behoudt de adressen en bestanden die het blog nu heeft; elke andere taal krijgt een voorvoegsel in haar adressen (/en/…) en een eigen map. Een bericht schrijf je in een andere taal met de taaltabs van de editor.",
+        "languages": "Talen van het blog",
+        "none": "Slechts één taal",
+        "needTwo": "Kies minstens twee talen, of geen.",
+        "main": "Hoofdtaal",
+        "mainHelp": "De berichtenlijst en de zoekfunctie van het beheer tonen deze taal. Later wijzigen verplaatst geen bestanden: de teksten van de oude hoofdtaal zouden met de hand verplaatst moeten worden.",
+        "afterBuild": "De nieuwe talen zijn in het beheer beschikbaar na de volgende build.",
+        "textsIn": "Teksten in het {language}",
+        "menuLabel": "Menu-item “{label}”"
       }
     },
     "rowList": {
@@ -493,6 +509,12 @@
       "startedHint": "Laad deze pagina over een paar minuten opnieuw. Sla eerst je werk op.",
       "failed": "Het opnieuw bouwen kon niet worden gestart",
       "failedHint": "Probeer het opnieuw of start bij je host een nieuwe deployment van het beheer."
+    },
+    "languages": {
+      "label": "Talen van het blog",
+      "write": "Schrijven in het {language}",
+      "saveFirst": "Sla eerst op; daarna kan de tekst in de andere talen worden geschreven.",
+      "linkedHelp": "Datum en slug zijn die van de hoofdtaal: dezelfde bestandsnaam maakt er één tekst in meerdere talen van."
     }
   }
 }

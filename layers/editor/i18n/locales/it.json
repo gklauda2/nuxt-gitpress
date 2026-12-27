@@ -234,6 +234,10 @@
         "categories": {
           "label": "Categorie",
           "description": "Tutte le categorie con il rispettivo numero di articoli."
+        },
+        "languages": {
+          "label": "Lingue",
+          "description": "Link alle altre lingue del blog"
         }
       }
     },
@@ -283,6 +287,18 @@
         "icon": "Il nome di un’icona ha la forma i-simple-icons-mastodon.",
         "url": "L’indirizzo ha la forma https://example.org, senza percorso.",
         "summary": "Un campo richiede ancora attenzione. | {count} campi richiedono ancora attenzione."
+      },
+      "languages": {
+        "title": "Lingue",
+        "help": "Un blog può essere scritto in più lingue. La lingua principale mantiene gli indirizzi e i file attuali del blog; ogni altra lingua riceve un prefisso nei propri indirizzi (/en/…) e una cartella propria. Un articolo si scrive in un’altra lingua con le schede delle lingue del suo editor.",
+        "languages": "Lingue del blog",
+        "none": "Una sola lingua",
+        "needTwo": "Scegli almeno due lingue, oppure nessuna.",
+        "main": "Lingua principale",
+        "mainHelp": "L’elenco degli articoli e la ricerca dell’amministrazione mostrano questa lingua. Cambiarla in seguito non sposta alcun file: i testi della vecchia lingua principale andrebbero spostati a mano.",
+        "afterBuild": "Le nuove lingue saranno disponibili nell’amministrazione dopo la prossima compilazione.",
+        "textsIn": "Testi in {language}",
+        "menuLabel": "Voce di menu «{label}»"
       }
     },
     "rowList": {
@@ -493,6 +509,12 @@
       "startedHint": "Ricarica questa pagina tra qualche minuto. Prima salva il tuo lavoro.",
       "failed": "Non è stato possibile avviare la ricostruzione",
       "failedHint": "Riprova, oppure avvia un nuovo deploy dell’amministrazione presso il tuo host."
+    },
+    "languages": {
+      "label": "Lingue del blog",
+      "write": "Scrivi in {language}",
+      "saveFirst": "Salva prima; poi il testo si potrà scrivere nelle altre lingue.",
+      "linkedHelp": "Data e slug sono quelli della lingua principale: è lo stesso nome di file a farne un unico testo in più lingue."
     }
   }
 }

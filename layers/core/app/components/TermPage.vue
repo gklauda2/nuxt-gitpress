@@ -1,4 +1,7 @@
 <script setup lang="ts">
+// Addresses of the site, in the language of the page.
+const inSite = useSitePath()
+
 const { blog } = useAppConfig()
 import type { TermKind } from '../../shared/utils/postIndex'
 
@@ -37,7 +40,7 @@ useSeoMeta({
       :page="page"
       :per-page="settings.postsPerPage"
       :total="term.total"
-      :page-to="(target: number) => termPagePath(kind, slug, target)"
+      :page-to="(target: number) => inSite(termPagePath(kind, slug, target))"
     />
   </div>
 </template>

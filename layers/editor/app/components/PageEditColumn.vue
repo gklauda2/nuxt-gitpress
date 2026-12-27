@@ -4,6 +4,9 @@ const draft = defineModel<PageDraft>({ required: true })
 
 const props = defineProps<{
   isNew: boolean
+  // The page in another language than the main one: the slug is that of the
+  // main language, because the file name is what makes them one page.
+  linked?: boolean
   // What keeps the page from being saved; the message appears at the field.
   problem?: PageDraftProblem
 }>()
@@ -13,7 +16,7 @@ const { t } = useI18n()
 // For a new page the slug follows the title until it is changed by hand. An
 // existing page keeps its slug unless someone changes it on purpose: it is
 // the public address, and links to it would break.
-const slugEdited = ref(!props.isNew)
+const slugEdited = ref(!props.isNew || !!props.linked)
 watch(() => draft.value.title, (title) => {
   if (!slugEdited.value) draft.value.slug = termSlug(title)
 })
@@ -49,12 +52,13 @@ const slugError = computed(() => {
       <UFormField
         :label="t('editor.post.fields.slug')"
         :hint="`/${draft.slug || '…'}`"
-        :help="isNew ? undefined : t('editor.page.slugHelp')"
+        :help="linked ? t('editor.languages.linkedHelp') : isNew ? undefined : t('editor.page.slugHelp')"
         :error="slugError"
         required
       >
         <UInput
           v-model="draft.slug"
+          :disabled="linked"
           class="w-full"
           @update:model-value="slugEdited = true"
         />

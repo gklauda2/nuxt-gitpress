@@ -234,6 +234,10 @@
         "categories": {
           "label": "Categorías",
           "description": "Todas las categorías con su número de entradas."
+        },
+        "languages": {
+          "label": "Idiomas",
+          "description": "Enlaces a los otros idiomas del blog"
         }
       }
     },
@@ -283,6 +287,18 @@
         "icon": "Un nombre de icono tiene la forma i-simple-icons-mastodon.",
         "url": "La dirección tiene la forma https://example.org, sin ruta.",
         "summary": "Un campo aún requiere atención. | {count} campos aún requieren atención."
+      },
+      "languages": {
+        "title": "Idiomas",
+        "help": "Un blog puede escribirse en varios idiomas. El idioma principal conserva las direcciones y los archivos que el blog tiene ahora; cada idioma adicional recibe un prefijo en sus direcciones (/en/…) y una carpeta propia. Una entrada se escribe en otro idioma con las pestañas de idioma de su editor.",
+        "languages": "Idiomas del blog",
+        "none": "Un solo idioma",
+        "needTwo": "Elige al menos dos idiomas, o ninguno.",
+        "main": "Idioma principal",
+        "mainHelp": "La lista de entradas y la búsqueda de la administración muestran este idioma. Cambiarlo más adelante no mueve ningún archivo: los textos del idioma principal anterior habría que moverlos a mano.",
+        "afterBuild": "Los nuevos idiomas estarán disponibles en la administración tras la próxima compilación.",
+        "textsIn": "Textos en {language}",
+        "menuLabel": "Entrada de menú «{label}»"
       }
     },
     "rowList": {
@@ -493,6 +509,12 @@
       "startedHint": "Recarga esta página dentro de unos minutos. Guarda antes tu trabajo.",
       "failed": "No se pudo iniciar la reconstrucción",
       "failedHint": "Inténtalo de nuevo o vuelve a desplegar la administración en tu proveedor."
+    },
+    "languages": {
+      "label": "Idiomas del blog",
+      "write": "Escribir en {language}",
+      "saveFirst": "Guarda primero; después el texto se podrá escribir en los otros idiomas.",
+      "linkedHelp": "La fecha y el slug son los del idioma principal: el mismo nombre de archivo es lo que lo convierte en un solo texto en varios idiomas."
     }
   }
 }

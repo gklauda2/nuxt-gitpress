@@ -16,7 +16,8 @@ export function useSidebarKinds() {
     { kind: 'channels', icon: 'i-lucide-share-2', label: t('editor.sidebar.kinds.channels.label'), description: t('editor.sidebar.kinds.channels.description') },
     { kind: 'search', icon: 'i-lucide-search', label: t('editor.sidebar.kinds.search.label'), description: t('editor.sidebar.kinds.search.description') },
     { kind: 'recent', icon: 'i-lucide-list', label: t('editor.sidebar.kinds.recent.label'), description: t('editor.sidebar.kinds.recent.description') },
-    { kind: 'categories', icon: 'i-lucide-folder', label: t('editor.sidebar.kinds.categories.label'), description: t('editor.sidebar.kinds.categories.description') }
+    { kind: 'categories', icon: 'i-lucide-folder', label: t('editor.sidebar.kinds.categories.label'), description: t('editor.sidebar.kinds.categories.description') },
+    { kind: 'languages', icon: 'i-lucide-languages', label: t('editor.sidebar.kinds.languages.label'), description: t('editor.sidebar.kinds.languages.description') }
   ])
 
   function infoOf(kind: SidebarBoxKind): SidebarKindInfo {

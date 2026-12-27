@@ -1,4 +1,7 @@
 <script setup lang="ts">
+// Addresses of the site, in the language of the page.
+const inSite = useSitePath()
+
 import type { PermalinkParts } from '../../shared/utils/permalinks'
 import { sharePosts } from '#build/share-images.mjs'
 
@@ -19,10 +22,12 @@ if (!data.value) {
 // Where the number is part of the address, the rest of it is free, and the
 // same post answers under many addresses. Its canonical address is the one
 // its links use.
-const canonical = computed(() => data.value ? canonicalUrl(settings.value.url, postPath(data.value.post)) : undefined)
+const canonical = computed(() => data.value ? canonicalUrl(settings.value.url, inSite(postPath(data.value.post))) : undefined)
 useHead({
   link: () => canonical.value ? [{ rel: 'canonical', key: 'canonical', href: canonical.value }] : []
 })
+
+useTranslations(() => data.value?.translations ?? [], () => data.value ? postPath(data.value.post) : '/')
 
 useSeoMeta({
   title: () => `${data.value?.post.title} – ${settings.value.title}`,
@@ -48,5 +53,6 @@ useSeoMeta({
       :post="data.post"
       full
     />
+    <TranslationLinks v-if="isMultilingual" />
   </div>
 </template>

@@ -6,7 +6,8 @@ import type { SidebarBoxEntry } from '../composables/useSidebarStore'
 // kinds that can be added on one side, the sidebar with its boxes in order on
 // the other. A box is edited in place; the order is collected and written for
 // all boxes at once.
-definePageMeta({ layout: 'admin' })
+// Every language has its own; the language is part of the address (`?lang=en`).
+definePageMeta({ layout: 'admin', key: route => route.fullPath })
 
 const { t } = useI18n()
 const toast = useToast()
@@ -15,7 +16,7 @@ const { polite: announce } = useAnnouncer()
 const { kinds, infoOf } = useSidebarKinds()
 
 const store = useSidebarStore()
-const { data: loaded, error } = await useAsyncData('admin-sidebar', () => store.listBoxes())
+const { data: loaded, error } = await useAsyncData(`admin-sidebar-${useEditingLanguage().code}`, () => store.listBoxes())
 
 // The boxes in the order shown. Moving a box only changes this list; the
 // `order` in the files follows with "Save order".
@@ -268,6 +269,10 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.sideba
 
 <template>
   <AdminPanel :title="t('editor.common.sidebar')">
+    <template #actions>
+      <LanguageTabs />
+    </template>
+
     <ViewOnlyNotice />
 
     <UAlert

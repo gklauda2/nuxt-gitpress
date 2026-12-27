@@ -1,17 +1,23 @@
 import { defineCollection } from '@nuxt/content'
 import { z } from 'zod'
 
-export const SIDEBAR_KINDS = ['content', 'embed', 'channels', 'search', 'recent', 'categories'] as const
+export const SIDEBAR_KINDS = ['content', 'embed', 'channels', 'search', 'recent', 'categories', 'languages'] as const
 
 /**
  * The collections of a blog site. Every site calls this in its
  * `content.config.ts`; the content itself lives with the site.
+ *
+ * A blog in several languages keeps the files of each in a folder of its
+ * own (`en/posts`); the main language, like a blog with one, lies directly
+ * under `content/`.
+ * The sources take both; the pages ask for the folder of their language
+ * (see `useContentLanguage`).
  */
 export function defineBlogCollections() {
   return {
     posts: defineCollection({
       type: 'page',
-      source: 'posts/*.md',
+      source: [{ include: 'posts/*.md' }, { include: '*/posts/*.md' }],
       schema: z.object({
         // Running number; part of the address unless the blog chose another pattern.
         postId: z.number(),
@@ -46,7 +52,7 @@ export function defineBlogCollections() {
 
     pages: defineCollection({
       type: 'page',
-      source: 'pages/*.md',
+      source: [{ include: 'pages/*.md' }, { include: '*/pages/*.md' }],
       schema: z.object({
         // As for posts: a draft has no address on the public site.
         draft: z.boolean().default(false),
@@ -58,7 +64,7 @@ export function defineBlogCollections() {
 
     sidebar: defineCollection({
       type: 'page',
-      source: 'sidebar/*.md',
+      source: [{ include: 'sidebar/*.md' }, { include: '*/sidebar/*.md' }],
       schema: z.object({
         kind: z.enum(SIDEBAR_KINDS).default('content'),
         order: z.number().default(0),
@@ -77,7 +83,7 @@ export function defineBlogCollections() {
     // next to each other.
     categories: defineCollection({
       type: 'data',
-      source: 'categories.yml',
+      source: [{ include: 'categories.yml' }, { include: '*/categories.yml' }],
       schema: z.object({
         categories: z.array(z.object({
           name: z.string(),
@@ -91,6 +97,19 @@ export function defineBlogCollections() {
       source: 'settings.yml',
       schema: z.object({
         title: z.string(),
+        // A blog in several languages names them here; `language` is the
+        // main one, or the first of the list. Read while the site is put
+        // together (`modules/languages.ts`).
+        language: z.string().optional(),
+        languages: z.array(z.string()).optional(),
+        // What a language other than the main one calls differently: the
+        // values above are those of the main language.
+        translations: z.record(z.string(), z.object({
+          title: z.string().optional(),
+          tagline: z.string().optional(),
+          footer: z.string().optional(),
+          menu: z.array(z.object({ label: z.string(), to: z.string() })).optional()
+        })).optional(),
         // Address under which the site is published (`https://example.org`).
         // With it every page names its canonical address.
         url: z.string().optional(),

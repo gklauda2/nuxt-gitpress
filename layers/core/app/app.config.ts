@@ -56,7 +56,21 @@ export default defineAppConfig({
       channels: {} as Record<string, string>,
       heading: {} as Record<string, string>,
       list: {} as Record<string, string>,
-      sidebar: {} as Record<string, string>
+      sidebar: {} as Record<string, string>,
+      // A blog in several languages: the offer to a reader whose browser asks
+      // for another language. It has a plain look of its own, so that a theme
+      // written for one language works unchanged.
+      language: {
+        // The links to the other languages in the sidebar (box `languages`).
+        list: '',
+        link: '',
+        // The line below a post or a page that names its other languages.
+        also: 'mt-6 text-sm',
+        alsoLink: 'underline underline-offset-2 hover:no-underline',
+        offer: 'fixed inset-x-0 bottom-0 z-40 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 border-t border-default bg-default px-4 py-3 text-sm text-default shadow-lg',
+        offerText: 'm-0',
+        offerActions: 'flex gap-2'
+      }
     }
   }
 })

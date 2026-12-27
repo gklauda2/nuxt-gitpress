@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { FormError } from '@nuxt/ui'
 import type { StoredSettings } from '../composables/useSettingsStore'
+import { CONTENT_LANGUAGES } from '../../../../languages.mjs'
 
 // The settings of the blog: a form for `content/settings.yml`. Saving writes
 // the whole file as one commit.
@@ -38,6 +39,41 @@ const chosenTheme = computed({
   get: () => draft.value.theme || (themes.some(theme => !theme.name) ? '' : 'default'),
   set: (name: string) => { draft.value.theme = name }
 })
+// The languages a blog can be written in, by their names in the language of
+// the interface.
+const languageNames = computed(() => new Intl.DisplayNames([useInterfaceLanguage().value], { type: 'language' }))
+const languageName = (code: string) => {
+  const name = languageNames.value.of(code) ?? code
+  return name.charAt(0).toUpperCase() + name.slice(1)
+}
+const languageItems = computed(() => CONTENT_LANGUAGES.map(code => ({ value: code, label: languageName(code) })).sort((a, b) => a.label.localeCompare(b.label)))
+// The chosen languages keep their order: the first one is the main language.
+const chosenLanguages = computed({
+  get: () => draft.value.languages,
+  set: (codes: string[]) => {
+    const kept = draft.value.languages.filter(code => codes.includes(code))
+    draft.value.languages = [...kept, ...codes.filter(code => !kept.includes(code))]
+  }
+})
+const mainLanguage = computed({
+  get: () => draft.value.languages[0] ?? '',
+  set: (code: string) => {
+    draft.value.languages = [code, ...draft.value.languages.filter(other => other !== code)]
+  }
+})
+const otherLanguages = computed(() => draft.value.languages.length > 1 ? draft.value.languages.slice(1) : [])
+// Every other language has its texts, with one label per entry of the menu.
+watchEffect(() => {
+  const menu = draft.value.menu
+  for (const code of otherLanguages.value) {
+    const texts = draft.value.translations[code] ??= emptySettingsTranslation(menu)
+    while (texts.menu.length < menu.length) texts.menu.push('')
+    if (texts.menu.length > menu.length) texts.menu.length = menu.length
+  }
+})
+// The languages the administration was built with: a change shows after the next build.
+const languagesChanged = computed(() => JSON.stringify(draft.value.languages) !== JSON.stringify(blogLanguages))
+
 // The version of the file the form is based on.
 const stored = ref<StoredSettings>(loaded.value.stored)
 
@@ -286,6 +322,105 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.settin
             </UFormField>
           </template>
         </EditorRowList>
+      </section>
+
+      <section
+        class="grid gap-4"
+        aria-labelledby="settings-languages"
+      >
+        <h2
+          id="settings-languages"
+          class="text-base font-semibold text-highlighted"
+        >
+          {{ t('editor.settings.languages.title') }}
+        </h2>
+        <p class="text-sm text-muted">
+          {{ t('editor.settings.languages.help') }}
+        </p>
+
+        <UFormField
+          name="languages"
+          :label="t('editor.settings.languages.languages')"
+          :help="draft.languages.length === 1 ? t('editor.settings.languages.needTwo') : undefined"
+        >
+          <USelectMenu
+            v-model="chosenLanguages"
+            :items="languageItems"
+            value-key="value"
+            multiple
+            :placeholder="t('editor.settings.languages.none')"
+            class="w-full"
+          />
+        </UFormField>
+
+        <UFormField
+          v-if="draft.languages.length > 1"
+          name="language"
+          :label="t('editor.settings.languages.main')"
+          :help="t('editor.settings.languages.mainHelp')"
+        >
+          <USelect
+            v-model="mainLanguage"
+            :items="draft.languages.map(code => ({ value: code, label: languageName(code) }))"
+            class="w-full"
+          />
+        </UFormField>
+
+        <UAlert
+          v-if="languagesChanged && !dirty"
+          color="info"
+          variant="subtle"
+          icon="i-lucide-info"
+          :title="t('editor.settings.languages.afterBuild')"
+        />
+
+        <fieldset
+          v-for="code in otherLanguages"
+          :key="code"
+          class="grid gap-4 rounded-md border border-default p-4"
+        >
+          <legend class="px-1 text-sm font-semibold text-highlighted">
+            {{ t('editor.settings.languages.textsIn', { language: languageName(code) }) }}
+          </legend>
+          <template v-if="draft.translations[code]">
+            <UFormField :label="t('editor.settings.fields.title')">
+              <UInput
+                v-model="draft.translations[code].title"
+                :placeholder="draft.title"
+                :lang="code"
+                class="w-full"
+              />
+            </UFormField>
+            <UFormField :label="t('editor.settings.fields.tagline')">
+              <UInput
+                v-model="draft.translations[code].tagline"
+                :placeholder="draft.tagline"
+                :lang="code"
+                class="w-full"
+              />
+            </UFormField>
+            <UFormField :label="t('editor.settings.fields.footer')">
+              <UInput
+                v-model="draft.translations[code].footer"
+                :placeholder="draft.footer"
+                :lang="code"
+                class="w-full"
+              />
+            </UFormField>
+            <UFormField
+              v-for="(entry, index) in draft.menu"
+              :key="index"
+              :label="t('editor.settings.languages.menuLabel', { label: entry.label || entry.to })"
+            >
+              <UInput
+                v-model="draft.translations[code].menu[index]"
+                :placeholder="entry.label"
+                :lang="code"
+                class="w-full"
+              />
+            </UFormField>
+          </template>
+        </fieldset>
       </section>
 
       <section

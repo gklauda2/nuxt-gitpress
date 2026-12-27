@@ -3,6 +3,7 @@ import type { CategoryEntry } from '../../shared/utils/categoryTree'
 import type { PostIndexEntry, TermKind } from '../../shared/utils/postIndex'
 import type { PermalinkParts } from '../../shared/utils/permalinks'
 import { permalinks } from '#build/permalinks.mjs'
+import { languageFolder } from '../../../../languages.mjs'
 
 // How the public pages get their posts
 //
@@ -18,6 +19,12 @@ import { permalinks } from '#build/permalinks.mjs'
 //
 // The raw text (`rawbody`) is never queried here: it exists only for the
 // editor.
+//
+// A blog in several languages keeps the posts of every language but the main
+// one in a folder of its name, and the same file name in two folders is the
+// same post in two languages (they also share the number). Every query names
+// the folder it asks for, and every key carries it: `language` is that
+// folder, empty for the main language and for a blog with one.
 //
 // Drafts are left out where the index is read. Every list, the neighbours of
 // a post, the sidebar and the search are worked out from the index, and a
@@ -48,27 +55,40 @@ export interface PostPageData {
 // While the site is built, thousands of pages ask for the same index in one
 // process and the content cannot change in between: it is read once. A
 // running server (development, admin instance) reads it per request.
-let indexOfBuild: Promise<PostIndexEntry[]> | undefined
+const indexOfBuild = new Map<string, Promise<PostIndexEntry[]>>()
 
-function fetchPostIndex(): Promise<PostIndexEntry[]> {
-  const load = () => queryCollection('posts').where('draft', '=', false).select(...INDEX_FIELDS).all() as Promise<PostIndexEntry[]>
+/** The posts of a language: those in its folder. */
+function postsOf(language: string) {
+  return queryCollection('posts').where('stem', 'LIKE', `${languageFolder(language, 'posts')}/%`)
+}
+
+/** Marks the keys of a language, so that the data of two never meet. */
+const keyOf = (language: string, key: string) => (language ? `${language}:${key}` : key)
+
+function fetchPostIndex(language: string): Promise<PostIndexEntry[]> {
+  const load = () => postsOf(language).where('draft', '=', false).select(...INDEX_FIELDS).all() as Promise<PostIndexEntry[]>
   if (!import.meta.prerender) return load()
-  return indexOfBuild ??= load()
+  if (!indexOfBuild.has(language)) indexOfBuild.set(language, load())
+  return indexOfBuild.get(language)!
 }
 
 // The tree of the categories, read once per build like the index.
-let categoriesOfBuild: Promise<CategoryEntry[]> | undefined
+const categoriesOfBuild = new Map<string, Promise<CategoryEntry[]>>()
 
-function fetchCategoryEntries(): Promise<CategoryEntry[]> {
-  const load = async (): Promise<CategoryEntry[]> => (await queryCollection('categories').first())?.categories ?? []
+function fetchCategoryEntries(language: string): Promise<CategoryEntry[]> {
+  const load = async (): Promise<CategoryEntry[]> => {
+    const file = await queryCollection('categories').where('stem', '=', languageFolder(language, 'categories')).first()
+    return file?.categories ?? []
+  }
   if (!import.meta.prerender) return load()
-  return categoriesOfBuild ??= load()
+  if (!categoriesOfBuild.has(language)) categoriesOfBuild.set(language, load())
+  return categoriesOfBuild.get(language)!
 }
 
 /** The given posts as list entries, in the order of `ids`. */
-async function fetchListItems(ids: number[]): Promise<PostCardItem[]> {
+async function fetchListItems(ids: number[], language: string): Promise<PostCardItem[]> {
   if (!ids.length) return []
-  const rows = await queryCollection('posts').where('postId', 'IN', ids).select(...LIST_FIELDS).all()
+  const rows = await postsOf(language).where('postId', 'IN', ids).select(...LIST_FIELDS).all()
 
   // A list entry shows the excerpt and falls back to the text only for a post
   // without excerpt marker. The text of the others would be shipped unused.
@@ -78,11 +98,12 @@ async function fetchListItems(ids: number[]): Promise<PostCardItem[]> {
 /** One page of the post list: pinned posts first, then newest first. */
 export async function usePostListPage(page: number, perPage: number) {
   const nuxtApp = useNuxtApp()
+  const language = useContentLanguage().value
 
-  const { data } = await useAsyncData(`post-list-${page}`, async (): Promise<PostPageData> => {
-    const listed = sortForList(await fetchPostIndex())
+  const { data } = await useAsyncData(keyOf(language, `post-list-${page}`), async (): Promise<PostPageData> => {
+    const listed = sortForList(await fetchPostIndex(language))
     const ids = pageSlice(listed, page, perPage).map(post => post.postId)
-    return { posts: await nuxtApp.runWithContext(() => fetchListItems(ids)), total: listed.length }
+    return { posts: await nuxtApp.runWithContext(() => fetchListItems(ids, language)), total: listed.length }
   })
 
   return computed<PostPageData>(() => data.value ?? { posts: [], total: 0 })
@@ -90,8 +111,10 @@ export async function usePostListPage(page: number, perPage: number) {
 
 /** The featured posts for the slider, newest first. */
 export async function useFeaturedPosts() {
-  const { data } = await useAsyncData('featured-posts', async (): Promise<FeaturedSlide[]> => {
-    const rows = await queryCollection('posts').where('featured', '=', true).where('draft', '=', false).select(...SLIDE_FIELDS).all()
+  const language = useContentLanguage().value
+
+  const { data } = await useAsyncData(keyOf(language, 'featured-posts'), async (): Promise<FeaturedSlide[]> => {
+    const rows = await postsOf(language).where('featured', '=', true).where('draft', '=', false).select(...SLIDE_FIELDS).all()
     return sortByDate(rows).map(({ date: _date, ...slide }) => slide)
   })
 
@@ -104,10 +127,11 @@ export async function useFeaturedPosts() {
  */
 export async function useTermPage(kind: TermKind, slug: string, page: number, perPage: number) {
   const nuxtApp = useNuxtApp()
+  const language = useContentLanguage().value
 
-  const { data } = await useAsyncData(`term-${kind}-${slug}-${page}`, async (): Promise<PostPageData & { name: string }> => {
+  const { data } = await useAsyncData(keyOf(language, `term-${kind}-${slug}-${page}`), async (): Promise<PostPageData & { name: string }> => {
     // Both are started before the first wait: a query needs the context it was called in.
-    const [index, entries] = await Promise.all([fetchPostIndex(), kind === 'category' ? fetchCategoryEntries() : []])
+    const [index, entries] = await Promise.all([fetchPostIndex(language), kind === 'category' ? fetchCategoryEntries(language) : []])
     const sorted = sortByDate(index)
     const branch = categoryBranch(entries, slug)
     const matching = branch.size
@@ -119,7 +143,7 @@ export async function useTermPage(kind: TermKind, slug: string, page: number, pe
     return {
       // A category that only has posts through the ones below it is named by the tree alone.
       name: categoryName(entries, slug) ?? termName(matching, kind, slug),
-      posts: await nuxtApp.runWithContext(() => fetchListItems(ids)),
+      posts: await nuxtApp.runWithContext(() => fetchListItems(ids, language)),
       total: matching.length
     }
   })
@@ -134,18 +158,27 @@ export async function useTermPage(kind: TermKind, slug: string, page: number, pe
  */
 export async function usePostPage(parts: PermalinkParts) {
   const nuxtApp = useNuxtApp()
-  const key = `post-${PERMALINK_TOKENS.map(token => parts[token] ?? '').join('|')}`
+  const language = useContentLanguage().value
+  const code = useLanguageCode().value
+  const key = keyOf(language, `post-${PERMALINK_TOKENS.map(token => parts[token] ?? '').join('|')}`)
 
   const { data } = await useAsyncData(key, async () => {
-    const index = await fetchPostIndex()
-    const postId = index.find(post => matchesPermalink(permalinks.post, parts, post))?.postId
-    if (postId === undefined) return null
-    const { older, newer } = postNeighbours(index, postId)
+    // All started before the first wait: a query needs the context it was called in.
+    const others = otherLanguages(code)
+    const [index, ...indexes] = await Promise.all([fetchPostIndex(language), ...others.map(other => fetchPostIndex(other.folder))])
+    const found = index!.find(post => matchesPermalink(permalinks.post, parts, post))
+    if (!found) return null
+    const postId = found.postId
+    const { older, newer } = postNeighbours(index!, postId)
+
+    // The same file name in the folder of another language is this post there.
+    const fileName = found.stem.split('/').pop()
+    const translations = others.filter((_other, at) => indexes[at]!.some(post => post.stem.split('/').pop() === fileName)).map(other => other.code)
 
     const post = await nuxtApp.runWithContext(() =>
-      queryCollection('posts').where('postId', '=', postId).select(...POST_FIELDS).first()
+      postsOf(language).where('postId', '=', postId).select(...POST_FIELDS).first()
     )
-    return post ? { post, older, newer } : null
+    return post ? { post, older, newer, translations } : null
   })
 
   return data
@@ -153,7 +186,9 @@ export async function usePostPage(parts: PermalinkParts) {
 
 /** The most recent posts as links, for the sidebar. */
 export async function useRecentPosts(count: number) {
-  const { data } = await useAsyncData(`recent-posts-${count}`, async () => recentPosts(await fetchPostIndex(), count))
+  const language = useContentLanguage().value
+
+  const { data } = await useAsyncData(keyOf(language, `recent-posts-${count}`), async () => recentPosts(await fetchPostIndex(language), count))
 
   return computed(() => data.value ?? [])
 }
@@ -162,9 +197,10 @@ export async function useRecentPosts(count: number) {
 export async function useCategoryTree() {
   const { locale } = useI18n()
   const language = locale.value
+  const folder = useContentLanguage().value
 
-  const { data } = await useAsyncData('category-tree', async () => {
-    const [index, entries] = await Promise.all([fetchPostIndex(), fetchCategoryEntries()])
+  const { data } = await useAsyncData(keyOf(folder, 'category-tree'), async () => {
+    const [index, entries] = await Promise.all([fetchPostIndex(folder), fetchCategoryEntries(folder)])
     return withoutEmptyCategories(categoryTree(entries, index, language))
   })
 
@@ -178,8 +214,10 @@ export async function useCategoryTree() {
  * search page loads it.
  */
 export async function useSearchIndex() {
-  const { data } = await useAsyncData('search-index', async (): Promise<SearchEntry[]> =>
-    sortByDate(await fetchPostIndex()).map(post => ({
+  const language = useContentLanguage().value
+
+  const { data } = await useAsyncData(keyOf(language, 'search-index'), async (): Promise<SearchEntry[]> =>
+    sortByDate(await fetchPostIndex(language)).map(post => ({
       postId: post.postId,
       stem: post.stem,
       title: post.title,

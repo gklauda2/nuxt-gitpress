@@ -51,5 +51,13 @@
     "enlarge": "Bild in voller Größe öffnen",
     "viewer": "Bildansicht",
     "close": "Schließen"
+  },
+  "language": {
+    "label": "Sprachen",
+    "offerPage": "Diese Seite gibt es auch auf {language}.",
+    "offerSite": "Diese Website gibt es auch auf {language}.",
+    "change": "Auf {language} lesen",
+    "stay": "Hier bleiben",
+    "also": "Auch verfügbar auf:"
   }
 }

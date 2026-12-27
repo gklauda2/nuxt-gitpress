@@ -5,7 +5,7 @@ export const SIDEBAR_DIR = 'sidebar'
 // The kinds of the `sidebar` collection (`layers/core/content/collections.ts`).
 // Repeated here because that file belongs to the build and cannot be loaded
 // in the browser.
-export const SIDEBAR_BOX_KINDS = ['content', 'embed', 'channels', 'search', 'recent', 'categories'] as const
+export const SIDEBAR_BOX_KINDS = ['content', 'embed', 'channels', 'search', 'recent', 'categories', 'languages'] as const
 export type SidebarBoxKind = typeof SIDEBAR_BOX_KINDS[number]
 
 /** What the editor knows about a sidebar box. */

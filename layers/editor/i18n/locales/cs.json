@@ -234,6 +234,10 @@
         "categories": {
           "label": "Rubriky",
           "description": "Všechny rubriky s počtem příspěvků."
+        },
+        "languages": {
+          "label": "Jazyky",
+          "description": "Odkazy na ostatní jazyky blogu"
         }
       }
     },
@@ -283,6 +287,18 @@
         "icon": "Název ikony vypadá takto: i-simple-icons-mastodon.",
         "url": "Adresa má tvar https://example.org, bez cesty.",
         "summary": "Jedno pole ještě vyžaduje pozornost. | Pole, která ještě vyžadují pozornost: {count}."
+      },
+      "languages": {
+        "title": "Jazyky",
+        "help": "Blog lze psát ve více jazycích. Hlavní jazyk si ponechá adresy a soubory, které blog má nyní; každý další jazyk dostane předponu v adresách (/en/…) a vlastní složku. Příspěvek se v dalším jazyce píše pomocí jazykových záložek v editoru.",
+        "languages": "Jazyky blogu",
+        "none": "Pouze jeden jazyk",
+        "needTwo": "Vyberte alespoň dva jazyky, nebo žádný.",
+        "main": "Hlavní jazyk",
+        "mainHelp": "Seznam příspěvků a vyhledávání v administraci zobrazují tento jazyk. Pozdější změna nepřesune žádné soubory: texty dosavadního hlavního jazyka by bylo nutné přesunout ručně.",
+        "afterBuild": "Nové jazyky budou v administraci k dispozici po příštím sestavení.",
+        "textsIn": "Texty v jazyce: {language}",
+        "menuLabel": "Položka nabídky „{label}“"
       }
     },
     "rowList": {
@@ -493,6 +509,12 @@
       "startedHint": "Za několik minut tuto stránku načti znovu. Předtím si ulož práci.",
       "failed": "Nové sestavení se nepodařilo spustit",
       "failedHint": "Zkus to znovu nebo spusť u svého hostingu nové nasazení administrace."
+    },
+    "languages": {
+      "label": "Jazyky blogu",
+      "write": "Psát v jazyce: {language}",
+      "saveFirst": "Nejprve uložte; poté lze text napsat v ostatních jazycích.",
+      "linkedHelp": "Datum a slug jsou převzaty z hlavního jazyka: stejný název souboru z nich dělá jeden text ve více jazycích."
     }
   }
 }

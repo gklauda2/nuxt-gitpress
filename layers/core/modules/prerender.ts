@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, readdirSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { defineNuxtModule } from 'nuxt/kit'
+import { languageFolder, languagesOfSettings } from '../../../languages.mjs'
 import { createIndex, close as closePagefind } from 'pagefind'
 
 // What the static build of the public site writes. It starts at the home
@@ -16,15 +17,22 @@ export default defineNuxtModule({
     // the links of the site use (with the closing slash).
     nuxt.hook('prerender:routes', ({ routes }) => {
       if (!nuxt.options.nitro.static) return
-      const dir = join(nuxt.options.rootDir, 'content', 'pages')
-      if (!existsSync(dir)) return
-      for (const file of readdirSync(dir)) {
-        if (!file.endsWith('.md')) continue
-        // A draft has no address: naming it here would fail the build.
-        const text = readFileSync(join(dir, file), 'utf8').replace(/^\uFEFF/, '')
-        const head = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text)?.[1] ?? ''
-        if (/^draft:\s*true\s*(?:#.*)?$/m.test(head)) continue
-        routes.add(`/${file.slice(0, -'.md'.length)}/`)
+      const content = join(nuxt.options.rootDir, 'content')
+      const settings = join(content, 'settings.yml')
+      const { languages, main } = languagesOfSettings(existsSync(settings) ? readFileSync(settings, 'utf8') : '')
+      // A blog in several languages has the pages of every language but the
+      // main one in its folder and under its prefix.
+      for (const language of languages.length ? languages.map(code => (code === main ? '' : code)) : ['']) {
+        const dir = join(content, ...languageFolder(language, 'pages').split('/'))
+        if (!existsSync(dir)) continue
+        for (const file of readdirSync(dir)) {
+          if (!file.endsWith('.md')) continue
+          // A draft has no address: naming it here would fail the build.
+          const text = readFileSync(join(dir, file), 'utf8').replace(/^\uFEFF/, '')
+          const head = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text)?.[1] ?? ''
+          if (/^draft:\s*true\s*(?:#.*)?$/m.test(head)) continue
+          routes.add(`${language ? `/${language}` : ''}/${file.slice(0, -'.md'.length)}/`)
+        }
       }
     })
 

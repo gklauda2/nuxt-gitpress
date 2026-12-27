@@ -43,7 +43,13 @@ export type PostFlag = 'featured' | 'pinned'
  * editor reads the posts from the build and cannot save.
  */
 export function usePostStore() {
+  const editing = useEditingLanguage()
   const files = useContentFiles(POSTS_DIR)
+  // The folder of the posts in the build: `posts`, or `en/posts`.
+  const dir = editing.dirOf(POSTS_DIR)
+  const builtPosts = () => queryCollection('posts').where('stem', 'LIKE', `${dir}/%`)
+  // The same post in the other languages has the same file name there.
+  const otherFiles = editing.others.map(language => ({ language, dir: editing.dirOf(POSTS_DIR, language), files: useContentFiles(POSTS_DIR, language) }))
   const { t } = useNuxtApp().$i18n
   const blogText = useBlogText()
 
@@ -63,9 +69,9 @@ export function usePostStore() {
 
   async function listPosts(): Promise<PostSummary[]> {
     if (!files.canSave.value) {
-      const posts = await queryCollection('posts').select('stem', 'postId', 'title', 'date', 'categories', 'pinned', 'featured', 'draft').all()
+      const posts = await builtPosts().select('stem', 'postId', 'title', 'date', 'categories', 'pinned', 'featured', 'draft').all()
       return posts.map((post) => {
-        const stem = post.stem.replace(`${POSTS_DIR}/`, '')
+        const stem = stemOf(post.stem)
         return {
           stem,
           postId: post.postId,
@@ -83,7 +89,7 @@ export function usePostStore() {
     return (await files.list()).map(stored => summary(stored, draftFromFile(stored.stem, stored.raw)))
   }
 
-  const stemOf = (collectionStem: string) => collectionStem.replace(`${POSTS_DIR}/`, '')
+  const stemOf = (collectionStem: string) => collectionStem.slice(collectionStem.lastIndexOf('/') + 1)
 
   /**
    * All posts by name only, newest first: the file name begins with the date.
@@ -93,7 +99,7 @@ export function usePostStore() {
   async function listEntries(): Promise<PostEntry[]> {
     const entries = files.canSave.value
       ? await files.names()
-      : (await queryCollection('posts').select('stem').all()).map(post => ({ stem: stemOf(post.stem), sha: '' }))
+      : (await builtPosts().select('stem').all()).map(post => ({ stem: stemOf(post.stem), sha: '' }))
     return entries.sort((a, b) => b.stem.localeCompare(a.stem))
   }
 
@@ -104,7 +110,7 @@ export function usePostStore() {
       return (await files.read(entries)).map(stored => summary(stored, draftFromFile(stored.stem, stored.raw)))
     }
     const posts = await queryCollection('posts')
-      .where('stem', 'IN', entries.map(entry => `${POSTS_DIR}/${entry.stem}`))
+      .where('stem', 'IN', entries.map(entry => `${dir}/${entry.stem}`))
       .select('stem', 'postId', 'title', 'date', 'categories', 'pinned', 'featured', 'draft')
       .all()
     return posts.map((post) => {
@@ -135,7 +141,7 @@ export function usePostStore() {
    */
   async function searchSections(draftsOnly: boolean): Promise<PostSearchSection[]> {
     const [all, sections] = await Promise.all([
-      queryCollection('posts').select('path', 'stem', 'title', 'draft').all(),
+      builtPosts().select('path', 'stem', 'title', 'draft').all(),
       queryCollectionSearchSections('posts')
     ])
     const built = draftsOnly ? all.filter(post => post.draft) : all
@@ -180,7 +186,7 @@ export function usePostStore() {
   /** `null` if the post does not exist. */
   async function loadPost(stem: string): Promise<{ draft: PostDraft, stored: StoredPost } | null> {
     if (!files.canSave.value) {
-      const post = await queryCollection('posts').where('stem', '=', `${POSTS_DIR}/${stem}`).first()
+      const post = await queryCollection('posts').where('stem', '=', `${dir}/${stem}`).first()
       if (!post) return null
       const draft: PostDraft = {
         postId: post.postId,
@@ -237,10 +243,61 @@ export function usePostStore() {
     return summary(stored, draft)
   }
 
-  /** Removes the file of the post as a commit. */
-  async function deletePost(stored: StoredPost, title: string): Promise<void> {
-    await files.remove(stored, blogText('editor.commit.postDeleted', { title }))
+  /**
+   * The post as the main language has it, for a text that is written in
+   * another language for the first time. `null` if it does not exist there.
+   */
+  async function loadOriginal(stem: string): Promise<PostDraft | null> {
+    const original = otherFiles.find(other => other.language === editing.main)
+    if (!original) return null
+    if (!files.canSave.value) {
+      const post = await queryCollection('posts').where('stem', '=', `${original.dir}/${stem}`).first()
+      if (!post) return null
+      return { ...emptyDraft(post.postId, post.date), slug: postSlug(post.stem), image: post.image ?? '', featuredImage: post.featuredImage ?? '', featured: post.featured, pinned: post.pinned }
+    }
+    const stored = await original.files.load(stem)
+    if (!stored) return null
+    const draft = draftFromFile(stem, stored.raw)
+    return { ...emptyDraft(draft.postId, draft.date), slug: draft.slug, image: draft.image, featuredImage: draft.featuredImage, featured: draft.featured, pinned: draft.pinned }
   }
 
-  return { canSave: files.canSave, listPosts, listEntries, loadSummaries, searchSections, nextPostId, loadPost, savePost, setFlag, deletePost }
+  /** In which of the other languages the post exists. */
+  async function translationsOf(stem: string): Promise<string[]> {
+    const found = await Promise.all(otherFiles.map(async (other) => {
+      if (!files.canSave.value) return !!(await queryCollection('posts').where('stem', '=', `${other.dir}/${stem}`).select('stem').first())
+      return !!(await other.files.load(stem))
+    }))
+    return otherFiles.filter((_other, at) => found[at]).map(other => other.language)
+  }
+
+  /**
+   * A post that got a new date or slug has a new file name. The same post in
+   * the other languages follows, so that they stay one post: one more
+   * commit or two per language that has it.
+   */
+  async function renameTranslations(oldStem: string, draft: Pick<PostDraft, 'date' | 'slug' | 'title'>): Promise<void> {
+    for (const other of otherFiles) {
+      const stored = await other.files.load(oldStem)
+      if (!stored) continue
+      const translation = { ...draftFromFile(oldStem, stored.raw), date: draft.date, slug: draft.slug }
+      await other.files.write(postFileStem(translation), serializePostFile(translation, stored.raw), stored, {
+        created: blogText('editor.commit.postCreated', { title: translation.title }),
+        changed: blogText('editor.commit.postChanged', { title: translation.title }),
+        oldFileRemoved: blogText('editor.commit.oldFileRemoved', { title: translation.title }),
+        exists: t('editor.post.errors.exists'),
+        oldFileNotRemoved: file => t('editor.post.errors.oldFileNotRemoved', { file })
+      })
+    }
+  }
+
+  /** Removes the file of the post as a commit, and after it the same post in the other languages. */
+  async function deletePost(stored: StoredPost, title: string): Promise<void> {
+    await files.remove(stored, blogText('editor.commit.postDeleted', { title }))
+    for (const other of otherFiles) {
+      const translation = await other.files.load(stored.stem)
+      if (translation) await other.files.remove(translation, blogText('editor.commit.postDeleted', { title: draftFromFile(stored.stem, translation.raw).title || title }))
+    }
+  }
+
+  return { canSave: files.canSave, listPosts, listEntries, loadSummaries, searchSections, nextPostId, loadPost, loadOriginal, translationsOf, renameTranslations, savePost, setFlag, deletePost }
 }

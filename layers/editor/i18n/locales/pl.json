@@ -234,6 +234,10 @@
         "categories": {
           "label": "Kategorie",
           "description": "Wszystkie kategorie wraz z liczbą wpisów."
+        },
+        "languages": {
+          "label": "Języki",
+          "description": "Odnośniki do pozostałych języków bloga"
         }
       }
     },
@@ -283,6 +287,18 @@
         "icon": "Nazwa ikony wygląda tak: i-simple-icons-mastodon.",
         "url": "Adres ma postać https://example.org, bez ścieżki.",
         "summary": "Jedno pole wymaga jeszcze uwagi. | Pola, które wymagają jeszcze uwagi: {count}."
+      },
+      "languages": {
+        "title": "Języki",
+        "help": "Blog może być pisany w kilku językach. Język główny zachowuje adresy i pliki, które blog ma teraz; każdy kolejny język otrzymuje przedrostek w adresach (/en/…) i własny folder. Wpis pisze się w innym języku za pomocą kart języków w edytorze.",
+        "languages": "Języki bloga",
+        "none": "Tylko jeden język",
+        "needTwo": "Wybierz co najmniej dwa języki albo żadnego.",
+        "main": "Język główny",
+        "mainHelp": "Lista wpisów i wyszukiwanie w administracji pokazują ten język. Późniejsza zmiana nie przenosi plików: teksty dotychczasowego języka głównego trzeba by przenieść ręcznie.",
+        "afterBuild": "Nowe języki będą dostępne w administracji po następnym zbudowaniu.",
+        "textsIn": "Teksty w języku: {language}",
+        "menuLabel": "Pozycja menu „{label}”"
       }
     },
     "rowList": {
@@ -493,6 +509,12 @@
       "startedHint": "Odśwież tę stronę za kilka minut. Wcześniej zapisz swoją pracę.",
       "failed": "Nie udało się uruchomić ponownego budowania",
       "failedHint": "Spróbuj ponownie albo uruchom ponowne wdrożenie panelu administracyjnego u swojego hostingodawcy."
+    },
+    "languages": {
+      "label": "Języki bloga",
+      "write": "Napisz w języku: {language}",
+      "saveFirst": "Najpierw zapisz; potem tekst można napisać w pozostałych językach.",
+      "linkedHelp": "Data i slug pochodzą z języka głównego: ta sama nazwa pliku sprawia, że to jeden tekst w kilku językach."
     }
   }
 }

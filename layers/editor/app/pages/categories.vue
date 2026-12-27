@@ -4,7 +4,8 @@ import { useEventListener } from '@vueuse/core'
 // The categories as a tree, modelled on the categories screen of WordPress.
 // A category is moved by dragging it onto another one or with the buttons of
 // its row; the tree is collected and written as one file.
-definePageMeta({ layout: 'admin' })
+// Every language has its own; the language is part of the address (`?lang=en`).
+definePageMeta({ layout: 'admin', key: route => route.fullPath })
 
 const { t, locale } = useI18n()
 const toast = useToast()
@@ -12,7 +13,7 @@ const toast = useToast()
 const { polite: announce } = useAnnouncer()
 
 const store = useCategoryStore()
-const { data: loaded, error } = await useAsyncData('admin-categories', () => store.loadCategories())
+const { data: loaded, error } = await useAsyncData(`admin-categories-${useEditingLanguage().code}`, () => store.loadCategories())
 
 const posts = computed(() => loaded.value?.posts ?? [])
 const usedNames = computed(() => posts.value.flatMap(post => post.categories))
@@ -201,6 +202,10 @@ const SHIFTS: Array<{ step: CategoryShift, icon: string }> = [
 
 <template>
   <AdminPanel :title="t('editor.common.categories')">
+    <template #actions>
+      <LanguageTabs />
+    </template>
+
     <ViewOnlyNotice />
 
     <UAlert

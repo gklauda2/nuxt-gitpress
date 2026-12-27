@@ -1,30 +1,36 @@
 <script setup lang="ts">
 import type { StoredPost } from '../../composables/usePostStore'
 
-definePageMeta({ layout: 'admin' })
+// The language is part of the address (`?lang=en`): another language is another screen.
+definePageMeta({ layout: 'admin', key: route => route.fullPath })
 
 const route = useRoute()
+const editing = useEditingLanguage()
 const store = usePostStore()
 const { t } = useI18n()
 
 const stemParam = String(route.params.stem)
 const isNew = stemParam === 'new'
 
-const { data: loaded, error: loadError } = await useAsyncData(`admin-post-${stemParam}`, async () => {
-  if (!isNew) return { post: await store.loadPost(stemParam), nextPostId: 0 }
+const { data: loaded, error: loadError } = await useAsyncData(`admin-post-${editing.code}-${stemParam}`, async () => {
   // A new post gets the next free number.
-  return { post: null, nextPostId: await store.nextPostId() }
+  if (isNew) return { post: null, original: null, nextPostId: await store.nextPostId() }
+  const post = await store.loadPost(stemParam)
+  // A post that does not exist in this language yet is written for the first
+  // time: it starts with what the main language says about it.
+  const original = !post && !editing.isMain ? await store.loadOriginal(stemParam) : null
+  return { post, original, nextPostId: 0 }
 })
 
 if (loadError.value) {
   throw createError({ statusCode: 502, statusMessage: t('editor.post.notLoadable'), message: loadError.value.message, fatal: true })
 }
-if (!isNew && !loaded.value?.post) {
+if (!isNew && !loaded.value?.post && !loaded.value?.original) {
   throw createError({ statusCode: 404, statusMessage: t('editor.post.notFound'), fatal: true })
 }
 
 const draft = ref<PostDraft>(
-  loaded.value?.post?.draft ?? emptyDraft(loaded.value?.nextPostId ?? 1, new Date().toISOString().slice(0, 10))
+  loaded.value?.post?.draft ?? loaded.value?.original ?? emptyDraft(loaded.value?.nextPostId ?? 1, new Date().toISOString().slice(0, 10))
 )
 // The version the draft is based on; `null` as long as the post is new.
 const stored = ref<StoredPost | null>(loaded.value?.post?.stored ?? null)
@@ -42,13 +48,21 @@ const { dirty, saving, saveHint, saveDisabled, save } = useDraftSession({
   canSave: store.canSave,
   problem: () => problem.value && problemTexts.value[problem.value],
   async save(snapshot) {
+    const before = stored.value?.stem
     const result = await store.savePost(snapshot, stored.value)
-    const stemChanged = stored.value?.stem !== result.stem
+    const stemChanged = before !== result.stem
     stored.value = result
+    // The same post in the other languages keeps the same file name.
+    if (before && stemChanged && editing.multilingual) await store.renameTranslations(before, snapshot)
     // The address of the editor follows the file name, without reloading the post.
-    if (stemChanged) window.history.replaceState(window.history.state, '', `/post/${result.stem}`)
+    if (stemChanged) window.history.replaceState(window.history.state, '', router.resolve({ path: `/post/${result.stem}`, query: editing.queryOf(editing.code) }).fullPath)
   }
 })
+
+// In which other languages the post exists: asked for after the screen is there.
+const router = useRouter()
+const { data: translations } = useLazyAsyncData(`admin-post-languages-${editing.code}-${stemParam}`, () => isNew || !editing.multilingual ? Promise.resolve([] as string[]) : store.translationsOf(stemParam), { default: () => [] as string[], server: false })
+const existing = computed(() => [...translations.value, ...(stored.value ? [editing.code] : [])])
 
 const titleForLabels = computed(() => draft.value.title || t('editor.common.newPost'))
 
@@ -65,6 +79,10 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: titleForLabels.value })
     @save="save"
   >
     <template #actions>
+      <LanguageTabs
+        :existing="existing"
+        :disabled-hint="!stored && editing.isMain ? t('editor.languages.saveFirst') : undefined"
+      />
       <!-- Where WordPress has "Stick to the top of the blog": next to Save.
            Both only change the draft; Save writes them with everything else. -->
       <UTooltip
@@ -103,6 +121,7 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: titleForLabels.value })
       <PostEditColumn
         v-model="draft"
         :is-new="!stored"
+        :linked="!editing.isMain"
         :problem="dirty ? problem : undefined"
       />
     </template>

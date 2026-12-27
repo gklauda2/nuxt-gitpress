@@ -1,4 +1,7 @@
 <script setup lang="ts">
+// Addresses of the site, in the language of the page.
+const inSite = useSitePath()
+
 import type { PostCardItem } from '../composables/usePosts'
 import { NuxtLink } from '#components'
 import ImageZoomLink from './ImageZoomLink.vue'
@@ -23,7 +26,7 @@ if (props.full) provide(IMAGE_ZOOM, true)
 const language = useBlogLanguage()
 const { blog } = useAppConfig()
 
-const to = computed(() => postPath(props.post))
+const to = computed(() => inSite(postPath(props.post)))
 const hasMore = computed(() => !props.full && !!props.post.excerpt)
 
 // In a list the picture leads to the post, like the title, and stays out of

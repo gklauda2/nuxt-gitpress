@@ -1,0 +1,63 @@
+{
+  "embed": {
+    "playerTitle": "{provider} oynatıcı",
+    "load": "{provider} yükle",
+    "privacyNote": "Veriler ancak o zaman {provider} hizmetine gönderilir.",
+    "openAt": "{provider} üzerinde aç"
+  },
+  "error": {
+    "pageNotFound": "Sayfa bulunamadı",
+    "postNotFound": "Yazı bulunamadı"
+  },
+  "list": {
+    "empty": "Yazı bulunamadı.",
+    "pageTitle": "Sayfa {page}"
+  },
+  "nav": {
+    "label": "Ana menü",
+    "menu": "Menü",
+    "skipToContent": "İçeriğe geç"
+  },
+  "pager": {
+    "label": "Komşu yazılar"
+  },
+  "post": {
+    "readMore": "Devamını oku »",
+    "categories": "Kategoriler:",
+    "tags": "Etiketler:"
+  },
+  "search": {
+    "title": "Arama",
+    "label": "Arama terimi",
+    "placeholder": "Ara",
+    "posts": "Yazılar",
+    "unavailable": "Arama yalnızca yayımlanmış sitede kullanılabilir."
+  },
+  "sidebar": {
+    "label": "Kenar çubuğu",
+    "showMore": "Daha fazla göster"
+  },
+  "slider": {
+    "label": "Öne çıkan yazılar",
+    "pause": "Geçişi duraklat",
+    "play": "Geçişi başlat"
+  },
+  "term": {
+    "category": "Kategori",
+    "tag": "Etiket"
+  },
+  "media": {
+    "download": "{name} dosyasını indir",
+    "enlarge": "Görseli tam boyutta aç",
+    "viewer": "Görsel görünümü",
+    "close": "Kapat"
+  },
+  "language": {
+    "label": "Diller",
+    "offerPage": "Bu sayfa {language} dilinde de mevcut.",
+    "offerSite": "Bu site {language} dilinde de mevcut.",
+    "change": "{language} oku",
+    "stay": "Burada kal",
+    "also": "Şu dillerde de mevcut:"
+  }
+}

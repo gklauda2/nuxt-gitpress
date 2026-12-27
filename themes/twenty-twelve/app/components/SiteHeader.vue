@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import type { NavigationMenuItem } from '@nuxt/ui'
+// Addresses of the site, in the language of the page.
+const inSite = useSitePath()
 
 // The header of this theme: the name of the site and its tagline above the
 // menu, the header image below it. The core puts the image above the menu
@@ -8,15 +9,13 @@ const settings = await useBlogSettings()
 const { blog } = useAppConfig()
 const { t } = useI18n()
 
-const items = computed<NavigationMenuItem[]>(() =>
-  (settings.value.menu ?? []).map(item => ({ label: item.label, to: sitePath(item.to), exact: true }))
-)
+const items = await useSiteMenu()
 </script>
 
 <template>
   <UHeader
     :title="settings.title"
-    to="/"
+    :to="inSite('/')"
     :mode="blog.menuMode"
     toggle-side="left"
     :toggle="{ label: t('nav.menu'), color: 'neutral', variant: 'link' }"
@@ -25,7 +24,7 @@ const items = computed<NavigationMenuItem[]>(() =>
     <template #top>
       <div :class="blog.ui.banner">
         <NuxtLink
-          to="/"
+          :to="inSite('/')"
           :class="blog.ui.bannerTitle"
         >
           {{ settings.title }}

@@ -1,18 +1,26 @@
-/** Site settings from `content/settings.yml` (title, menu, channels, header image). */
+/**
+ * Site settings from `content/settings.yml` (title, menu, channels, header
+ * image). In a blog with several languages, the values are those of the main
+ * language; what another language calls differently stands under
+ * `translations` and replaces them on its pages.
+ */
 export async function useBlogSettings() {
+  const language = useLanguageCode()
   const { data } = await useAsyncData('blog-settings', () => queryCollection('settings').first())
-
-  return computed(() => ({
-    title: data.value?.title ?? 'Blog',
-    url: data.value?.url,
-    tagline: data.value?.tagline,
-    headerImage: data.value?.headerImage,
-    headerImageWidth: data.value?.headerImageWidth,
-    headerImageHeight: data.value?.headerImageHeight,
-    icon: data.value?.icon,
-    postsPerPage: data.value?.postsPerPage ?? 10,
-    menu: data.value?.menu ?? [],
-    channels: data.value?.channels ?? [],
-    footer: data.value?.footer
-  }))
+  return computed(() => {
+    const own = data.value?.translations?.[language.value]
+    return {
+      title: own?.title ?? data.value?.title ?? 'Blog',
+      url: data.value?.url,
+      tagline: own?.tagline ?? data.value?.tagline,
+      headerImage: data.value?.headerImage,
+      headerImageWidth: data.value?.headerImageWidth,
+      headerImageHeight: data.value?.headerImageHeight,
+      icon: data.value?.icon,
+      postsPerPage: data.value?.postsPerPage ?? 10,
+      menu: own?.menu ?? data.value?.menu ?? [],
+      channels: data.value?.channels ?? [],
+      footer: own?.footer ?? data.value?.footer
+    }
+  })
 }

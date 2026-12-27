@@ -234,6 +234,10 @@
         "categories": {
           "label": "Kategorier",
           "description": "Alla kategorier med antal inlägg."
+        },
+        "languages": {
+          "label": "Språk",
+          "description": "Länkar till bloggens andra språk"
         }
       }
     },
@@ -283,6 +287,18 @@
         "icon": "Ett ikonnamn ser ut som i-simple-icons-mastodon.",
         "url": "Adressen ser ut som https://example.org, utan sökväg.",
         "summary": "Ett fält behöver fortfarande åtgärdas. | {count} fält behöver fortfarande åtgärdas."
+      },
+      "languages": {
+        "title": "Språk",
+        "help": "En blogg kan skrivas på flera språk. Huvudspråket behåller de adresser och filer som bloggen har nu; varje annat språk får ett prefix i sina adresser (/en/…) och en egen mapp. Ett inlägg skrivs på ett annat språk med språkflikarna i redigeraren.",
+        "languages": "Bloggens språk",
+        "none": "Endast ett språk",
+        "needTwo": "Välj minst två språk, eller inget.",
+        "main": "Huvudspråk",
+        "mainHelp": "Inläggslistan och sökningen i administrationen visar det här språket. Ett senare byte flyttar inga filer: texterna på det tidigare huvudspråket måste flyttas för hand.",
+        "afterBuild": "De nya språken finns i administrationen efter nästa bygge.",
+        "textsIn": "Texter på {language}",
+        "menuLabel": "Menypost ”{label}”"
       }
     },
     "rowList": {
@@ -493,6 +509,12 @@
       "startedHint": "Ladda om sidan om några minuter. Spara ditt arbete först.",
       "failed": "Det gick inte att starta ombyggnaden",
       "failedHint": "Försök igen eller starta en ny driftsättning av administrationen hos din värd."
+    },
+    "languages": {
+      "label": "Bloggens språk",
+      "write": "Skriv på {language}",
+      "saveFirst": "Spara först; sedan kan texten skrivas på de andra språken.",
+      "linkedHelp": "Datum och slug är huvudspråkets: samma filnamn gör det till en text på flera språk."
     }
   }
 }

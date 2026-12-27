@@ -65,6 +65,10 @@ provide(IMAGE_VIEWER, (image) => {
       <SiteSearch />
     </ClientOnly>
 
+    <ClientOnly v-if="isMultilingual">
+      <LanguageOffer />
+    </ClientOnly>
+
     <!-- The layer an image opens in; loaded with the first image asked for. -->
     <LazyImageViewer
       v-if="viewedImage"

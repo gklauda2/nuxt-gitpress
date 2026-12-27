@@ -1,5 +1,6 @@
 import type { Document } from 'yaml'
 import { isMap, parseDocument } from 'yaml'
+import { CONTENT_LANGUAGES } from '../../../../languages.mjs'
 
 // Translates between `settings.yml` and the settings form.
 
@@ -17,6 +18,16 @@ export interface ChannelEntry {
   to: string
 }
 
+/** What a blog in several languages says differently in a language that is not its main one. */
+export interface SettingsTranslation {
+  title: string
+  tagline: string
+  footer: string
+  // The labels of the menu, one per entry of the menu and in its order;
+  // an empty one keeps the label of the main language.
+  menu: string[]
+}
+
 /** The settings as the form edits them. Optional texts are empty instead of missing. */
 export interface SettingsDraft {
   title: string
@@ -30,6 +41,11 @@ export interface SettingsDraft {
   footer: string
   menu: MenuEntry[]
   channels: ChannelEntry[]
+  // The languages the blog is written in, the main one first. A blog with
+  // one language has none here.
+  languages: string[]
+  // By language; an entry for every language but the main one.
+  translations: Record<string, SettingsTranslation>
 }
 
 // Default of the schema for `postsPerPage`.
@@ -45,9 +61,42 @@ function asRows(value: unknown): Array<Record<string, unknown>> {
   return value.filter((row): row is Record<string, unknown> => typeof row === 'object' && row !== null)
 }
 
+/** The languages of the blog as the file names them: the main one first, nothing for a blog with one. */
+function languagesFromData(data: Record<string, unknown>): string[] {
+  const named = [...new Set(asList(data.languages).filter(code => CONTENT_LANGUAGES.includes(code)))]
+  if (named.length < 2) return []
+  const main = asText(data.language)
+  return named.includes(main) ? [main, ...named.filter(code => code !== main)] : named
+}
+
+function translationFromData(value: unknown, menu: MenuEntry[]): SettingsTranslation {
+  const data = (typeof value === 'object' && value !== null ? value : {}) as Record<string, unknown>
+  const translated = asRows(data.menu).map(row => ({ label: asText(row.label), to: asText(row.to) }))
+  return {
+    title: asText(data.title),
+    tagline: asText(data.tagline),
+    footer: asText(data.footer),
+    // An entry is found by its target: the order of the file may differ.
+    menu: menu.map((entry) => {
+      const label = translated.find(row => row.to === entry.to)?.label ?? ''
+      return label === entry.label ? '' : label
+    })
+  }
+}
+
+/** A translation with nothing in it, for a language that was just added. */
+export function emptySettingsTranslation(menu: MenuEntry[]): SettingsTranslation {
+  return { title: '', tagline: '', footer: '', menu: menu.map(() => '') }
+}
+
 /** Builds the form state from parsed settings, with the defaults of the schema. */
 export function settingsDraftFromData(data: Record<string, unknown>): SettingsDraft {
+  const menu = asRows(data.menu).map(row => ({ label: asText(row.label), to: asText(row.to) }))
+  const languages = languagesFromData(data)
+  const stored = (typeof data.translations === 'object' && data.translations !== null ? data.translations : {}) as Record<string, unknown>
   return {
+    languages,
+    translations: Object.fromEntries(languages.slice(1).map(code => [code, translationFromData(stored[code], menu)])),
     title: asText(data.title),
     url: asText(data.url),
     tagline: asText(data.tagline),
@@ -56,7 +105,7 @@ export function settingsDraftFromData(data: Record<string, unknown>): SettingsDr
     icon: asText(data.icon),
     postsPerPage: Number(data.postsPerPage) || DEFAULT_POSTS_PER_PAGE,
     footer: asText(data.footer),
-    menu: asRows(data.menu).map(row => ({ label: asText(row.label), to: asText(row.to) })),
+    menu,
     channels: asRows(data.channels).map(row => ({ label: asText(row.label), icon: asText(row.icon), to: asText(row.to) }))
   }
 }
@@ -103,7 +152,36 @@ export function serializeSettings(draft: SettingsDraft, existingRaw = ''): strin
   if (!same(settingsDraftFromData(current).channels, draft.channels)) doc.set('channels', draft.channels)
   setOptional('footer', draft.footer)
 
-  return doc.toString({ lineWidth: 0 })
+  // The list names the main language first, so `language` is not needed.
+  const languages = draft.languages.length > 1 ? draft.languages : []
+  if (!same(languagesFromData(current), languages) || current.language !== undefined) {
+    doc.delete('language')
+    if (languages.length) doc.set('languages', doc.createNode(languages, { flow: true }))
+    else doc.delete('languages')
+  }
+  // The texts of a language: only what is filled in, and only for the
+  // languages of the blog. A blog back at one language keeps what was
+  // written, in case the language comes back.
+  if (languages.length) {
+    const before = (typeof current.translations === 'object' && current.translations !== null ? current.translations : {}) as Record<string, unknown>
+    const translations: Record<string, unknown> = { ...before }
+    for (const code of languages.slice(1)) {
+      const texts = draft.translations[code] ?? emptySettingsTranslation(draft.menu)
+      const entry: Record<string, unknown> = {}
+      if (texts.title) entry.title = texts.title
+      if (texts.tagline) entry.tagline = texts.tagline
+      if (texts.footer) entry.footer = texts.footer
+      if (texts.menu.some(Boolean)) entry.menu = draft.menu.map((item, at) => ({ label: texts.menu[at] || item.label, to: item.to }))
+      if (Object.keys(entry).length) translations[code] = entry
+      else delete translations[code]
+    }
+    if (!same(before, translations)) {
+      if (Object.keys(translations).length) doc.set('translations', translations)
+      else doc.delete('translations')
+    }
+  }
+
+  return doc.toString({ lineWidth: 0, flowCollectionPadding: false })
 }
 
 export interface SettingsProblem {

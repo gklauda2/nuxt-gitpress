@@ -234,6 +234,10 @@
         "categories": {
           "label": "Categorias",
           "description": "Todas as categorias com o respetivo número de artigos."
+        },
+        "languages": {
+          "label": "Línguas",
+          "description": "Ligações para as outras línguas do blogue"
         }
       }
     },
@@ -283,6 +287,18 @@
         "icon": "Um nome de ícone tem o formato i-simple-icons-mastodon.",
         "url": "O endereço tem a forma https://example.org, sem caminho.",
         "summary": "Um campo ainda requer atenção. | {count} campos ainda requerem atenção."
+      },
+      "languages": {
+        "title": "Línguas",
+        "help": "Um blogue pode ser escrito em várias línguas. A língua principal mantém os endereços e os ficheiros que o blogue tem agora; cada outra língua recebe um prefixo nos seus endereços (/en/…) e uma pasta própria. Um artigo escreve-se noutra língua com os separadores de língua do editor.",
+        "languages": "Línguas do blogue",
+        "none": "Apenas uma língua",
+        "needTwo": "Escolha pelo menos duas línguas, ou nenhuma.",
+        "main": "Língua principal",
+        "mainHelp": "A lista de artigos e a pesquisa da administração mostram esta língua. Mudá-la mais tarde não move ficheiros: os textos da antiga língua principal teriam de ser movidos à mão.",
+        "afterBuild": "As novas línguas ficam disponíveis na administração após a próxima compilação.",
+        "textsIn": "Textos em {language}",
+        "menuLabel": "Entrada de menu «{label}»"
       }
     },
     "rowList": {
@@ -493,6 +509,12 @@
       "startedHint": "Recarregue esta página daqui a alguns minutos. Guarde antes o seu trabalho.",
       "failed": "Não foi possível iniciar a reconstrução",
       "failedHint": "Tente novamente ou volte a implementar a administração no seu alojamento."
+    },
+    "languages": {
+      "label": "Línguas do blogue",
+      "write": "Escrever em {language}",
+      "saveFirst": "Guarde primeiro; depois o texto pode ser escrito nas outras línguas.",
+      "linkedHelp": "A data e o slug são os da língua principal: é o mesmo nome de ficheiro que faz dele um só texto em várias línguas."
     }
   }
 }

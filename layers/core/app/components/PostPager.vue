@@ -1,4 +1,7 @@
 <script setup lang="ts">
+// Addresses of the site, in the language of the page.
+const inSite = useSitePath()
+
 const { blog } = useAppConfig()
 import type { PostLink } from '../../shared/utils/postIndex'
 
@@ -17,12 +20,12 @@ defineProps<{
   >
     <NuxtLink
       v-if="older"
-      :to="postPath(older)"
+      :to="inSite(postPath(older))"
       :class="blog.ui.pager.older"
     >« {{ older.title }}</NuxtLink>
     <NuxtLink
       v-if="newer"
-      :to="postPath(newer)"
+      :to="inSite(postPath(newer))"
       :class="blog.ui.pager.newer"
     >{{ newer.title }} »</NuxtLink>
   </nav>
