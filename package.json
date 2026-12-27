@@ -2,7 +2,7 @@
   "name": "nuxt-gitpress",
   "version": "0.4.1",
   "description": "A blog on Nuxt whose content lives in a Git repository: static public site, administration with an editor, no database.",
-  "license": "MIT",
+  "license": "GPL-3.0-or-later",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/gklauda2/nuxt-gitpress.git"

@@ -462,4 +462,14 @@ A theme from before the pages were built from Nuxt UI has only the stylesheet. I
 
 ## License
 
-MIT, see `LICENSE`.
+Copyright (C) 2026 Georg Klauda
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License in `LICENSE` for more details.
+
+Versions up to 0.4.1 were published under the MIT license and stay available under it.
+
+The themes `twenty-twelve`, `graphene` and `hiero` follow the look of the WordPress themes of the same names, which are licensed under the GPL. They are written anew for this software and contain no file of those themes.
+
+What you write with the software, the content and images of your blog, is yours: the license covers the program, not what is made with it.
