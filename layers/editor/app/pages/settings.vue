@@ -25,7 +25,8 @@ const themeItems = computed(() => {
   const known = themes.map(theme => ({
     value: theme.name,
     label: theme.name ? theme.label : t('editor.settings.fields.themeOwn'),
-    preview: theme.preview
+    // A file the administration serves itself: under the path it lives at.
+    preview: theme.preview ? `${useRuntimeConfig().app.baseURL.replace(/\/+$/, '')}${theme.preview}` : ''
   }))
   // A name in the file that no folder answers to stays selectable, so that
   // opening the form does not change it.

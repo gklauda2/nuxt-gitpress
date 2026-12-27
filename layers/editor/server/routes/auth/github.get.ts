@@ -6,8 +6,12 @@ import type { H3Event } from 'h3'
 
 const NEXT_COOKIE = 'editor-next'
 
-function loginPage(reason: 'account' | 'permission' | 'setup' | 'login'): string {
-  return `/login?error=${reason}`
+// The administration may live under a path of its own (`app.baseURL`,
+// NUXT_APP_BASE_URL): every address it sends a reader to starts there.
+const inApp = (event: H3Event, path: string) => `${useRuntimeConfig(event).app.baseURL.replace(/\/+$/, '')}${path}`
+
+function loginPage(event: H3Event, reason: 'account' | 'permission' | 'setup' | 'login'): string {
+  return inApp(event, `/login?error=${reason}`)
 }
 
 export default defineOAuthGitHubEventHandler({
@@ -21,7 +25,7 @@ export default defineOAuthGitHubEventHandler({
     const allowed = String(config.editor.allowedUsers ?? '')
       .split(',').map(name => name.trim().toLowerCase()).filter(Boolean)
     if (allowed.length && !allowed.includes(login.toLowerCase())) {
-      return sendRedirect(event, loginPage('account'))
+      return sendRedirect(event, loginPage(event, 'account'))
     }
 
     // Write permission: GitHub states it on the repository. If the token does
@@ -39,7 +43,7 @@ export default defineOAuthGitHubEventHandler({
     } catch {
       mayPush = false
     }
-    if (!repository || !mayPush) return sendRedirect(event, loginPage('permission'))
+    if (!repository || !mayPush) return sendRedirect(event, loginPage(event, 'permission'))
 
     await setUserSession(event, {
       user: {
@@ -53,13 +57,13 @@ export default defineOAuthGitHubEventHandler({
     // Back to where the sign-in was demanded, but only within the editor.
     const next = getCookie(event, NEXT_COOKIE) ?? ''
     deleteCookie(event, NEXT_COOKIE, { path: '/' })
-    return sendRedirect(event, /^\/(?![/\\])/.test(next) ? next : '/')
+    return sendRedirect(event, inApp(event, /^\/(?![/\\])/.test(next) ? next : '/'))
   },
 
   onError(received, error) {
     const event = received as unknown as H3Event
     console.error('GitHub sign-in:', error.message)
     const missing = /missing|NUXT_OAUTH/i.test(error.message)
-    return sendRedirect(event, loginPage(missing ? 'setup' : 'login'))
+    return sendRedirect(event, loginPage(event, missing ? 'setup' : 'login'))
   }
 })

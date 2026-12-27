@@ -28,7 +28,8 @@ const pending = ref(false)
 async function signIn() {
   pending.value = true
   next.value = nextPath.value
-  await navigateTo('/auth/github', { external: true })
+  // Not a page of the app: the address needs the path the administration lives under.
+  await navigateTo(`${useRuntimeConfig().app.baseURL.replace(/\/+$/, '')}/auth/github`, { external: true })
 }
 
 useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.login.title') }), robots: 'noindex' })

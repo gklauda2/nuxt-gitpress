@@ -12,7 +12,7 @@ const { t } = useI18n()
 
 // The preview shows the language of the blog the screen works on.
 const editing = useEditingLanguage()
-const previewAddress = useRouter().resolve({ path: '/preview', query: editing.queryOf(editing.code) }).fullPath
+const previewAddress = useRouter().resolve({ path: '/preview', query: editing.queryOf(editing.code) }).href
 
 // This is how long the preview waits after the last input.
 const UPDATE_DELAY_MS = 250

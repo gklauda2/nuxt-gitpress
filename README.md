@@ -102,6 +102,7 @@ translations:
 - **The main language stays where it is.** Its files lie directly under `content/` and its addresses have no prefix, exactly as in a blog with one language. Switching a blog to several languages moves nothing and changes no address.
 - **Every other language has a folder and a prefix of its name:** `content/en/posts`, `content/en/pages`, `content/en/sidebar`, `content/en/categories.yml`, and the addresses `/en/…`.
 - **The same file name is the same text.** `content/posts/2026-06-15-a-first-post.md` and `content/en/posts/2026-06-15-a-first-post.md` are one post in two languages; they also share the `postId`. A text need not exist in every language.
+- **A name of its own in the address.** A translation keeps the file name of the main language; `slug: about-us` in its head gives it its own name in its address: `content/en/pages/ueber-uns.md` is then reached under `/en/about-us/`, and a post under `/en/<id>/<slug>/`. Without the field the address carries the file name. In the editor this is the slug field of the other languages; a menu entry of a language names the page by the address it has there (`to: /about-us`).
 - **What links the languages:** every page that exists in another language says so in its head (`hreflang`), and a line below the post or the page links to it. The sidebar box `languages` lists the other languages on every page.
 - **Nobody is sent anywhere.** An address always shows the language it names. A reader whose browser asks for another language of the blog is offered it once, on the page they arrive on, and can decline; the answer is kept in their browser.
 - **Texts per language:** `translations.<code>` replaces `title`, `tagline`, `footer` and `menu` of the settings in that language. A menu entry leads into the language by itself: `/about` becomes `/en/about/`.
@@ -364,6 +365,14 @@ The defaults are in `layers/editor/nuxt.config.ts`; a site overrides paths in it
 4. "Repository permissions" → "Contents": "Read and write". Nothing else.
 5. Create the app, note the client ID, generate a client secret.
 6. "Install App": install it only for the repository of the blog.
+
+**The administration under a path of the blog.** The two instances stay two projects at the host, but the administration can be reached under the address of the blog, for example `https://example.org/admin/`:
+
+1. Build the admin instance with `NUXT_APP_BASE_URL=/admin/` (an environment variable of its project). All its pages, files and the sign-in then live under `/admin/`.
+2. Let the public site pass that path on. At Vercel, in the `vercel.json` of the blog: `"rewrites": [{ "source": "/admin/:path*", "destination": "https://<address of the admin instance>/admin/:path*" }]`.
+3. "Callback URL" of the GitHub App: `https://example.org/admin/auth/github`.
+
+A page `admin` of the blog would be hidden by that; the editor refuses the name anyway.
 
 So far the flow has only been tested against a local mock of the GitHub API, not against GitHub itself.
 

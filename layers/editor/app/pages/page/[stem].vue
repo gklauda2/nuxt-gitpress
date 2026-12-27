@@ -58,7 +58,7 @@ const { dirty, saving, saveHint, saveDisabled, save } = useDraftSession({
     // The same page in the other languages keeps the same file name.
     if (before && stemChanged && editing.multilingual) await store.renameTranslations(before, result.stem)
     // The address of the editor follows the file name, without reloading the page.
-    if (stemChanged) window.history.replaceState(window.history.state, '', router.resolve({ path: `/page/${result.stem}`, query: editing.queryOf(editing.code) }).fullPath)
+    if (stemChanged) window.history.replaceState(window.history.state, '', router.resolve({ path: `/page/${result.stem}`, query: editing.queryOf(editing.code) }).href)
   }
 })
 
