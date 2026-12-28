@@ -49,6 +49,7 @@
         "account": "Questo account GitHub non è autorizzato a usare l’editor.",
         "permission": "Questo account GitHub non può scrivere nel repository del blog, oppure la GitHub App non vi è installata.",
         "setup": "L’accesso non è ancora configurato: sul server manca l’ID client della GitHub App.",
+        "repository": "L’amministrazione non conosce un repository in cui salvare. Imposta la variabile NUXT_EDITOR_REPOSITORY presso il tuo hosting e avvia una nuova compilazione.",
         "login": "Accesso con GitHub non riuscito. Riprova."
       },
       "device": {
@@ -118,6 +119,7 @@
       "unsaved": "non salvato",
       "saved": "Salvato",
       "savedDescription": "Il sito viene ora rigenerato.",
+      "savedDraft": "È una bozza: il sito resta com’è.",
       "notSaved": "Non salvato",
       "confirmLeave": "Ci sono modifiche non salvate. Uscire comunque?",
       "restore": {

@@ -93,7 +93,7 @@ async function setFlag(post: PostSummary, flag: PostFlag, value: boolean) {
       featured: value ? t('editor.flags.featuredOn', { title: nameOf(post) }) : t('editor.flags.featuredOff', { title: nameOf(post) }),
       pinned: value ? t('editor.flags.pinnedOn', { title: nameOf(post) }) : t('editor.flags.pinnedOff', { title: nameOf(post) })
     }
-    toast.add({ title: done[flag], description: t('editor.post.savedDescription'), color: 'success', icon: 'i-lucide-check' })
+    toast.add({ title: done[flag], description: t(post.isDraft ? 'editor.post.savedDraft' : 'editor.post.savedDescription'), color: 'success', icon: 'i-lucide-check' })
   } catch (error) {
     replace(post)
     errorToast(t('editor.post.notSaved'), error)
@@ -124,7 +124,7 @@ async function confirmDelete() {
     posts.delete(post.stem)
     deleteOpen.value = false
     // The toast is a live region: it also tells a screen reader that the post is gone.
-    toast.add({ title: t('editor.posts.deleted', { title: nameOf(post) }), description: t('editor.post.savedDescription'), color: 'success', icon: 'i-lucide-check' })
+    toast.add({ title: t('editor.posts.deleted', { title: nameOf(post) }), description: t(post.isDraft ? 'editor.post.savedDraft' : 'editor.post.savedDescription'), color: 'success', icon: 'i-lucide-check' })
     // The row with the focus is gone: go on at the one that took its place.
     await nextTick()
     focusAfterRemoval(table.value, '[data-row-link]', index, document.getElementById('admin-new-post'))

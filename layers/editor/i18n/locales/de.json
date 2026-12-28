@@ -49,6 +49,7 @@
         "account": "Dieses GitHub-Konto ist für den Editor nicht freigegeben.",
         "permission": "Dieses GitHub-Konto darf nicht in das Repository des Blogs schreiben, oder die GitHub App ist dafür nicht installiert.",
         "setup": "Die Anmeldung ist noch nicht eingerichtet: Die Client-ID der GitHub App fehlt auf dem Server.",
+        "repository": "Die Verwaltung kennt kein Repository, in das sie speichern könnte. Setze beim Hoster die Variable NUXT_EDITOR_REPOSITORY und baue neu.",
         "login": "Die Anmeldung bei GitHub ist fehlgeschlagen. Bitte noch einmal versuchen."
       },
       "device": {
@@ -118,6 +119,7 @@
       "unsaved": "ungespeichert",
       "saved": "Gespeichert",
       "savedDescription": "Die Seite wird jetzt neu gebaut.",
+      "savedDraft": "Es ist ein Entwurf: Die Seite bleibt, wie sie ist.",
       "notSaved": "Nicht gespeichert",
       "confirmLeave": "Es gibt ungespeicherte Änderungen. Trotzdem verlassen?",
       "restore": {

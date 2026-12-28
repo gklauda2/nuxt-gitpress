@@ -16,6 +16,9 @@ export function useDraftSession<T>(options: {
   problem: () => string | undefined
   // Writes the snapshot. Throws with a message for the person at the screen.
   save: (snapshot: T) => Promise<void>
+  // Whether the site shows what is being saved, now or before. If not, it is
+  // not built again, and the message says so. Without an answer it is.
+  visible?: (snapshot: T, before: T) => boolean
   // Under which name unsaved work is kept in the browser; without one it is not kept.
   storageKey?: () => string
   // The version of the file the draft is based on, so that a copy knows its own.
@@ -53,6 +56,7 @@ export function useDraftSession<T>(options: {
     saving.value = true
     // What is typed while saving counts as unsaved again afterwards.
     const snapshot: T = JSON.parse(JSON.stringify(options.draft.value))
+    const rebuilds = options.visible?.(snapshot, JSON.parse(savedState.value)) ?? true
     try {
       await options.save(snapshot)
       savedState.value = JSON.stringify(snapshot)
@@ -61,7 +65,7 @@ export function useDraftSession<T>(options: {
       // An older copy that still waited for an answer is settled with it.
       forgetCopy()
       if (dirty.value) keep()
-      toast.add({ title: t('editor.post.saved'), description: t('editor.post.savedDescription'), color: 'success', icon: 'i-lucide-check' })
+      toast.add({ title: t('editor.post.saved'), description: t(rebuilds ? 'editor.post.savedDescription' : 'editor.post.savedDraft'), color: 'success', icon: 'i-lucide-check' })
     } catch (error) {
       toast.add({
         title: t('editor.post.notSaved'),

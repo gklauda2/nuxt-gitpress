@@ -49,6 +49,7 @@
         "account": "Det här GitHub-kontot har inte behörighet att använda redigeraren.",
         "permission": "Det här GitHub-kontot får inte skriva till bloggens repo, eller så är GitHub-appen inte installerad för det.",
         "setup": "Inloggningen är inte konfigurerad än: GitHub-appens klient-ID saknas på servern.",
+        "repository": "Administrationen känner inte till något repo att spara i. Ange variabeln NUXT_EDITOR_REPOSITORY hos din värdtjänst och bygg om.",
         "login": "Inloggningen med GitHub misslyckades. Försök igen."
       },
       "device": {
@@ -118,6 +119,7 @@
       "unsaved": "osparat",
       "saved": "Sparat",
       "savedDescription": "Webbplatsen byggs nu om.",
+      "savedDraft": "Det är ett utkast: webbplatsen förblir som den är.",
       "notSaved": "Inte sparat",
       "confirmLeave": "Det finns osparade ändringar. Vill du lämna sidan ändå?",
       "restore": {

@@ -49,6 +49,7 @@
         "account": "Esta cuenta de GitHub no tiene permiso para usar el editor.",
         "permission": "Esta cuenta de GitHub no puede escribir en el repositorio del blog, o la GitHub App no está instalada en él.",
         "setup": "El inicio de sesión aún no está configurado: falta en el servidor el ID de cliente de la GitHub App.",
+        "repository": "La administración no conoce ningún repositorio en el que guardar. Define la variable NUXT_EDITOR_REPOSITORY en tu proveedor de alojamiento y vuelve a compilar.",
         "login": "No se ha podido iniciar sesión con GitHub. Inténtalo de nuevo."
       },
       "device": {
@@ -118,6 +119,7 @@
       "unsaved": "sin guardar",
       "saved": "Guardado",
       "savedDescription": "El sitio se está reconstruyendo ahora.",
+      "savedDraft": "Es un borrador: el sitio se queda como está.",
       "notSaved": "No guardado",
       "confirmLeave": "Hay cambios sin guardar. ¿Salir de todos modos?",
       "restore": {

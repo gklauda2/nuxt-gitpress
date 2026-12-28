@@ -49,6 +49,7 @@
         "account": "Dit GitHub-account heeft geen toegang tot de editor.",
         "permission": "Dit GitHub-account mag niet naar de repository van het blog schrijven, of de GitHub App is er niet voor geïnstalleerd.",
         "setup": "Inloggen is nog niet ingericht: de client-ID van de GitHub App ontbreekt op de server.",
+        "repository": "Het beheer kent geen repository om in op te slaan. Stel bij je hostingdienst de variabele NUXT_EDITOR_REPOSITORY in en bouw opnieuw.",
         "login": "Inloggen met GitHub is mislukt. Probeer het opnieuw."
       },
       "device": {
@@ -118,6 +119,7 @@
       "unsaved": "niet opgeslagen",
       "saved": "Opgeslagen",
       "savedDescription": "De site wordt nu opnieuw gebouwd.",
+      "savedDraft": "Het is een concept: de site blijft zoals die is.",
       "notSaved": "Niet opgeslagen",
       "confirmLeave": "Er zijn niet-opgeslagen wijzigingen. Toch verlaten?",
       "restore": {

@@ -49,6 +49,7 @@
         "account": "Tento účet GitHub nemá k editoru přístup.",
         "permission": "Tento účet GitHubu nesmí zapisovat do repozitáře blogu, nebo pro něj není nainstalována GitHub App.",
         "setup": "Přihlášení ještě není nastaveno: na serveru chybí ID klienta aplikace GitHub App.",
+        "repository": "Administrace nezná žádný repozitář, do kterého by mohla ukládat. Nastavte u hostingu proměnnou NUXT_EDITOR_REPOSITORY a sestavte web znovu.",
         "login": "Přihlášení přes GitHub se nezdařilo. Zkuste to prosím znovu."
       },
       "device": {
@@ -118,6 +119,7 @@
       "unsaved": "neuloženo",
       "saved": "Uloženo",
       "savedDescription": "Web se nyní znovu sestavuje.",
+      "savedDraft": "Je to koncept: web zůstává beze změny.",
       "notSaved": "Neuloženo",
       "confirmLeave": "Máte neuložené změny. Přesto odejít?",
       "restore": {

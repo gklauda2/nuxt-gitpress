@@ -49,6 +49,7 @@
         "account": "This GitHub account is not allowed to use the editor.",
         "permission": "This GitHub account may not write to the repository of the blog, or the GitHub App is not installed for it.",
         "setup": "Sign-in is not set up yet: the client ID of the GitHub App is missing on the server.",
+        "repository": "The administration knows no repository to save to. Set the variable NUXT_EDITOR_REPOSITORY at your host and build again.",
         "login": "Signing in with GitHub failed. Please try again."
       },
       "device": {
@@ -118,6 +119,7 @@
       "unsaved": "unsaved",
       "saved": "Saved",
       "savedDescription": "The site is now being rebuilt.",
+      "savedDraft": "It is a draft: the site stays as it is.",
       "notSaved": "Not saved",
       "confirmLeave": "There are unsaved changes. Leave anyway?",
       "restore": {

@@ -49,6 +49,7 @@ const { dirty, saving, saveHint, saveDisabled, save } = useDraftSession({
   draft,
   canSave: store.canSave,
   problem: () => problem.value && problemTexts.value[problem.value],
+  visible: (snapshot, before) => !snapshot.isDraft || (Boolean(stored.value) && !before.isDraft),
   storageKey: () => localDraftKey('page', editing.code, stored.value?.stem ?? stemParam),
   baseVersion: () => stored.value?.sha ?? '',
   async save(snapshot) {

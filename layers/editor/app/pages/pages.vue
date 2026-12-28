@@ -47,7 +47,7 @@ async function confirmDelete() {
     pages.value = pages.value.filter(entry => entry.stem !== page.stem)
     deleteOpen.value = false
     // The toast is a live region: it also tells a screen reader that the page is gone.
-    toast.add({ title: t('editor.pages.deleted', { title: nameOf(page) }), description: t('editor.post.savedDescription'), color: 'success', icon: 'i-lucide-check' })
+    toast.add({ title: t('editor.pages.deleted', { title: nameOf(page) }), description: t(page.isDraft ? 'editor.post.savedDraft' : 'editor.post.savedDescription'), color: 'success', icon: 'i-lucide-check' })
     // The row with the focus is gone: go on at the one that took its place.
     await nextTick()
     focusAfterRemoval(table.value, '[data-row-link]', index, document.getElementById('admin-new-page'))

@@ -49,6 +49,7 @@
         "account": "To konto GitHub nie ma dostępu do edytora.",
         "permission": "To konto GitHuba nie może zapisywać w repozytorium bloga albo aplikacja GitHub App nie jest w nim zainstalowana.",
         "setup": "Logowanie nie jest jeszcze skonfigurowane: na serwerze brakuje identyfikatora klienta aplikacji GitHub App.",
+        "repository": "Panel administracyjny nie zna repozytorium, w którym mógłby zapisywać. Ustaw w hostingu zmienną NUXT_EDITOR_REPOSITORY i zbuduj ponownie.",
         "login": "Logowanie przez GitHub nie powiodło się. Spróbuj ponownie."
       },
       "device": {
@@ -118,6 +119,7 @@
       "unsaved": "niezapisane",
       "saved": "Zapisano",
       "savedDescription": "Witryna jest teraz budowana od nowa.",
+      "savedDraft": "To jest szkic: witryna pozostaje bez zmian.",
       "notSaved": "Nie zapisano",
       "confirmLeave": "Są niezapisane zmiany. Opuścić stronę mimo to?",
       "restore": {
