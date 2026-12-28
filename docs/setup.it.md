@@ -154,14 +154,14 @@ Un solo progetto contiene entrambi: il sito pubblico e, sotto `/admin/`, l’amm
    In quale repository si trovi il blog, la build lo viene a sapere da Vercel.
 
 5. «Deploy». La build installa il software, costruisce sito e amministrazione e richiede qualche minuto; un grande blog importato richiede più tempo.
-6. Il blog ora si trova all’indirizzo `https://<nome del progetto>.vercel.app`. Apri `https://<nome del progetto>.vercel.app/admin/` e scegli «Accedi con GitHub»: l’amministrazione mostra un codice, tu lo inserisci su GitHub e la finestra prosegue da sola. GitHub indica anche un luogo da cui proviene la richiesta, per esempio Ashburn: è quello del server del tuo blog, non il tuo. Entra chiunque possa scrivere nel repository del blog.
+6. Il blog ora si trova all’indirizzo `https://<nome del progetto>.vercel.app`. Apri `https://<nome del progetto>.vercel.app/admin/` e scegli «Accedi con GitHub»: l’amministrazione mostra un codice, tu lo inserisci su GitHub e la finestra prosegue da sola. GitHub indica anche un luogo da cui proviene la richiesta, per esempio Ashburn: è quello del server del tuo blog, non il tuo. Entra chiunque possa scrivere nel repository del blog. Inserisci solo un codice che hai appena richiesto tu, mai uno che qualcuno ti ha inviato: chi lo ha richiesto accederebbe con i tuoi permessi.
 7. Nell’amministrazione, «Impostazioni»: inserisci l’indirizzo del blog e salva. Le pagine ne hanno bisogno per il loro indirizzo canonico e per le immagini mostrate quando un link viene condiviso.
 
 Salvare nell’amministrazione è un commit, e ogni commit che cambia qualcosa di visibile pubblica di nuovo il blog. Una bozza o un’immagine caricata, da sole, no. L’amministrazione stessa viene ricostruita soltanto quando cambiano il software, il tema o le impostazioni.
 
 **Altri autori:** nel repository del blog, «Settings» → «Collaborators» → «Add people». Accedono con il proprio account GitHub. La variabile `NUXT_EDITOR_ALLOWED_USERS` (nomi degli account, separati da virgole) restringe ulteriormente l’accesso.
 
-**Restare connessi:** la chiave che sigilla l’accesso viene generata dalla build e conservata nella cache di build di Vercel. Se Vercel svuota quella cache, tutti devono accedere di nuovo una volta. Per escluderlo, imposta la variabile `NUXT_APP_SECRET` su una stringa casuale di almeno 32 caratteri, ottenuta per esempio con `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`.
+**Restare connessi:** la chiave che sigilla l’accesso viene generata dalla build e conservata nella cache di build di Vercel. Se Vercel svuota quella cache, tutti devono accedere di nuovo una volta. Per escluderlo, imposta la variabile `NUXT_APP_SECRET` su una stringa casuale di almeno 32 caratteri, ottenuta per esempio con `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`. Se il repository del blog è pubblico, impostala in ogni caso, solo per l’ambiente «Production»: altrimenti il codice eseguito in una build di anteprima potrebbe leggere la chiave dalla cache. Un nuovo valore disconnette tutti.
 
 ### La scorciatoia per la parte 6
 
@@ -207,7 +207,7 @@ L’amministrazione si sposta insieme: si trova sotto `/admin/` del nuovo indiri
 | Che cosa vedi | Causa |
 |---|---|
 | `npm run dev` dice che «gitpress» non è stato trovato | `npm install` non è stato eseguito nella cartella del blog |
-| L’amministrazione dice che non è configurato nessun repository | il progetto su Vercel non è collegato al repository («Settings» → «Git»), oppure è stato costruito prima di esserlo; collegalo e fai di nuovo il deployment |
+| L’amministrazione dice che non è configurato nessun repository, oppure la build si interrompe con «No repository to save to» | il progetto su Vercel non è collegato al repository («Settings» → «Git»), oppure è stato costruito prima di esserlo; collegalo e fai di nuovo il deployment |
 | «Accedi con GitHub» fallisce subito | «Enable Device Flow» è disattivato nella GitHub App, oppure `NUXT_OAUTH_GITHUB_CLIENT_ID` manca o è errato. Dopo aver modificato una variabile, fai di nuovo il deployment |
 | L’accesso ti chiede di consentire l’accesso al repository | la GitHub App non è installata per il repository del blog, oppure l’account non può scrivervi |
 | Dopo una build tutti devono accedere di nuovo | Vercel ha svuotato la sua cache di build; vedi «Restare connessi» nella parte 6 |

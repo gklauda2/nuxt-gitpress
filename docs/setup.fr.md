@@ -154,14 +154,14 @@ Un seul projet contient les deux : le site public et, sous `/admin/`, l’admin
    Le dépôt dans lequel se trouve le blog, la construction l’apprend de Vercel.
 
 5. « Deploy ». La construction installe le logiciel, construit le site et l’administration et prend quelques minutes ; un grand blog importé prend plus de temps.
-6. Le blog se trouve maintenant à l’adresse `https://<nom du projet>.vercel.app`. Ouvrez `https://<nom du projet>.vercel.app/admin/` et choisissez « Se connecter avec GitHub » : l’administration affiche un code, vous le saisissez chez GitHub, et la fenêtre poursuit d’elle-même. GitHub indique aussi un lieu d’où provient la demande, par exemple Ashburn : c’est celui du serveur de votre blog, pas le vôtre. Quiconque peut écrire dans le dépôt du blog y a accès.
+6. Le blog se trouve maintenant à l’adresse `https://<nom du projet>.vercel.app`. Ouvrez `https://<nom du projet>.vercel.app/admin/` et choisissez « Se connecter avec GitHub » : l’administration affiche un code, vous le saisissez chez GitHub, et la fenêtre poursuit d’elle-même. GitHub indique aussi un lieu d’où provient la demande, par exemple Ashburn : c’est celui du serveur de votre blog, pas le vôtre. Quiconque peut écrire dans le dépôt du blog y a accès. Ne saisissez qu’un code que vous venez de demander vous-même, jamais un code que quelqu’un vous a envoyé : la personne qui l’a demandé serait connectée avec vos droits.
 7. Dans l’administration, « Réglages » : saisissez l’adresse du blog et enregistrez. Les pages en ont besoin pour leur adresse canonique et pour les images affichées quand un lien est partagé.
 
 Enregistrer dans l’administration, c’est faire un commit, et chaque commit qui modifie quelque chose de visible publie le blog à nouveau. Un brouillon ou une image téléversée à eux seuls ne le font pas. L’administration elle-même n’est reconstruite que lorsque le logiciel, le thème ou les réglages changent.
 
 **Autres rédacteurs :** dans le dépôt du blog, « Settings » → « Collaborators » → « Add people ». Ils se connectent avec leur propre compte GitHub. La variable `NUXT_EDITOR_ALLOWED_USERS` (noms de compte, séparés par des virgules) restreint encore l’accès.
 
-**Rester connecté :** la clé qui scelle la connexion est générée par la construction et conservée dans le cache de construction de Vercel. Si Vercel vide ce cache, tout le monde doit se reconnecter une fois. Pour l’éviter, définissez la variable `NUXT_APP_SECRET` avec une chaîne aléatoire d’au moins 32 caractères, obtenue par exemple avec `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`.
+**Rester connecté :** la clé qui scelle la connexion est générée par la construction et conservée dans le cache de construction de Vercel. Si Vercel vide ce cache, tout le monde doit se reconnecter une fois. Pour l’éviter, définissez la variable `NUXT_APP_SECRET` avec une chaîne aléatoire d’au moins 32 caractères, obtenue par exemple avec `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`. Si le dépôt du blog est public, définissez-la dans tous les cas, uniquement pour l’environnement « Production » : sinon, du code exécuté dans une construction d’aperçu pourrait lire la clé dans le cache. Une nouvelle valeur déconnecte tout le monde.
 
 ### Le raccourci pour la partie 6
 
@@ -207,7 +207,7 @@ L’administration suit : elle se trouve sous `/admin/` à la nouvelle adresse.
 | Ce que vous voyez | Cause |
 |---|---|
 | `npm run dev` indique que « gitpress » est introuvable | `npm install` n’a pas été exécuté dans le dossier du blog |
-| L’administration indique qu’aucun dépôt n’est configuré | le projet chez Vercel n’est pas relié au dépôt (« Settings » → « Git »), ou il a été construit avant de l’être ; reliez-le et déployez à nouveau |
+| L’administration indique qu’aucun dépôt n’est configuré, ou la construction s’arrête avec « No repository to save to » | le projet chez Vercel n’est pas relié au dépôt (« Settings » → « Git »), ou il a été construit avant de l’être ; reliez-le et déployez à nouveau |
 | « Se connecter avec GitHub » échoue aussitôt | « Enable Device Flow » est désactivé dans la GitHub App, ou `NUXT_OAUTH_GITHUB_CLIENT_ID` est absent ou erroné. Après avoir modifié une variable, déployez à nouveau |
 | La connexion vous demande d’autoriser l’accès au dépôt | la GitHub App n’est pas installée pour le dépôt du blog, ou le compte ne peut pas y écrire |
 | Tout le monde doit se reconnecter après une construction | Vercel a vidé son cache de construction ; voir « Rester connecté » dans la partie 6 |

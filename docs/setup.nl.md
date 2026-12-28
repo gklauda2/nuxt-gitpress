@@ -154,14 +154,14 @@ Eén project bevat beide: de openbare site en, onder `/admin/`, de beheeromgevin
    In welke repository het blog staat, verneemt de build van Vercel.
 
 5. “Deploy”. De build installeert de software, bouwt de site en de beheeromgeving en duurt een paar minuten; een groot geïmporteerd blog duurt langer.
-6. Het blog staat nu op `https://<projectnaam>.vercel.app`. Open `https://<projectnaam>.vercel.app/admin/` en kies “Inloggen met GitHub”: de beheeromgeving toont een code, je voert die bij GitHub in en het venster gaat vanzelf verder. GitHub noemt ook een plaats waar het verzoek vandaan komt, bijvoorbeeld Ashburn: dat is de server van je blog, niet je eigen locatie. Wie naar de repository van het blog mag schrijven, komt binnen.
+6. Het blog staat nu op `https://<projectnaam>.vercel.app`. Open `https://<projectnaam>.vercel.app/admin/` en kies “Inloggen met GitHub”: de beheeromgeving toont een code, je voert die bij GitHub in en het venster gaat vanzelf verder. GitHub noemt ook een plaats waar het verzoek vandaan komt, bijvoorbeeld Ashburn: dat is de server van je blog, niet je eigen locatie. Wie naar de repository van het blog mag schrijven, komt binnen. Voer alleen een code in die je net zelf hebt aangevraagd, nooit een die iemand je heeft gestuurd: wie hem heeft aangevraagd, zou anders met jouw rechten zijn aangemeld.
 7. In de beheeromgeving, “Instellingen”: vul het adres van het blog in en sla op. De pagina's hebben het nodig voor hun canonieke adres en voor de afbeeldingen die worden getoond wanneer een link wordt gedeeld.
 
 Opslaan in de beheeromgeving is een commit, en elke commit die iets zichtbaars verandert, publiceert het blog opnieuw. Een concept of een geüploade afbeelding alleen doet dat niet. De beheeromgeving zelf wordt alleen opnieuw gebouwd wanneer de software, het thema of de instellingen veranderen.
 
 **Meer schrijvers:** in de repository van het blog “Settings” → “Collaborators” → “Add people”. Ze melden zich aan met hun eigen GitHub-account. De variabele `NUXT_EDITOR_ALLOWED_USERS` (accountnamen, gescheiden door komma's) beperkt de toegang verder.
 
-**Aangemeld blijven:** de sleutel die de aanmelding verzegelt, wordt door de build zelf gemaakt en in de buildcache van Vercel bewaard. Maakt Vercel die cache leeg, dan moet iedereen zich nog een keer aanmelden. Wil je dat uitsluiten, geef dan de variabele `NUXT_APP_SECRET` een willekeurige tekenreeks van minstens 32 tekens, bijvoorbeeld uit `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`.
+**Aangemeld blijven:** de sleutel die de aanmelding verzegelt, wordt door de build zelf gemaakt en in de buildcache van Vercel bewaard. Maakt Vercel die cache leeg, dan moet iedereen zich nog een keer aanmelden. Wil je dat uitsluiten, geef dan de variabele `NUXT_APP_SECRET` een willekeurige tekenreeks van minstens 32 tekens, bijvoorbeeld uit `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`. Is de repository van het blog openbaar, stel de variabele dan in elk geval in, alleen voor de omgeving “Production”: code die in een voorbeeldbuild draait, zou de sleutel anders uit de cache kunnen lezen. Een nieuwe waarde meldt iedereen af.
 
 ### De kortere weg voor deel 6
 
@@ -207,7 +207,7 @@ De beheeromgeving verhuist mee: ze staat onder `/admin/` van het nieuwe adres. I
 | Wat je ziet | Oorzaak |
 |---|---|
 | `npm run dev` meldt dat “gitpress” niet is gevonden | `npm install` is niet uitgevoerd in de map van het blog |
-| De beheeromgeving meldt dat er geen repository is ingesteld | het project bij Vercel is niet aan de repository gekoppeld (“Settings” → “Git”), of het is gebouwd voordat dat zo was; koppel het en deploy opnieuw |
+| De beheeromgeving meldt dat er geen repository is ingesteld, of de build stopt met “No repository to save to” | het project bij Vercel is niet aan de repository gekoppeld (“Settings” → “Git”), of het is gebouwd voordat dat zo was; koppel het en deploy opnieuw |
 | “Inloggen met GitHub” mislukt meteen | “Enable Device Flow” staat uit in de GitHub App, of `NUXT_OAUTH_GITHUB_CLIENT_ID` ontbreekt of is fout. Deploy na het wijzigen van een variabele opnieuw |
 | Bij het aanmelden word je gevraagd toegang tot de repository te geven | de GitHub App is niet geïnstalleerd voor de repository van het blog, of het account mag er niet naar schrijven |
 | Na een build moet iedereen zich opnieuw aanmelden | Vercel heeft zijn buildcache leeggemaakt; zie “Aangemeld blijven” in deel 6 |

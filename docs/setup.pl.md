@@ -154,14 +154,14 @@ Jeden projekt mieści jedno i drugie: publiczną witrynę oraz, pod `/admin/`, p
    W którym repozytorium leży blog, budowanie dowiaduje się od Vercela.
 
 5. „Deploy”. Budowanie instaluje oprogramowanie, buduje witrynę i panel administracyjny i trwa kilka minut; duży zaimportowany blog potrzebuje więcej czasu.
-6. Blog jest teraz pod adresem `https://<nazwa projektu>.vercel.app`. Otwórz `https://<nazwa projektu>.vercel.app/admin/` i wybierz „Zaloguj się przez GitHub”: panel administracyjny pokazuje kod, wpisujesz go na GitHubie, a okno samo przechodzi dalej. GitHub podaje też miejsce, z którego pochodzi żądanie, na przykład Ashburn: to serwer bloga, a nie twoja lokalizacja. Wejdzie każdy, kto może zapisywać w repozytorium bloga.
+6. Blog jest teraz pod adresem `https://<nazwa projektu>.vercel.app`. Otwórz `https://<nazwa projektu>.vercel.app/admin/` i wybierz „Zaloguj się przez GitHub”: panel administracyjny pokazuje kod, wpisujesz go na GitHubie, a okno samo przechodzi dalej. GitHub podaje też miejsce, z którego pochodzi żądanie, na przykład Ashburn: to serwer bloga, a nie twoja lokalizacja. Wejdzie każdy, kto może zapisywać w repozytorium bloga. Wpisuj tylko kod wyświetlony przed chwilą w twojej własnej administracji, nigdy taki, który ktoś ci przysłał: osoba, która o niego poprosiła, zalogowałaby się z twoimi uprawnieniami.
 7. W panelu administracyjnym otwórz „Ustawienia”, wpisz adres bloga i zapisz. Strony potrzebują go do swojego adresu kanonicznego i do obrazów pokazywanych przy udostępnianiu odnośnika.
 
 Zapisanie w panelu administracyjnym jest commitem, a każdy commit, który zmienia coś widocznego, publikuje blog na nowo. Sam szkic albo sam przesłany obraz tego nie robi. Sam panel administracyjny jest budowany ponownie tylko wtedy, gdy zmieniają się oprogramowanie, motyw lub ustawienia.
 
 **Więcej piszących:** w repozytorium bloga „Settings” → „Collaborators” → „Add people”. Logują się własnym kontem GitHuba. Zmienna `NUXT_EDITOR_ALLOWED_USERS` (nazwy kont oddzielone przecinkami) dodatkowo zawęża dostęp.
 
-**Pozostawanie zalogowanym:** klucz, który pieczętuje logowanie, tworzy budowanie i jest on przechowywany w pamięci podręcznej budowania Vercela. Jeśli Vercel opróżni tę pamięć, wszyscy muszą zalogować się jeszcze raz. Aby to wykluczyć, ustaw zmienną `NUXT_APP_SECRET` na losowy ciąg co najmniej 32 znaków, na przykład otrzymany poleceniem `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`.
+**Pozostawanie zalogowanym:** klucz, który pieczętuje logowanie, tworzy budowanie i jest on przechowywany w pamięci podręcznej budowania Vercela. Jeśli Vercel opróżni tę pamięć, wszyscy muszą zalogować się jeszcze raz. Aby to wykluczyć, ustaw zmienną `NUXT_APP_SECRET` na losowy ciąg co najmniej 32 znaków, na przykład otrzymany poleceniem `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`. Jeśli repozytorium bloga jest publiczne, ustaw ją w każdym przypadku, tylko dla środowiska „Production”: w przeciwnym razie kod działający w budowaniu podglądu mógłby odczytać klucz z pamięci podręcznej. Nowa wartość wylogowuje wszystkich.
 
 ### Skrót dla części 6
 
@@ -207,7 +207,7 @@ Panel administracyjny przenosi się razem z blogiem: jest pod `/admin/` nowego a
 | Co widzisz | Przyczyna |
 |---|---|
 | `npm run dev` informuje, że nie znaleziono „gitpress” | w folderze bloga nie uruchomiono `npm install` |
-| Panel administracyjny informuje, że nie skonfigurowano repozytorium | projekt na Vercelu nie jest połączony z repozytorium („Settings” → „Git”) albo został zbudowany, zanim je połączono; połącz go i wdróż ponownie |
+| Panel administracyjny informuje, że nie skonfigurowano repozytorium, albo budowanie zatrzymuje się z komunikatem „No repository to save to” | projekt na Vercelu nie jest połączony z repozytorium („Settings” → „Git”) albo został zbudowany, zanim je połączono; połącz go i wdróż ponownie |
 | „Zaloguj się przez GitHub” od razu kończy się niepowodzeniem | w aplikacji GitHub App wyłączone jest „Enable Device Flow” albo `NUXT_OAUTH_GITHUB_CLIENT_ID` brakuje lub jest błędne. Po zmianie zmiennej wdróż ponownie |
 | Logowanie prosi o przyznanie dostępu do repozytorium | aplikacja GitHub App nie jest zainstalowana dla repozytorium bloga albo konto nie może w nim zapisywać |
 | Po budowaniu wszyscy muszą logować się od nowa | Vercel opróżnił pamięć podręczną budowania; zob. „Pozostawanie zalogowanym” w części 6 |

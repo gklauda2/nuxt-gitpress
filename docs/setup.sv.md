@@ -154,14 +154,14 @@ Ett projekt rymmer båda: den publika webbplatsen och, under `/admin/`, administ
    Vilket repo bloggen ligger i får bygget veta av Vercel.
 
 5. ”Deploy”. Bygget installerar programvaran, bygger webbplatsen och administrationen och tar några minuter; en stor importerad blogg tar längre tid.
-6. Bloggen finns nu på `https://<projektnamn>.vercel.app`. Öppna `https://<projektnamn>.vercel.app/admin/` och välj ”Logga in med GitHub”: administrationen visar en kod, du anger den hos GitHub och fönstret går vidare av sig självt. GitHub anger också en plats som begäran kommer från, till exempel Ashburn: det är bloggens server, inte din egen plats. Den som får skriva till bloggens repo kommer in.
+6. Bloggen finns nu på `https://<projektnamn>.vercel.app`. Öppna `https://<projektnamn>.vercel.app/admin/` och välj ”Logga in med GitHub”: administrationen visar en kod, du anger den hos GitHub och fönstret går vidare av sig självt. GitHub anger också en plats som begäran kommer från, till exempel Ashburn: det är bloggens server, inte din egen plats. Den som får skriva till bloggens repo kommer in. Ange bara en kod som du själv just har begärt, aldrig en som någon har skickat till dig: den som begärde den skulle annars bli inloggad med dina rättigheter.
 7. I administrationen, ”Inställningar”: ange bloggens adress och spara. Sidorna behöver den för sin kanoniska adress och för bilderna som visas när en länk delas.
 
 Att spara i administrationen är en commit, och varje commit som ändrar något synligt publicerar bloggen på nytt. Ett utkast eller en uppladdad bild gör det inte ensamt. Själva administrationen byggs om först när programvaran, temat eller inställningarna ändras.
 
 **Fler skribenter:** i bloggens repo, ”Settings” → ”Collaborators” → ”Add people”. De loggar in med sitt eget GitHub-konto. Variabeln `NUXT_EDITOR_ALLOWED_USERS` (kontonamn, åtskilda med kommatecken) begränsar åtkomsten ytterligare.
 
-**Förbli inloggad:** nyckeln som förseglar inloggningen skapas av bygget och sparas i Vercels byggcache. Om Vercel tömmer den cachen måste alla logga in en gång till. För att utesluta det sätter du variabeln `NUXT_APP_SECRET` till en slumpmässig sträng på minst 32 tecken, till exempel från `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`.
+**Förbli inloggad:** nyckeln som förseglar inloggningen skapas av bygget och sparas i Vercels byggcache. Om Vercel tömmer den cachen måste alla logga in en gång till. För att utesluta det sätter du variabeln `NUXT_APP_SECRET` till en slumpmässig sträng på minst 32 tecken, till exempel från `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`. Om bloggens repo är publikt ska du alltid ange den, och bara för miljön ”Production”: kod som körs i ett förhandsbygge skulle annars kunna läsa nyckeln ur cachen. Ett nytt värde loggar ut alla.
 
 ### Genvägen för del 6
 
@@ -207,7 +207,7 @@ Administrationen följer med: den finns under `/admin/` på den nya adressen. In
 | Vad du ser | Orsak |
 |---|---|
 | `npm run dev` säger att ”gitpress” inte hittas | `npm install` har inte körts i bloggens mapp |
-| Administrationen säger att inget repo är inställt | projektet hos Vercel är inte kopplat till repot (”Settings” → ”Git”), eller så byggdes det innan det var det; koppla det och driftsätt igen |
+| Administrationen säger att inget repo är inställt, eller så avbryts bygget med ”No repository to save to” | projektet hos Vercel är inte kopplat till repot (”Settings” → ”Git”), eller så byggdes det innan det var det; koppla det och driftsätt igen |
 | ”Logga in med GitHub” misslyckas direkt | ”Enable Device Flow” är avslaget i GitHub-appen, eller så saknas `NUXT_OAUTH_GITHUB_CLIENT_ID` eller är fel. Driftsätt igen efter att du har ändrat en variabel |
 | Vid inloggningen ombeds du att tillåta åtkomst till repot | GitHub-appen är inte installerad för bloggens repo, eller så får kontot inte skriva till det |
 | Alla måste logga in igen efter ett bygge | Vercel har tömt sin byggcache; se ”Förbli inloggad” i del 6 |

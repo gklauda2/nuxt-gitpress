@@ -154,14 +154,14 @@ Un solo proyecto contiene las dos cosas: el sitio público y, en `/admin/`, la a
    En qué repositorio está el blog, la compilación lo sabe por Vercel.
 
 5. «Deploy». La compilación instala el software, construye el sitio y la administración y tarda unos minutos; un blog importado grande tarda más.
-6. El blog está ahora en `https://<nombre del proyecto>.vercel.app`. Abre `https://<nombre del proyecto>.vercel.app/admin/` y elige «Iniciar sesión con GitHub»: la administración muestra un código, lo introduces en GitHub y la ventana continúa sola. GitHub indica también un lugar del que procede la solicitud, por ejemplo Ashburn: es el del servidor de tu blog, no el tuyo. Entra quien pueda escribir en el repositorio del blog.
+6. El blog está ahora en `https://<nombre del proyecto>.vercel.app`. Abre `https://<nombre del proyecto>.vercel.app/admin/` y elige «Iniciar sesión con GitHub»: la administración muestra un código, lo introduces en GitHub y la ventana continúa sola. GitHub indica también un lugar del que procede la solicitud, por ejemplo Ashburn: es el del servidor de tu blog, no el tuyo. Entra quien pueda escribir en el repositorio del blog. Introduce solo un código que acabes de solicitar tú, nunca uno que alguien te haya enviado: quien lo solicitó iniciaría sesión con tus permisos.
 7. En la administración, «Ajustes»: introduce la dirección del blog y guarda. Las páginas la necesitan para su dirección canónica y para las imágenes que se muestran cuando se comparte un enlace.
 
 Guardar en la administración es un commit, y cada commit que cambia algo visible vuelve a publicar el blog. Un borrador o una imagen subida, por sí solos, no. La propia administración solo se vuelve a compilar cuando cambian el software, el tema o los ajustes.
 
 **Más personas que escriben:** en el repositorio del blog, «Settings» → «Collaborators» → «Add people». Inician sesión con su propia cuenta de GitHub. La variable `NUXT_EDITOR_ALLOWED_USERS` (nombres de cuenta, separados por comas) restringe aún más el acceso.
 
-**Mantener la sesión:** la clave que sella el inicio de sesión la genera la compilación y se conserva en la caché de compilación de Vercel. Si Vercel vacía esa caché, todos tienen que volver a iniciar sesión una vez. Para evitarlo, asigna a la variable `NUXT_APP_SECRET` una cadena aleatoria de al menos 32 caracteres, por ejemplo la que da `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`.
+**Mantener la sesión:** la clave que sella el inicio de sesión la genera la compilación y se conserva en la caché de compilación de Vercel. Si Vercel vacía esa caché, todos tienen que volver a iniciar sesión una vez. Para evitarlo, asigna a la variable `NUXT_APP_SECRET` una cadena aleatoria de al menos 32 caracteres, por ejemplo la que da `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`. Si el repositorio del blog es público, defínela en cualquier caso, solo para el entorno «Production»: de lo contrario, el código que se ejecuta en una compilación de vista previa podría leer la clave de la caché. Un valor nuevo cierra la sesión de todos.
 
 ### El atajo para la parte 6
 
@@ -207,7 +207,7 @@ La administración se traslada con él: está en `/admin/` de la nueva direcció
 | Qué ves | Causa |
 |---|---|
 | `npm run dev` dice que no se encuentra «gitpress» | no se ha ejecutado `npm install` en la carpeta del blog |
-| La administración dice que no hay ningún repositorio configurado | el proyecto de Vercel no está conectado con el repositorio («Settings» → «Git»), o se compiló antes de estarlo; conéctalo y vuelve a desplegar |
+| La administración dice que no hay ningún repositorio configurado, o la compilación se detiene con «No repository to save to» | el proyecto de Vercel no está conectado con el repositorio («Settings» → «Git»), o se compiló antes de estarlo; conéctalo y vuelve a desplegar |
 | «Iniciar sesión con GitHub» falla enseguida | «Enable Device Flow» está desactivado en la GitHub App, o `NUXT_OAUTH_GITHUB_CLIENT_ID` falta o es incorrecto. Después de cambiar una variable, vuelve a desplegar |
 | El inicio de sesión te pide que permitas el acceso al repositorio | la GitHub App no está instalada para el repositorio del blog, o la cuenta no puede escribir en él |
 | Todos tienen que volver a iniciar sesión después de una compilación | Vercel ha vaciado su caché de compilación; consulta «Mantener la sesión» en la parte 6 |

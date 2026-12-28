@@ -154,14 +154,14 @@ One project holds both: the public site and, under `/admin/`, the administration
    Which repository the blog lives in, the build learns from Vercel.
 
 5. "Deploy". The build installs the software, builds site and administration and takes a few minutes; a large imported blog takes longer.
-6. The blog is now at `https://<project name>.vercel.app`. Open `https://<project name>.vercel.app/admin/` and choose "Sign in with GitHub": the administration shows a code, you enter it at GitHub, and the window goes on by itself. GitHub names a place the request comes from, for example Ashburn: that is the server of your blog, not your own location. Whoever can write to the repository of the blog gets in.
+6. The blog is now at `https://<project name>.vercel.app`. Open `https://<project name>.vercel.app/admin/` and choose "Sign in with GitHub": the administration shows a code, you enter it at GitHub, and the window goes on by itself. GitHub names a place the request comes from, for example Ashburn: that is the server of your blog, not your own location. Whoever can write to the repository of the blog gets in. Only ever enter a code that you have just asked for yourself, never one that someone sent you: whoever asked for it would be signed in with your rights.
 7. In the administration, "Settings": enter the address of the blog and save. The pages need it for their canonical address and for the pictures shown when a link is shared.
 
 Saving in the administration is a commit, and every commit that changes something visible publishes the blog anew. A draft or an uploaded image alone does not. The administration itself is only built again when the software, the theme or the settings change.
 
 **More writers:** in the repository of the blog, "Settings" → "Collaborators" → "Add people". They sign in with their own GitHub account. The variable `NUXT_EDITOR_ALLOWED_USERS` (account names, separated by commas) narrows access further.
 
-**Staying signed in:** the key that seals the sign-in is made up by the build and kept in Vercel's build cache. If Vercel empties that cache, everyone has to sign in once more. To rule that out, set the variable `NUXT_APP_SECRET` to a random string of at least 32 characters, for example from `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`.
+**Staying signed in:** the key that seals the sign-in is made up by the build and kept in Vercel's build cache. If Vercel empties that cache, everyone has to sign in once more. To rule that out, set the variable `NUXT_APP_SECRET` to a random string of at least 32 characters, for example from `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`. If the repository of the blog is public, set it in any case, for the environment "Production" only: code that runs in a preview build could otherwise read the key from the cache. A new value signs everyone out.
 
 ### The shortcut for part 6
 
@@ -207,7 +207,7 @@ The administration moves along: it is at `/admin/` of the new address. Nothing c
 | What you see | Cause |
 |---|---|
 | `npm run dev` says "gitpress" is not found | `npm install` has not been run in the folder of the blog |
-| The administration says that no repository is configured | the project at Vercel is not connected to the repository ("Settings" → "Git"), or it was built before it was; connect it and deploy again |
+| The administration says that no repository is configured, or the build stops with "No repository to save to" | the project at Vercel is not connected to the repository ("Settings" → "Git"), or it was built before it was; connect it and deploy again |
 | "Sign in with GitHub" fails at once | "Enable Device Flow" is off in the GitHub App, or `NUXT_OAUTH_GITHUB_CLIENT_ID` is missing or wrong. After changing a variable, deploy again |
 | The sign-in asks you to allow access to the repository | the GitHub App is not installed for the repository of the blog, or the account cannot write to it |
 | Everyone has to sign in again after a build | Vercel emptied its build cache; see "Staying signed in" in part 6 |

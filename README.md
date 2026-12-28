@@ -153,6 +153,42 @@ The address of a post is `/<id>/<slug>/` unless the blog chose another pattern (
 
 The line `<!--more-->` in the text is the excerpt marker: the home page shows the post up to that point. "Read more" below the excerpt leads to that point of the post (`…/#more-12`, as in WordPress), the title to its top. A theme with a header that stays in place sets `--more-anchor-offset` to its height.
 
+### Components in a text
+
+The components Nuxt UI has for texts work in the Markdown of posts, pages and sidebar boxes, without any setup: steps, callouts, cards, accordions, tabs and more.
+
+```markdown
+::steps
+
+### Create the folder
+
+One heading per step, with its text below.
+
+### Write
+
+The number in front comes by itself.
+
+::
+
+::note
+A hint in a box. Also `tip`, `warning` and `caution`.
+::
+
+::card{title="A card" icon="i-lucide-rocket"}
+Text in the card.
+::
+
+::accordion
+
+:::accordion-item{label="A question"}
+The answer opens with a click.
+:::
+
+::
+```
+
+A component begins with two colons and its name and ends with two colons; one inside another has a colon more. The [documentation of Nuxt UI](https://ui.nuxt.com/docs/typography) lists them all with their options. The preview of the editor shows them as the site does. The visual editor has no buttons for them yet: it shows the lines with the colons as text and leaves them as they are.
+
 ### Addresses
 
 A blog decides how its addresses are built, in `settings.yml`:
@@ -333,7 +369,7 @@ A blog consists of two parts, which are built separately:
 | Contains | blog | editor, media library, sign-in; plus the blog for viewing |
 | Address | the domain of the blog | `/admin/` of the same domain, linked nowhere |
 
-`gitpress build --one-project`, the `build` script of a new blog, builds both and puts them into one folder for Vercel (`.vercel/output`, `scripts/one-project.mjs`): the public site as plain files, the administration as a function that answers under `/admin/` only. The administration is kept in the build cache and built again only if the software, the theme, the configuration or the settings change. The repository of the blog is taken from Vercel, and the session secret is made up once and kept in the same cache, unless `NUXT_EDITOR_REPOSITORY` and `NUXT_APP_SECRET` are set.
+`gitpress build --one-project`, the `build` script of a new blog, builds both and puts them into one folder for Vercel (`.vercel/output`, `scripts/one-project.mjs`): the public site as plain files, the administration as a function that answers under `/admin/` only. The administration is kept in the build cache and built again if anything but the texts and images of the blog changes: the software, the theme, components under `app/`, the configuration or the settings. The repository of the blog is taken from Vercel, and the session secret is made up once and kept in the same cache, unless `NUXT_EDITOR_REPOSITORY` and `NUXT_APP_SECRET` are set. If no repository is known, the build at Vercel stops; built elsewhere, the administration stays closed. It would otherwise show every draft to anyone, under the address of the blog. Every build of the project can read a secret kept in the cache, previews included: with a public repository set `NUXT_APP_SECRET` as a variable, for production only.
 
 The admin instance is the editor and nothing else: it has no pages of the blog, so its build takes minutes even for a large site. Its screens start at the root of its address (`/` is the list of posts); the links "View" lead to the public site, whose address the settings name. The addresses under `/admin`, where the screens used to be, lead on to the new ones. At a host that has its own output format (Vercel), Nuxt writes the admin instance in that format; the public site is plain static files everywhere.
 
@@ -347,7 +383,7 @@ Saving in the editor is a commit; the host then rebuilds the public site.
 
 Sign-in runs through a GitHub App; the sign-in page is `/login`. There are two ways, and the variables decide which one is used:
 
-- **By code** (the device flow of GitHub), with a client ID and no client secret: the administration shows a short code, the user enters it at GitHub, and the server asks GitHub until that happened. Nothing secret has to be stored and no callback address registered. If the App does not reach the repository yet, the administration leads to the page where it is installed. Tested with GitHub and Vercel; the renewal of the sign-in after eight hours so far against a mock only.
+- **By code** (the device flow of GitHub), with a client ID and no client secret: the administration shows a short code, the user enters it at GitHub, and the server asks GitHub until that happened. Nothing secret has to be stored and no callback address registered. If the App does not reach the repository yet, the administration leads to the page where it is installed. What this way cannot prevent: whoever talks an editor into entering a code they asked for themselves is signed in with that editor's rights. The sign-in page and the setup guide warn of it; a client secret, that is the other way, rules it out. Tested with GitHub and Vercel; the renewal of the sign-in after eight hours so far against a mock only.
 - **Over GitHub and back**, with a client secret as well (`nuxt-auth-utils`): the App needs the callback URL of the administration.
 
 The server puts the token into an encrypted session cookie that scripts in the browser cannot read. The editor does not talk to GitHub itself but to the proxy `/api/github` of its own server, which attaches the token.
@@ -365,7 +401,7 @@ The server puts the token into an encrypted session cookie that scripts in the b
 | Environment variable | Meaning |
 |---|---|
 | `BLOG_ADMIN` | `1` builds the admin instance. Without it the public site is built. |
-| `NUXT_EDITOR_REPOSITORY` | `owner/name`. Not needed with `--one-project` at Vercel, which tells it. Empty: the editor shows the posts from the build and does not save (view only, without sign-in). Known to the server only, see below. `NUXT_PUBLIC_EDITOR_REPOSITORY`, its earlier name, is still read. |
+| `NUXT_EDITOR_REPOSITORY` | `owner/name`. Not needed with `--one-project` at Vercel, which tells it. Empty: an administration built on its own shows the posts from the build and does not save (view only, without sign-in); one built with `--one-project` stays closed. Known to the server only, see below. `NUXT_PUBLIC_EDITOR_REPOSITORY`, its earlier name, is still read. |
 | `NUXT_PUBLIC_EDITOR_BRANCH` | Branch that is saved to. Default `main`. |
 | `NUXT_PUBLIC_EDITOR_CONTENT_PATH` | Content folder in the repository of the blog. Default `content`. |
 | `NUXT_PUBLIC_EDITOR_PUBLIC_PATH` | Folder of the served files in the repository of the blog. Default `public`. The media library stores images below it. |
@@ -514,7 +550,7 @@ Three things to know:
 - **The order of the parts is a class too.** A post consists of date, title and text in this order; `order-first` on `title` puts the title on top.
 - **Names of your own for sizes and backgrounds.** Nuxt UI takes `text-…` for a colour and `bg-…` for a background colour unless it knows better, and then drops the real colour beside it. The core registers `text-title`, `text-body`, `text-meta` and the `bg-pattern-…` classes (`ui.tv.twMergeConfig` in its `app.config.ts`); a theme that adds further names registers them the same way.
 
-The classes live under `blog` and not under `ui`, where Nuxt UI reads its own settings: the editor is built from the same components and keeps their standard look. `text-muted` is a colour of Nuxt UI, not the `muted` of the stylesheet; set `--ui-text-muted` there if the two should agree.
+The classes live under `blog` and not under `ui`, where Nuxt UI reads its own settings: the editor is built from the same components and keeps their standard look. `text-muted` is a colour of Nuxt UI, not the `muted` of the stylesheet; set `--ui-text-muted` there if the two should agree. Colours of Nuxt UI set in the stylesheet (`--ui-primary`, `--ui-text-…`, `--ui-bg-…`, `--ui-border-…`) apply to the blog and its preview; the administration around it keeps its own.
 
 A theme can still replace a whole component of the core by a file of the same name under `app/components`, where classes are not enough.
 

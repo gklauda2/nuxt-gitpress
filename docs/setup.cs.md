@@ -154,14 +154,14 @@ Jeden projekt obsahuje obojí: veřejný web a pod `/admin/` administraci.
    Ve kterém repozitáři blog je, se sestavení dozví od Vercelu.
 
 5. „Deploy“. Sestavení nainstaluje software, sestaví web i administraci a trvá několik minut; velký importovaný blog potřebuje víc času.
-6. Blog je teď na adrese `https://<název projektu>.vercel.app`. Otevři `https://<název projektu>.vercel.app/admin/` a zvol „Přihlásit se přes GitHub“: administrace ukáže kód, ty ho zadáš na GitHubu a okno pokračuje samo. GitHub uvádí také místo, odkud žádost přichází, například Ashburn: je to server blogu, ne tvoje vlastní poloha. Dovnitř se dostane každý, kdo může zapisovat do repozitáře blogu.
+6. Blog je teď na adrese `https://<název projektu>.vercel.app`. Otevři `https://<název projektu>.vercel.app/admin/` a zvol „Přihlásit se přes GitHub“: administrace ukáže kód, ty ho zadáš na GitHubu a okno pokračuje samo. GitHub uvádí také místo, odkud žádost přichází, například Ashburn: je to server blogu, ne tvoje vlastní poloha. Dovnitř se dostane každý, kdo může zapisovat do repozitáře blogu. Zadávej jen kód, který ti právě ukázala tvoje vlastní administrace, nikdy ne takový, který ti někdo poslal: ten, kdo o něj požádal, by byl přihlášený s tvými právy.
 7. V administraci otevři „Nastavení“, zadej adresu blogu a ulož. Stránky ji potřebují pro svou kanonickou adresu a pro obrázky zobrazované při sdílení odkazu.
 
 Uložení v administraci je commit a každý commit, který mění něco viditelného, publikuje blog znovu. Samotný koncept nebo nahraný obrázek to nedělá. Samotná administrace se znovu sestavuje jen tehdy, když se změní software, šablona nebo nastavení.
 
 **Další pisatelé:** v repozitáři blogu „Settings“ → „Collaborators“ → „Add people“. Přihlašují se vlastním účtem GitHubu. Proměnná `NUXT_EDITOR_ALLOWED_USERS` (názvy účtů oddělené čárkami) přístup dále zužuje.
 
-**Trvalé přihlášení:** klíč, který pečetí přihlášení, vytvoří sestavení a uchovává se v mezipaměti sestavení Vercelu. Pokud Vercel tuto mezipaměť vyprázdní, všichni se musí přihlásit ještě jednou. Chceš-li to vyloučit, nastav proměnnou `NUXT_APP_SECRET` na náhodný řetězec o nejméně 32 znacích, například z příkazu `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`.
+**Trvalé přihlášení:** klíč, který pečetí přihlášení, vytvoří sestavení a uchovává se v mezipaměti sestavení Vercelu. Pokud Vercel tuto mezipaměť vyprázdní, všichni se musí přihlásit ještě jednou. Chceš-li to vyloučit, nastav proměnnou `NUXT_APP_SECRET` na náhodný řetězec o nejméně 32 znacích, například z příkazu `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`. Je-li repozitář blogu veřejný, nastav ji v každém případě, a to jen pro prostředí „Production“: kód spuštěný v náhledovém sestavení by jinak mohl klíč z mezipaměti přečíst. Nová hodnota všechny odhlásí.
 
 ### Zkratka pro část 6
 
@@ -207,7 +207,7 @@ Administrace se přesune s blogem: je na `/admin/` nové adresy. V aplikaci GitH
 | Co vidíš | Příčina |
 |---|---|
 | `npm run dev` hlásí, že „gitpress“ nebylo nalezeno | ve složce blogu nebyl spuštěn `npm install` |
-| Administrace hlásí, že není nastavený žádný repozitář | projekt na Vercelu není propojený s repozitářem („Settings“ → „Git“), nebo byl sestaven dřív, než propojený byl; propoj ho a nasaď znovu |
+| Administrace hlásí, že není nastavený žádný repozitář, nebo se sestavení zastaví s hlášením „No repository to save to“ | projekt na Vercelu není propojený s repozitářem („Settings“ → „Git“), nebo byl sestaven dřív, než propojený byl; propoj ho a nasaď znovu |
 | „Přihlásit se přes GitHub“ hned selže | v aplikaci GitHub App je vypnuté „Enable Device Flow“, nebo `NUXT_OAUTH_GITHUB_CLIENT_ID` chybí či je chybné. Po změně proměnné nasaď znovu |
 | Přihlášení po tobě chce povolit přístup k repozitáři | aplikace GitHub App není nainstalována pro repozitář blogu, nebo do něj účet nemůže zapisovat |
 | Po sestavení se všichni musí přihlásit znovu | Vercel vyprázdnil mezipaměť sestavení; viz „Trvalé přihlášení“ v části 6 |

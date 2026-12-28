@@ -154,14 +154,14 @@ Ein Projekt enthält beides: die öffentliche Seite und unter `/admin/` die Verw
    In welchem Repository der Blog liegt, erfährt der Bau von Vercel.
 
 5. „Deploy“. Der Bau installiert die Software, baut Seite und Verwaltung und dauert einige Minuten; ein großer übernommener Blog braucht länger.
-6. Der Blog liegt jetzt unter `https://<Projektname>.vercel.app`. Öffne `https://<Projektname>.vercel.app/admin/` und wähle „Mit GitHub anmelden“: Die Verwaltung zeigt einen Code, du gibst ihn bei GitHub ein, und das Fenster geht von selbst weiter. GitHub nennt dabei einen Ort, von dem die Anfrage kommt, zum Beispiel Ashburn: Das ist der Server deines Blogs, nicht dein eigener Standort. Hinein kommt, wer in das Repository des Blogs schreiben darf.
+6. Der Blog liegt jetzt unter `https://<Projektname>.vercel.app`. Öffne `https://<Projektname>.vercel.app/admin/` und wähle „Mit GitHub anmelden“: Die Verwaltung zeigt einen Code, du gibst ihn bei GitHub ein, und das Fenster geht von selbst weiter. GitHub nennt dabei einen Ort, von dem die Anfrage kommt, zum Beispiel Ashburn: Das ist der Server deines Blogs, nicht dein eigener Standort. Hinein kommt, wer in das Repository des Blogs schreiben darf. Gib nur einen Code ein, den du gerade selbst angefordert hast, nie einen, den dir jemand geschickt hat: Wer ihn angefordert hat, wäre sonst mit deinen Rechten angemeldet.
 7. In der Verwaltung unter „Einstellungen“: Trage die Adresse des Blogs ein und speichere. Die Seiten brauchen sie für ihre kanonische Adresse und für die Bilder, die beim Teilen eines Links gezeigt werden.
 
 Speichern ist in der Verwaltung ein Commit, und jeder Commit, der etwas Sichtbares ändert, veröffentlicht den Blog neu. Ein Entwurf oder ein hochgeladenes Bild allein tut das nicht. Die Verwaltung selbst wird nur neu gebaut, wenn sich die Software, das Theme oder die Einstellungen ändern.
 
 **Weitere Schreibende:** im Repository des Blogs „Settings“ → „Collaborators“ → „Add people“. Sie melden sich mit ihrem eigenen GitHub-Konto an. Die Variable `NUXT_EDITOR_ALLOWED_USERS` (Kontonamen, durch Kommas getrennt) schränkt den Zugang weiter ein.
 
-**Angemeldet bleiben:** Den Schlüssel, der die Anmeldung versiegelt, erzeugt der Bau selbst und bewahrt ihn im Zwischenspeicher von Vercel auf. Leert Vercel diesen, müssen sich alle einmal neu anmelden. Wer das ausschließen will, setzt die Variable `NUXT_APP_SECRET` auf eine zufällige Zeichenfolge von mindestens 32 Zeichen, zum Beispiel aus `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`.
+**Angemeldet bleiben:** Den Schlüssel, der die Anmeldung versiegelt, erzeugt der Bau selbst und bewahrt ihn im Zwischenspeicher von Vercel auf. Leert Vercel diesen, müssen sich alle einmal neu anmelden. Wer das ausschließen will, setzt die Variable `NUXT_APP_SECRET` auf eine zufällige Zeichenfolge von mindestens 32 Zeichen, zum Beispiel aus `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`. Ist das Repository des Blogs öffentlich, setze sie auf jeden Fall, und zwar nur für die Umgebung „Production“: Code, der in einem Vorschau-Bau läuft, könnte den Schlüssel sonst aus dem Zwischenspeicher lesen. Ein neuer Wert meldet alle ab.
 
 ### Die Abkürzung für Teil 6
 
@@ -207,7 +207,7 @@ Die Verwaltung zieht mit um: Sie liegt unter `/admin/` der neuen Adresse. An der
 | Was du siehst | Ursache |
 |---|---|
 | `npm run dev` meldet, „gitpress“ sei nicht zu finden | `npm install` wurde im Ordner des Blogs noch nicht ausgeführt |
-| Die Verwaltung meldet, es sei kein Repository eingestellt | das Projekt bei Vercel ist nicht mit dem Repository verbunden („Settings“ → „Git“) oder wurde vorher gebaut; verbinden und neu ausliefern |
+| Die Verwaltung meldet, es sei kein Repository eingestellt, oder der Bau bricht mit „No repository to save to“ ab | das Projekt bei Vercel ist nicht mit dem Repository verbunden („Settings“ → „Git“) oder wurde vorher gebaut; verbinden und neu ausliefern |
 | „Mit GitHub anmelden“ scheitert sofort | „Enable Device Flow“ ist in der GitHub App ausgeschaltet, oder `NUXT_OAUTH_GITHUB_CLIENT_ID` fehlt oder ist falsch. Nach dem Ändern einer Variable neu ausliefern |
 | Die Anmeldung bittet darum, den Zugriff auf das Repository zu erlauben | die GitHub App ist nicht für das Repository des Blogs installiert, oder das Konto darf dort nicht schreiben |
 | Nach einem Bau müssen sich alle neu anmelden | Vercel hat seinen Zwischenspeicher geleert; siehe „Angemeldet bleiben“ in Teil 6 |
