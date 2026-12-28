@@ -113,6 +113,14 @@ export default defineNuxtConfig({
 
   // The administration belongs in no search engine and runs in the browser
   // only. Its screens used to live under /admin: those addresses lead on.
+  // The administration is not for search engines. Said three times, because
+  // each way has a gap: the header below is missing where a host serves the
+  // page as a plain file, the pages say it only once their script ran, and
+  // this line is in the page as it is delivered, the error page included.
+  app: {
+    head: { meta: [{ name: 'robots', content: 'noindex, nofollow' }] }
+  },
+
   routeRules: {
     '/**': { ssr: false, headers: { 'X-Robots-Tag': 'noindex, nofollow' } },
     '/admin': { redirect: '/' },
