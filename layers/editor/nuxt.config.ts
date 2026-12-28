@@ -77,6 +77,8 @@ export default defineNuxtConfig({
     editor: {
       // The server's own word for it: no variable at run time ends a demo.
       demoBuild: demo,
+      // Under the address of the blog nothing is open for want of a repository.
+      closedWithoutRepository: oneProject && !demo,
       // GitHub repository of the blog as `owner/name`: NUXT_EDITOR_REPOSITORY.
       // Empty means: the editor shows the posts from the build and cannot
       // save. Kept on the server, so that the administration does not tell

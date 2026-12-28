@@ -60,10 +60,18 @@ test('an update whose build was overtaken by a post still reaches the administra
 })
 
 test('the settings and the theme build the administration', () => {
-  for (const path of ['content/settings.yml', 'theme/app/app.config.ts', 'themes/own/nuxt.config.ts', 'nuxt.config.ts']) {
+  for (const path of ['content/settings.yml', 'theme/app/app.config.ts', 'themes/own/nuxt.config.ts', 'nuxt.config.ts', 'app/components/SiteTitle.vue', 'modules/own.ts']) {
     const before = git('rev-parse', 'HEAD')
     commit(path, 'x')
     assert.equal(builds(before, '--admin'), true, path)
+  }
+})
+
+test('files that only accompany the blog do not build the administration', () => {
+  for (const path of ['README.md', '.github/workflows/update.yml', 'ignore-build.mjs', 'content/categories.yml', 'public/images/icon.svg']) {
+    const before = git('rev-parse', 'HEAD')
+    commit(path, 'x')
+    assert.equal(builds(before, '--admin'), false, path)
   }
 })
 

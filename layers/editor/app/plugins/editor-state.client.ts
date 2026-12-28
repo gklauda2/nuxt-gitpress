@@ -4,9 +4,11 @@
 export default defineNuxtPlugin(async () => {
   const configured = useState('editor-configured', () => true)
   const signInMethod = useState<'web' | 'device'>('editor-sign-in', () => 'web')
+  const incomplete = useState('editor-incomplete', () => false)
   try {
-    const state = await $fetch<{ configured: boolean, signIn: 'web' | 'device' }>('/api/editor')
+    const state = await $fetch<{ configured: boolean, incomplete: boolean, signIn: 'web' | 'device' }>('/api/editor')
     configured.value = state.configured
+    incomplete.value = state.incomplete
     signInMethod.value = state.signIn
   } catch {
     configured.value = true

@@ -132,16 +132,21 @@ else if (command === 'build' && args.includes('--one-project')) {
   const site = resolve(dir)
   if (!existsSync(join(site, 'nuxt.config.ts'))) fail(`No blog in ${site}: nuxt.config.ts is missing.`)
   forgetContentOfOtherVersion(site)
-  buildOneProject({
-    site,
-    version: JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).version,
-    nuxi(step, extra) {
-      const env = { ...process.env, ...extra }
-      if (!extra.BLOG_ADMIN) delete env.BLOG_ADMIN
-      const result = spawnSync('npx', ['nuxi', step], { cwd: site, stdio: 'inherit', shell: true, env })
-      if (result.status !== 0) process.exit(result.status ?? 1)
-    }
-  })
+  try {
+    buildOneProject({
+      site,
+      version: JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).version,
+      nuxi(step, extra) {
+        const env = { ...process.env, ...extra }
+        if (!extra.BLOG_ADMIN) delete env.BLOG_ADMIN
+        const result = spawnSync('npx', ['nuxi', step], { cwd: site, stdio: 'inherit', shell: true, env })
+        if (result.status !== 0) process.exit(result.status ?? 1)
+      }
+    })
+  }
+  catch (error) {
+    fail(error.message)
+  }
 }
 else if (['dev', 'generate', 'build', 'typecheck'].includes(command ?? '')) {
   const site = resolve(dir)

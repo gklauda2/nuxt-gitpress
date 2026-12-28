@@ -20,7 +20,9 @@ import { execFileSync } from 'node:child_process'
 
 const DRAFTABLE = /^content\/(?:[a-z]{2}\/)?(posts|pages)\/[^/]+\.md$/
 const UPLOAD = /^public\/uploads\//
-const ADMIN = /^(?:(?:nuxt|content)\.config\.ts|package(?:-lock)?\.json|vercel\.json|content\/settings\.yml|themes?\/.+)$/
+// What the administration is not made of: texts and images, and files that
+// only accompany the blog.
+const NOT_ADMIN = /^(?:content\/(?!settings\.yml$)|public\/|\.|README\.md$|LICENSE$|ignore-build\.mjs$)/
 const forAdmin = process.argv.includes('--admin')
 
 function git(...args) {
@@ -73,7 +75,7 @@ catch {
 
 const parts = listing.split('\0').filter(Boolean)
 if (forAdmin) {
-  const path = parts.find((part, index) => index % 2 === 1 && ADMIN.test(part))
+  const path = parts.find((part, index) => index % 2 === 1 && !NOT_ADMIN.test(part))
   if (path) build(path)
   console.log('No build needed: nothing the administration is made of has changed.')
   process.exit(0)

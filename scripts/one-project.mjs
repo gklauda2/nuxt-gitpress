@@ -14,8 +14,22 @@ export const ADMIN_BASE = '/admin/'
 /** The function of the administration, as Nitro names it. */
 const FUNCTION = '/__fallback'
 
-/** What the administration is made of; the same as in `template/ignore-build.mjs`. */
-const ADMIN_FILES = ['nuxt.config.ts', 'content.config.ts', 'package.json', 'package-lock.json', 'content/settings.yml', 'theme', 'themes']
+/**
+ * What the administration is not made of, in the folder of the blog: its texts
+ * and images, and what a build leaves behind. Everything else may have a part
+ * in it (a theme, a component under `app/`, a file the configuration imports).
+ * Names with a dot in front never do. The same rule as in
+ * `template/ignore-build.mjs`.
+ */
+const NOT_ADMIN = ['content', 'public', 'node_modules', 'dist', 'README.md', 'LICENSE', 'ignore-build.mjs']
+const SETTINGS = 'content/settings.yml'
+
+/**
+ * Addresses the administration needs for itself, right below `/admin/`: its
+ * screens (`layers/editor/app/pages`) and its server. A folder of the same
+ * name among the public files of a blog must not take their place.
+ */
+export const ADMIN_NAMES = ['api', 'auth', 'admin', 'categories', 'login', 'media', 'page', 'pages', 'post', 'preview', 'settings', 'sidebar', 'themes', '_nuxt', '__nuxt_content']
 
 /**
  * Without a repository to read from, the administration shows the posts and
@@ -41,7 +55,8 @@ function filesOf(path) {
 /** Changes as soon as the administration has to be built again. */
 export function adminKey(site, extra = [], more = []) {
   const hash = createHash('sha256')
-  for (const file of [...ADMIN_FILES, ...more].flatMap(name => filesOf(join(site, name))).sort()) {
+  const own = readdirSync(site).filter(name => !name.startsWith('.') && !NOT_ADMIN.includes(name))
+  for (const file of [...new Set([...own, SETTINGS, ...more])].flatMap(name => filesOf(join(site, name))).sort()) {
     hash.update(`${relative(site, file).replace(/\\/g, '/')}\0`).update(readFileSync(file)).update('\0')
   }
   for (const part of extra) hash.update(`${part}\0`)
@@ -121,6 +136,13 @@ export function buildOneProject({ site, version, nuxi, env = process.env, log = 
   // A demo saves nothing, wherever it is built from.
   const demo = env.BLOG_DEMO === '1'
   const repository = demo ? '' : env.NUXT_EDITOR_REPOSITORY || repositoryOfHost(env)
+  if (!repository && !demo) {
+    // With nowhere to save to there is nobody to sign in. On one's own machine
+    // such an administration is open and shows what it was built with, drafts
+    // included; under the address of the blog it would show them to everyone.
+    if (env.VERCEL) throw new Error('No repository to save to: Vercel names none on GitHub. Set the variable NUXT_EDITOR_REPOSITORY to <account>/<repository>, or build with --demo for an administration that is open to everyone and shows drafts.')
+    log('[gitpress] No repository is known (NUXT_EDITOR_REPOSITORY): the administration stays closed until it is told one.')
+  }
   // A secret of its own in the variables of the project wins, at run time too.
   const secret = env.NUXT_APP_SECRET ? '' : appSecret(cache)
   const key = adminKey(site, [version, process.version, process.platform, repository, secret, env.GITPRESS_THEME ?? '', demo ? 'demo' : ''], repository ? [] : CONTENT_FILES)
@@ -168,7 +190,8 @@ export function buildOneProject({ site, version, nuxi, env = process.env, log = 
   log('[gitpress] Site and administration are in .vercel/output.')
 }
 
+/** What lies in the root of the public files, but for names the administration has itself. */
 function sharedFiles(site) {
   const folder = join(site, 'public')
-  return existsSync(folder) ? readdirSync(folder) : []
+  return existsSync(folder) ? readdirSync(folder).filter(name => !ADMIN_NAMES.includes(name.toLowerCase())) : []
 }

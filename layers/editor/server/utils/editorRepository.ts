@@ -15,3 +15,13 @@ export function editorRepository(event?: H3Event): string {
   if (config.editor.demoBuild) return ''
   return String(config.editor.repository || process.env.NUXT_PUBLIC_EDITOR_REPOSITORY || '').trim()
 }
+
+/**
+ * Whether anyone may look without signing in: a demo, and an instance without
+ * a repository, which runs on one's own machine. Not so an administration that
+ * shares the address of the blog: if it knows no repository, it is closed.
+ */
+export function openToEveryone(event?: H3Event): boolean {
+  const { demoBuild, closedWithoutRepository } = useRuntimeConfig(event).editor
+  return Boolean(demoBuild) || (!editorRepository(event) && !closedWithoutRepository)
+}

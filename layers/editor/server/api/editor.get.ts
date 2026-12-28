@@ -2,5 +2,7 @@
 // whether there is a repository to save to (not which one), and how to sign in.
 export default defineEventHandler((event) => {
   setResponseHeader(event, 'Cache-Control', 'no-store')
-  return { configured: Boolean(editorRepository(event)), signIn: signInMethod(event) }
+  // Closed for want of a repository: the sign-in says so instead of beginning.
+  const incomplete = !editorRepository(event) && !openToEveryone(event)
+  return { configured: !openToEveryone(event), incomplete, signIn: signInMethod(event) }
 })
