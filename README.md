@@ -142,7 +142,7 @@ The address of a post is `/<id>/<slug>/` unless the blog chose another pattern (
 | `pinned` | the post stays at the top of the list and has a coloured background |
 | `draft` | the post is saved but appears nowhere on the public site: no page, no list, no search. Static pages know the field too |
 
-The line `<!--more-->` in the text is the excerpt marker: the home page shows the post up to that point.
+The line `<!--more-->` in the text is the excerpt marker: the home page shows the post up to that point. "Read more" below the excerpt leads to that point of the post (`…/#more-12`, as in WordPress), the title to its top. A theme with a header that stays in place sets `--more-anchor-offset` to its height.
 
 ### Addresses
 

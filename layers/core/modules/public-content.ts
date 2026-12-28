@@ -10,6 +10,9 @@ import { defineNuxtModule } from '@nuxt/kit'
 //   pictures, categories and tags.
 // - The raw text of a file is for the editor only.
 //
+// - A post with an excerpt gets a mark where the excerpt ends, so that "Read
+//   more" in a list leads to where the reader stopped and not to the top.
+//
 // The administration is built with everything; its data is behind the
 // sign-in (`layers/editor/server/middleware/content-data.ts`).
 
@@ -39,6 +42,36 @@ export function withoutPrivateParts(content: Content): void {
   if ('seo' in content) content.seo = {}
 }
 
+/** The name of the mark where the excerpt of a post ends: `more-12`, as WordPress has it. */
+export const moreAnchor = (postId: unknown) => `more-${postId}`
+
+// Below a header that stays in place; a theme sets the variable to its height.
+const ANCHOR_STYLE = 'display:block;scroll-margin-top:var(--more-anchor-offset,5rem)'
+
+function listOf(tree: unknown): unknown[] | undefined {
+  if (typeof tree !== 'object' || tree === null) return undefined
+  const node = tree as { value?: unknown, children?: unknown }
+  if (Array.isArray(node.value)) return node.value
+  if (Array.isArray(node.children)) return node.children
+  return undefined
+}
+
+/**
+ * Puts an empty mark into the text of a post where its excerpt ends. The
+ * excerpt is the first blocks of the text, so its length says where. Exported
+ * for the tests.
+ */
+export function withMoreAnchor(content: Content): void {
+  const excerpt = listOf(content.excerpt)
+  const body = listOf(content.body)
+  if (!excerpt?.length || !body || excerpt.length >= body.length || content.postId === undefined) return
+  const id = moreAnchor(content.postId)
+  const compact = Array.isArray((content.body as { value?: unknown }).value)
+  body.splice(excerpt.length, 0, compact
+    ? ['span', { id, style: ANCHOR_STYLE }]
+    : { type: 'element', tag: 'span', props: { id, style: ANCHOR_STYLE }, children: [] })
+}
+
 export default defineNuxtModule({
   meta: { name: 'blog-public-content' },
   setup(_options, nuxt) {
@@ -47,6 +80,7 @@ export default defineNuxtModule({
     nuxt.hook('content:file:afterParse' as never, ((context: { content: Content, collection?: { name?: string } }) => {
       const name = context.collection?.name
       if (name === 'posts' || name === 'pages') withoutPrivateParts(context.content)
+      if (name === 'posts') withMoreAnchor(context.content)
     }) as never)
   }
 })

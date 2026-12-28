@@ -13,7 +13,7 @@
 // names another one. `--admin` adds the editor; without it the public site
 // is meant.
 import { spawnSync } from 'node:child_process'
-import { cpSync, existsSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -29,6 +29,30 @@ const USAGE = `Usage:
   gitpress deploy [--public <name>] [--admin <name>] [--domain <name>] [--dry-run]
 
 All but "new" act on the blog in the current folder (--dir <folder> for another).`
+
+// Nuxt Content keeps what it read from the files of a blog and reads a file
+// again only when the file changes. What this software adds while reading
+// (the mark where an excerpt ends, for one) would be missing from everything
+// read by an older version: with a new version the store starts empty.
+function forgetContentOfOtherVersion(site) {
+  const folder = join(site, '.data', 'content')
+  const stamp = join(folder, 'version')
+  const version = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).version
+  try {
+    if (existsSync(stamp) && readFileSync(stamp, 'utf8').trim() === version) return
+    if (existsSync(folder)) {
+      for (const name of readdirSync(folder)) {
+        if (name.includes('.sqlite')) rmSync(join(folder, name), { force: true })
+      }
+    }
+    mkdirSync(folder, { recursive: true })
+    writeFileSync(stamp, version + '\n')
+  }
+  catch {
+    // A store that cannot be emptied (a running server holds it) is no reason
+    // not to start; the next start tries again.
+  }
+}
 
 function fail(message) {
   console.error(message)
@@ -98,6 +122,7 @@ else if (['dev', 'generate', 'build', 'typecheck'].includes(command ?? '')) {
   // The public site is static files everywhere, so that the rules of a host
   // for addresses apply; without this Nuxt picks the own format of a host.
   if (command === 'generate') env.NITRO_PRESET = 'static'
+  if (command !== 'typecheck') forgetContentOfOtherVersion(site)
   const result = spawnSync('npx', ['nuxi', command, ...passed], { cwd: site, stdio: 'inherit', shell: true, env })
   process.exit(result.status ?? 1)
 }

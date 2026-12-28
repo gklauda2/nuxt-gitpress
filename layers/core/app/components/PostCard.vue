@@ -28,6 +28,9 @@ const { blog } = useAppConfig()
 
 const to = computed(() => inSite(postPath(props.post)))
 const hasMore = computed(() => !props.full && !!props.post.excerpt)
+// "Read more" leads to where the excerpt ended (see modules/public-content.ts);
+// title and picture lead to the top of the post.
+const moreTo = computed(() => `${to.value}#more-${props.post.postId}`)
 
 // In a list the picture leads to the post, like the title, and stays out of
 // the way of keyboard and screen reader, which have that title already. On
@@ -97,7 +100,7 @@ const hasMore = computed(() => !props.full && !!props.post.excerpt)
     >
       <NuxtLink
         v-if="hasMore"
-        :to="to"
+        :to="moreTo"
         :class="blog.ui.post.more"
       >
         {{ $t('post.readMore') }}
