@@ -31,6 +31,12 @@ if (import.meta.client) {
   }, { immediate: true })
 }
 
+// Signed in, but the access of a new blog could not be saved to it.
+const toast = useToast()
+if (import.meta.client && route.query.setup === 'unfinished') {
+  onMounted(() => toast.add({ title: t('editor.login.setup.unfinished'), color: 'warning', icon: 'i-lucide-triangle-alert', duration: 0 }))
+}
+
 // The screens for a post or a page need the width for their two columns: the
 // menu starts collapsed to icons there, every time one is opened. Everywhere
 // else it is as the browser last left it.

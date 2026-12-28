@@ -2,7 +2,7 @@
 export default defineEventHandler(async (event) => {
   requireNoApp(event)
   requireOwnOrigin(event)
-  forgetApp(event)
+  await forgetApp(event)
   await clearUserSession(event)
   return {}
 })

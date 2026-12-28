@@ -5,13 +5,13 @@ export default defineNuxtPlugin(async () => {
   const configured = useState('editor-configured', () => true)
   const signInMethod = useState<'web' | 'device' | 'setup'>('editor-sign-in', () => 'web')
   const incomplete = useState('editor-incomplete', () => false)
-  const setup = useState<{ chosen?: 'own' | 'shared', shared: boolean }>('editor-setup', () => ({ shared: false }))
+  const setup = useState<EditorSetup>('editor-setup', () => ({ shared: false }))
   try {
-    const state = await $fetch<{ configured: boolean, incomplete: boolean, signIn: 'web' | 'device' | 'setup', chosen?: 'own' | 'shared', shared: boolean }>('/api/editor')
+    const state = await $fetch<{ configured: boolean, incomplete: boolean, signIn: 'web' | 'device' | 'setup' } & EditorSetup>('/api/editor')
     configured.value = state.configured
     incomplete.value = state.incomplete
     signInMethod.value = state.signIn
-    setup.value = { chosen: state.chosen, shared: state.shared }
+    setup.value = { chosen: state.chosen, shared: state.shared, install: state.install, moved: state.moved }
   } catch {
     configured.value = true
   }

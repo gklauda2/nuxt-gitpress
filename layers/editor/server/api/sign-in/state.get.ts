@@ -2,7 +2,7 @@
 // on a phone it is easily loaded anew on the way to GitHub and back, and the
 // code entered there must not be lost by that. Asks GitHub nothing.
 export default defineEventHandler(async (event): Promise<{ state: 'none' | 'access' } | { state: 'pending', code: string, address: string, interval: number }> => {
-  requireDeviceSignIn(event)
+  await requireDeviceSignIn(event)
   setResponseHeader(event, 'Cache-Control', 'no-store')
 
   const { device, waiting } = await deviceSession(event)

@@ -23,10 +23,13 @@ const pending = ref(false)
 const given = ref<{ code: string, address: string }>()
 const problem = ref<string>()
 // Signed in at GitHub, but the App has no access to the repository yet.
-const access = ref<{ install?: string }>()
+const access = ref<{ install?: string, login?: string }>()
 // The App does not sign in by code yet; its owner allows that at GitHub.
+// The link names the words to look for, so that the browser scrolls to them.
 const switchAt = ref<string>()
 const toast = useToast()
+const { pending: startingOver, problem: notStartedOver, startOver } = useStartOver()
+watch(notStartedOver, (message) => { problem.value = message })
 
 const wait = ref(5000)
 const { start: checkLater, stop } = useTimeoutFn(check, wait, { immediate: false })
@@ -60,7 +63,7 @@ useEventListener('focus', () => {
 })
 
 watchEffect(() => {
-  emit('step', switchAt.value ? 'switch' : access.value ? 'access' : 'code')
+  emit('step', access.value ? 'access' : 'code')
 })
 
 async function begin() {
@@ -98,7 +101,7 @@ async function inTurn(task: () => Promise<void>) {
 }
 
 async function ask() {
-  let answer: { state: State, interval?: number, install?: string, unfinished?: boolean }
+  let answer: { state: State, interval?: number, install?: string, login?: string, unfinished?: boolean }
   try {
     answer = await $fetch('/api/sign-in/check', { method: 'POST' })
   } catch {
@@ -118,7 +121,7 @@ async function ask() {
     if (answer.unfinished) toast.add({ title: t('editor.login.setup.unfinished'), color: 'warning', icon: 'i-lucide-triangle-alert', duration: 0 })
     await navigateTo(props.next, { replace: true })
   } else if (answer.state === 'access') {
-    access.value = { install: answer.install }
+    access.value = { install: answer.install, login: answer.login }
   } else {
     access.value = undefined
     problem.value = answer.state === 'account' ? t('editor.login.errors.account') : t(`editor.login.device.${answer.state}`)
@@ -130,22 +133,11 @@ async function switched() {
   if (switchAt.value) problem.value = t('editor.login.setup.stillOff')
 }
 
-async function startOver() {
-  pending.value = true
-  try {
-    await $fetch('/api/sign-in/app', { method: 'DELETE' })
-    reloadNuxtApp({ force: true })
-  } catch {
-    problem.value = t('editor.login.errors.login')
-    pending.value = false
-  }
-}
-
 async function checkAgain() {
   pending.value = true
   problem.value = undefined
   await check()
-  if (access.value) problem.value = t('editor.login.device.stillNoAccess')
+  if (access.value) problem.value = t('editor.login.device.stillNoAccess', { account: access.value.login ?? '' })
   pending.value = false
 }
 
@@ -216,7 +208,7 @@ onBeforeUnmount(stop)
           color="neutral"
           size="lg"
           block
-          :to="switchAt"
+          :to="`${switchAt}#:~:text=Enable%20Device%20Flow`"
           target="_blank"
         >
           {{ t('editor.login.setup.openSwitch') }}
@@ -241,6 +233,7 @@ onBeforeUnmount(stop)
         class="space-y-4"
       >
         <p>{{ t('editor.login.device.access') }}</p>
+        <InstallPicture />
         <UButton
           v-if="access.install"
           icon="i-simple-icons-github"
@@ -283,6 +276,7 @@ onBeforeUnmount(stop)
       variant="link"
       class="mt-4 px-0"
       :disabled="pending"
+      :loading="startingOver"
       @click="startOver"
     >
       {{ t('editor.login.setup.startOver') }}

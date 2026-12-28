@@ -9,9 +9,9 @@ const signInMethod = useState<'web' | 'device' | 'setup'>('editor-sign-in', () =
 const incomplete = useState('editor-incomplete', () => false)
 
 // A new blog whose administration is given its GitHub App here.
-const setup = useState<{ chosen?: 'own' | 'shared', shared: boolean }>('editor-setup', () => ({ shared: false }))
+const setup = useState<EditorSetup>('editor-setup', () => ({ shared: false }))
 const settingUp = computed(() => !incomplete.value && (signInMethod.value === 'setup' || !!setup.value.chosen))
-const step = ref<SetupStep>('app')
+const step = ref<SetupStep>(setup.value.install ? 'access' : 'app')
 
 // Only targets within the editor, so that the address cannot lead elsewhere.
 const nextPath = computed(() => {
@@ -21,9 +21,14 @@ const nextPath = computed(() => {
 
 if (!configured.value || signedIn.value) await navigateTo(nextPath.value, { replace: true })
 
+// Named, because it is easily another one than the blog belongs to. From the
+// address, so only what can be the name of an account.
+const account = computed(() => /^[\w-]{1,39}$/.exec(String(route.query.account ?? ''))?.[0])
+
 const problems = computed<Record<string, string>>(() => ({
   account: t('editor.login.errors.account'),
-  permission: t('editor.login.errors.permission'),
+  permission: account.value ? t('editor.login.errors.permissionOf', { account: account.value }) : t('editor.login.errors.permission'),
+  owner: t('editor.login.errors.owner', { account: account.value ?? '?' }),
   setup: t('editor.login.errors.setup'),
   login: t('editor.login.errors.login'),
   app: t('editor.login.errors.app')
@@ -33,12 +38,15 @@ const problem = computed(() => incomplete.value ? t('editor.login.errors.reposit
 // The target travels as a cookie over the detour to GitHub and back.
 const next = useCookie('editor-next', { path: '/', maxAge: 600, sameSite: 'lax' })
 const pending = ref(false)
+const authPath = `${useRuntimeConfig().app.baseURL.replace(/\/+$/, '')}/auth/github`
+// What GitHub has to know to lead back here.
+const callback = computed(() => `${window.location.origin}${authPath}`)
 
 async function signIn() {
   pending.value = true
   next.value = nextPath.value
   // Not a page of the app: the address needs the path the administration lives under.
-  await navigateTo(`${useRuntimeConfig().app.baseURL.replace(/\/+$/, '')}/auth/github`, { external: true })
+  await navigateTo(authPath, { external: true })
 }
 
 useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.login.title') }), robots: 'noindex' })
@@ -73,6 +81,17 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.login.title')
       class="mb-4"
     />
 
+    <UAlert
+      v-if="setup.moved"
+      color="warning"
+      variant="subtle"
+      icon="i-lucide-map-pin"
+      :title="t('editor.login.moved.title')"
+      :description="t('editor.login.moved.text', { address: callback })"
+      :actions="[{ label: t('editor.login.setup.openSwitch'), to: setup.moved, target: '_blank', color: 'neutral', variant: 'outline' }]"
+      class="mb-4"
+    />
+
     <SetupChoice
       v-if="signInMethod === 'setup' && !incomplete"
       :shared="setup.shared"
@@ -82,6 +101,11 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.login.title')
       :next="nextPath"
       :setting-up="settingUp"
       @step="step = $event"
+    />
+    <SetupInstall
+      v-else-if="setup.install && !incomplete"
+      :install="setup.install"
+      @sign-in="signIn"
     />
     <UButton
       v-else-if="!incomplete"

@@ -67,7 +67,11 @@ useEventListener(window, 'pageshow', () => {
         >
           {{ t('editor.login.setup.own.title') }}
         </h2>
-        <ul class="grow space-y-2">
+        <!-- Only where there is something to compare it with. -->
+        <ul
+          v-if="shared"
+          class="grow space-y-2"
+        >
           <SetupPoint good>{{ t('editor.login.setup.own.independent') }}</SetupPoint>
           <SetupPoint good>{{ t('editor.login.setup.own.private') }}</SetupPoint>
           <SetupPoint>{{ t('editor.login.setup.own.more') }}</SetupPoint>

@@ -10,8 +10,8 @@ export default defineEventHandler(async (event): Promise<{ address?: string }> =
   // A sign-in begun with another App is of no use any more.
   await clearUserSession(event)
   if (shared) {
-    chooseApp(event, sharedApp(event))
+    await chooseApp(event, sharedApp(event))
     return {}
   }
-  return { address: `${useRuntimeConfig(event).editor.githubURL}/settings/apps/new?state=${newAppState(event)}` }
+  return { address: `${useRuntimeConfig(event).editor.githubURL}/settings/apps/new?state=${await newAppState(event)}` }
 })

@@ -37,16 +37,19 @@ export function tokensFromResponse(tokens: TokenResponse): StoredTokens {
 // lose, then the user signs in again.
 const refreshing = new Map<string, Promise<StoredTokens>>()
 
-async function refresh(refreshToken: string, clientId?: string): Promise<StoredTokens> {
-  const config = useRuntimeConfig().oauth.github
+async function refresh(event: H3Event, refreshToken: string, clientId?: string): Promise<StoredTokens> {
+  const config = useRuntimeConfig(event).oauth.github
+  // The secret belongs to one App only.
+  const app = await githubApp(event)
+  const secret = app && (!clientId || app.clientId === clientId) ? app.clientSecret : undefined
   const tokens = await $fetch<TokenResponse>(String(config.tokenURL), {
     method: 'POST',
     headers: { Accept: 'application/json' },
     body: new URLSearchParams({
       grant_type: 'refresh_token',
-      client_id: clientId || String(config.clientId),
+      client_id: clientId || String(app?.clientId ?? ''),
       // A sign-in by code has none, and GitHub asks for none to renew it.
-      ...(config.clientSecret ? { client_secret: String(config.clientSecret) } : {}),
+      ...(secret ? { client_secret: secret } : {}),
       refresh_token: refreshToken
     })
   })
@@ -70,7 +73,7 @@ export async function freshAccessToken(event: H3Event): Promise<string> {
 
   let job = refreshing.get(refreshToken)
   if (!job) {
-    job = refresh(refreshToken, stored.clientId).finally(() => refreshing.delete(refreshToken))
+    job = refresh(event, refreshToken, stored.clientId).finally(() => refreshing.delete(refreshToken))
     refreshing.set(refreshToken, job)
   }
   try {

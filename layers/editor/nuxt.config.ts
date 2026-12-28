@@ -32,17 +32,19 @@ const demo = process.env.BLOG_DEMO === '1'
 // The GitHub App of the sign-in, written into the repository of the blog by
 // the administration when it was set up (server/utils/githubApp.ts). Variables
 // of the instance win. Nuxt is started in the folder of the blog.
-function chosenApp(): { clientId: string, name: string } {
-  const none = { clientId: '', name: '' }
+interface App { clientId: string, name: string, clientSecret: string, hosts: string[] }
+const noApp: App = { clientId: '', name: '', clientSecret: '', hosts: [] }
+function chosenApp(): App {
+  // Whoever names another App in a variable means that one alone.
+  if (process.env.NUXT_OAUTH_GITHUB_CLIENT_ID) return noApp
   try {
-    const { clientId, name } = JSON.parse(readFileSync(join(process.cwd(), 'github-app.json'), 'utf8')) as { clientId?: unknown, name?: unknown }
-    return typeof clientId === 'string' && typeof name === 'string' ? { clientId, name } : none
+    return { ...noApp, ...JSON.parse(readFileSync(join(process.cwd(), 'github-app.json'), 'utf8')) as Partial<App> }
   }
   catch {
-    return none
+    return noApp
   }
 }
-const app = demo ? { clientId: '', name: '' } : chosenApp()
+const app = demo ? noApp : chosenApp()
 
 // The editor, with a small server part for the sign-in via GitHub. It is the
 // whole of the administration: the pages of the blog are not part of it.
@@ -107,6 +109,8 @@ export default defineNuxtConfig({
       // GitHub App in github.com/apps/<name>, so that the administration can
       // lead to where it is installed. NUXT_EDITOR_APP_NAME
       appName: app.name,
+      // The hosts GitHub leads back to after the sign-in, from the same file.
+      appHosts: app.hosts,
       // An App that serves every blog that wants it: its client ID and name.
       // A new blog can then choose between this one and one of its own.
       sharedApp: { clientId: '', name: '' },
@@ -121,7 +125,7 @@ export default defineNuxtConfig({
     oauth: {
       github: {
         clientId: app.clientId,
-        clientSecret: '',
+        clientSecret: app.clientSecret,
         authorizationURL: 'https://github.com/login/oauth/authorize',
         tokenURL: 'https://github.com/login/oauth/access_token',
         apiURL: 'https://api.github.com'
@@ -131,6 +135,7 @@ export default defineNuxtConfig({
       // The themes the settings offer, filled while the administration is
       // built (modules/themes.ts).
       themes: [],
+      defaultTheme: '',
       editor: {
         branch: 'main',
         // Content folder of the project, seen from the root of the repository.
@@ -184,6 +189,11 @@ export default defineNuxtConfig({
     },
     // Nothing is written in advance.
     'nitro:config'(config) {
+      // For the setup of a new blog (server/utils/githubApp.ts).
+      config.virtual = {
+        ...config.virtual,
+        '#blog/update-workflow': `export default ${JSON.stringify(readFileSync(resolve('../../template/.github/workflows/update.yml'), 'utf8'))}`
+      }
       config.prerender = { ...config.prerender, crawlLinks: false, routes: [] }
       // Nor the data of Nuxt Content, which holds every draft: written in
       // advance it would be a file of the host that anyone can fetch, past the

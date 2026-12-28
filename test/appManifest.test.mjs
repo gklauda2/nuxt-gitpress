@@ -2,9 +2,9 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { appManifest } from '../layers/editor/app/utils/appManifest.ts'
 
-test('the App of a blog may write its files and nothing else', () => {
+test('the App of a blog may write its files and workflows and nothing else', () => {
   const manifest = appManifest('https://www.example.org', '/admin/', '3f9a')
-  assert.deepEqual(manifest.default_permissions, { contents: 'write' })
+  assert.deepEqual(manifest.default_permissions, { contents: 'write', workflows: 'write' })
   assert.equal(manifest.public, false)
   assert.equal(manifest.hook_attributes.active, false)
   assert.equal(manifest.name, 'example editor 3f9a')
@@ -13,7 +13,7 @@ test('the App of a blog may write its files and nothing else', () => {
 test('GitHub leads back into the administration, wherever it lives', () => {
   assert.equal(appManifest('https://a.org', '/admin/', 'x').redirect_url, 'https://a.org/admin/api/sign-in/app-created')
   assert.equal(appManifest('https://a.org', '/', 'x').redirect_url, 'https://a.org/api/sign-in/app-created')
-  assert.equal(appManifest('https://a.org', '/admin', 'x').setup_url, 'https://a.org/admin/login')
+  assert.equal(appManifest('https://a.org', '/admin', 'x').setup_url, 'https://a.org/admin/auth/github')
 })
 
 test('a long address still makes a name GitHub takes', () => {

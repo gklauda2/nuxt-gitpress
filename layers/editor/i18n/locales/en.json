@@ -51,7 +51,9 @@
         "setup": "Sign-in is not set up yet: the client ID of the GitHub App is missing on the server.",
         "repository": "The administration knows no repository to save to. Set the variable NUXT_EDITOR_REPOSITORY at your host and build again.",
         "login": "Signing in with GitHub failed. Please try again.",
-        "app": "GitHub did not report the new access. Please create it once more."
+        "app": "GitHub did not report the new access. Please create it once more.",
+        "permissionOf": "You are signed in at GitHub as “{account}”. This account cannot reach the repository of your blog. Either the access has not been given your blog yet, or the blog belongs to another GitHub account: then switch accounts at GitHub and try again.",
+        "owner": "The access was made in the GitHub account “{account}”, but your blog belongs to another one, so it could not work. Switch accounts at GitHub and create the access again. You can delete the one just made there."
       },
       "device": {
         "enter": "Enter this code at GitHub to sign in:",
@@ -63,17 +65,16 @@
         "place": "GitHub also names a place the request comes from. That is the server of your blog, not your own location.",
         "expired": "The code is no longer valid. Please ask for a new one.",
         "denied": "The sign-in was cancelled at GitHub.",
-        "access": "You are signed in at GitHub. One step is left: allow access to the repository of your blog there. Choose only this one repository.",
+        "access": "The sign-in has worked. Last, choose your blog: tick “Only select repositories” at GitHub, pick the repository of your blog below it and press the green button.",
         "install": "Allow access at GitHub",
         "again": "I have allowed access",
-        "stillNoAccess": "GitHub still reports no write access to the repository of the blog."
+        "stillNoAccess": "GitHub still reports no write access to the repository of the blog. You are signed in there as “{account}”. Does the blog belong to another account?"
       },
       "setup": {
         "title": "Set up the administration",
         "intro": "Once, and it takes a few minutes. Afterwards you only sign in.",
         "steps": {
           "app": "Access",
-          "switch": "Switch",
           "code": "Sign in",
           "access": "Your blog"
         },
@@ -81,7 +82,7 @@
         "shared": {
           "title": "Access of the package author",
           "lead": "With this you put your trust in the author of nuxt-gitpress: you give a private person access to the contents of your blog. Only do this if you know them personally.",
-          "easier": "Two steps fewer to set up",
+          "easier": "Nothing to create at GitHub",
           "support": "The author can look at your blog and help you",
           "dependent": "You are not independent: the author can technically read and change the repository you allow. Without this access nobody can sign in, and the author can end it.",
           "trust": "I know the author of nuxt-gitpress personally and trust them.",
@@ -95,8 +96,8 @@
           "button": "Create my own access"
         },
         "later": "You can change this later.",
-        "create": "GitHub opens with everything filled in. Scroll down there and press the green button “Create GitHub App”. You are then led back here.",
-        "switch": "Your access is made. One switch is still off, and only you can turn it on: tick “Enable Device Flow” at GitHub and press the green button “Save changes” further down.",
+        "create": "At GitHub, be signed in to the account your blog belongs to. Everything is filled in there: scroll down and press the green button “Create GitHub App for …”. Behind it stands the name of your account, because the access is yours. You are then led back here.",
+        "switch": "One switch is missing before you can sign in by code, and only the owner of the access can turn it on: tick “Enable Device Flow” at GitHub and press the green button “Save changes” further down.",
         "openSwitch": "Open the page at GitHub",
         "switched": "The switch is on",
         "switchWaiting": "When you come back to this window, it goes on by itself.",
@@ -106,7 +107,16 @@
         "unfinished": "You are signed in, but the access could not be saved to your blog. Sign out and in again to repeat it; otherwise the next sign-in starts from the beginning.",
         "brings": "Advantage",
         "costs": "Cost",
-        "why": "The administration saves your texts to GitHub and needs an access there, which GitHub calls a “GitHub App”."
+        "why": "The administration saves your texts to GitHub and needs an access there, which GitHub calls a “GitHub App”.",
+        "looksLike": "This is how it looks at GitHub",
+        "install": "Your access is made. Now choose your blog: tick “Only select repositories” at GitHub, pick the repository of your blog and press “Install”. Then confirm the sign-in with “Authorize”, and you are in.",
+        "openInstall": "Choose the blog at GitHub",
+        "installed": "Already chosen, sign in",
+        "installPicture": "Part of the page at GitHub: “Only select repositories” is ticked instead of “All repositories”, below it the list “Select repositories” and the green button “Install”."
+      },
+      "moved": {
+        "title": "Your blog has a new address",
+        "text": "GitHub does not know it yet. Add {address} as a “Callback URL” there, save, and sign in here."
       }
     },
     "errors": {

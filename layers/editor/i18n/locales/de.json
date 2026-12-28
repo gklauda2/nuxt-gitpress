@@ -51,7 +51,9 @@
         "setup": "Die Anmeldung ist noch nicht eingerichtet: Die Client-ID der GitHub App fehlt auf dem Server.",
         "repository": "Die Verwaltung kennt kein Repository, in das sie speichern könnte. Setze beim Hoster die Variable NUXT_EDITOR_REPOSITORY und baue neu.",
         "login": "Die Anmeldung bei GitHub ist fehlgeschlagen. Bitte noch einmal versuchen.",
-        "app": "GitHub hat den neuen Zugang nicht gemeldet. Bitte leg ihn noch einmal an."
+        "app": "GitHub hat den neuen Zugang nicht gemeldet. Bitte leg ihn noch einmal an.",
+        "permissionOf": "Du bist bei GitHub als „{account}“ angemeldet. Dieses Konto kommt nicht an das Repository deines Blogs. Entweder ist dein Blog für den Zugang noch nicht ausgewählt, oder er gehört einem anderen GitHub-Konto: Dann wechsle bei GitHub das Konto und versuch es noch einmal.",
+        "owner": "Der Zugang wurde im GitHub-Konto „{account}“ angelegt, dein Blog gehört aber einem anderen. So könnte es nicht funktionieren. Wechsle bei GitHub das Konto und leg den Zugang noch einmal an. Den eben angelegten kannst du dort löschen."
       },
       "device": {
         "enter": "Zum Anmelden diesen Code bei GitHub eingeben:",
@@ -63,17 +65,16 @@
         "place": "GitHub nennt dabei einen Ort, von dem die Anfrage kommt. Das ist der Server deines Blogs, nicht dein eigener Standort.",
         "expired": "Der Code gilt nicht mehr. Bitte einen neuen anfordern.",
         "denied": "Die Anmeldung wurde bei GitHub abgebrochen.",
-        "access": "Die Anmeldung bei GitHub ist erfolgt. Ein Schritt fehlt noch: dort den Zugriff auf das Repository des Blogs erlauben. Nur dieses eine Repository auswählen.",
+        "access": "Die Anmeldung hat geklappt. Zum Schluss wählst du deinen Blog aus: Kreuze bei GitHub „Only select repositories“ an, wähle darunter das Repository deines Blogs und klicke auf den grünen Knopf.",
         "install": "Zugriff bei GitHub erlauben",
         "again": "Zugriff ist erlaubt",
-        "stillNoAccess": "GitHub meldet weiterhin keinen Schreibzugriff auf das Repository des Blogs."
+        "stillNoAccess": "GitHub meldet weiterhin keinen Schreibzugriff auf das Repository des Blogs. Du bist dort als „{account}“ angemeldet. Gehört der Blog einem anderen Konto?"
       },
       "setup": {
         "title": "Verwaltung einrichten",
         "intro": "Das machst du nur einmal, es dauert ein paar Minuten. Danach meldest du dich nur noch an.",
         "steps": {
           "app": "Zugang",
-          "switch": "Schalter",
           "code": "Anmelden",
           "access": "Dein Blog"
         },
@@ -81,7 +82,7 @@
         "shared": {
           "title": "Zugang des Paket-Autors",
           "lead": "Damit bringst du dem Autor von nuxt-gitpress Vertrauen entgegen: Du gibst einer Privatperson Zugriff auf die Inhalte deines Blogs. Das solltest du nur tun, wenn du persönlich mit ihm bekannt bist.",
-          "easier": "Zwei Schritte weniger beim Einrichten",
+          "easier": "Bei GitHub ist nichts anzulegen",
           "support": "Der Autor kann sich deinen Blog ansehen und dir helfen",
           "dependent": "Du bist nicht unabhängig: Der Autor kann das freigegebene Repository technisch lesen und ändern. Ohne diesen Zugang kann sich niemand anmelden, und der Autor kann ihn beenden.",
           "trust": "Ich kenne den Autor von nuxt-gitpress persönlich und vertraue ihm.",
@@ -95,8 +96,8 @@
           "button": "Eigenen Zugang anlegen"
         },
         "later": "Du kannst das später ändern.",
-        "create": "GitHub öffnet sich, alles ist schon ausgefüllt. Scrolle dort nach unten und klicke auf den grünen Knopf „Create GitHub App“. Danach geht es hier weiter.",
-        "switch": "Dein Zugang ist angelegt. Ein Schalter fehlt noch, den nur du setzen kannst: Setze bei GitHub das Häkchen „Enable Device Flow“ und klicke weiter unten auf den grünen Knopf „Save changes“.",
+        "create": "Sei bei GitHub mit dem Konto angemeldet, dem dein Blog gehört. Dort ist alles schon ausgefüllt: Scrolle nach unten und klicke auf den grünen Knopf „Create GitHub App for …“. Dahinter steht dein eigener Kontoname, denn der Zugang gehört dir. Danach geht es hier weiter.",
+        "switch": "Für die Anmeldung mit Code fehlt noch ein Schalter, den nur der Besitzer des Zugangs setzen kann: Setze bei GitHub das Häkchen „Enable Device Flow“ und klicke weiter unten auf den grünen Knopf „Save changes“.",
         "openSwitch": "Seite bei GitHub öffnen",
         "switched": "Häkchen ist gesetzt",
         "switchWaiting": "Wenn du in dieses Fenster zurückkommst, geht es von selbst weiter.",
@@ -106,7 +107,16 @@
         "unfinished": "Du bist angemeldet, aber der Zugang ließ sich nicht in deinem Blog speichern. Melde dich ab und wieder an, um es zu wiederholen; sonst beginnt die nächste Anmeldung von vorn.",
         "brings": "Vorteil",
         "costs": "Kosten",
-        "why": "Die Verwaltung speichert deine Texte bei GitHub und braucht dafür einen Zugang. GitHub nennt ihn „GitHub App“."
+        "why": "Die Verwaltung speichert deine Texte bei GitHub und braucht dafür einen Zugang. GitHub nennt ihn „GitHub App“.",
+        "looksLike": "So sieht es bei GitHub aus",
+        "install": "Dein Zugang ist angelegt. Wähle jetzt deinen Blog aus: Kreuze bei GitHub „Only select repositories“ an, wähle das Repository deines Blogs und klicke auf „Install“. Bestätige danach die Anmeldung mit „Authorize“, dann bist du drin.",
+        "openInstall": "Blog bei GitHub auswählen",
+        "installed": "Schon ausgewählt, anmelden",
+        "installPicture": "Ausschnitt der Seite bei GitHub: Statt „All repositories“ ist „Only select repositories“ angekreuzt, darunter die Liste „Select repositories“ und der grüne Knopf „Install“."
+      },
+      "moved": {
+        "title": "Dein Blog hat eine neue Adresse",
+        "text": "GitHub kennt sie noch nicht. Trag dort {address} als „Callback URL“ ein, speichere und melde dich dann hier an."
       }
     },
     "errors": {

@@ -1,5 +1,5 @@
 /** Where someone is while the administration of a new blog is set up. */
-export type SetupStep = 'app' | 'switch' | 'code' | 'access'
+export type SetupStep = 'app' | 'code' | 'access'
 
 /** The longest name GitHub takes for an App. */
 const NAME_LENGTH = 34
@@ -20,10 +20,13 @@ export function appManifest(origin: string, base: string, suffix: string) {
     // GitHub reports nothing to the blog.
     hook_attributes: { url: origin, active: false },
     redirect_url: `${admin}api/sign-in/app-created`,
-    // Back to the administration once the repository was chosen.
-    setup_url: `${admin}login`,
+    callback_urls: [`${admin}auth/github`],
+    // Once the repository was chosen, the sign-in goes on by itself.
+    setup_url: `${admin}auth/github`,
     public: false,
-    default_permissions: { contents: 'write' },
+    // Workflows: the one that keeps the blog current is put there by the
+    // administration, because Vercel does not copy it.
+    default_permissions: { contents: 'write', workflows: 'write' },
     default_events: []
   }
 }

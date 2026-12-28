@@ -3,8 +3,8 @@
 // access to the repository, without a new code.
 type State = 'pending' | 'expired' | 'denied' | 'done' | 'account' | 'access'
 
-export default defineEventHandler(async (event): Promise<{ state: State, interval?: number, install?: string, unfinished?: boolean }> => {
-  requireDeviceSignIn(event)
+export default defineEventHandler(async (event): Promise<{ state: State, interval?: number, install?: string, login?: string, unfinished?: boolean }> => {
+  await requireDeviceSignIn(event)
   requireOwnOrigin(event)
   setResponseHeader(event, 'Cache-Control', 'no-store')
 
@@ -19,7 +19,7 @@ export default defineEventHandler(async (event): Promise<{ state: State, interva
   const wait = Math.ceil((device.nextPollAt - Date.now()) / 1000)
   if (wait > 0) return { state: 'pending', interval: wait }
 
-  const clientId = githubApp(event)!.clientId
+  const clientId = (await githubApp(event))!.clientId
   const { tokenURL } = useRuntimeConfig(event).oauth.github
   const answer = await askGithub<{ access_token?: string, refresh_token?: string, expires_in?: number, interval?: number }>(String(tokenURL), {
     client_id: clientId,

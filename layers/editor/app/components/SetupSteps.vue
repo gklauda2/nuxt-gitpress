@@ -3,7 +3,7 @@
 // shows it: the steps follow from what GitHub reports.
 const props = defineProps<{
   step: SetupStep
-  // An App of one's own takes a step more than the shared one.
+  // With an App of one's own the sign-in is part of the last step.
   own: boolean
 }>()
 
@@ -11,12 +11,11 @@ const { t } = useI18n()
 
 const icons: Record<SetupStep, string> = {
   app: 'i-lucide-key-round',
-  switch: 'i-lucide-square-check',
   code: 'i-simple-icons-github',
   access: 'i-lucide-notebook-pen'
 }
-const items = computed(() => (['app', 'switch', 'code', 'access'] as const)
-  .filter(step => props.own || step !== 'switch')
+const items = computed(() => (['app', 'code', 'access'] as const)
+  .filter(step => !props.own || step !== 'code')
   .map(step => ({ value: step, title: t(`editor.login.setup.steps.${step}`), icon: icons[step] })))
 </script>
 
