@@ -26,7 +26,7 @@ export function appManifest(origin: string, base: string, suffix: string) {
     public: false,
     // Workflows: the one that keeps the blog current is put there by the
     // administration, because Vercel does not copy it.
-    default_permissions: { contents: 'write', workflows: 'write' },
+    default_permissions: { contents: 'write', workflows: 'write', statuses: 'read' },
     default_events: []
   }
 }

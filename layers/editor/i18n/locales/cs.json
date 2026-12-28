@@ -541,8 +541,6 @@
       "title": "Je k dispozici nová verze softwaru",
       "description": "Administrace zatím běží na předchozí. Aktualizace se uloží jako commit a znovu ji sestaví; trvá to několik minut a do té doby můžeš pracovat dál.",
       "action": "Aktualizovat administraci",
-      "started": "Administrace se znovu sestavuje",
-      "startedHint": "Za několik minut tuto stránku načti znovu. Předtím si ulož práci.",
       "failed": "Nové sestavení se nepodařilo spustit",
       "failedHint": "Zkus to znovu nebo spusť u svého hostingu nové nasazení administrace."
     },

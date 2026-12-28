@@ -609,8 +609,6 @@
       "title": "A new version of the software is available",
       "description": "The administration still runs the previous one. The update is saved as a commit and rebuilds it; that takes a few minutes, and until then you can keep working.",
       "action": "Update the administration",
-      "started": "The administration is being rebuilt",
-      "startedHint": "Reload this page in a few minutes. Save your work before you do.",
       "failed": "The rebuild could not be started",
       "failedHint": "Try again, or redeploy the administration at your host."
     },
@@ -625,6 +623,29 @@
       "help": "Downloads all posts, pages, images and settings as a ZIP file. Keep it on your own computer: with it your blog is not lost, even if you lose your access to GitHub.",
       "button": "Download a backup",
       "failed": "GitHub did not hand out a backup. Please try again."
+    },
+    "publish": {
+      "building": "Your blog is being rebuilt",
+      "buildingHint": "Usually this takes one to three minutes. You can go on working meanwhile.",
+      "ready": "Your changes are online",
+      "readyHint": "Everyone sees the new state now.",
+      "reloadHint": "Load this page anew to work with the new version. Save your work first.",
+      "failed": "The rebuild did not succeed",
+      "failedHint": "Your change is saved, but the blog still shows the previous state. The log at the host tells why.",
+      "saved": "Your change is saved",
+      "silent": "The host does not report how far it is. It usually takes a few minutes until everyone sees the change.",
+      "forbidden": "In a few minutes everyone sees it. For this window to tell when, your access at GitHub needs the permission “Commit statuses: Read-only”.",
+      "steps": {
+        "saved": "Saved",
+        "building": "The blog is being built",
+        "built": "The blog is built",
+        "online": "Online"
+      },
+      "view": "View the blog",
+      "log": "Log at the host",
+      "reload": "Load anew",
+      "goOn": "Go on working",
+      "close": "Close"
     }
   }
 }

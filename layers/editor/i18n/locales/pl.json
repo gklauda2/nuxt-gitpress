@@ -541,8 +541,6 @@
       "title": "Dostępna jest nowa wersja oprogramowania",
       "description": "Panel administracyjny działa jeszcze na poprzedniej. Aktualizacja zostanie zapisana jako commit i zbuduje go od nowa; trwa to kilka minut, a do tego czasu możesz dalej pracować.",
       "action": "Zaktualizuj panel administracyjny",
-      "started": "Panel administracyjny jest budowany od nowa",
-      "startedHint": "Odśwież tę stronę za kilka minut. Wcześniej zapisz swoją pracę.",
       "failed": "Nie udało się uruchomić ponownego budowania",
       "failedHint": "Spróbuj ponownie albo uruchom ponowne wdrożenie panelu administracyjnego u swojego hostingodawcy."
     },

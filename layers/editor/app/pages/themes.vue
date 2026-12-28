@@ -43,12 +43,15 @@ const chosen = computed({
   set: (name: string) => { draft.value.theme = name }
 })
 
+// Another look changes the whole blog: here one waits for it.
+const publishDialog = usePublishDialog()
 const { dirty, saving, saveHint, saveDisabled, save } = useDraftSession({
   draft,
   canSave: store.canSave,
   problem: () => undefined,
   async save(snapshot) {
     stored.value = await store.saveSettings(snapshot, stored.value)
+    publishDialog.value = 'look'
   }
 })
 

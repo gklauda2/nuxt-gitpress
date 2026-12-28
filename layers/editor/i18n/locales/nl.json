@@ -541,8 +541,6 @@
       "title": "Er is een nieuwe versie van de software beschikbaar",
       "description": "Het beheer draait nog op de vorige. De update wordt als commit opgeslagen en bouwt het opnieuw; dat duurt een paar minuten en tot die tijd kun je doorwerken.",
       "action": "Beheer bijwerken",
-      "started": "Het beheer wordt opnieuw gebouwd",
-      "startedHint": "Laad deze pagina over een paar minuten opnieuw. Sla eerst je werk op.",
       "failed": "Het opnieuw bouwen kon niet worden gestart",
       "failedHint": "Probeer het opnieuw of start bij je host een nieuwe deployment van het beheer."
     },

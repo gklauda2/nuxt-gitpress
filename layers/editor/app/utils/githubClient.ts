@@ -100,7 +100,8 @@ async function retryOnConflict<T>(attempt: () => Promise<T>): Promise<T> {
   return await attempt()
 }
 
-export function createGithubClient(apiUrl: string, messages: GithubClientMessages) {
+/** `committed` hears of every commit this client puts on the branch. */
+export function createGithubClient(apiUrl: string, messages: GithubClientMessages, committed: (sha: string) => void = () => {}) {
   const base = apiUrl.replace(/\/+$/, '')
 
   async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
@@ -228,10 +229,11 @@ export function createGithubClient(apiUrl: string, messages: GithubClientMessage
 
     /** Like `putFile`, for binary files: the content already comes as Base64. */
     async putBase64(target: GithubTarget, path: string, content: string, message: string, sha?: string): Promise<string> {
-      const result = await request<{ content: { sha: string } }>(
+      const result = await request<{ content: { sha: string }, commit?: { sha: string } }>(
         'PUT', `/repos/${target.repository}/contents/${encodePath(path)}`,
         { message, content, branch: target.branch, ...(sha ? { sha } : {}) }
       )
+      if (result.commit) committed(result.commit.sha)
       return result.content.sha
     },
 
@@ -293,6 +295,7 @@ export function createGithubClient(apiUrl: string, messages: GithubClientMessage
           message, tree: tree.sha, parents: [head.object.sha]
         })
         await request('PATCH', `${repo}/git/refs/${ref}`, { sha: commit.sha, force: false })
+        committed(commit.sha)
 
         return new Map(changes.map((change, index) => [change.path, blobs[index]?.sha ?? '']))
       }
@@ -332,14 +335,22 @@ export function createGithubClient(apiUrl: string, messages: GithubClientMessage
           message, tree: tree.sha, parents: [head.object.sha]
         })
         await request('PATCH', `${repo}/git/refs/${ref}`, { sha: commit.sha, force: false })
+        committed(commit.sha)
         return present.length
       })
     },
 
     async deleteFile(target: GithubTarget, path: string, message: string, sha: string): Promise<void> {
-      await request('DELETE', `/repos/${target.repository}/contents/${encodePath(path)}`, {
+      const result = await request<{ commit?: { sha: string } }>('DELETE', `/repos/${target.repository}/contents/${encodePath(path)}`, {
         message, sha, branch: target.branch
       })
+      if (result?.commit) committed(result.commit.sha)
+    },
+
+    /** What the host reported about a commit, the newest word of each project. */
+    async commitStatuses(target: GithubTarget, sha: string): Promise<CommitStatus[]> {
+      const result = await request<{ statuses?: CommitStatus[] }>('GET', `/repos/${target.repository}/commits/${sha}/status`)
+      return result.statuses ?? []
     }
   }
 }

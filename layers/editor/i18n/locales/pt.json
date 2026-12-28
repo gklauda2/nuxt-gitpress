@@ -541,8 +541,6 @@
       "title": "Está disponível uma nova versão do software",
       "description": "A administração ainda usa a anterior. A atualização é guardada como um commit e reconstrói-a; demora alguns minutos e até lá pode continuar a trabalhar.",
       "action": "Atualizar a administração",
-      "started": "A administração está a ser reconstruída",
-      "startedHint": "Recarregue esta página daqui a alguns minutos. Guarde antes o seu trabalho.",
       "failed": "Não foi possível iniciar a reconstrução",
       "failedHint": "Tente novamente ou volte a implementar a administração no seu alojamento."
     },

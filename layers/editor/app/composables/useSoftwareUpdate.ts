@@ -72,6 +72,7 @@ export function useSoftwareUpdate() {
   const { t } = useNuxtApp().$i18n
   const blogText = useBlogText()
   const toast = useToast()
+  const publishDialog = usePublishDialog()
 
   const name = String(config.softwareName ?? '')
   // The file lies next to the content folder, at the root of the blog.
@@ -85,13 +86,7 @@ export function useSoftwareUpdate() {
       manifest.dependencies[name] = `^${latest}`
       await client().putFile(target.value, path, `${JSON.stringify(manifest, null, 2)}\n`, blogText('editor.commit.softwareUpdated'), file.sha)
       store(STARTED_KEY, latest)
-      toast.add({
-        title: t('editor.update.started'),
-        description: t('editor.update.startedHint'),
-        icon: 'i-lucide-hammer',
-        color: 'success',
-        duration: 0
-      })
+      publishDialog.value = 'software'
     }
     catch {
       toast.add({

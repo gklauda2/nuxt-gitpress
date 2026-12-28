@@ -17,12 +17,14 @@ export function useEditorSession() {
   const signedIn = computed(() => loggedIn.value)
   const target = computed(() => ({ repository: REPOSITORY_ALIAS, branch: config.branch }))
 
+  const committed = useCommitted()
+
   function client() {
     return createGithubClient(`${base}api/github`, {
       unreachable: t('editor.github.unreachable'),
       queryFailed: t('editor.github.queryFailed'),
       changedElsewhere: t('editor.errors.conflict')
-    })
+    }, (sha) => { committed.value = sha })
   }
 
   async function signOut() {

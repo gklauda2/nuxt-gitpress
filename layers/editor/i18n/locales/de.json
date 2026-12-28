@@ -609,8 +609,6 @@
       "title": "Eine neue Version der Software ist verfügbar",
       "description": "Die Verwaltung läuft noch mit der vorigen. Die Aktualisierung wird als Commit gespeichert und baut sie neu; das dauert einige Minuten, bis dahin kannst du weiterarbeiten.",
       "action": "Verwaltung aktualisieren",
-      "started": "Die Verwaltung wird neu gebaut",
-      "startedHint": "Lade diese Seite in einigen Minuten neu. Speichere vorher deine Arbeit.",
       "failed": "Der Neubau ließ sich nicht starten",
       "failedHint": "Versuche es noch einmal oder stoße beim Hoster eine neue Auslieferung der Verwaltung an."
     },
@@ -625,6 +623,29 @@
       "help": "Lädt alle Beiträge, Seiten, Bilder und Einstellungen als ZIP-Datei herunter. Bewahre sie auf deinem eigenen Rechner auf: Damit ist dein Blog auch dann nicht verloren, wenn du den Zugang zu GitHub verlierst.",
       "button": "Sicherung herunterladen",
       "failed": "GitHub hat keine Sicherung geliefert. Bitte versuch es noch einmal."
+    },
+    "publish": {
+      "building": "Dein Blog wird neu gebaut",
+      "buildingHint": "Das dauert meist ein bis drei Minuten. Du kannst solange weiterarbeiten.",
+      "ready": "Deine Änderungen sind online",
+      "readyHint": "Alle sehen jetzt den neuen Stand.",
+      "reloadHint": "Lade diese Seite neu, um mit der neuen Version zu arbeiten. Speichere vorher deine Arbeit.",
+      "failed": "Der Neubau hat nicht geklappt",
+      "failedHint": "Deine Änderung ist gespeichert, aber der Blog zeigt noch den vorigen Stand. Warum, steht im Protokoll beim Hoster.",
+      "saved": "Deine Änderung ist gespeichert",
+      "silent": "Der Hoster meldet nicht, wie weit er ist. Meist dauert es ein paar Minuten, bis alle die Änderung sehen.",
+      "forbidden": "In ein paar Minuten sehen es alle. Damit dieses Fenster sagen kann, wann, braucht dein Zugang bei GitHub das Recht „Commit statuses: Read-only“.",
+      "steps": {
+        "saved": "Gespeichert",
+        "building": "Der Blog wird gebaut",
+        "built": "Der Blog ist gebaut",
+        "online": "Online"
+      },
+      "view": "Blog ansehen",
+      "log": "Protokoll beim Hoster",
+      "reload": "Neu laden",
+      "goOn": "Weiterarbeiten",
+      "close": "Schließen"
     }
   }
 }

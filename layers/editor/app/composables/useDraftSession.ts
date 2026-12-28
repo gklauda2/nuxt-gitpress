@@ -46,6 +46,8 @@ export function useDraftSession<T>(options: {
   })
   const saveDisabled = computed(() => (!options.canSave.value && !demo) || Boolean(options.problem()) || !dirty.value)
 
+  const publishDialog = usePublishDialog()
+
   async function save() {
     if (saving.value || saveDisabled.value) return
     // The button works as it would, up to the point where something is written.
@@ -65,7 +67,9 @@ export function useDraftSession<T>(options: {
       // An older copy that still waited for an answer is settled with it.
       forgetCopy()
       if (dirty.value) keep()
-      toast.add({ title: t('editor.post.saved'), description: t(rebuilds ? 'editor.post.savedDescription' : 'editor.post.savedDraft'), color: 'success', icon: 'i-lucide-check' })
+      // Where a dialog follows the change, it says this itself. Otherwise the
+      // notice about the build takes the place of this one.
+      if (publishDialog.value === undefined) toast.add({ ...(rebuilds ? { id: PUBLISH_NOTICE, actions: [], ui: { icon: '' }, duration: 5000 } : {}), title: t('editor.post.saved'), description: t(rebuilds ? 'editor.post.savedDescription' : 'editor.post.savedDraft'), color: 'success', icon: 'i-lucide-check' })
     } catch (error) {
       toast.add({
         title: t('editor.post.notSaved'),

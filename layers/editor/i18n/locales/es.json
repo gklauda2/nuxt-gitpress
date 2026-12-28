@@ -541,8 +541,6 @@
       "title": "Hay una nueva versión del software",
       "description": "La administración sigue usando la anterior. La actualización se guarda como un commit y la reconstruye; tarda unos minutos y mientras tanto puedes seguir trabajando.",
       "action": "Actualizar la administración",
-      "started": "La administración se está reconstruyendo",
-      "startedHint": "Recarga esta página dentro de unos minutos. Guarda antes tu trabajo.",
       "failed": "No se pudo iniciar la reconstrucción",
       "failedHint": "Inténtalo de nuevo o vuelve a desplegar la administración en tu proveedor."
     },
