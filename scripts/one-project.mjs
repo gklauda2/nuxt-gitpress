@@ -140,6 +140,8 @@ export function buildOneProject({ site, version, nuxi, env = process.env, log = 
     // With nowhere to save to there is nobody to sign in. On one's own machine
     // such an administration is open and shows what it was built with, drafts
     // included; under the address of the blog it would show them to everyone.
+    const elsewhere = { gitlab: 'GitLab', bitbucket: 'Bitbucket' }[env.VERCEL_GIT_PROVIDER]
+    if (env.VERCEL && elsewhere) throw new Error(`This blog lies at ${elsewhere}, but its administration works with GitHub only. Delete this project, sign in to Vercel with GitHub, and create the blog again.`)
     if (env.VERCEL) throw new Error('No repository to save to: Vercel names none on GitHub. Set the variable NUXT_EDITOR_REPOSITORY to <account>/<repository>, or build with --demo for an administration that is open to everyone and shows drafts.')
     log('[gitpress] No repository is known (NUXT_EDITOR_REPOSITORY): the administration stays closed until it is told one.')
   }

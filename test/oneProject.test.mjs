@@ -113,7 +113,7 @@ test('whatever the administration may be made of builds it again', () => {
 
 test('without a repository the host builds nothing, but for a demo', () => {
   assert.throws(() => build({ VERCEL: '1' }), /NUXT_EDITOR_REPOSITORY/)
-  assert.throws(() => build({ VERCEL: '1', VERCEL_GIT_PROVIDER: 'gitlab', VERCEL_GIT_REPO_OWNER: 'someone', VERCEL_GIT_REPO_SLUG: 'blog' }), /NUXT_EDITOR_REPOSITORY/)
+  assert.throws(() => build({ VERCEL: '1', VERCEL_GIT_PROVIDER: 'gitlab', VERCEL_GIT_REPO_OWNER: 'someone', VERCEL_GIT_REPO_SLUG: 'blog' }), /lies at GitLab/)
   assert.ok(build({ VERCEL: '1', BLOG_DEMO: '1' }).length)
   assert.ok(build({ VERCEL: '1', NUXT_EDITOR_REPOSITORY: 'someone/blog' }).length)
 })

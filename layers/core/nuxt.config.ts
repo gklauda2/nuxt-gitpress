@@ -107,6 +107,18 @@ export default defineNuxtConfig({
     }
   },
 
+  // Whoever puts a blog online for the first time reads the log of the build:
+  // no warnings there that nobody can do anything about. The editor is one
+  // large file by nature, and the timings are of use to developers of plugins.
+  vite: {
+    build: {
+      chunkSizeWarningLimit: 4000,
+      rolldownOptions: {
+        checks: { pluginTimings: false }
+      }
+    }
+  },
+
   // A page names its scripts as preloads by default. The browser then fetches
   // them with the same urgency as the stylesheet and the first image, and on
   // a slow connection the text and that image appear later for it. A blog

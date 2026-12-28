@@ -139,7 +139,7 @@ else if (command === 'build' && args.includes('--one-project')) {
       nuxi(step, extra) {
         const env = { ...process.env, ...extra }
         if (!extra.BLOG_ADMIN) delete env.BLOG_ADMIN
-        const result = spawnSync('npx', ['nuxi', step], { cwd: site, stdio: 'inherit', shell: true, env })
+        const result = spawnSync(`npx nuxi ${step}`, { cwd: site, stdio: 'inherit', shell: true, env })
         if (result.status !== 0) process.exit(result.status ?? 1)
       }
     })
@@ -160,7 +160,7 @@ else if (['dev', 'generate', 'build', 'typecheck'].includes(command ?? '')) {
   // for addresses apply; without this Nuxt picks the own format of a host.
   if (command === 'generate') env.NITRO_PRESET = 'static'
   if (command !== 'typecheck') forgetContentOfOtherVersion(site)
-  const result = spawnSync('npx', ['nuxi', command, ...passed], { cwd: site, stdio: 'inherit', shell: true, env })
+  const result = spawnSync(['npx', 'nuxi', command, ...passed].join(' '), { cwd: site, stdio: 'inherit', shell: true, env })
   process.exit(result.status ?? 1)
 }
 else {
