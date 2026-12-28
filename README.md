@@ -347,7 +347,7 @@ Saving in the editor is a commit; the host then rebuilds the public site.
 
 Sign-in runs through a GitHub App; the sign-in page is `/login`. There are two ways, and the variables decide which one is used:
 
-- **By code** (the device flow of GitHub), with a client ID and no client secret: the administration shows a short code, the user enters it at GitHub, and the server asks GitHub until that happened. Nothing secret has to be stored and no callback address registered. If the App does not reach the repository yet, the administration leads to the page where it is installed. Tested so far against a mock of the GitHub API only.
+- **By code** (the device flow of GitHub), with a client ID and no client secret: the administration shows a short code, the user enters it at GitHub, and the server asks GitHub until that happened. Nothing secret has to be stored and no callback address registered. If the App does not reach the repository yet, the administration leads to the page where it is installed. Tested with GitHub and Vercel; the renewal of the sign-in after eight hours so far against a mock only.
 - **Over GitHub and back**, with a client secret as well (`nuxt-auth-utils`): the App needs the callback URL of the administration.
 
 The server puts the token into an encrypted session cookie that scripts in the browser cannot read. The editor does not talk to GitHub itself but to the proxy `/api/github` of its own server, which attaches the token.
