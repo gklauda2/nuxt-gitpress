@@ -2,6 +2,7 @@
 // the variables and utility classes that a theme provides.
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { languagesOfSettings } from '../../languages.mjs'
 
 // The languages of the blog, from its settings (see `modules/languages.ts`).
@@ -35,6 +36,8 @@ const CONTENT_LOCALES = [
 
 export default defineNuxtConfig({
   modules: ['@nuxt/ui', '@nuxt/content', '@nuxtjs/i18n'],
+
+  css: [fileURLToPath(new URL('./app/assets/css/base.css', import.meta.url))],
 
   // No page asks a foreign server for anything by itself: nobody who reads a
   // blog is reported to a third party.
