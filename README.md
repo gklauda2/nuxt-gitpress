@@ -457,6 +457,8 @@ The software ships six looks, each a folder under `themes/`:
 
 **The picture.** A file `screenshot.webp` (or `.avif`, `.png`, `.jpg`) in the folder of a theme, best 800 × 600. The administration finds the themes and their pictures while it is built, so a new theme shows in the choice after the next build of the administration; at Vercel, `themes` therefore belongs to the paths of its "Ignored Build Step" (`gitpress deploy` sets it).
 
+The pictures of the themes that ship with the software show each of them with the same small blog. Its photos come from [StockSnap](https://stocksnap.io) under CC0, by Bernard Spragg, Ian Schneider, Thomas Tucker and Freestocks.org.
+
 **Trying a look.** `GITPRESS_THEME=graphene npm run dev` builds with that theme whatever the settings say, without a commit.
 
 ## Creating a theme
