@@ -93,6 +93,11 @@ function newBlog(folder) {
   // The content and images of the example, to be replaced by your own.
   for (const part of ['content', 'public']) cpSync(join(root, 'sites', 'demo', part), join(target, part), { recursive: true })
 
+  // The address of the example is not that of the blog: links and the search
+  // of the administration would lead there. Empty, they stay on the blog.
+  const settings = join(target, 'content', 'settings.yml')
+  writeFileSync(settings, readFileSync(settings, 'utf8').replace(/^url:.*$/m, 'url: \'\''))
+
   const own = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'))
   const file = join(target, 'package.json')
   const manifest = JSON.parse(readFileSync(file, 'utf8'))
