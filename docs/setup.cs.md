@@ -200,7 +200,7 @@ Administrace se přesune s blogem: je na `/admin/` nové adresy. V aplikaci GitH
 - **Nová verze softwaru:** administrace si jí všimne. Kdo je přihlášen, uvidí upozornění s tlačítkem; tlačítko zvýší verzi v souboru `package.json` tvého blogu a tento commit s ní znovu sestaví veřejný web i administraci. Ručně to jde příkazem `npm install nuxt-gitpress@latest` ve složce svého blogu, potom vytvoř commit a odešli ho.
 - **Už nepíšeš:** v souboru `package.json` svého blogu změň `"build"` na `"gitpress generate"` a do `vercel.json` přidej `"outputDirectory": ".output/public"`. Veřejný web běží dál i bez administrace a nezůstane žádný server, který by mohl zastarat.
 - **Práce na vlastním počítači:** `git pull`, potom `npm install`, aby tvůj počítač měl tu verzi softwaru, kterou uvádí repozitář. Pro místní přihlašování zkopíruj `.env.example` do `.env` a vyplň ho.
-- **Vlastní vzhled:** zkopíruj složku `node_modules/nuxt-gitpress/themes/default` do svého blogu jako `theme/` a uveď ho v `nuxt.config.ts` (komentář tam říká jak). V souboru `theme/app/assets/css/main.css` změň řádek `@source "../../../../../layers";` na `@source "../../../../node_modules/nuxt-gitpress/layers";`: říká stylopisu, kde jsou komponenty softwaru. Oddíl README „Creating a theme“ vyjmenovává, co šablona poskytuje.
+- **Vlastní vzhled:** zkopíruj složku `node_modules/nuxt-gitpress/themes/twenty-twenty-four` do svého blogu jako `theme/` a uveď ho v `nuxt.config.ts` (komentář tam říká jak). V souboru `theme/app/assets/css/main.css` změň řádek `@source "../../../../../layers";` na `@source "../../../../node_modules/nuxt-gitpress/layers";`: říká stylopisu, kde jsou komponenty softwaru. Oddíl README „Creating a theme“ vyjmenovává, co šablona poskytuje.
 
 ## Když se něco pokazí
 

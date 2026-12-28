@@ -7,7 +7,7 @@ const BAR_TEXT = '[--ui-text-highlighted:var(--color-link)] [--ui-text-muted:var
 
 export default defineAppConfig({
   blog: {
-    menuMode: 'slideover',
+    menuMode: 'slideover' as const,
     postOrientation: 'vertical',
 
     ui: {

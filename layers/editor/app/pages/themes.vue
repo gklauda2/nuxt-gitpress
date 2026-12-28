@@ -39,7 +39,7 @@ const items = computed(() => {
 })
 // An empty entry is the blog's own theme, or the default one where it has none.
 const chosen = computed({
-  get: () => draft.value.theme || (themes.some(theme => !theme.name) ? '' : 'default'),
+  get: () => draft.value.theme || (themes.some(theme => !theme.name) ? '' : useRuntimeConfig().public.defaultTheme),
   set: (name: string) => { draft.value.theme = name }
 })
 

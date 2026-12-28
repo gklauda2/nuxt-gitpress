@@ -2,7 +2,7 @@ import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync } from 'node:f
 import { extname, join, resolve } from 'node:path'
 import { defineNuxtModule } from 'nuxt/kit'
 import { themeFolders } from '../../../index.mjs'
-import { THEME_PREVIEW, themeLabel } from '../../../theme-choice.mjs'
+import { DEFAULT_THEME, THEME_PREVIEW, themeLabel } from '../../../theme-choice.mjs'
 import type { ThemeChoice } from '../shared/utils/themeChoice'
 
 // The themes the administration offers (pages/themes.vue): those of the software and those in the
@@ -43,6 +43,7 @@ export default defineNuxtModule({
     for (const [name, folder] of themeFolders(site)) add(name, folder)
 
     nuxt.options.runtimeConfig.public.themes = choice
+    nuxt.options.runtimeConfig.public.defaultTheme = DEFAULT_THEME
 
     const copyTo = (target: string) => {
       rmSync(target, { recursive: true, force: true })

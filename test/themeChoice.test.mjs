@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
 import { bundledThemes, defaultTheme, layers, themeFolders, themeOf } from '../index.mjs'
-import { THEME_PREVIEW, themeLabel, themeNames, themeOfSettings } from '../theme-choice.mjs'
+import { DEFAULT_THEME, THEME_PREVIEW, themeLabel, themeNames, themeOfSettings } from '../theme-choice.mjs'
 
 test('the theme is read from the settings without parsing the file', () => {
   assert.equal(themeOfSettings('title: A blog\ntheme: graphene\n'), 'graphene')
@@ -25,12 +25,12 @@ test('only folders that can be themes are offered', () => {
 
 test('a theme is called by the words of its folder', () => {
   assert.equal(themeLabel('twenty-twelve'), 'Twenty Twelve')
-  assert.equal(themeLabel('default'), 'Default')
+  assert.equal(themeLabel('hiero'), 'Hiero')
 })
 
 test('every theme of the package has a picture for the choice', () => {
   const names = themeNames(readdirSync(bundledThemes))
-  assert.ok(names.includes('default') && names.length > 1)
+  assert.ok(names.includes(DEFAULT_THEME) && names.length > 1)
   for (const name of names) {
     assert.ok(readdirSync(join(bundledThemes, name)).some(file => THEME_PREVIEW.test(file)), `${name} has no screenshot`)
   }
@@ -56,20 +56,20 @@ test('the settings of the blog choose among the themes of the package and its ow
     mkdirSync(join(site, 'themes', 'classic'), { recursive: true })
     const folders = themeFolders(site)
     assert.equal(folders.get('classic'), join(site, 'themes', 'classic'))
-    assert.equal(folders.get('default'), defaultTheme)
+    assert.equal(folders.get(DEFAULT_THEME), defaultTheme)
 
     settings('title: A blog\ntheme: classic\n')
     assert.equal(themeOf({ site }), join(site, 'themes', 'classic'))
-    settings('title: A blog\ntheme: default\n')
+    settings(`title: A blog\ntheme: ${DEFAULT_THEME}\n`)
     assert.equal(themeOf({ site, fallback: './theme' }), defaultTheme)
   })
 })
 
 test('a theme of the blog wins over one of the package with the same name', () => {
   withSite((site, settings) => {
-    mkdirSync(join(site, 'themes', 'default'), { recursive: true })
-    settings('theme: default\n')
-    assert.equal(themeOf({ site }), join(site, 'themes', 'default'))
+    mkdirSync(join(site, 'themes', 'hiero'), { recursive: true })
+    settings('theme: hiero\n')
+    assert.equal(themeOf({ site }), join(site, 'themes', 'hiero'))
   })
 })
 
@@ -85,7 +85,7 @@ test('without an entry, or with one that names nothing, the usual theme is built
 
 test('the environment wins over the settings, to try a look', () => {
   withSite((site, settings) => {
-    settings('theme: default\n')
+    settings('theme: hiero\n')
     mkdirSync(join(site, 'themes', 'classic'), { recursive: true })
     process.env.GITPRESS_THEME = 'classic'
     assert.equal(themeOf({ site }), join(site, 'themes', 'classic'))

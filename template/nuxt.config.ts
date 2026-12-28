@@ -5,7 +5,7 @@ import { layers } from 'nuxt-gitpress'
 // is the only part with a server.
 //
 // Theme, core and editor come from the software. For a look of your own,
-// copy `themes/default` from `node_modules/nuxt-gitpress` to `theme/`
+// copy `themes/twenty-twenty-four` from `node_modules/nuxt-gitpress` to `theme/`
 // here and write `layers({ theme: './theme' })`.
 export default defineNuxtConfig({
   extends: layers(),

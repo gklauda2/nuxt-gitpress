@@ -16,7 +16,7 @@ Four layers, so that several sites can use the same software with their own look
 |---|---|
 | `layers/core` | Blog logic and the public pages, put together from components of Nuxt UI. Has no look of its own. |
 | `layers/editor` | The editor with a small server part for signing in. It is the admin instance; the public site has none of it. |
-| `themes/default` | One look: colours, fonts and text formatting in a stylesheet, the classes of every part of a page in an `app.config.ts`. Kept plain, and the template for your own themes. |
+| `themes/<name>` | The looks: colours, fonts and text formatting in a stylesheet, the classes of every part of a page in an `app.config.ts`. `twenty-twenty-four` is the usual one and the template for your own themes. |
 | `sites/demo` | An example site: picks the theme and brings placeholder content and images. |
 
 A site pulls in the theme, the core and (only for the admin instance) the editor through `extends` in its `nuxt.config.ts`. The theme comes first there: if it contains a component with the same name as one in the core (for example `PostCard.vue`), the theme's component is used.
@@ -53,7 +53,7 @@ A blog is a repository of its own with this content:
 | `public/` | served files, among them the images of the media library |
 | `nuxt.config.ts` | pulls in the theme, the core and (for the admin instance) the editor |
 | `content.config.ts`, `tsconfig.json` | as in the example |
-| `theme/` | optional: your own theme instead of `themes/default` |
+| `theme/` | optional: your own theme instead of `themes/twenty-twenty-four` |
 | `themes/` | optional: further themes of your own, one folder each, to choose from in the administration |
 
 `npx nuxt-gitpress new <folder>` creates such a blog: the files from `template/` (configuration, `ignore-build.mjs` and `vercel.json`, which tell the host how and when to build) plus the content and images of the example `sites/demo`. The blog names the software as a dependency in its `package.json`, like any other package:
@@ -489,18 +489,17 @@ What a blog embeds on its own, an image with a foreign address in a post or in t
 
 ## Themes
 
-The software ships six looks, each a folder under `themes/`:
+The software ships five looks, each a folder under `themes/`:
 
 | Name | Look |
 |---|---|
-| `default` | plain and neutral, and the template for a theme of your own |
 | `twenty-twelve` | after the WordPress theme Twenty Twelve: a white sheet, the name of the site above a plain menu, the header image below it |
 | `twenty-twenty-four` | after the WordPress theme Twenty Twenty-Four: an off-white page without a frame, the name of the site and the menu in one bar, headings in a serif, hairlines instead of boxes. The icon of the site stands beside its name (`SiteTitle.vue`, which a blog replaces by a file of the same name under `app/components` to show a word mark), and the channels of the settings are icons at the end of the bar. |
 | `graphene` | after the WordPress theme Graphene: a striped page, a dark menu bar, posts and sidebar boxes as cards |
 | `hiero` | after the WordPress theme Hiero: a dark band with the name of the site, large condensed headings in capitals |
 | `mh-magazine` | after the WordPress theme MH Magazine in its dark colours: light text on a dark page, a menu in red capitals, posts with their picture beside the text |
 
-**Choosing one.** `theme:` in `content/settings.yml` names the theme the blog is built with. The administration has a screen “Themes” that shows them with a picture each; saving the choice is a commit like any other, and the public site shows the new look once it has been built again. Without an entry the blog is built with its own theme (`layers({ theme: './theme' })`), or with `default` where it has none.
+**Choosing one.** `theme:` in `content/settings.yml` names the theme the blog is built with. The administration has a screen “Themes” that shows them with a picture each; saving the choice is a commit like any other, and the public site shows the new look once it has been built again. Without an entry the blog is built with its own theme (`layers({ theme: './theme' })`), or with `twenty-twenty-four` where it has none.
 
 **More themes of your own.** A blog keeps them in the folder `themes/`, one folder each (`themes/winter`, `themes/classic`); they appear in the choice beside those of the software. A theme of the blog wins over one of the software with the same name. `layers({ themes: './looks' })` names another folder.
 
@@ -557,9 +556,9 @@ A theme can still replace a whole component of the core by a file of the same na
 
 ### In the repository of a blog
 
-Copy `node_modules/nuxt-gitpress/themes/default` to `theme/` (or to `themes/<name>/`, see "Themes"), write `layers({ theme: './theme' })` in `nuxt.config.ts`, and point the stylesheet at the components of the software again. Tailwind finds classes only where a `@source` line sends it, and the line of the template is relative to its place inside the software: in `theme/app/assets/css/main.css`, `@source "../../../../../layers";` becomes `@source "../../../../node_modules/nuxt-gitpress/layers";`. Without that the build runs through without a complaint, and the classes that only components of the software use are missing from the stylesheet. The second line, `@source "../..";`, covers the theme itself and with it the classes of its `app.config.ts`.
+Copy `node_modules/nuxt-gitpress/themes/twenty-twenty-four` to `theme/` (or to `themes/<name>/`, see "Themes"), write `layers({ theme: './theme' })` in `nuxt.config.ts`, and point the stylesheet at the components of the software again. Tailwind finds classes only where a `@source` line sends it, and the line of the template is relative to its place inside the software: in `theme/app/assets/css/main.css`, `@source "../../../../../layers";` becomes `@source "../../../../node_modules/nuxt-gitpress/layers";`. Without that the build runs through without a complaint, and the classes that only components of the software use are missing from the stylesheet. The second line, `@source "../..";`, covers the theme itself and with it the classes of its `app.config.ts`.
 
-A theme from before the pages were built from Nuxt UI has only the stylesheet. It needs the `app.config.ts` of `themes/default` beside it, or every part shows the standard look of Nuxt UI.
+A theme from before the pages were built from Nuxt UI has only the stylesheet. It needs the `app.config.ts` of `themes/twenty-twenty-four` beside it, or every part shows the standard look of Nuxt UI.
 
 ## License
 

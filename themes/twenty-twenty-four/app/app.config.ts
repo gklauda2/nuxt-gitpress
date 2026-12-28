@@ -5,7 +5,7 @@
 // `assets/css/main.css`.
 export default defineAppConfig({
   blog: {
-    menuMode: 'slideover',
+    menuMode: 'slideover' as const,
 
     ui: {
       // The page as a whole; header, text and footer share one width.

@@ -6,6 +6,9 @@
 /** Folder of a blog that holds its own themes, one folder each. */
 export const THEMES_DIR = 'themes'
 
+/** The theme of a blog that names none. */
+export const DEFAULT_THEME = 'twenty-twenty-four'
+
 /** What a theme may be called: the name of its folder. */
 export const THEME_NAME = /^[a-z0-9][a-z0-9-]*$/
 

@@ -8,7 +8,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { THEMES_DIR, themeNames, themeOfSettings } from './theme-choice.mjs'
+import { DEFAULT_THEME, THEMES_DIR, themeNames, themeOfSettings } from './theme-choice.mjs'
 
 const root = dirname(fileURLToPath(import.meta.url))
 
@@ -16,8 +16,8 @@ const root = dirname(fileURLToPath(import.meta.url))
 export const core = join(root, 'layers', 'core')
 /** The administration under /admin. */
 export const editor = join(root, 'layers', 'editor')
-/** The plain look the software ships, and the template for your own. */
-export const defaultTheme = join(root, 'themes', 'default')
+/** The look of a blog that names none, and the template for your own. */
+export const defaultTheme = join(root, 'themes', DEFAULT_THEME)
 
 /** The folder with the looks the software ships, one folder each. */
 export const bundledThemes = join(root, 'themes')
