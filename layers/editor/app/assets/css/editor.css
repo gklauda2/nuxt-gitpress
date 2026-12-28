@@ -1,3 +1,26 @@
+/* A theme sets colours of Nuxt UI for the blog, which has one fixed look. The
+   administration is light or dark as its user likes it, and a dark accent on a
+   dark ground cannot be read: here the values of Nuxt UI apply, which lie in a
+   cascade layer below. The preview keeps those of the theme. */
+html:root:not([data-blog-preview]) {
+  --ui-text-dimmed: revert-layer;
+  --ui-text-muted: revert-layer;
+  --ui-text-toned: revert-layer;
+  --ui-text: revert-layer;
+  --ui-text-highlighted: revert-layer;
+  --ui-text-inverted: revert-layer;
+  --ui-bg: revert-layer;
+  --ui-bg-muted: revert-layer;
+  --ui-bg-elevated: revert-layer;
+  --ui-bg-accented: revert-layer;
+  --ui-bg-inverted: revert-layer;
+  --ui-border: revert-layer;
+  --ui-border-muted: revert-layer;
+  --ui-border-accented: revert-layer;
+  --ui-border-inverted: revert-layer;
+  --ui-primary: revert-layer;
+}
+
 /* Excerpt boundary in the visual editor: dashed line with a label. */
 .read-more-marker {
   display: flex;

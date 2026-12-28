@@ -13,6 +13,9 @@ import { parseMarkdown } from '@nuxtjs/mdc/runtime'
 // mode of the editor around it.
 definePageMeta({ colorMode: 'light' })
 
+// Its colours are those of the theme, see editor.css.
+useHead({ htmlAttrs: { 'data-blog-preview': '' } })
+
 const { t } = useI18n()
 
 // The language of the blog the preview shows, as the editor around it names it.

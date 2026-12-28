@@ -1,9 +1,16 @@
+/* The order Tailwind gives its layers, stated here because this file may be
+   read before it: otherwise `base` would come first. */
+@layer theme, base, components, utilities;
+
 /* Not a look but what every look needs: a long line of code continues on the
    next one. Otherwise it runs out of the text and, on a phone, widens the
-   whole page. Without weight (`:where`), so that a theme can decide otherwise. */
-:where(pre) {
-  max-width: 100%;
-  overflow-x: auto;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+   whole page. In the layer for such defaults, so that a theme decides
+   otherwise with a rule or a class of its own. */
+@layer base {
+  :where(pre) {
+    max-width: 100%;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
 }
