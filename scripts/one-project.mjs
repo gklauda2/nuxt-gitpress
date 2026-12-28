@@ -1,0 +1,166 @@
+// Site and administration in one project of the host: `gitpress build --one-project`.
+//
+// The two stay separate builds, as they are with two projects. What comes out
+// of them is put into one folder in the form Vercel takes as finished
+// (`.vercel/output`, its Build Output API): the public site as plain files,
+// the administration behind them as a function that only answers under
+// `/admin/`.
+import { createHash, randomBytes } from 'node:crypto'
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
+import { join, relative } from 'node:path'
+
+export const ADMIN_BASE = '/admin/'
+
+/** The function of the administration, as Nitro names it. */
+const FUNCTION = '/__fallback'
+
+/** What the administration is made of; the same as in `template/ignore-build.mjs`. */
+const ADMIN_FILES = ['nuxt.config.ts', 'content.config.ts', 'package.json', 'package-lock.json', 'content/settings.yml', 'theme', 'themes']
+
+const escapeRegExp = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
+function filesOf(path) {
+  if (!existsSync(path)) return []
+  try {
+    return readdirSync(path, { withFileTypes: true })
+      .filter(entry => entry.name !== 'node_modules')
+      .flatMap(entry => filesOf(join(path, entry.name)))
+  }
+  catch {
+    // Not a folder.
+    return [path]
+  }
+}
+
+/** Changes as soon as the administration has to be built again. */
+export function adminKey(site, extra = []) {
+  const hash = createHash('sha256')
+  for (const file of ADMIN_FILES.flatMap(name => filesOf(join(site, name))).sort()) {
+    hash.update(`${relative(site, file).replace(/\\/g, '/')}\0`).update(readFileSync(file)).update('\0')
+  }
+  for (const part of extra) hash.update(`${part}\0`)
+  return hash.digest('hex')
+}
+
+/** `owner/name` of the repository Vercel builds from, or nothing. */
+export function repositoryOfHost(env = process.env) {
+  if (env.VERCEL_GIT_PROVIDER !== 'github' || !env.VERCEL_GIT_REPO_OWNER || !env.VERCEL_GIT_REPO_SLUG) return ''
+  return `${env.VERCEL_GIT_REPO_OWNER}/${env.VERCEL_GIT_REPO_SLUG}`
+}
+
+/**
+ * The address rules for both. `config` is what Nitro wrote for the
+ * administration alone; `shared` names the files and folders in the root of
+ * the site that the administration would otherwise carry a second time.
+ */
+export function mergedConfig(config, shared = []) {
+  const routes = config.routes
+    // Nitro names the one function once more per address, for the statistics
+    // of the host. Those names are left out (see `onlyFunction`).
+    .filter(route => !route.dest || route.dest.split('?')[0] === FUNCTION)
+    // The last rule of Nitro sends every address to the function.
+    .map(route => route.src === '/(.*)' ? { ...route, src: '^/admin(?:/.*)?$' } : route)
+  const files = routes.findIndex(route => route.handle === 'filesystem')
+  if (files < 0) throw new Error('The build of the administration has an unknown form: no rule for files.')
+  if (!routes.some(route => route.src === '^/admin(?:/.*)?$' && route.dest)) throw new Error('The build of the administration has an unknown form: no rule for its function.')
+  routes.splice(files + 1, 0, ...shared.map(name => ({
+    src: `^/admin/${escapeRegExp(name)}(/.*)?$`,
+    dest: `/${name}$1`,
+    check: true
+  })))
+  return {
+    ...config,
+    routes: [
+      { src: '^/admin$', status: 308, headers: { Location: ADMIN_BASE } },
+      ...routes,
+      { src: '^/.*$', status: 404, dest: '/404.html' }
+    ]
+  }
+}
+
+/**
+ * Removes the further names of the function: links that lead astray once the
+ * folder is moved, and that would be copied as whole functions.
+ */
+function onlyFunction(functions) {
+  for (const name of readdirSync(functions)) {
+    if (name !== `${FUNCTION.slice(1)}.func`) rmSync(join(functions, name), { recursive: true, force: true })
+  }
+}
+
+/** The secret the sessions are sealed with, kept with the build cache of the host. */
+function appSecret(cache) {
+  const file = join(cache, 'app-secret')
+  if (existsSync(file)) {
+    const kept = readFileSync(file, 'utf8').trim()
+    if (/^[0-9a-f]{64}$/.test(kept)) return kept
+  }
+  // Without a cache a new one is made: everyone signs in again, nothing else.
+  const secret = randomBytes(32).toString('hex')
+  mkdirSync(cache, { recursive: true })
+  writeFileSync(file, secret, { mode: 0o600 })
+  return secret
+}
+
+/**
+ * Builds both. `nuxi(command, env)` runs one build in the folder of the blog
+ * and ends the process if it fails.
+ */
+export function buildOneProject({ site, version, nuxi, env = process.env, log = console.log }) {
+  const output = join(site, '.vercel', 'output')
+  const cache = join(site, 'node_modules', '.cache', 'gitpress')
+  const kept = join(cache, 'admin')
+  const stamp = join(cache, 'admin-key')
+
+  const repository = env.NUXT_EDITOR_REPOSITORY || repositoryOfHost(env)
+  // A secret of its own in the variables of the project wins, at run time too.
+  const secret = env.NUXT_APP_SECRET ? '' : appSecret(cache)
+  const key = adminKey(site, [version, process.version, process.platform, repository, secret, env.GITPRESS_THEME ?? ''])
+
+  rmSync(output, { recursive: true, force: true })
+
+  // A new post changes nothing about the administration. Keeping it saves
+  // the time of its build, and an editor that is open while the site is
+  // built finds its files unchanged afterwards.
+  if (existsSync(stamp) && existsSync(kept) && readFileSync(stamp, 'utf8') === key) {
+    log('[gitpress] The administration is unchanged and taken from the last build.')
+  }
+  else {
+    rmSync(stamp, { force: true })
+    rmSync(kept, { recursive: true, force: true })
+    nuxi('build', {
+      BLOG_ADMIN: '1',
+      BLOG_ONE_PROJECT: '1',
+      BLOG_REPOSITORY: repository,
+      BLOG_APP_SECRET: secret,
+      NITRO_PRESET: 'vercel',
+      NUXT_APP_BASE_URL: ADMIN_BASE
+    })
+    // The files of the blog (images, icons) are part of the public site.
+    for (const name of sharedFiles(site)) rmSync(join(output, 'static', 'admin', name), { recursive: true, force: true })
+    onlyFunction(join(output, 'functions'))
+    mkdirSync(cache, { recursive: true })
+    renameSync(output, kept)
+    writeFileSync(stamp, key)
+  }
+
+  nuxi('generate', { NITRO_PRESET: 'static' })
+
+  cpSync(kept, output, { recursive: true })
+  const written = join(site, '.output', 'public')
+  for (const name of readdirSync(written)) {
+    if (name.toLowerCase() === 'admin') {
+      log('[gitpress] The blog has a page under /admin/, where the administration is: it is left out.')
+      continue
+    }
+    cpSync(join(written, name), join(output, 'static', name), { recursive: true })
+  }
+  const file = join(output, 'config.json')
+  writeFileSync(file, JSON.stringify(mergedConfig(JSON.parse(readFileSync(file, 'utf8')), sharedFiles(site)), null, 2))
+  log('[gitpress] Site and administration are in .vercel/output.')
+}
+
+function sharedFiles(site) {
+  const folder = join(site, 'public')
+  return existsSync(folder) ? readdirSync(folder) : []
+}

@@ -43,7 +43,8 @@ async function refresh(refreshToken: string): Promise<StoredTokens> {
     body: new URLSearchParams({
       grant_type: 'refresh_token',
       client_id: String(config.clientId),
-      client_secret: String(config.clientSecret),
+      // A sign-in by code has none, and GitHub asks for none to renew it.
+      ...(config.clientSecret ? { client_secret: String(config.clientSecret) } : {}),
       refresh_token: refreshToken
     })
   })

@@ -4,6 +4,7 @@
 //   gitpress dev [--admin]         development server
 //   gitpress generate              public site, static, into .output/public
 //   gitpress build --admin         administration with a server, into .output
+//   gitpress build --one-project   both for one project at Vercel, into .vercel/output
 //   gitpress typecheck [--admin]
 //   gitpress new <folder>          start a new blog
 //   gitpress import <export.xml> [--uploads <folder>] [--keep-originals] [--dry-run]
@@ -16,6 +17,7 @@ import { spawnSync } from 'node:child_process'
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { buildOneProject } from '../scripts/one-project.mjs'
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)))
 const argv = process.argv.slice(2)
@@ -23,6 +25,7 @@ const USAGE = `Usage:
   gitpress dev [--admin]
   gitpress generate
   gitpress build --admin
+  gitpress build --one-project
   gitpress typecheck [--admin]
   gitpress new <folder>
   gitpress import <export.xml> [--uploads <folder>] [--keep-originals] [--dry-run]
@@ -110,6 +113,21 @@ else if (command === 'deploy') {
   // Sets the blog up at Vercel: two projects, domain and variables.
   const tool = spawnSync(process.execPath, [join(root, 'scripts', 'deploy.mjs'), resolve(dir), ...args], { stdio: 'inherit' })
   process.exit(tool.status ?? 1)
+}
+else if (command === 'build' && args.includes('--one-project')) {
+  const site = resolve(dir)
+  if (!existsSync(join(site, 'nuxt.config.ts'))) fail(`No blog in ${site}: nuxt.config.ts is missing.`)
+  forgetContentOfOtherVersion(site)
+  buildOneProject({
+    site,
+    version: JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).version,
+    nuxi(step, extra) {
+      const env = { ...process.env, ...extra }
+      if (!extra.BLOG_ADMIN) delete env.BLOG_ADMIN
+      const result = spawnSync('npx', ['nuxi', step], { cwd: site, stdio: 'inherit', shell: true, env })
+      if (result.status !== 0) process.exit(result.status ?? 1)
+    }
+  })
 }
 else if (['dev', 'generate', 'build', 'typecheck'].includes(command ?? '')) {
   const site = resolve(dir)

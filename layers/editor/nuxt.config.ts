@@ -20,6 +20,10 @@ function softwarePackage(): { name: string, version: string } {
 }
 const software = softwarePackage()
 
+// Site and administration in one project (scripts/one-project.mjs): the build
+// already knows what an instance of its own is told by variables.
+const oneProject = process.env.BLOG_ONE_PROJECT === '1'
+
 // The editor, with a small server part for the sign-in via GitHub. It is the
 // whole of the administration: the pages of the blog are not part of it.
 // The public site is built without this layer; the administration is an
@@ -64,18 +68,29 @@ export default defineNuxtConfig({
   shareImages: { enabled: false },
 
   runtimeConfig: {
+    // On the server only. Otherwise NUXT_APP_SECRET, see docs/setup.md.
+    ...(oneProject && process.env.BLOG_APP_SECRET ? { appSecret: process.env.BLOG_APP_SECRET } : {}),
     editor: {
       // GitHub repository of the blog as `owner/name`: NUXT_EDITOR_REPOSITORY.
       // Empty means: the editor shows the posts from the build and cannot
       // save. Kept on the server, so that the administration does not tell
       // a visitor where the blog is kept (server/utils/editorRepository.ts).
-      repository: '',
+      repository: (oneProject && process.env.BLOG_REPOSITORY) || '',
       // GitHub accounts that may sign in, separated by commas. Empty: every
       // account with write permission on the repository. NUXT_EDITOR_ALLOWED_USERS
-      allowedUsers: ''
+      allowedUsers: '',
+      // For the sign-in by code (server/utils/deviceSignIn.ts): the name of the
+      // GitHub App in github.com/apps/<name>, so that the administration can
+      // lead to where it is installed. NUXT_EDITOR_APP_NAME
+      appName: '',
+      // Only a test changes these addresses.
+      deviceURL: 'https://github.com/login/device/code',
+      githubURL: 'https://github.com'
     },
     // The GitHub App of the sign-in: NUXT_OAUTH_GITHUB_CLIENT_ID and
-    // NUXT_OAUTH_GITHUB_CLIENT_SECRET. Only a test changes the addresses.
+    // NUXT_OAUTH_GITHUB_CLIENT_SECRET. Without a secret the sign-in goes by a
+    // code the user enters at GitHub; the App must allow that ("Enable Device
+    // Flow"). Only a test changes the addresses.
     oauth: {
       github: {
         clientId: '',
@@ -96,6 +111,8 @@ export default defineNuxtConfig({
         // Folder of the public files; the media library stores images in it
         // under uploads/<year>/<month>/.
         publicPath: 'public',
+        // The blog is served under the same address as the administration.
+        sameHost: oneProject,
         // Filled in while building, see `softwarePackage` above.
         softwareName: software.name,
         softwareVersion: software.version

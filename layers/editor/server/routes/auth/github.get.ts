@@ -18,32 +18,9 @@ export default defineOAuthGitHubEventHandler({
   async onSuccess(received, { user, tokens }) {
     // The module describes the event with a newer type; it is the same.
     const event = received as unknown as H3Event
-    const config = useRuntimeConfig(event)
-    const repository = editorRepository(event)
     const login = String(user.login ?? '')
-
-    const allowed = String(config.editor.allowedUsers ?? '')
-      .split(',').map(name => name.trim().toLowerCase()).filter(Boolean)
-    if (allowed.length && !allowed.includes(login.toLowerCase())) {
-      return sendRedirect(event, loginPage(event, 'account'))
-    }
-
-    // Write permission: GitHub states it on the repository. If the token does
-    // not see the repository at all (app not installed there), the answer is 404.
-    let mayPush = false
-    try {
-      const repo = await $fetch<{ permissions?: { push?: boolean } }>(`${config.oauth.github.apiURL}/repos/${repository}`, {
-        headers: {
-          'Accept': 'application/vnd.github+json',
-          'Authorization': `Bearer ${tokens.access_token}`,
-          'User-Agent': 'blog-editor'
-        }
-      })
-      mayPush = repo.permissions?.push === true
-    } catch {
-      mayPush = false
-    }
-    if (!repository || !mayPush) return sendRedirect(event, loginPage(event, 'permission'))
+    const problem = await accessProblem(event, login, String(tokens.access_token ?? ''))
+    if (problem) return sendRedirect(event, loginPage(event, problem))
 
     await setUserSession(event, {
       user: {

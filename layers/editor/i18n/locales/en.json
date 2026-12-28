@@ -45,6 +45,20 @@
         "permission": "This GitHub account may not write to the repository of the blog, or the GitHub App is not installed for it.",
         "setup": "Sign-in is not set up yet: the client ID and secret of the GitHub App are missing on the server.",
         "login": "Signing in with GitHub failed. Please try again."
+      },
+      "device": {
+        "enter": "Enter this code at GitHub to sign in:",
+        "copy": "Copy the code",
+        "copied": "Copied",
+        "open": "Open GitHub",
+        "waiting": "This window goes on by itself as soon as GitHub has the code.",
+        "warning": "Only enter a code you have just asked for here yourself.",
+        "expired": "The code is no longer valid. Please ask for a new one.",
+        "denied": "The sign-in was cancelled at GitHub.",
+        "access": "You are signed in at GitHub. One step is left: allow access to the repository of your blog there. Choose only this one repository.",
+        "install": "Allow access at GitHub",
+        "again": "I have allowed access",
+        "stillNoAccess": "GitHub still reports no write access to the repository of the blog."
       }
     },
     "errors": {

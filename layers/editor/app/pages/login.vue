@@ -4,6 +4,7 @@ definePageMeta({ layout: 'admin' })
 const route = useRoute()
 const { t } = useI18n()
 const { configured, signedIn } = useEditorSession()
+const signInMethod = useState<'web' | 'device'>('editor-sign-in', () => 'web')
 
 // Only targets within the editor, so that the address cannot lead elsewhere.
 const nextPath = computed(() => {
@@ -54,7 +55,12 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.login.title')
       class="mb-4"
     />
 
+    <DeviceSignIn
+      v-if="signInMethod === 'device'"
+      :next="nextPath"
+    />
     <UButton
+      v-else
       icon="i-simple-icons-github"
       color="neutral"
       size="lg"

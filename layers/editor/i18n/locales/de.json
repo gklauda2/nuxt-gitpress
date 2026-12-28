@@ -45,6 +45,20 @@
         "permission": "Dieses GitHub-Konto darf nicht in das Repository des Blogs schreiben, oder die GitHub App ist dafür nicht installiert.",
         "setup": "Die Anmeldung ist noch nicht eingerichtet: Client-ID und Secret der GitHub App fehlen auf dem Server.",
         "login": "Die Anmeldung bei GitHub ist fehlgeschlagen. Bitte noch einmal versuchen."
+      },
+      "device": {
+        "enter": "Zum Anmelden diesen Code bei GitHub eingeben:",
+        "copy": "Code kopieren",
+        "copied": "Kopiert",
+        "open": "GitHub öffnen",
+        "waiting": "Sobald GitHub den Code hat, geht es hier von selbst weiter.",
+        "warning": "Nur einen Code eingeben, der gerade hier selbst angefordert wurde.",
+        "expired": "Der Code gilt nicht mehr. Bitte einen neuen anfordern.",
+        "denied": "Die Anmeldung wurde bei GitHub abgebrochen.",
+        "access": "Die Anmeldung bei GitHub ist erfolgt. Ein Schritt fehlt noch: dort den Zugriff auf das Repository des Blogs erlauben. Nur dieses eine Repository auswählen.",
+        "install": "Zugriff bei GitHub erlauben",
+        "again": "Zugriff ist erlaubt",
+        "stillNoAccess": "GitHub meldet weiterhin keinen Schreibzugriff auf das Repository des Blogs."
       }
     },
     "errors": {

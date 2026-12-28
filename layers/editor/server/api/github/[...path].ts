@@ -4,25 +4,6 @@
 
 const PREFIX = '/api/github'
 
-function hostOf(address: string): string {
-  try {
-    return new URL(address).host
-  } catch {
-    return ''
-  }
-}
-
-/**
- * The hosts the editor is opened under: the one this server answers on, and
- * the one of the blog where the administration is passed on from a path of
- * it. Behind such a rewrite the server sees its own host only; the address
- * GitHub returns to (NUXT_OAUTH_GITHUB_REDIRECT_URL) names the other.
- */
-function ownHosts(host: string, redirectUrl: unknown): string[] {
-  const configured = typeof redirectUrl === 'string' ? hostOf(redirectUrl) : ''
-  return [host, configured].filter(Boolean)
-}
-
 export default defineEventHandler(async (event) => {
   const config = useRuntimeConfig(event)
   const repository = editorRepository(event)
@@ -54,12 +35,7 @@ export default defineEventHandler(async (event) => {
   }
 
   // Writing calls only from the own site, not from a foreign one.
-  if (method !== 'GET') {
-    const origin = getRequestHeader(event, 'origin')
-    if (!origin || !ownHosts(url.host, config.oauth.github.redirectURL).includes(hostOf(origin))) {
-      throw createError({ statusCode: 403, statusMessage: 'Foreign origin' })
-    }
-  }
+  if (method !== 'GET') requireOwnOrigin(event)
 
   const token = await freshAccessToken(event)
   let response: Response
