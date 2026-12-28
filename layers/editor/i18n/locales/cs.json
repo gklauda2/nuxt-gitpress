@@ -35,6 +35,11 @@
       "dark": "Tmavý",
       "system": "Systém"
     },
+    "demo": {
+      "title": "Demo",
+      "hint": "Toto je ukázka: vyzkoušet lze cokoli. Nic se neukládá a po novém načtení stránky je vše jako předtím.",
+      "notSaved": "Nic nebylo uloženo"
+    },
     "login": {
       "title": "Přihlášení",
       "intro": "Editor ukládá příspěvky a obrázky do repozitáře na GitHubu. Přihlásit se může každý, kdo tam smí zapisovat.",

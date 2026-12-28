@@ -74,17 +74,31 @@ test('site and administration end up in one folder', () => {
 })
 
 test('a post does not build the administration again, its settings do', () => {
-  const first = build()[0].env.BLOG_APP_SECRET
+  const env = { NUXT_EDITOR_REPOSITORY: 'someone/other' }
+  const first = build(env)[0].env.BLOG_APP_SECRET
   write('content/posts/new.md')
-  assert.deepEqual(build().map(step => step.command), ['generate'])
+  assert.deepEqual(build(env).map(step => step.command), ['generate'])
   assert.equal(read('static/admin/_nuxt/editor.js'), '.vercel/output/static/admin/_nuxt/editor.js')
 
   write('content/settings.yml', 'title: Two')
-  const again = build()
+  const again = build(env)
   assert.deepEqual(again.map(step => step.command), ['build', 'generate'])
   // Nobody is signed out by it.
   assert.match(first, /^[0-9a-f]{64}$/)
   assert.equal(again[0].env.BLOG_APP_SECRET, first)
+})
+
+test('without a repository a post is part of the administration', () => {
+  build()
+  assert.deepEqual(build().map(step => step.command), ['generate'])
+  write('content/posts/another.md')
+  assert.deepEqual(build().map(step => step.command), ['build', 'generate'])
+})
+
+test('a demo has no repository, whatever is set', () => {
+  const ran = build({ BLOG_DEMO: '1', NUXT_EDITOR_REPOSITORY: 'someone/blog', VERCEL_GIT_PROVIDER: 'github', VERCEL_GIT_REPO_OWNER: 'someone', VERCEL_GIT_REPO_SLUG: 'blog' })
+  assert.equal(ran[0].command, 'build')
+  assert.equal(ran[0].env.BLOG_REPOSITORY, '')
 })
 
 test('a secret from the variables of the project is not written into the build', () => {

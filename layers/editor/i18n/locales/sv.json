@@ -35,6 +35,11 @@
       "dark": "Mörkt",
       "system": "System"
     },
+    "demo": {
+      "title": "Demo",
+      "hint": "Det här är en demo: prova vad du vill. Inget sparas, och när sidan laddas om är allt som förut igen.",
+      "notSaved": "Inget sparades"
+    },
     "login": {
       "title": "Logga in",
       "intro": "Redigeraren sparar inlägg och bilder i ett GitHub-repo. Den som får skriva dit får logga in.",

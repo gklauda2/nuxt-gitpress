@@ -35,6 +35,11 @@
       "dark": "Escuro",
       "system": "Sistema"
     },
+    "demo": {
+      "title": "Demo",
+      "hint": "Isto é uma demonstração: pode experimentar tudo. Nada é guardado e, ao recarregar a página, tudo volta ao estado original.",
+      "notSaved": "Nada foi guardado"
+    },
     "login": {
       "title": "Iniciar sessão",
       "intro": "O editor guarda artigos e imagens num repositório do GitHub. Pode entrar quem tiver permissão de escrita nele.",

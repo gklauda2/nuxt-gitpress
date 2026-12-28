@@ -33,6 +33,8 @@ npm run import -- export.xml --uploads <folder>   # take over a WordPress blog
 
 The scripts call `gitpress dev|generate|build|typecheck [--admin]` and `gitpress import`; all act on the blog in the current folder (`--dir <folder>` names another one).
 
+**An administration to try out.** `--demo` with `gitpress dev --admin`, `gitpress build --admin` or `gitpress build --one-project` makes an administration that is open to everyone and saves nothing: texts, sidebar and settings can be changed on the screen, the save button of a post, a page, the settings and the themes says that nothing was saved, and the media library shows the public files of the blog. It has no repository, even where a variable names one. It shows everything the content folder holds, drafts included, so build it from example content only.
+
 In a checkout of this repository the same `npm run` scripts work on the example under `sites/demo` (`npm install` first).
 
 **Setting up a blog from scratch**, from the GitHub account to the running site and administration, is described step by step in [docs/setup.md](docs/setup.md). The guide exists in all ten languages of the interface ([Deutsch](docs/setup.de.md) · [Français](docs/setup.fr.md) · [Italiano](docs/setup.it.md) · [Español](docs/setup.es.md) · [Nederlands](docs/setup.nl.md) · [Polski](docs/setup.pl.md) · [Português](docs/setup.pt.md) · [Svenska](docs/setup.sv.md) · [Čeština](docs/setup.cs.md)).

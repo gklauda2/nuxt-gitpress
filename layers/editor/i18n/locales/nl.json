@@ -35,6 +35,11 @@
       "dark": "Donker",
       "system": "Systeem"
     },
+    "demo": {
+      "title": "Demo",
+      "hint": "Dit is een demo: je kunt alles uitproberen. Er wordt niets opgeslagen en na het herladen van de pagina is alles weer als voorheen.",
+      "notSaved": "Er is niets opgeslagen"
+    },
     "login": {
       "title": "Inloggen",
       "intro": "De editor slaat berichten en afbeeldingen op in een GitHub-repository. Wie daar mag schrijven, mag zich aanmelden.",

@@ -17,6 +17,12 @@ const FUNCTION = '/__fallback'
 /** What the administration is made of; the same as in `template/ignore-build.mjs`. */
 const ADMIN_FILES = ['nuxt.config.ts', 'content.config.ts', 'package.json', 'package-lock.json', 'content/settings.yml', 'theme', 'themes']
 
+/**
+ * Without a repository to read from, the administration shows the posts and
+ * images it was built with: then they are part of it as well.
+ */
+const CONTENT_FILES = ['content', 'public']
+
 const escapeRegExp = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 function filesOf(path) {
@@ -33,9 +39,9 @@ function filesOf(path) {
 }
 
 /** Changes as soon as the administration has to be built again. */
-export function adminKey(site, extra = []) {
+export function adminKey(site, extra = [], more = []) {
   const hash = createHash('sha256')
-  for (const file of ADMIN_FILES.flatMap(name => filesOf(join(site, name))).sort()) {
+  for (const file of [...ADMIN_FILES, ...more].flatMap(name => filesOf(join(site, name))).sort()) {
     hash.update(`${relative(site, file).replace(/\\/g, '/')}\0`).update(readFileSync(file)).update('\0')
   }
   for (const part of extra) hash.update(`${part}\0`)
@@ -112,10 +118,12 @@ export function buildOneProject({ site, version, nuxi, env = process.env, log = 
   const kept = join(cache, 'admin')
   const stamp = join(cache, 'admin-key')
 
-  const repository = env.NUXT_EDITOR_REPOSITORY || repositoryOfHost(env)
+  // A demo saves nothing, wherever it is built from.
+  const demo = env.BLOG_DEMO === '1'
+  const repository = demo ? '' : env.NUXT_EDITOR_REPOSITORY || repositoryOfHost(env)
   // A secret of its own in the variables of the project wins, at run time too.
   const secret = env.NUXT_APP_SECRET ? '' : appSecret(cache)
-  const key = adminKey(site, [version, process.version, process.platform, repository, secret, env.GITPRESS_THEME ?? ''])
+  const key = adminKey(site, [version, process.version, process.platform, repository, secret, env.GITPRESS_THEME ?? '', demo ? 'demo' : ''], repository ? [] : CONTENT_FILES)
 
   rmSync(output, { recursive: true, force: true })
 

@@ -5,6 +5,7 @@
 //   gitpress generate              public site, static, into .output/public
 //   gitpress build --admin         administration with a server, into .output
 //   gitpress build --one-project   both for one project at Vercel, into .vercel/output
+//   gitpress build … --demo        administration to try out: it saves nothing
 //   gitpress typecheck [--admin]
 //   gitpress new <folder>          start a new blog
 //   gitpress import <export.xml> [--uploads <folder>] [--keep-originals] [--dry-run]
@@ -22,10 +23,10 @@ import { buildOneProject } from '../scripts/one-project.mjs'
 const root = dirname(dirname(fileURLToPath(import.meta.url)))
 const argv = process.argv.slice(2)
 const USAGE = `Usage:
-  gitpress dev [--admin]
+  gitpress dev [--admin] [--demo]
   gitpress generate
-  gitpress build --admin
-  gitpress build --one-project
+  gitpress build --admin [--demo]
+  gitpress build --one-project [--demo]
   gitpress typecheck [--admin]
   gitpress new <folder>
   gitpress import <export.xml> [--uploads <folder>] [--keep-originals] [--dry-run]
@@ -69,7 +70,15 @@ for (let index = 0; index < argv.length; index++) {
   if (argv[index] === '--dir') dir = argv[++index] ?? fail('--dir needs a folder.')
   else rest.push(argv[index])
 }
-const [command, ...args] = rest
+const [command, ...options] = rest
+// Only the command itself makes a demo, no variable that lies around.
+const demo = options.includes('--demo')
+const args = options.filter(option => option !== '--demo')
+delete process.env.BLOG_DEMO
+if (demo) {
+  if (!['dev', 'build'].includes(command) || !args.some(arg => ['--admin', '--one-project'].includes(arg))) fail('--demo goes with dev or build, and with --admin or --one-project.')
+  process.env.BLOG_DEMO = '1'
+}
 
 function newBlog(folder) {
   if (!folder) fail('Usage: gitpress new <folder>')

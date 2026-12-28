@@ -1,4 +1,5 @@
 import { createGlobalState } from '@vueuse/core'
+import { demoMedia } from '#build/demo-media'
 
 export interface MediaItem {
   // Path below the public folder: `uploads/2026/08/photo.jpg`
@@ -31,7 +32,7 @@ const RELOAD_PAUSE_MS = 5000
  * that an uploaded image is there everywhere at once.
  */
 export const useMediaStore = createGlobalState(() => {
-  const { config, configured, signedIn, target, client } = useEditorSession()
+  const { config, configured, demo, signedIn, target, client } = useEditorSession()
   const { t } = useNuxtApp().$i18n
   const language = useInterfaceLanguage()
   const blogText = useBlogText()
@@ -43,6 +44,8 @@ export const useMediaStore = createGlobalState(() => {
   const loaded = ref(false)
   const loading = ref(false)
   const available = computed(() => configured.value && signedIn.value)
+  // A demo shows the files of the blog, but neither takes nor removes any.
+  const readable = computed(() => demo || available.value)
 
   // The smaller versions of an image (`photo.480.avif`), by the path of the
   // image without its extension. They are not listed, but they go with it.
@@ -54,12 +57,14 @@ export const useMediaStore = createGlobalState(() => {
 
   /** Fetches the list. Simultaneous calls share one request. */
   function load(force = false): Promise<void> {
-    if (!available.value) return Promise.resolve()
+    if (!readable.value) return Promise.resolve()
     if (loaded.value && !force) return Promise.resolve()
     pending ??= (async () => {
       loading.value = true
       try {
-        const entries = await client().listTree(target.value, publicDir)
+        const entries = demo
+          ? demoMedia.map(file => ({ path: `${publicDir}/${file.path}`, sha: file.path, size: file.size }))
+          : await client().listTree(target.value, publicDir)
         const found = new Map<string, Array<{ path: string, sha: string }>>()
         for (const entry of entries) {
           const path = entry.path.slice(publicDir.length + 1)
@@ -292,5 +297,5 @@ export const useMediaStore = createGlobalState(() => {
     return { removed, kept }
   }
 
-  return { items, loaded, loading, available, load, upload, remove, usage, findUnused, removeUnused, resolveUrl, objectUrl }
+  return { items, loaded, loading, available, readable, load, upload, remove, usage, findUnused, removeUnused, resolveUrl, objectUrl }
 })

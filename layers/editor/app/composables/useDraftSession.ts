@@ -25,6 +25,8 @@ export function useDraftSession<T>(options: {
 }) {
   const { t, locale } = useI18n()
   const toast = useToast()
+  const readOnlyHint = useReadOnlyHint()
+  const { demo } = useEditorSession()
 
   // Unsaved is whatever differs from the state last loaded or saved.
   const savedState = ref(JSON.stringify(options.draft.value))
@@ -32,16 +34,22 @@ export function useDraftSession<T>(options: {
   const saving = ref(false)
 
   const saveHint = computed(() => {
-    if (!options.canSave.value) return t('editor.post.saveHints.noRepository')
+    if (!demo && readOnlyHint.value) return readOnlyHint.value
     const problem = options.problem()
     if (problem) return problem
     if (!dirty.value) return t('editor.post.saveHints.clean')
+    if (demo) return t('editor.demo.hint')
     return t('editor.post.saveHints.commit')
   })
-  const saveDisabled = computed(() => !options.canSave.value || Boolean(options.problem()) || !dirty.value)
+  const saveDisabled = computed(() => (!options.canSave.value && !demo) || Boolean(options.problem()) || !dirty.value)
 
   async function save() {
     if (saving.value || saveDisabled.value) return
+    // The button works as it would, up to the point where something is written.
+    if (demo) {
+      toast.add({ id: 'demo', title: t('editor.demo.notSaved'), description: t('editor.demo.hint'), color: 'info', icon: 'i-lucide-flask-conical' })
+      return
+    }
     saving.value = true
     // What is typed while saving counts as unsaved again afterwards.
     const snapshot: T = JSON.parse(JSON.stringify(options.draft.value))
@@ -108,7 +116,8 @@ export function useDraftSession<T>(options: {
     offered = false
   }
 
-  if (options.storageKey) {
+  // What cannot be saved is not kept either.
+  if (options.storageKey && options.canSave.value) {
     onMounted(() => {
       const storage = browserDraftStorage()
       const key = options.storageKey!()
@@ -175,16 +184,18 @@ export function useDraftSession<T>(options: {
     }
   })
 
-  // Do not lose unsaved work without a word.
+  // Do not lose unsaved work without a word. Where nothing can be saved, a
+  // question about it would only be in the way.
+  const wouldLose = () => options.canSave.value && dirty.value
   useEventListener('beforeunload', (event: BeforeUnloadEvent) => {
-    if (dirty.value) event.preventDefault()
+    if (wouldLose()) event.preventDefault()
   })
   onBeforeRouteLeave(() => {
-    if (dirty.value && !window.confirm(t('editor.post.confirmLeave'))) return false
+    if (wouldLose() && !window.confirm(t('editor.post.confirmLeave'))) return false
   })
   // Another language of the same post is the same route with another query.
   onBeforeRouteUpdate((to, from) => {
-    if (to.fullPath !== from.fullPath && dirty.value && !window.confirm(t('editor.post.confirmLeave'))) return false
+    if (to.fullPath !== from.fullPath && wouldLose() && !window.confirm(t('editor.post.confirmLeave'))) return false
   })
 
   return { dirty, saving, saveHint, saveDisabled, save }

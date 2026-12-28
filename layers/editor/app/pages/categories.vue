@@ -36,7 +36,7 @@ const ownCounts = computed(() => {
 })
 const ownCount = (name: string) => ownCounts.value.get(termSlug(name)) ?? 0
 
-const readOnlyHint = computed(() => store.canSave.value ? undefined : t('editor.post.saveHints.noRepository'))
+const readOnlyHint = useReadOnlyHint()
 
 function errorToast(title: string, error: unknown) {
   toast.add({

@@ -12,6 +12,8 @@ export function useEditorSession() {
   // Without a repository there is nowhere to save to. The server says
   // whether there is one (plugins/editor-state.client.ts), never which.
   const configured = useState('editor-configured', () => true)
+  // Built to be tried out: everything can be changed, nothing is saved.
+  const demo = config.demo === true
   const signedIn = computed(() => loggedIn.value)
   const target = computed(() => ({ repository: REPOSITORY_ALIAS, branch: config.branch }))
 
@@ -27,5 +29,5 @@ export function useEditorSession() {
     await clear()
   }
 
-  return { config, configured, signedIn, user, target, client, signOut }
+  return { config, configured, demo, signedIn, user, target, client, signOut }
 }

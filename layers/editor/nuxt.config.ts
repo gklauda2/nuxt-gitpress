@@ -24,6 +24,10 @@ const software = softwarePackage()
 // already knows what an instance of its own is told by variables.
 const oneProject = process.env.BLOG_ONE_PROJECT === '1'
 
+// An administration for everyone to try out: `gitpress build … --demo`. It has
+// no repository, whatever else is set, so there is nowhere to save to.
+const demo = process.env.BLOG_DEMO === '1'
+
 // The editor, with a small server part for the sign-in via GitHub. It is the
 // whole of the administration: the pages of the blog are not part of it.
 // The public site is built without this layer; the administration is an
@@ -71,6 +75,8 @@ export default defineNuxtConfig({
     // On the server only. Otherwise NUXT_APP_SECRET, see docs/setup.md.
     ...(oneProject && process.env.BLOG_APP_SECRET ? { appSecret: process.env.BLOG_APP_SECRET } : {}),
     editor: {
+      // The server's own word for it: no variable at run time ends a demo.
+      demoBuild: demo,
       // GitHub repository of the blog as `owner/name`: NUXT_EDITOR_REPOSITORY.
       // Empty means: the editor shows the posts from the build and cannot
       // save. Kept on the server, so that the administration does not tell
@@ -111,6 +117,8 @@ export default defineNuxtConfig({
         // Folder of the public files; the media library stores images in it
         // under uploads/<year>/<month>/.
         publicPath: 'public',
+        // Says so on every screen, see `useReadOnlyHint`.
+        demo,
         // The blog is served under the same address as the administration.
         sameHost: oneProject,
         // Filled in while building, see `softwarePackage` above.

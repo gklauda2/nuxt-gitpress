@@ -35,6 +35,11 @@
       "dark": "Scuro",
       "system": "Sistema"
     },
+    "demo": {
+      "title": "Demo",
+      "hint": "Questa è una demo: si può provare tutto. Non viene salvato nulla e ricaricando la pagina torna tutto come prima.",
+      "notSaved": "Non è stato salvato nulla"
+    },
     "login": {
       "title": "Accedi",
       "intro": "L’editor salva articoli e immagini in un repository GitHub. Può accedere chi ha il permesso di scrivervi.",

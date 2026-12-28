@@ -22,7 +22,10 @@ const { data: loaded, error } = await useAsyncData(`admin-sidebar-${useEditingLa
 // `order` in the files follows with "Save order".
 const boxes = ref<SidebarBoxEntry[]>(loaded.value ?? [])
 
-const readOnlyHint = computed(() => store.canSave.value ? undefined : t('editor.post.saveHints.noRepository'))
+const readOnlyHint = useReadOnlyHint()
+// In a demo a box can be added and tried out all the same.
+const { demo } = useEditorSession()
+const addHint = computed(() => demo ? undefined : readOnlyHint.value)
 
 function nameOf(entry: SidebarBoxEntry): string {
   const label = infoOf(entry.draft.kind).label
@@ -415,7 +418,7 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.sideba
                 {{ info.description }}
               </p>
             </div>
-            <UTooltip :text="readOnlyHint ?? t('editor.sidebar.addHint')">
+            <UTooltip :text="addHint ?? t('editor.sidebar.addHint')">
               <span>
                 <UButton
                   icon="i-lucide-plus"
@@ -423,7 +426,7 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.sideba
                   variant="outline"
                   size="sm"
                   data-box-add
-                  :disabled="Boolean(readOnlyHint)"
+                  :disabled="Boolean(addHint)"
                   :aria-label="t('editor.sidebar.addLabel', { name: info.label })"
                   @click="addBox(info.kind)"
                 >

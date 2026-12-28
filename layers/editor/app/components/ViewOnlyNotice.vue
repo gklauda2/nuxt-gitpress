@@ -3,17 +3,17 @@
 // themselves explain it in a tooltip, but a disabled button cannot be reached
 // with the keyboard.
 const { t } = useI18n()
-const { configured } = useEditorSession()
+const { configured, demo } = useEditorSession()
 </script>
 
 <template>
   <UAlert
     v-if="!configured"
-    color="warning"
+    :color="demo ? 'info' : 'warning'"
     variant="subtle"
-    icon="i-lucide-eye"
-    :title="t('editor.account.readOnly')"
-    :description="t('editor.account.readOnlyHint')"
+    :icon="demo ? 'i-lucide-flask-conical' : 'i-lucide-eye'"
+    :title="demo ? t('editor.demo.title') : t('editor.account.readOnly')"
+    :description="demo ? t('editor.demo.hint') : t('editor.account.readOnlyHint')"
     class="shrink-0"
   />
 </template>

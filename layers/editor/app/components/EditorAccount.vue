@@ -11,7 +11,8 @@ const props = defineProps<{
 }>()
 
 const { t } = useI18n()
-const { configured, user, signOut } = useEditorSession()
+const { configured, demo, user, signOut } = useEditorSession()
+const readOnlyName = computed(() => demo ? t('editor.demo.title') : t('editor.account.readOnly'))
 const colorMode = useColorMode()
 
 async function leave() {
@@ -19,7 +20,7 @@ async function leave() {
   await navigateTo('/login')
 }
 
-const name = computed(() => configured.value ? user.value?.name || user.value?.login || t('editor.account.menu') : t('editor.account.readOnly'))
+const name = computed(() => configured.value ? user.value?.name || user.value?.login || t('editor.account.menu') : readOnlyName.value)
 
 function look(value: 'light' | 'dark' | 'system', label: string, icon: string): DropdownMenuItem {
   return {
@@ -36,7 +37,7 @@ function look(value: 'light' | 'dark' | 'system', label: string, icon: string): 
 }
 
 const items = computed<DropdownMenuItem[][]>(() => [
-  [{ type: 'label', label: configured.value ? user.value?.login ?? t('editor.account.menu') : t('editor.account.readOnly') }],
+  [{ type: 'label', label: configured.value ? user.value?.login ?? t('editor.account.menu') : readOnlyName.value }],
   [
     look('light', t('editor.account.light'), 'i-lucide-sun'),
     look('dark', t('editor.account.dark'), 'i-lucide-moon'),
@@ -54,14 +55,14 @@ const items = computed<DropdownMenuItem[][]>(() => [
   >
     <UButton
       :avatar="configured && user?.avatarUrl ? { src: user.avatarUrl, alt: '' } : undefined"
-      :icon="configured ? (user?.avatarUrl ? undefined : 'i-lucide-circle-user') : 'i-lucide-eye'"
+      :icon="configured ? (user?.avatarUrl ? undefined : 'i-lucide-circle-user') : demo ? 'i-lucide-flask-conical' : 'i-lucide-eye'"
       :label="props.collapsed ? undefined : name"
       :trailing-icon="props.collapsed ? undefined : 'i-lucide-chevrons-up-down'"
-      :color="configured ? 'neutral' : 'warning'"
+      :color="configured ? 'neutral' : demo ? 'info' : 'warning'"
       :variant="configured ? 'ghost' : 'subtle'"
       block
       :square="props.collapsed"
-      :aria-label="configured ? t('editor.account.menuOf', { name }) : t('editor.account.readOnlyHint')"
+      :aria-label="configured ? t('editor.account.menuOf', { name }) : demo ? t('editor.demo.hint') : t('editor.account.readOnlyHint')"
       class="data-[state=open]:bg-elevated"
       :ui="{ label: 'truncate', trailingIcon: 'ms-auto text-dimmed' }"
     />

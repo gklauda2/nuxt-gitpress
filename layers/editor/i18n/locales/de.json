@@ -35,6 +35,11 @@
       "dark": "Dunkel",
       "system": "System"
     },
+    "demo": {
+      "title": "Demo",
+      "hint": "Das ist eine Demo: Probier alles aus. Gespeichert wird nichts, und beim Neuladen der Seite ist alles wieder wie vorher.",
+      "notSaved": "Nichts gespeichert"
+    },
     "login": {
       "title": "Anmelden",
       "intro": "Der Editor speichert Beiträge und Bilder in ein GitHub-Repository. Hinein darf, wer dort schreiben kann.",

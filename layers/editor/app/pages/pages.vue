@@ -24,7 +24,7 @@ const columns = computed<TableColumn<PageSummary>[]>(() => [
   { id: 'actions', header: t('editor.common.actions'), meta: { class: { th: 'text-end' } } }
 ])
 
-const readOnlyHint = computed(() => store.canSave.value ? undefined : t('editor.post.saveHints.noRepository'))
+const readOnlyHint = useReadOnlyHint()
 
 // Deleting asks first; the dialog names the page.
 const table = ref<HTMLElement>()

@@ -35,6 +35,11 @@
       "dark": "Dark",
       "system": "System"
     },
+    "demo": {
+      "title": "Demo",
+      "hint": "This is a demo: try anything you like. Nothing is saved, and reloading the page brings back the original.",
+      "notSaved": "Nothing was saved"
+    },
     "login": {
       "title": "Sign in",
       "intro": "The editor saves posts and images to a GitHub repository. Whoever can write there may sign in.",

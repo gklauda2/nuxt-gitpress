@@ -35,6 +35,11 @@
       "dark": "Sombre",
       "system": "Système"
     },
+    "demo": {
+      "title": "Démo",
+      "hint": "Ceci est une démo : tout peut être essayé. Rien n’est enregistré, et recharger la page rétablit l’état d’origine.",
+      "notSaved": "Rien n’a été enregistré"
+    },
     "login": {
       "title": "Connexion",
       "intro": "L’éditeur enregistre les articles et les images dans un dépôt GitHub. Peut se connecter quiconque a le droit d’y écrire.",

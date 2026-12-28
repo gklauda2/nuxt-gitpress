@@ -57,7 +57,7 @@ const columns = computed<TableColumn<PostSummary>[]>(() => [
   { id: 'actions', header: t('editor.common.actions'), meta: { class: { th: 'text-end' } } }
 ])
 
-const readOnlyHint = computed(() => store.canSave.value ? undefined : t('editor.post.saveHints.noRepository'))
+const readOnlyHint = useReadOnlyHint()
 const nameOf = (post: PostSummary) => post.title || post.stem
 
 function errorToast(title: string, error: unknown) {

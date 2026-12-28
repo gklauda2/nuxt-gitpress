@@ -35,6 +35,11 @@
       "dark": "Ciemny",
       "system": "Systemowy"
     },
+    "demo": {
+      "title": "Demo",
+      "hint": "To jest wersja demonstracyjna: można wypróbować wszystko. Nic nie zostanie zapisane, a po odświeżeniu strony wszystko wróci do stanu początkowego.",
+      "notSaved": "Nic nie zapisano"
+    },
     "login": {
       "title": "Logowanie",
       "intro": "Edytor zapisuje wpisy i obrazy w repozytorium GitHuba. Zalogować może się każdy, kto ma tam prawo zapisu.",

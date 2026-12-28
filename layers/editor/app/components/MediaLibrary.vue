@@ -16,6 +16,7 @@ const emit = defineEmits<{
 }>()
 
 const media = useMediaStore()
+const readOnlyHint = useReadOnlyHint()
 const toast = useToast()
 const { t } = useI18n()
 const language = useInterfaceLanguage()
@@ -116,7 +117,7 @@ const keepOriginal = ref(false)
 async function upload(files: File[]) {
   // What the media library does not know is passed on too: the upload names the file it refuses.
   const images = files.filter(file => file.size > 0)
-  if (!images.length || uploading.value) return
+  if (!images.length || uploading.value || !media.available.value) return
   uploading.value = { current: 0, total: images.length }
   try {
     const added = await media.upload(images, { keepOriginal: keepOriginal.value }, (done, total) => {
@@ -311,7 +312,7 @@ async function copyUrl() {
 <template>
   <div
     class="relative flex min-h-0 flex-1 flex-col lg:flex-row"
-    @dragover.prevent="dropActive = true"
+    @dragover.prevent="dropActive = media.available.value"
     @dragleave.self="dropActive = false"
     @drop.prevent="onDrop"
   >
@@ -358,6 +359,7 @@ async function copyUrl() {
           size="sm"
           :loading="cleanupBusy && !cleanup"
           :disabled="!media.available.value || Boolean(cleanup) || Boolean(uploading)"
+          :title="readOnlyHint"
           data-cleanup-start
           @click="startCleanup"
         >
@@ -367,13 +369,14 @@ async function copyUrl() {
           v-model="keepOriginal"
           :label="t('editor.media.keepOriginal')"
           :description="t('editor.media.keepOriginalHelp')"
-          :disabled="Boolean(uploading)"
+          :disabled="Boolean(uploading) || !media.available.value"
         />
         <UButton
           icon="i-lucide-upload"
           size="sm"
           :loading="Boolean(uploading)"
           :disabled="!media.available.value"
+          :title="readOnlyHint"
           @click="fileInput?.click()"
         >
           {{ uploading ? t('editor.media.uploading', uploading) : t('editor.media.upload') }}
@@ -393,7 +396,7 @@ async function copyUrl() {
         data-media-wall
       >
         <UAlert
-          v-if="!media.available.value"
+          v-if="!media.readable.value"
           color="warning"
           variant="subtle"
           icon="i-lucide-info"
@@ -504,7 +507,7 @@ async function copyUrl() {
           {{ media.items.value.length ? t('editor.media.noMatch') : t('editor.media.empty') }}
         </p>
         <MasonryGrid
-          v-if="media.available.value && !loadError && shown.length"
+          v-if="media.readable.value && !loadError && shown.length"
           :items="shown"
           :column-width="THUMB_COLUMN_WIDTH"
           :gap="8"
@@ -558,7 +561,7 @@ async function copyUrl() {
           </template>
         </MasonryGrid>
         <div
-          v-if="media.available.value && !loadError && !cleanup && visible.length > PAGE_SIZE"
+          v-if="media.readable.value && !loadError && !cleanup && visible.length > PAGE_SIZE"
           class="flex flex-col items-center gap-2 p-4"
         >
           <p
@@ -647,7 +650,8 @@ async function copyUrl() {
         {{ t('editor.media.select') }}
       </UButton>
 
-      <div>
+      <!-- Both ask the repository. -->
+      <div v-if="media.available.value">
         <UButton
           v-if="!usage"
           color="neutral"
@@ -675,7 +679,10 @@ async function copyUrl() {
         </template>
       </div>
 
-      <div class="mt-auto">
+      <div
+        v-if="media.available.value"
+        class="mt-auto"
+      >
         <UButton
           v-if="!confirmDelete"
           icon="i-lucide-trash"
