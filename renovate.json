@@ -1,0 +1,16 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "schedule": ["before 6am on monday"],
+  "packageRules": [
+    {
+      "description": "One version of the Tiptap core in the tree, the one Nuxt UI brings: they move together.",
+      "groupName": "editor",
+      "matchPackageNames": ["@nuxt/ui", "@tiptap/**"]
+    },
+    {
+      "groupName": "nuxt",
+      "matchPackageNames": ["nuxt", "@nuxt/content", "@nuxt/fonts", "@nuxt/kit", "@nuxtjs/i18n"]
+    }
+  ]
+}
