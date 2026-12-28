@@ -180,6 +180,7 @@
       "deleteFailed": "Impossibile eliminare la pagina"
     },
     "page": {
+      "section": "Dettagli della pagina",
       "notLoadable": "Impossibile caricare la pagina",
       "notFound": "Pagina non trovata",
       "slugHelp": "Cambiando lo slug cambia l’indirizzo della pagina. I link al vecchio indirizzo, anche nel menu, non vengono aggiornati.",
@@ -418,6 +419,10 @@
       "shownCount": "{shown} di {total} file mostrati",
       "empty": "Ancora nessuna immagine. Trascina qui i file per caricarli.",
       "details": "Dettagli dell’immagine",
+      "enlarge": "Mostra l’immagine ingrandita",
+      "previous": "Immagine precedente",
+      "next": "Immagine successiva",
+      "pickHint": "Seleziona un file per vederne i dettagli. Un doppio clic mostra un’immagine ingrandita.",
       "url": "Indirizzo",
       "copyUrl": "Copia indirizzo",
       "urlCopied": "Indirizzo copiato",

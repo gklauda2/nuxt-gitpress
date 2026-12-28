@@ -180,6 +180,7 @@
       "deleteFailed": "No se ha podido borrar la página"
     },
     "page": {
+      "section": "Datos de la página",
       "notLoadable": "No se ha podido cargar la página",
       "notFound": "Página no encontrada",
       "slugHelp": "Cambiar el slug cambia la dirección de la página. Los enlaces a la dirección antigua, también los del menú, no se actualizan.",
@@ -418,6 +419,10 @@
       "shownCount": "{shown} de {total} archivos mostrados",
       "empty": "Aún no hay imágenes. Arrastra archivos aquí para subirlos.",
       "details": "Detalles de la imagen",
+      "enlarge": "Mostrar la imagen en grande",
+      "previous": "Imagen anterior",
+      "next": "Imagen siguiente",
+      "pickHint": "Selecciona un archivo para ver sus detalles. Un doble clic muestra una imagen en grande.",
       "url": "Dirección",
       "copyUrl": "Copiar dirección",
       "urlCopied": "Dirección copiada",

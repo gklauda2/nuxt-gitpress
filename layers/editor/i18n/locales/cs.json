@@ -180,6 +180,7 @@
       "deleteFailed": "Stránku se nepodařilo smazat"
     },
     "page": {
+      "section": "Údaje o stránce",
       "notLoadable": "Stránku se nepodařilo načíst",
       "notFound": "Stránka nenalezena",
       "slugHelp": "Změnou názvu v URL se změní adresa stránky. Odkazy na starou adresu, také v nabídce, se neupraví.",
@@ -418,6 +419,10 @@
       "shownCount": "Zobrazeno souborů: {shown} z {total}",
       "empty": "Zatím žádné obrázky. Nahrajete je přetažením souborů sem.",
       "details": "Údaje o obrázku",
+      "enlarge": "Zobrazit obrázek ve velkém",
+      "previous": "Předchozí obrázek",
+      "next": "Další obrázek",
+      "pickHint": "Vyber soubor a uvidíš jeho údaje. Dvojklik zobrazí obrázek ve velkém.",
       "url": "Adresa",
       "copyUrl": "Kopírovat adresu",
       "urlCopied": "Adresa zkopírována",

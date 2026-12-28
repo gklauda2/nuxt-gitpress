@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useDebounceFn } from '@vueuse/core'
+import { useDebounceFn, useTimeoutFn } from '@vueuse/core'
 import type { MediaItem, MediaUsage } from '../composables/useMediaStore'
 
 // The media library: grid of all images with search, month filter, upload and
@@ -59,6 +59,7 @@ const drawn = computed(() => visible.value.slice(0, drawnCount.value))
 watch([search, month, kind], () => {
   drawnCount.value = PAGE_SIZE
 })
+const wall = useTemplateRef<HTMLElement>('wall')
 const moreButton = useTemplateRef<HTMLElement>('moreButton')
 async function showMore() {
   const first = drawnCount.value
@@ -302,6 +303,47 @@ async function removePicked() {
   await searchUnused()
 }
 
+// An image in full size: by a double click, or by a click on the image that is
+// selected already. In the picker a double click takes the image over instead.
+const viewing = ref(false)
+const images = computed(() => (cleanup.value ? cleanup.value.items : visible.value).filter(isImage))
+const neighbours = computed(() => neighboursOf(images.value, selected.value?.path))
+
+function pick(item: MediaItem) {
+  if (!props.selectable && isImage(item) && selected.value?.path === item.path) viewing.value = true
+  else selected.value = item
+}
+
+function step(direction: -1 | 1) {
+  const item = direction < 0 ? neighbours.value.previous : neighbours.value.next
+  if (!item) return
+  selected.value = item
+  // The tile it leads to is drawn, so that the library is there on closing.
+  const place = visible.value.indexOf(item)
+  while (place >= drawnCount.value) drawnCount.value += PAGE_SIZE
+}
+
+function focusSelected() {
+  const thumb = [...wall.value?.querySelectorAll<HTMLElement>('[data-media-thumb]') ?? []]
+    .find(element => element.dataset.mediaThumb === selected.value?.path)
+  thumb?.focus()
+}
+
+// On a narrow screen the details take room from the grid. They wait for the
+// second click of a double click, which would land on another tile otherwise.
+// On a wide one their column is always there, for the same reason.
+const DOUBLE_CLICK_MS = 300
+const detailsShown = ref(false)
+const { start: showDetailsSoon, stop: keepDetailsHidden } = useTimeoutFn(() => {
+  detailsShown.value = true
+}, DOUBLE_CLICK_MS, { immediate: false })
+watch(() => Boolean(selected.value), (some) => {
+  if (some) return showDetailsSoon()
+  keepDetailsHidden()
+  detailsShown.value = false
+  viewing.value = false
+})
+
 async function copyUrl() {
   if (!selected.value) return
   await navigator.clipboard.writeText(selected.value.url)
@@ -392,6 +434,7 @@ async function copyUrl() {
       </div>
 
       <div
+        ref="wall"
         class="min-h-0 flex-1 overflow-y-auto p-3"
         data-media-wall
       >
@@ -522,8 +565,8 @@ async function copyUrl() {
                 :class="selected?.path === item.path ? 'border-primary ring-2 ring-primary' : 'border-default hover:border-accented'"
                 :title="item.name"
                 :aria-pressed="selected?.path === item.path"
-                data-media-thumb
-                @click="selected = item"
+                :data-media-thumb="item.path"
+                @click="pick(item)"
                 @dblclick="selectable && emit('select', item)"
               >
                 <!-- Until the image has loaded, an assumed aspect ratio keeps the space free. -->
@@ -589,8 +632,16 @@ async function copyUrl() {
     </div>
 
     <aside
-      v-if="selected"
+      v-if="!selected"
+      class="hidden w-72 shrink-0 border-l border-default p-3 text-muted lg:block"
+      :aria-label="t('editor.media.details')"
+    >
+      {{ t('editor.media.pickHint') }}
+    </aside>
+    <aside
+      v-else
       class="flex max-h-[50%] shrink-0 flex-col gap-3 overflow-y-auto border-t border-default p-3 lg:max-h-none lg:w-72 lg:border-t-0 lg:border-l"
+      :class="{ 'max-lg:hidden': !detailsShown }"
       :aria-label="t('editor.media.details')"
     >
       <span
@@ -603,14 +654,22 @@ async function copyUrl() {
           aria-hidden="true"
         />
       </span>
-      <img
+      <button
         v-else
-        :key="selected.path"
-        :src="selected.url"
-        :alt="selected.name"
-        class="max-h-56 w-full rounded-md border border-default bg-elevated object-contain"
-        @load="onDetailLoad"
+        type="button"
+        class="shrink-0 cursor-zoom-in rounded-md outline-primary focus-visible:outline-2"
+        :title="t('editor.media.enlarge')"
+        :aria-label="t('editor.media.enlarge')"
+        @click="viewing = true"
       >
+        <img
+          :key="selected.path"
+          :src="selected.url"
+          alt=""
+          class="max-h-56 w-full rounded-md border border-default bg-elevated object-contain"
+          @load="onDetailLoad"
+        >
+      </button>
 
       <div>
         <p class="font-medium break-all">
@@ -724,6 +783,16 @@ async function copyUrl() {
         </div>
       </div>
     </aside>
+
+    <MediaViewer
+      v-if="selected && isImage(selected)"
+      v-model:open="viewing"
+      :item="selected"
+      :has-previous="Boolean(neighbours.previous)"
+      :has-next="Boolean(neighbours.next)"
+      @step="step"
+      @closed="focusSelected"
+    />
 
     <div
       v-if="dropActive"

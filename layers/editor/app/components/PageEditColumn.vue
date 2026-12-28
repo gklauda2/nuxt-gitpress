@@ -38,6 +38,12 @@ const slugError = computed(() => {
   if (props.problem === 'taken') return t('editor.page.problems.taken')
   return undefined
 })
+
+// A field with an objection must be visible: the section opens for it.
+const detailsOpen = ref(props.isNew)
+watch(() => props.problem, (problem) => {
+  if (problem) detailsOpen.value = true
+})
 </script>
 
 <template>
@@ -45,53 +51,70 @@ const slugError = computed(() => {
     class="min-h-0 min-w-0 flex-1 overflow-y-auto"
     :aria-label="t('editor.common.edit')"
   >
-    <div class="grid gap-3 border-b border-default px-4 py-4 sm:grid-cols-2">
-      <UFormField
-        :label="t('editor.post.fields.title')"
-        :error="problem === 'title' ? t('editor.post.problems.title') : undefined"
-        required
+    <UCollapsible
+      v-model:open="detailsOpen"
+      class="border-b border-default"
+    >
+      <UButton
+        color="neutral"
+        variant="ghost"
+        trailing-icon="i-lucide-chevron-down"
+        block
+        class="justify-between rounded-none px-4 py-2.5 font-semibold"
       >
-        <UInput
-          v-model="draft.title"
-          class="w-full"
-        />
-      </UFormField>
+        {{ t('editor.page.section') }}
+      </UButton>
 
-      <UFormField
-        :label="t('editor.post.fields.slug')"
-        :hint="`/${draft.addressSlug || draft.slug || '…'}`"
-        :help="linked ? t('editor.languages.linkedHelp') : isNew ? undefined : t('editor.page.slugHelp')"
-        :error="slugError"
-        :required="!linked"
-      >
-        <UInput
-          v-model="slugField"
-          :placeholder="linked ? draft.slug : undefined"
-          class="w-full"
-          @update:model-value="slugEdited = true"
-        />
-      </UFormField>
+      <template #content>
+        <div class="grid gap-3 px-4 pb-4 sm:grid-cols-2">
+          <UFormField
+            :label="t('editor.post.fields.title')"
+            :error="problem === 'title' ? t('editor.post.problems.title') : undefined"
+            required
+          >
+            <UInput
+              v-model="draft.title"
+              class="w-full"
+            />
+          </UFormField>
 
-      <UFormField
-        :label="t('editor.post.fields.description')"
-        class="sm:col-span-2"
-      >
-        <UTextarea
-          v-model="draft.description"
-          :rows="2"
-          autoresize
-          class="w-full"
-        />
-      </UFormField>
+          <UFormField
+            :label="t('editor.post.fields.slug')"
+            :hint="`/${draft.addressSlug || draft.slug || '…'}`"
+            :help="linked ? t('editor.languages.linkedHelp') : isNew ? undefined : t('editor.page.slugHelp')"
+            :error="slugError"
+            :required="!linked"
+          >
+            <UInput
+              v-model="slugField"
+              :placeholder="linked ? draft.slug : undefined"
+              class="w-full"
+              @update:model-value="slugEdited = true"
+            />
+          </UFormField>
 
-      <UFormField
-        :label="t('editor.post.fields.draft')"
-        :help="t('editor.post.fields.draftHelp')"
-        class="sm:col-span-2"
-      >
-        <USwitch v-model="draft.isDraft" />
-      </UFormField>
-    </div>
+          <UFormField
+            :label="t('editor.post.fields.description')"
+            class="sm:col-span-2"
+          >
+            <UTextarea
+              v-model="draft.description"
+              :rows="2"
+              autoresize
+              class="w-full"
+            />
+          </UFormField>
+
+          <UFormField
+            :label="t('editor.post.fields.draft')"
+            :help="t('editor.post.fields.draftHelp')"
+            class="sm:col-span-2"
+          >
+            <USwitch v-model="draft.isDraft" />
+          </UFormField>
+        </div>
+      </template>
+    </UCollapsible>
 
     <MarkdownField v-model="draft.markdown" />
   </section>

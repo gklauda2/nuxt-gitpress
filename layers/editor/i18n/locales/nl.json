@@ -180,6 +180,7 @@
       "deleteFailed": "De pagina kon niet worden verwijderd"
     },
     "page": {
+      "section": "Paginagegevens",
       "notLoadable": "Pagina kon niet worden geladen",
       "notFound": "Pagina niet gevonden",
       "slugHelp": "Een andere slug verandert het adres van de pagina. Links naar het oude adres, ook in het menu, worden niet aangepast.",
@@ -418,6 +419,10 @@
       "shownCount": "{shown} van {total} bestanden getoond",
       "empty": "Nog geen afbeeldingen. Sleep bestanden hierheen om ze te uploaden.",
       "details": "Afbeeldingsgegevens",
+      "enlarge": "Afbeelding groot tonen",
+      "previous": "Vorige afbeelding",
+      "next": "Volgende afbeelding",
+      "pickHint": "Kies een bestand om de gegevens te zien. Dubbelklikken toont een afbeelding groot.",
       "url": "Adres",
       "copyUrl": "Adres kopiëren",
       "urlCopied": "Adres gekopieerd",

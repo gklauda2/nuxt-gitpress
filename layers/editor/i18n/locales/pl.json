@@ -180,6 +180,7 @@
       "deleteFailed": "Nie udało się usunąć strony"
     },
     "page": {
+      "section": "Szczegóły strony",
       "notLoadable": "Nie udało się wczytać strony",
       "notFound": "Nie znaleziono strony",
       "slugHelp": "Zmiana uproszczonej nazwy zmienia adres strony. Odnośniki do starego adresu, także w menu, nie zostaną dostosowane.",
@@ -418,6 +419,10 @@
       "shownCount": "Wyświetlono plików: {shown} z {total}",
       "empty": "Nie ma jeszcze obrazków. Przeciągnij tutaj pliki, aby je przesłać.",
       "details": "Szczegóły obrazka",
+      "enlarge": "Pokaż obrazek w dużym rozmiarze",
+      "previous": "Poprzedni obrazek",
+      "next": "Następny obrazek",
+      "pickHint": "Wybierz plik, aby zobaczyć jego szczegóły. Podwójne kliknięcie pokazuje obrazek w dużym rozmiarze.",
       "url": "Adres",
       "copyUrl": "Kopiuj adres",
       "urlCopied": "Skopiowano adres",

@@ -180,6 +180,7 @@
       "deleteFailed": "Sidan kunde inte tas bort"
     },
     "page": {
+      "section": "Siddetaljer",
       "notLoadable": "Sidan kunde inte laddas",
       "notFound": "Sidan hittades inte",
       "slugHelp": "Om du ändrar sluggen ändras sidans adress. Länkar till den gamla adressen, även i menyn, justeras inte.",
@@ -418,6 +419,10 @@
       "shownCount": "{shown} av {total} filer visas",
       "empty": "Inga bilder än. Dra filer hit för att ladda upp dem.",
       "details": "Bilddetaljer",
+      "enlarge": "Visa bilden stort",
+      "previous": "Föregående bild",
+      "next": "Nästa bild",
+      "pickHint": "Välj en fil för att se dess uppgifter. Ett dubbelklick visar en bild stort.",
       "url": "Adress",
       "copyUrl": "Kopiera adress",
       "urlCopied": "Adressen har kopierats",

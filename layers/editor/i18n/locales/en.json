@@ -180,6 +180,7 @@
       "deleteFailed": "The page could not be deleted"
     },
     "page": {
+      "section": "Page details",
       "notLoadable": "Page could not be loaded",
       "notFound": "Page not found",
       "slugHelp": "Changing the slug changes the address of the page. Links to the old address, also in the menu, are not adjusted.",
@@ -418,6 +419,10 @@
       "shownCount": "{shown} of {total} files shown",
       "empty": "No images yet. Drag files here to upload.",
       "details": "Image details",
+      "enlarge": "Show the image large",
+      "previous": "Previous image",
+      "next": "Next image",
+      "pickHint": "Select a file to see its details. A double click shows an image large.",
       "url": "Address",
       "copyUrl": "Copy address",
       "urlCopied": "Address copied",

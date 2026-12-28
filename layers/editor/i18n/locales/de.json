@@ -180,6 +180,7 @@
       "deleteFailed": "Die Seite ließ sich nicht löschen"
     },
     "page": {
+      "section": "Angaben zur Seite",
       "notLoadable": "Seite nicht ladbar",
       "notFound": "Seite nicht gefunden",
       "slugHelp": "Ein anderer Adress-Teil ändert die Adresse der Seite. Links auf die alte Adresse, auch im Menü, werden nicht angepasst.",
@@ -418,6 +419,10 @@
       "shownCount": "{shown} von {total} Dateien angezeigt",
       "empty": "Noch keine Bilder. Zum Hochladen Dateien hierher ziehen.",
       "details": "Angaben zum Bild",
+      "enlarge": "Bild groß zeigen",
+      "previous": "Voriges Bild",
+      "next": "Nächstes Bild",
+      "pickHint": "Wähle eine Datei, um ihre Angaben zu sehen. Ein Doppelklick zeigt ein Bild groß.",
       "url": "Adresse",
       "copyUrl": "Adresse kopieren",
       "urlCopied": "Adresse kopiert",
