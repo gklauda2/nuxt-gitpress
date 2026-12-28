@@ -48,8 +48,22 @@
       "errors": {
         "account": "Dit GitHub-account heeft geen toegang tot de editor.",
         "permission": "Dit GitHub-account mag niet naar de repository van het blog schrijven, of de GitHub App is er niet voor geïnstalleerd.",
-        "setup": "Inloggen is nog niet ingericht: de client-ID en het secret van de GitHub App ontbreken op de server.",
+        "setup": "Inloggen is nog niet ingericht: de client-ID van de GitHub App ontbreekt op de server.",
         "login": "Inloggen met GitHub is mislukt. Probeer het opnieuw."
+      },
+      "device": {
+        "enter": "Voer deze code in bij GitHub om in te loggen:",
+        "copy": "Code kopiëren",
+        "copied": "Gekopieerd",
+        "open": "GitHub openen",
+        "waiting": "Dit venster gaat vanzelf verder zodra GitHub de code heeft.",
+        "warning": "Voer alleen een code in die je zojuist zelf hier hebt aangevraagd.",
+        "expired": "De code is niet meer geldig. Vraag een nieuwe aan.",
+        "denied": "Het inloggen is bij GitHub geannuleerd.",
+        "access": "Je bent ingelogd bij GitHub. Er is nog één stap: geef daar toegang tot de repository van je blog. Kies alleen deze ene repository.",
+        "install": "Toegang geven bij GitHub",
+        "again": "Ik heb toegang gegeven",
+        "stillNoAccess": "GitHub meldt nog steeds geen schrijftoegang tot de repository van het blog."
       }
     },
     "errors": {

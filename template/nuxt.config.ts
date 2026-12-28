@@ -1,9 +1,8 @@
 import { layers } from 'nuxt-gitpress'
 
-// Two instances from the same blog: the public site is built statically and
-// without the editor (`npm run build`). `npm run build:admin` builds the
-// administration, a separate instance with a server that runs under a
-// different address.
+// `npm run build` builds both parts of the blog: the public site, as plain
+// files and without the editor, and the administration under `/admin/`, which
+// is the only part with a server.
 //
 // Theme, core and editor come from the software. For a look of your own,
 // copy `themes/default` from `node_modules/nuxt-gitpress` to `theme/`

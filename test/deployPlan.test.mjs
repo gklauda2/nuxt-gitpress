@@ -1,7 +1,8 @@
 // node --test test/
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { deployPlan, domainPlan, projectName, quoteArg, repositoryOfRemote, withHostRedirect } from '../scripts/deploy-plan.mjs'
+import { readFileSync } from 'node:fs'
+import { deployPlan, domainPlan, isOneProject, projectName, quoteArg, repositoryOfRemote, withHostRedirect } from '../scripts/deploy-plan.mjs'
 
 test('the repository is read from every form of a GitHub remote', () => {
   for (const address of ['git@github.com:someone/blog.git', 'https://github.com/someone/blog', 'https://github.com/someone/blog.git/', 'git@github-work:someone/blog.git', 'ssh://git@github.com/someone/blog.git', 'https://token@github.com/someone/blog.git']) {
@@ -36,24 +37,29 @@ test('the redirect is written once and keeps what else is there', () => {
   assert.equal(withHostRedirect(alone, domainPlan('blog.example.org')), alone)
 })
 
-test('the plan sets up two projects, the domain and four variables', () => {
-  const steps = deployPlan({ publicProject: 'blog', adminProject: 'bladmin', repository: 'someone/blog', domain: domainPlan('example.org') })
-  assert.deepEqual(steps.slice(0, 2).map(step => step.args), [['project', 'create', 'blog'], ['project', 'create', 'bladmin']])
-  const settings = steps.filter(step => step.args[1] === 'update')
-  assert.ok(settings[0].args.includes('.output/public'))
-  assert.ok(!settings[1].args.includes('--output-directory'))
-  assert.ok(settings[1].args.includes('npm run build:admin'))
-  assert.deepEqual(steps.filter(step => step.connect).map(step => step.connect), ['blog', 'bladmin'])
+test('the plan sets up one project, the domain and three variables', () => {
+  const steps = deployPlan({ project: 'blog', repository: 'someone/blog', domain: domainPlan('example.org') })
+  assert.deepEqual(steps.filter(step => step.args[1] === 'create').map(step => step.args[2]), ['blog'])
+  assert.deepEqual(steps.filter(step => step.connect).map(step => step.connect), ['blog'])
   assert.deepEqual(steps.filter(step => step.args[0] === 'domains').map(step => step.args[2]), ['example.org', 'www.example.org'])
-  const variables = steps.filter(step => step.secret)
-  assert.deepEqual(variables.map(step => step.args[2]), ['NUXT_EDITOR_REPOSITORY', 'NUXT_APP_SECRET', 'NUXT_OAUTH_GITHUB_CLIENT_ID', 'NUXT_OAUTH_GITHUB_CLIENT_SECRET'])
-  for (const step of variables) assert.ok(step.args.includes('bladmin') && !step.args.includes('--value'))
+  const variables = steps.filter(step => step.value)
+  assert.deepEqual(variables.map(step => step.args[2]), ['NUXT_APP_SECRET', 'NUXT_OAUTH_GITHUB_CLIENT_ID', 'NUXT_EDITOR_APP_NAME'])
+  assert.deepEqual(variables.map(step => step.args.includes('--sensitive')), [true, false, false])
+  assert.ok(!variables.some(step => step.args.includes('--value')))
 })
 
-test('no value of a variable is ever an argument', () => {
-  const steps = deployPlan({ publicProject: 'blog', adminProject: 'bladmin', repository: 'someone/blog' })
-  assert.ok(!steps.some(step => step.args[0] === 'domains'))
-  assert.ok(!steps.filter(step => step.secret).some(step => step.args.includes('someone/blog')))
+test('without a domain none is added', () => {
+  assert.ok(!deployPlan({ project: 'blog', repository: 'someone/blog' }).some(step => step.args[0] === 'domains'))
+})
+
+test('a new blog is one project, one set up earlier is told apart', () => {
+  const read = name => JSON.parse(readFileSync(new URL(`../template/${name}`, import.meta.url), 'utf8'))
+  assert.equal(isOneProject(read('package.json')), true)
+  assert.equal(isOneProject({ scripts: { build: 'gitpress generate' } }), false)
+  assert.equal(isOneProject({}), false)
+  // What the host has to know is in the repository, not in its settings.
+  assert.equal(read('vercel.json').buildCommand, 'npm run build')
+  assert.equal(read('vercel.json').ignoreCommand, 'node ignore-build.mjs')
 })
 
 test('arguments are quoted for a shell, and what cannot be is refused', () => {

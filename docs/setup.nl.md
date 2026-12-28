@@ -6,11 +6,11 @@ Aan het eind heb je:
 
 - een **repository** op GitHub met je teksten, afbeeldingen en instellingen,
 - een **openbare site**, uitgeleverd als statische bestanden,
-- een **beheeromgeving** op een tweede adres, waar je schrijft en uploadt.
+- een **beheeromgeving** onder `/admin/` van hetzelfde adres, waar je schrijft en uploadt. [Probeer er een uit](https://nuxt-gitpress.vercel.app/admin/) voordat je begint: daar kun je alles wijzigen, er wordt niets opgeslagen.
 
-De stappen gebruiken GitHub voor de repository en Vercel voor de hosting, beide in het gratis abonnement. Alleen een eigen domein kost geld, en dat is optioneel. Andere hosts werken ook: de openbare site bestaat uit gewone statische bestanden, de beheeromgeving heeft een host nodig die Node uitvoert.
+De stappen gebruiken GitHub voor de repository en Vercel voor de hosting, beide in het gratis abonnement. Alleen een eigen domein kost geld, en dat is optioneel. Andere hosts werken ook, met meer eigen werk: de openbare site bestaat uit gewone statische bestanden, de beheeromgeving heeft een host nodig die Node uitvoert (zie de README).
 
-Reken op ongeveer een uur. Voor deel 2 tot en met 4 moet je overweg kunnen met een terminal; alles daarna gebeurt in de browser.
+Voor deel 2 tot en met 4 moet je overweg kunnen met een terminal; alles daarna gebeurt in de browser.
 
 De namen van knoppen en menu's staan hier zoals GitHub en Vercel ze in het Engels tonen.
 
@@ -35,7 +35,7 @@ git --version
 2. Bevestig het e-mailadres.
 3. Schakel tweestapsverificatie in (“Settings” → “Password and authentication”). Wie in dit account komt, kan het blog wijzigen.
 
-Schrijven meerdere mensen voor het blog, dan heeft ieder een eigen account nodig. Ze worden uitgenodigd in deel 7.
+Schrijven meerdere mensen voor het blog, dan heeft ieder een eigen account nodig. Ze worden uitgenodigd in deel 6.
 
 ## Deel 2: Het blog op je computer aanmaken
 
@@ -66,7 +66,7 @@ Schrijven meerdere mensen voor het blog, dan heeft ieder een eigen account nodig
 
    | Bestand | Wat je wijzigt |
    |---|---|
-   | `content/settings.yml` | titel, ondertitel, menu, kanalen, voettekst. Laat `url` leeg tot je het adres van de site kent (deel 5). |
+   | `content/settings.yml` | titel, ondertitel, menu, kanalen, voettekst. Laat `url` leeg tot je het adres van de site kent (deel 6). |
    | `nuxt.config.ts` | `defaultLocale`: de taal van het blog (`en`, `de`, `fr`, `it`, `es`, `nl`, `pl`, `pt`, `sv`, `cs`) |
    | `public/images/` | kopafbeelding en pictogram; hun paden staan in `settings.yml` |
    | `content/posts/`, `content/pages/`, `content/sidebar/` | verwijder de voorbeelden die je niet wilt |
@@ -123,115 +123,82 @@ De map van je blog wordt een repository. Ze bevat je inhoud en een paar kleine c
 
 Een repository op GitHub hoort onder ongeveer 1 GB te blijven, een enkel bestand onder 100 MB. Een blog met vele duizenden afbeeldingen kan dat bereiken; `--keep-originals` maakt het groter.
 
-### De kortere weg voor deel 5, 7 en 9
+## Deel 5: De GitHub App voor het aanmelden
 
-Als de Vercel-CLI is geïnstalleerd en aangemeld (`npm i -g vercel`, daarna `vercel login`), doet één opdracht de delen 5, 7 en 9. Voer die uit in de map van het blog zodra het op GitHub staat (deel 4):
+De beheeromgeving meldt mensen aan via GitHub en slaat op met hun rechten. Daarvoor heeft ze een GitHub App nodig, die één keer wordt aangemaakt in het account waarvan de repository van het blog is. Er hoeft geen wachtwoord of secret te worden gekopieerd.
+
+1. Op GitHub: je afbeelding → “Settings” → “Developer settings” → “GitHub Apps” → “New GitHub App”.
+2. “GitHub App name”: een willekeurige vrije naam, bijvoorbeeld de naam van je blog. “Homepage URL”: een willekeurig adres, bijvoorbeeld dat van je repository.
+3. “Callback URL”: leeg laten. Laat “Expire user authorization tokens” ingeschakeld.
+4. “Enable Device Flow”: schakel dit **in**. Daarmee meld je je aan door een korte code bij GitHub in te voeren.
+5. “Webhook”: schakel “Active” uit.
+6. “Permissions” → “Repository permissions” → “Contents”: **Read and write**. Verder niets.
+7. “Where can this GitHub App be installed?”: “Only on this account”. Maak de app aan.
+8. Noteer op de pagina van de app twee dingen: de **Client ID** en de **naam in het adres van de app**, het laatste deel van `github.com/apps/<naam>` (“Public link”). Geen van beide is geheim.
+9. “Install App” → installeer de app voor je account, “Only select repositories” → de repository van het blog.
+
+## Deel 6: Het blog bij Vercel
+
+Eén project bevat beide: de openbare site en, onder `/admin/`, de beheeromgeving.
+
+1. Open <https://vercel.com/signup>, kies het abonnement **Hobby** en “Continue with GitHub”. Geef Vercel toestemming om de repository van je blog te zien (alleen die is nodig).
+2. “Add New…” → “Project” → importeer de repository van het blog.
+3. “Project Name”: bijvoorbeeld `myblog`; de naam wordt deel van het adres. Laat de bouwinstellingen zoals ze zijn: het bestand `vercel.json` in je blog zegt hoe er gebouwd wordt.
+4. “Environment Variables”: voer de twee gegevens uit deel 5 in.
+
+   | Variabele | Waarde |
+   |---|---|
+   | `NUXT_OAUTH_GITHUB_CLIENT_ID` | de client ID van de GitHub App |
+   | `NUXT_EDITOR_APP_NAME` | de naam in het adres van de GitHub App |
+
+   In welke repository het blog staat, verneemt de build van Vercel.
+
+5. “Deploy”. De build installeert de software, bouwt de site en de beheeromgeving en duurt een paar minuten; een groot geïmporteerd blog duurt langer.
+6. Het blog staat nu op `https://<projectnaam>.vercel.app`. Open `https://<projectnaam>.vercel.app/admin/` en kies “Inloggen met GitHub”: de beheeromgeving toont een code, je voert die bij GitHub in en het venster gaat vanzelf verder. Wie naar de repository van het blog mag schrijven, komt binnen.
+7. In de beheeromgeving, “Instellingen”: vul het adres van het blog in en sla op. De pagina's hebben het nodig voor hun canonieke adres en voor de afbeeldingen die worden getoond wanneer een link wordt gedeeld.
+
+Opslaan in de beheeromgeving is een commit, en elke commit die iets zichtbaars verandert, publiceert het blog opnieuw. Een concept of een geüploade afbeelding alleen doet dat niet. De beheeromgeving zelf wordt alleen opnieuw gebouwd wanneer de software, het thema of de instellingen veranderen.
+
+**Meer schrijvers:** in de repository van het blog “Settings” → “Collaborators” → “Add people”. Ze melden zich aan met hun eigen GitHub-account. De variabele `NUXT_EDITOR_ALLOWED_USERS` (accountnamen, gescheiden door komma's) beperkt de toegang verder.
+
+**Aangemeld blijven:** de sleutel die de aanmelding verzegelt, wordt door de build zelf gemaakt en in de buildcache van Vercel bewaard. Maakt Vercel die cache leeg, dan moet iedereen zich nog een keer aanmelden. Wil je dat uitsluiten, geef dan de variabele `NUXT_APP_SECRET` een willekeurige tekenreeks van minstens 32 tekens, bijvoorbeeld uit `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`.
+
+### De kortere weg voor deel 6
+
+Als de Vercel-CLI is geïnstalleerd en aangemeld (`npm i -g vercel`, daarna `vercel login`), richt één opdracht het project in. Voer die uit in de map van het blog zodra het op GitHub staat (deel 4):
 
 ```bash
 npx gitpress deploy
 ```
 
-De opdracht vraagt naar de namen van de twee projecten en naar het domein, maakt beide projecten aan met hun bouwinstellingen, koppelt ze aan de repository en slaat de variabelen van het beheer op. Het sessiegeheim maakt de opdracht zelf; Client ID en Client secret van de GitHub App (deel 6) worden gevraagd. Ze worden bij het typen niet getoond en staan in geen enkele opdrachtregel. `--dry-run` toont de stappen en verandert niets; de opdracht kan veilig opnieuw worden uitgevoerd. Met de hand blijven de GitHub App zelf en het laten verwijzen van het domein naar Vercel bij je registrar.
+De opdracht vraagt naar de naam van het project, naar een domein als je er een hebt (deel 8) en naar de twee gegevens uit deel 5. Ze maakt het project aan, koppelt het aan de repository en slaat de variabelen op, waaronder een willekeurige `NUXT_APP_SECRET`. `--dry-run` toont de stappen en verandert niets; de opdracht kan veilig opnieuw worden uitgevoerd. De volgende push bouwt het blog.
 
-## Deel 5: De openbare site bij Vercel
-
-1. Open <https://vercel.com/signup>, kies het abonnement **Hobby** en “Continue with GitHub”. Geef Vercel toestemming om de repository van je blog te zien (alleen die is nodig).
-2. “Add New…” → “Project” → importeer de repository van het blog.
-3. Stel vóór de eerste deployment in:
-
-   | Instelling | Waarde |
-   |---|---|
-   | Project Name | bijvoorbeeld `myblog`; de naam wordt deel van het adres |
-   | Framework Preset | Other |
-   | Build Command | `npm run build` |
-   | Output Directory | `.output/public` |
-
-4. “Deploy”. De build installeert de software, bouwt daarmee je blog en duurt een paar minuten; een groot geïmporteerd blog duurt langer.
-5. De site staat nu op `https://<projectnaam>.vercel.app`. Vul dat adres in als `url` in `content/settings.yml`, commit en push. De pagina's hebben het nodig voor hun canonieke adres en voor de afbeeldingen die worden getoond wanneer een link wordt gedeeld.
-6. “Settings” → “Git” → “Ignored Build Step” → “Custom”: `node ignore-build.mjs`. Vanaf dan wordt de site niet opnieuw gebouwd wanneer een concept wordt opgeslagen of een afbeelding wordt geüpload.
-
-Elke push naar `main` publiceert nu. Zo publiceert ook de beheeromgeving: opslaan is daar een commit.
-
-## Deel 6: De GitHub App voor het aanmelden
-
-De beheeromgeving meldt mensen aan via GitHub en slaat op met hun rechten. Daarvoor heeft ze een GitHub App nodig, die één keer wordt aangemaakt in het account waarvan de repository van het blog is.
-
-Bepaal eerst het adres van de beheeromgeving: de projectnaam die je haar in deel 7 geeft, bijvoorbeeld `myblog-admin`, levert `https://myblog-admin.vercel.app` op. Kies een naam die niet naar het blog verwijst als je niet wilt dat de twee met elkaar in verband worden gebracht.
-
-1. Op GitHub: je afbeelding → “Settings” → “Developer settings” → “GitHub Apps” → “New GitHub App”.
-2. “GitHub App name”: een willekeurige vrije naam. “Homepage URL”: het adres van je blog.
-3. “Callback URL”: `https://<adres van de beheeromgeving>/auth/github`. Voeg voor ontwikkeling een tweede toe: `http://localhost:3200/auth/github`.
-4. Laat “Expire user authorization tokens” ingeschakeld.
-5. “Webhook”: schakel “Active” uit.
-6. “Permissions” → “Repository permissions” → “Contents”: **Read and write**. Verder niets.
-7. “Where can this GitHub App be installed?”: “Only on this account”. Maak de app aan.
-8. Noteer op de pagina van de app de **Client ID**, kies dan “Generate a new client secret” en kopieer het secret meteen; het wordt maar één keer getoond.
-9. “Install App” → installeer de app voor je account, “Only select repositories” → de repository van het blog.
-
-## Deel 7: De beheeromgeving bij Vercel
-
-Een tweede project bij Vercel, uit dezelfde repository.
-
-1. “Add New…” → “Project” → importeer de repository van het blog nog een keer.
-2. Stel in:
-
-   | Instelling | Waarde |
-   |---|---|
-   | Project Name | de naam die je in deel 6 hebt gekozen, bijvoorbeeld `myblog-admin` |
-   | Framework Preset | Other |
-   | Build Command | `npm run build:admin` |
-   | Output Directory | leeg laten |
-
-3. Omgevingsvariabelen:
-
-   | Variabele | Waarde |
-   |---|---|
-   | `NUXT_EDITOR_REPOSITORY` | `<account>/<repository>` van je blog |
-   | `NUXT_OAUTH_GITHUB_CLIENT_ID` | de client ID van de GitHub App |
-   | `NUXT_OAUTH_GITHUB_CLIENT_SECRET` | het client secret van de GitHub App |
-   | `NUXT_APP_SECRET` | een willekeurige tekenreeks van minstens 32 tekens |
-
-   Een willekeurige tekenreeks krijg je met `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`.
-
-4. “Deploy”.
-5. “Settings” → “Git” → “Ignored Build Step” → “Custom”:
-
-   ```bash
-   node ignore-build.mjs --admin
-   ```
-
-   De beheeromgeving leest en schrijft de teksten rechtstreeks bij GitHub en hoeft niet opnieuw te worden gebouwd wanneer je opslaat.
-
-6. Open `https://<adres van de beheeromgeving>` en meld je aan met GitHub. Wie naar de repository van het blog mag schrijven, komt binnen.
-
-**Meer schrijvers:** in de repository van het blog “Settings” → “Collaborators” → “Add people”. Ze melden zich bij de beheeromgeving aan met hun eigen GitHub-account. `NUXT_EDITOR_ALLOWED_USERS` (accountnamen, gescheiden door komma's) beperkt de toegang verder.
-
-## Deel 8: Controleren of alles werkt
+## Deel 7: Controleren of alles werkt
 
 | Controle | Verwacht |
 |---|---|
 | De openbare site openen | je berichten, kopafbeelding, menu |
 | Zoeken naar een woord uit het midden van een bericht | het bericht wordt gevonden |
-| Aanmelden bij de beheeromgeving | de lijst met berichten |
+| Aanmelden bij `/admin/` | de lijst met berichten |
 | Een bericht als concept aanmaken en opslaan | een commit in de repository; de openbare site verandert niet en wordt niet opnieuw gebouwd |
 | Het publiceren | Vercel bouwt; een paar minuten later staat het bericht op de site |
 | Een afbeelding uploaden in de mediabibliotheek | de afbeelding verschijnt daar, als AVIF |
 | Zoeken in de beheeromgeving | vindt gepubliceerde berichten en concepten |
 
-## Deel 9 (optioneel): Een eigen domein
+## Deel 8 (optioneel): Een eigen domein
 
 1. Registreer een domein bij een registrar naar keuze.
-2. In het Vercel-project van de openbare site: “Settings” → “Domains” → voeg het domein toe. Vercel toont de DNS-records die je bij de registrar moet invoeren.
-3. Reageert het domein, wijzig dan `url` in `content/settings.yml` daarin, commit en push.
+2. In het project bij Vercel: “Settings” → “Domains” → voeg het domein toe. Vercel toont de DNS-records die je bij de registrar moet invoeren.
+3. Reageert het domein, vul het dan in de instellingen van de beheeromgeving in als adres van het blog.
 4. Verwijder het `.vercel.app`-adres onder “Domains” als je niet wilt dat het blog op twee adressen bereikbaar is.
 
-De beheeromgeving kan haar `.vercel.app`-adres houden. Wijzig je het, wijzig dan ook de callback URL in de GitHub App.
+De beheeromgeving verhuist mee: ze staat onder `/admin/` van het nieuwe adres. In de GitHub App verandert niets.
 
 ## Up-to-date blijven
 
 - **Updates vanzelf:** een workflow bij GitHub (`.github/workflows/update.yml`) kijkt elke dag. Een nieuwe versie van de software of een gedicht beveiligingslek neemt hij meteen over, al het andere op maandag, en alleen als het blog er nog mee gebouwd kan worden. Mislukt een update, dan meldt een issue in de repository van het blog dat. In een openbare repository schakelt GitHub de workflow na 60 dagen zonder activiteit uit; "Actions" → "Update" → "Enable workflow" zet hem weer aan.
 - **Nieuwe versie van de software:** de beheeromgeving merkt die op. Wie is aangemeld, ziet een melding met een knop; de knop verhoogt de versie in de `package.json` van je blog, en die commit bouwt de openbare site en de beheeromgeving daarmee opnieuw. Met de hand is het `npm install nuxt-gitpress@latest` in de map van je blog, daarna commit en push.
-- **Je schrijft niet meer:** verwijder bij Vercel het project van de beheeromgeving. De openbare site draait zonder verder, en er blijft geen server achter die kan verouderen.
+- **Je schrijft niet meer:** wijzig in de `package.json` van je blog `"build"` in `"gitpress generate"` en voeg in `vercel.json` `"outputDirectory": ".output/public"` toe. De openbare site draait zonder de beheeromgeving verder, en er blijft geen server achter die kan verouderen.
 - **Lokaal werken:** `git pull`, daarna `npm install`, zodat je computer de versie van de software heeft die de repository noemt. Om je lokaal aan te melden kopieer je `.env.example` naar `.env` en vul je het in.
 - **Een eigen uiterlijk:** kopieer de map `node_modules/nuxt-gitpress/themes/default` als `theme/` naar je blog en noem het in `nuxt.config.ts` (de opmerking daar zegt hoe). Wijzig in `theme/app/assets/css/main.css` de regel `@source "../../../../../layers";` in `@source "../../../../node_modules/nuxt-gitpress/layers";`: die vertelt de stylesheet waar de componenten van de software staan. Het README-gedeelte “Creating a theme” somt op wat een thema levert.
 
@@ -240,9 +207,14 @@ De beheeromgeving kan haar `.vercel.app`-adres houden. Wijzig je het, wijzig dan
 | Wat je ziet | Oorzaak |
 |---|---|
 | `npm run dev` meldt dat “gitpress” niet is gevonden | `npm install` is niet uitgevoerd in de map van het blog |
-| Het aanmelden eindigt met “redirect_uri is not associated with this application” | de callback URL in de GitHub App is niet precies `https://<adres van de beheeromgeving>/auth/github` |
-| Elke pagina van de beheeromgeving toont een serverfout, in het logboek staat `appSecret is not set` | `NUXT_APP_SECRET` ontbreekt |
-| “Not allowed” bij het laden van de berichten | `NUXT_EDITOR_REPOSITORY` noemt een andere repository dan die waarvoor de GitHub App is geïnstalleerd, of het account mag er niet naar schrijven |
+| De beheeromgeving meldt dat er geen repository is ingesteld | het project bij Vercel is niet aan de repository gekoppeld (“Settings” → “Git”), of het is gebouwd voordat dat zo was; koppel het en deploy opnieuw |
+| “Inloggen met GitHub” mislukt meteen | “Enable Device Flow” staat uit in de GitHub App, of `NUXT_OAUTH_GITHUB_CLIENT_ID` ontbreekt of is fout. Deploy na het wijzigen van een variabele opnieuw |
+| Bij het aanmelden word je gevraagd toegang tot de repository te geven | de GitHub App is niet geïnstalleerd voor de repository van het blog, of het account mag er niet naar schrijven |
+| Na een build moet iedereen zich opnieuw aanmelden | Vercel heeft zijn buildcache leeggemaakt; zie “Aangemeld blijven” in deel 6 |
 | De berichten laden niet meer in de beheeromgeving nadat `trailingSlash` aan `vercel.json` is toegevoegd | verwijder het: het leidt ook de verzoeken om die de beheeromgeving naar GitHub stuurt |
 | Een pas geüploade afbeelding antwoordt op de openbare site met 404 | ze komt online met de volgende build, dus zodra iets wat gepubliceerd is haar gebruikt |
 | De zoekfunctie van de beheeromgeving meldt dat de index niet beschikbaar is | `url` in `settings.yml` is leeg of fout, of de openbare site is sindsdien niet gebouwd |
+
+## Blogs met twee projecten
+
+In eerder opgezette blogs is de beheeromgeving een tweede project bij Vercel met een eigen adres, en heeft de GitHub App een client secret. Zo'n blog blijft werken zoals het is, inclusief updates. Er hoeft niets te worden gewijzigd.

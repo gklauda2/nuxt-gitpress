@@ -48,8 +48,22 @@
       "errors": {
         "account": "Ce compte GitHub n’est pas autorisé à utiliser l’éditeur.",
         "permission": "Ce compte GitHub n’a pas le droit d’écrire dans le dépôt du blog, ou l’application GitHub n’y est pas installée.",
-        "setup": "La connexion n’est pas encore configurée : l’identifiant client et le secret de l’application GitHub manquent sur le serveur.",
+        "setup": "La connexion n’est pas encore configurée : l’identifiant client de l’application GitHub manque sur le serveur.",
         "login": "La connexion avec GitHub a échoué. Veuillez réessayer."
+      },
+      "device": {
+        "enter": "Saisissez ce code chez GitHub pour vous connecter :",
+        "copy": "Copier le code",
+        "copied": "Copié",
+        "open": "Ouvrir GitHub",
+        "waiting": "Cette fenêtre poursuit d’elle-même dès que GitHub a reçu le code.",
+        "warning": "Ne saisissez qu’un code que vous venez de demander ici vous-même.",
+        "expired": "Le code n’est plus valable. Veuillez en demander un nouveau.",
+        "denied": "La connexion a été annulée chez GitHub.",
+        "access": "Vous êtes connecté chez GitHub. Il reste une étape : autorisez-y l’accès au dépôt de votre blog. Choisissez uniquement ce dépôt.",
+        "install": "Autoriser l’accès chez GitHub",
+        "again": "J’ai autorisé l’accès",
+        "stillNoAccess": "GitHub ne signale toujours aucun droit d’écriture sur le dépôt du blog."
       }
     },
     "errors": {

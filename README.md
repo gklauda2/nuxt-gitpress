@@ -1,8 +1,12 @@
 # nuxt-gitpress
 
-Blog software for statically served blogs, with an editor as a separate instance. Content is Markdown files in a Git repository; the software and the content of a blog live in separate repositories.
+Blog software for statically served blogs, with an administration to write in. The blog itself is plain files; only the administration under `/admin/` has a server. Content is Markdown files in a Git repository; the software and the content of a blog live in separate repositories.
 
 **Demo:** [nuxt-gitpress.vercel.app](https://nuxt-gitpress.vercel.app) is a blog built with this software, in ten languages; its content is the repository [gitpress-demo](https://github.com/gklauda2/gitpress-demo).
+
+**Try the administration:** [nuxt-gitpress.vercel.app/admin/](https://nuxt-gitpress.vercel.app/admin/) is open to everyone, without an account. Everything can be changed there, and nothing is saved.
+
+**Set up a blog:** [docs/setup.md](docs/setup.md) leads from the GitHub account to the running blog, step by step.
 
 ## Layout
 
@@ -26,8 +30,8 @@ npx nuxt-gitpress new my-blog     # start a blog of your own in the folder my-bl
 cd my-blog && npm install
 npm run dev          # the administration (the editor) for development, port 3200
 npm run dev:public   # the public site only
-npm run build        # public site, static, into .output/public
-npm run build:admin  # administration with a server, into .output
+npm run build        # both for Vercel, into .vercel/output: the public site and the administration under /admin/
+npm run build:admin  # the administration alone with a Node server, into .output
 npm run import -- export.xml --uploads <folder>   # take over a WordPress blog
 ```
 
@@ -52,7 +56,7 @@ A blog is a repository of its own with this content:
 | `theme/` | optional: your own theme instead of `themes/default` |
 | `themes/` | optional: further themes of your own, one folder each, to choose from in the administration |
 
-`npx nuxt-gitpress new <folder>` creates such a blog: the files from `template/` (configuration, `ignore-build.mjs` and `vercel.json` for the host) plus the content and images of the example `sites/demo`. The blog names the software as a dependency in its `package.json`, like any other package:
+`npx nuxt-gitpress new <folder>` creates such a blog: the files from `template/` (configuration, `ignore-build.mjs` and `vercel.json`, which tell the host how and when to build) plus the content and images of the example `sites/demo`. The blog names the software as a dependency in its `package.json`, like any other package:
 
 - **`nuxt.config.ts`:** `extends: layers()`, with `layers` imported from `nuxt-gitpress`. Nuxt takes a layer from a folder and does not find one behind the name of a package, so the function returns the folders: the theme, the editor (only with `--admin`) and the core. `layers({ theme: './theme' })` puts your own theme in place of the default one.
 - **`content.config.ts`:** `defineBlogCollections` from `nuxt-gitpress/collections`.
@@ -61,9 +65,11 @@ A blog is a repository of its own with this content:
 
 The editor of an admin instance writes only to the repository of the blog; it cannot reach the software.
 
-### Importing from WordPress
+### Setting up at Vercel by command
 
-`gitpress deploy [--public <name>] [--admin <name>] [--domain <name>] [--dry-run]` sets a blog up at Vercel through the Vercel CLI (installed and signed in): the two projects, public site and administration, with their build settings and the repository of the blog (read from the remote `origin`), the domain with the redirect between `www` and the bare name written into `vercel.json`, and the variables of the administration. The session secret is made up; client ID and client secret of the GitHub App are asked for, typed without echo and handed over on standard input, so that they are in no command line (`scripts/deploy.mjs`; the steps as plain data in `scripts/deploy-plan.mjs`). Nothing is deleted, and what exists is kept or set again, so the command can be repeated. `--dry-run` lists the steps.
+`gitpress deploy [--project <name>] [--domain <name>] [--dry-run]` sets a blog up at Vercel through the Vercel CLI (installed and signed in): the project with the repository of the blog (read from the remote `origin`), the domain with the redirect between `www` and the bare name written into `vercel.json`, and the variables. Client ID and name of the GitHub App are asked for; the session secret is made up and handed over on standard input, so that it is in no command line (`scripts/deploy.mjs`; the steps as plain data in `scripts/deploy-plan.mjs`). Nothing is deleted, and what exists is kept or set again, so the command can be repeated. `--dry-run` lists the steps. A blog that consists of two projects is refused and left as it is.
+
+### Importing from WordPress
 
 `gitpress import <export.xml> [--uploads <folder>] [--keep-originals] [--dry-run] [--permalink <pattern>] [--category-base <word>] [--tag-base <word>]`, run in the folder of the blog, (`scripts/import-wordpress.mjs`) reads the export file of WordPress ("Tools" → "Export", WXR) and a copy of `wp-content/uploads`.
 
@@ -164,7 +170,7 @@ permalinks:
 - With `/%postname%/` posts and static pages share the form of their addresses. A page wins where both carry the name.
 - **`categoryBase`** and **`tagBase`** are the words categories and tags are listed under (`category` and `tag` without the keys); they may have a slash inside (`blog/topics`) and cannot be the same.
 - A value that cannot be used is reported when the site starts or builds, and the default applies.
-- The settings are read while the site is put together (`modules/permalinks.ts`): a change takes effect with the next build, in development with the next start. The admin instance builds its links the same way, so it has to be built again as well (on Vercel: name `content/settings.yml` in its "Ignored Build Step").
+- The settings are read while the site is put together (`modules/permalinks.ts`): a change takes effect with the next build, in development with the next start. The admin instance builds its links the same way, so it has to be built again as well (`--one-project` and `ignore-build.mjs` see to that).
 
 Addresses that moved are listed in `content/redirects.yml`:
 
@@ -197,7 +203,7 @@ categories:
 
 The search runs in the browser and covers the whole text of posts and pages. The static build ends with [Pagefind](https://pagefind.app) (`modules/prerender.ts`): it reads the written pages and puts an index under `/pagefind/`, cut into small files, so a search loads only the few that belong to the word, however large the archive grows. Read is what is marked `data-pagefind-body`, the single view of a post and a static page; list pages are not. The box `search` of the sidebar is a button (`UContentSearchButton`) that opens a search window, as does Ctrl+K; nothing of the index is loaded before the first search (`usePagefind`). The development server has no index and the window says so.
 
-The administration searches the same index from its own address. For that the host of the public site has to allow other addresses to read the folder: the header `Access-Control-Allow-Origin: *` on `/pagefind/*` (on Vercel a `headers` entry in `vercel.json`). The index holds nothing that the pages do not show. The page `/search?q=…` still answers such an address and shows title, date and description.
+The administration searches the same index. Opened under another address than the one in the settings, it needs the host of the public site to allow other addresses to read the folder: the header `Access-Control-Allow-Origin: *` on `/pagefind/*` (on Vercel a `headers` entry in `vercel.json`); a new blog has it. The index holds nothing that the pages do not show. The page `/search?q=…` still answers such an address and shows title, date and description.
 
 ### Sidebar
 
@@ -318,26 +324,33 @@ None of this has been tested with a screen reader yet.
 
 ### Two instances
 
-One site produces two separate deployments:
+A blog consists of two parts, which are built separately:
 
 | | Public site | Admin instance |
 |---|---|---|
-| Command | `npm run generate` | `npm run build:admin` (sets `BLOG_ADMIN=1`) |
+| Built by | `gitpress generate` | `gitpress build --admin` (sets `BLOG_ADMIN=1`) |
 | Kind | static files | Nuxt with a server (as a function at the host) |
 | Contains | blog | editor, media library, sign-in; plus the blog for viewing |
-| Address | the domain of the blog | a separate address that is linked nowhere |
+| Address | the domain of the blog | `/admin/` of the same domain, linked nowhere |
+
+`gitpress build --one-project`, the `build` script of a new blog, builds both and puts them into one folder for Vercel (`.vercel/output`, `scripts/one-project.mjs`): the public site as plain files, the administration as a function that answers under `/admin/` only. The administration is kept in the build cache and built again only if the software, the theme, the configuration or the settings change. The repository of the blog is taken from Vercel, and the session secret is made up once and kept in the same cache, unless `NUXT_EDITOR_REPOSITORY` and `NUXT_APP_SECRET` are set.
 
 The admin instance is the editor and nothing else: it has no pages of the blog, so its build takes minutes even for a large site. Its screens start at the root of its address (`/` is the list of posts); the links "View" lead to the public site, whose address the settings name. The addresses under `/admin`, where the screens used to be, lead on to the new ones. At a host that has its own output format (Vercel), Nuxt writes the admin instance in that format; the public site is plain static files everywhere.
 
 The admin instance does not tell a visitor where the blog is kept: the sign-in page does not name the repository, and the editor in the browser does not know it. It asks the server under an alias (`~/~`), and the server puts the repository in (`server/api/github/[...path].ts`); before a sign-in the browser learns only whether a repository is configured (`/api/editor`).
 
-The public site contains no editor code and no reference to the admin instance. Separating them by address is intentional: a script that someone managed to inject into a blog page cannot reach the session of the admin instance. The admin instance sends `X-Robots-Tag: noindex, nofollow` with every response.
+The public site contains no editor code and no reference to the admin instance. Under one address, a script that someone managed to inject into a blog page could act with the session of an editor who is signed in; the texts of a blog come only from those who may write to its repository. A blog that embeds scripts of others and wants to rule this out keeps the administration at an address of its own (see “Two projects” below). The admin instance sends `X-Robots-Tag: noindex, nofollow` with every response.
 
-At the host these are two sites from the same repository with different build commands. Saving in the editor is a commit; the host then rebuilds the public site.
+Saving in the editor is a commit; the host then rebuilds the public site.
 
 ### Sign-in and saving through GitHub
 
-Sign-in runs through a GitHub App (`nuxt-auth-utils`); the sign-in page is `/login`. The server exchanges the code for the token and puts it into an encrypted session cookie that scripts in the browser cannot read. The editor does not talk to GitHub itself but to the proxy `/api/github` of its own server, which attaches the token.
+Sign-in runs through a GitHub App; the sign-in page is `/login`. There are two ways, and the variables decide which one is used:
+
+- **By code** (the device flow of GitHub), with a client ID and no client secret: the administration shows a short code, the user enters it at GitHub, and the server asks GitHub until that happened. Nothing secret has to be stored and no callback address registered. If the App does not reach the repository yet, the administration leads to the page where it is installed. Tested so far against a mock of the GitHub API only.
+- **Over GitHub and back**, with a client secret as well (`nuxt-auth-utils`): the App needs the callback URL of the administration.
+
+The server puts the token into an encrypted session cookie that scripts in the browser cannot read. The editor does not talk to GitHub itself but to the proxy `/api/github` of its own server, which attaches the token.
 
 - **Who gets in:** whoever can write to the configured repository; the server checks this at sign-in. `NUXT_EDITOR_ALLOWED_USERS` additionally restricts access to individual GitHub accounts.
 - **The proxy** allows only the configured repository, `/user` and `/graphql`. It accepts writing requests only from its own address.
@@ -352,13 +365,14 @@ Sign-in runs through a GitHub App (`nuxt-auth-utils`); the sign-in page is `/log
 | Environment variable | Meaning |
 |---|---|
 | `BLOG_ADMIN` | `1` builds the admin instance. Without it the public site is built. |
-| `NUXT_EDITOR_REPOSITORY` | `owner/name`. Empty: the editor shows the posts from the build and does not save (view only, without sign-in). Known to the server only, see below. `NUXT_PUBLIC_EDITOR_REPOSITORY`, its earlier name, is still read. |
+| `NUXT_EDITOR_REPOSITORY` | `owner/name`. Not needed with `--one-project` at Vercel, which tells it. Empty: the editor shows the posts from the build and does not save (view only, without sign-in). Known to the server only, see below. `NUXT_PUBLIC_EDITOR_REPOSITORY`, its earlier name, is still read. |
 | `NUXT_PUBLIC_EDITOR_BRANCH` | Branch that is saved to. Default `main`. |
 | `NUXT_PUBLIC_EDITOR_CONTENT_PATH` | Content folder in the repository of the blog. Default `content`. |
 | `NUXT_PUBLIC_EDITOR_PUBLIC_PATH` | Folder of the served files in the repository of the blog. Default `public`. The media library stores images below it. |
 | `NUXT_OAUTH_GITHUB_CLIENT_ID` | Client ID of the GitHub App. |
-| `NUXT_OAUTH_GITHUB_CLIENT_SECRET` | Client secret of the GitHub App. |
-| `NUXT_APP_SECRET` | Key the server signs its own data with and seals the session cookie with, at least 32 random characters. Required outside development, where one is generated; without it every request to the admin instance fails. |
+| `NUXT_EDITOR_APP_NAME` | Name of the GitHub App in its address `github.com/apps/<name>`. With it the sign-in by code can lead to the page where the App is installed. |
+| `NUXT_OAUTH_GITHUB_CLIENT_SECRET` | Optional: client secret of the GitHub App. With it the sign-in goes over GitHub and back instead of by code. |
+| `NUXT_APP_SECRET` | Key the server signs its own data with and seals the session cookie with, at least 32 random characters. Generated in development and by `--one-project`; an administration built on its own needs it, or every request fails. |
 | `NUXT_EDITOR_ALLOWED_USERS` | Optional: allowed GitHub accounts, separated by commas. |
 
 The defaults are in `layers/editor/nuxt.config.ts`; a site overrides paths in its own `nuxt.config.ts`. Locally the variables belong in the `.env` of the site, for example `sites/demo/.env` (not in the repository).
@@ -366,13 +380,15 @@ The defaults are in `layers/editor/nuxt.config.ts`; a site overrides paths in it
 **Creating the GitHub App** (once, in the account that owns the repository of the blog):
 
 1. "Settings" → "Developer settings" → "GitHub Apps" → "New GitHub App".
-2. "Callback URL": `https://<address of the admin instance>/auth/github`, for development additionally `http://localhost:3200/auth/github`.
+2. Leave "Callback URL" empty and switch on "Enable Device Flow".
 3. Switch off "Webhook".
 4. "Repository permissions" → "Contents": "Read and write". Nothing else.
-5. Create the app, note the client ID, generate a client secret.
+5. Create the app, note the client ID and the name in its address.
 6. "Install App": install it only for the repository of the blog.
 
-**The administration under a path of the blog.** The two instances stay two projects at the host, but the administration can be reached under the address of the blog, for example `https://example.org/admin/`:
+For the sign-in over GitHub and back, enter `https://<address of the administration>/auth/github` as "Callback URL" instead (for development additionally `http://localhost:3200/auth/github`) and generate a client secret.
+
+**Two projects.** Blogs set up earlier consist of two projects at the host from the same repository: the public site (`gitpress generate`, output `.output/public`) and the administration (`gitpress build --admin`) with a repository, a session secret, a client ID and a client secret in its variables. They go on working, updates included, and it is also the way for a host other than Vercel. There too the administration can be reached under the address of the blog, for example `https://example.org/admin/`:
 
 1. Build the admin instance with `NUXT_APP_BASE_URL=/admin/` (an environment variable of its project). All its pages, files and the sign-in then live under `/admin/`.
 2. Let the public site pass that path on. At Vercel, in the `vercel.json` of the blog: `"rewrites": [{ "source": "/admin/:path*", "destination": "https://<address of the admin instance>/admin/:path*" }]`.
@@ -382,10 +398,6 @@ The defaults are in `layers/editor/nuxt.config.ts`; a site overrides paths in it
 At Vercel a rule with `:path*` does not catch `/admin/` with its trailing slash; use three rules, for `/admin`, `/admin/` and `/admin/:path+`.
 
 A page `admin` of the blog would be hidden by that; the editor refuses the name anyway.
-
-So far the flow has only been tested against a local mock of the GitHub API, not against GitHub itself.
-
-The areas added with the side menu (post list with its toggles, pages, sidebar boxes, settings) have not been saved against a real repository yet either.
 
 Not built yet: a trash for deleted posts and pages.
 
@@ -455,7 +467,7 @@ The software ships six looks, each a folder under `themes/`:
 
 **More themes of your own.** A blog keeps them in the folder `themes/`, one folder each (`themes/winter`, `themes/classic`); they appear in the choice beside those of the software. A theme of the blog wins over one of the software with the same name. `layers({ themes: './looks' })` names another folder.
 
-**The picture.** A file `screenshot.webp` (or `.avif`, `.png`, `.jpg`) in the folder of a theme, best 800 × 600. The administration finds the themes and their pictures while it is built, so a new theme shows in the choice after the next build of the administration; at Vercel, `themes` therefore belongs to the paths of its "Ignored Build Step" (`gitpress deploy` sets it).
+**The picture.** A file `screenshot.webp` (or `.avif`, `.png`, `.jpg`) in the folder of a theme, best 800 × 600. The administration finds the themes and their pictures while it is built, so a new theme shows in the choice after the next build of the administration; `--one-project` and `ignore-build.mjs` see to that.
 
 The pictures of the themes that ship with the software show each of them with the same small blog. Its photos come from [StockSnap](https://stocksnap.io) under CC0, by Bernard Spragg, Ian Schneider, Thomas Tucker and Freestocks.org.
 

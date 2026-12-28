@@ -6,11 +6,11 @@ Na konci máš:
 
 - **repozitář** na GitHubu, ve kterém jsou tvoje texty, obrázky a nastavení,
 - **veřejný web**, doručovaný jako statické soubory,
-- **administraci** na druhé adrese, kde píšeš a nahráváš soubory.
+- **administraci** pod `/admin/` na stejné adrese, kde píšeš a nahráváš soubory. Než začneš, [jednu si vyzkoušej](https://nuxt-gitpress.vercel.app/admin/): dá se v ní měnit všechno, nic se neuloží.
 
-Kroky používají GitHub pro repozitář a Vercel pro hosting, obojí v bezplatném tarifu. Peníze stojí jen vlastní doména, a ta je volitelná. Jiné hostingy fungují také: veřejný web jsou obyčejné statické soubory, administrace potřebuje hosting, který spouští Node.
+Kroky používají GitHub pro repozitář a Vercel pro hosting, obojí v bezplatném tarifu. Peníze stojí jen vlastní doména, a ta je volitelná. Jiné hostingy fungují také, jen s větším množstvím vlastní práce: veřejný web jsou obyčejné statické soubory, administrace potřebuje hosting, který spouští Node (viz README).
 
-Počítej zhruba s hodinou. V částech 2 až 4 bys měl umět pracovat s terminálem; všechno další se odehrává v prohlížeči.
+V částech 2 až 4 bys měl umět pracovat s terminálem; všechno další se odehrává v prohlížeči.
 
 Názvy tlačítek a nabídek jsou tu uvedeny tak, jak je GitHub a Vercel zobrazují v angličtině.
 
@@ -35,7 +35,7 @@ git --version
 2. Potvrď e-mailovou adresu.
 3. Zapni dvoufázové ověření („Settings“ → „Password and authentication“). Kdo se dostane do tohoto účtu, může blog měnit.
 
-Pokud pro blog píše víc lidí, každý z nich potřebuje vlastní účet. Pozveš je v části 7.
+Pokud pro blog píše víc lidí, každý z nich potřebuje vlastní účet. Pozveš je v části 6.
 
 ## Část 2: Vytvoř blog na svém počítači
 
@@ -66,7 +66,7 @@ Pokud pro blog píše víc lidí, každý z nich potřebuje vlastní účet. Poz
 
    | Soubor | Co změnit |
    |---|---|
-   | `content/settings.yml` | název, podtitul, nabídka, kanály, patička. Pole `url` nech prázdné, dokud neznáš adresu webu (část 5). |
+   | `content/settings.yml` | název, podtitul, nabídka, kanály, patička. Pole `url` nech prázdné, dokud neznáš adresu webu (část 6). |
    | `nuxt.config.ts` | `defaultLocale`: jazyk blogu (`en`, `de`, `fr`, `it`, `es`, `nl`, `pl`, `pt`, `sv`, `cs`) |
    | `public/images/` | obrázek v záhlaví a ikona; jejich cesty jsou v `settings.yml` |
    | `content/posts/`, `content/pages/`, `content/sidebar/` | smaž ukázky, které nechceš |
@@ -123,115 +123,82 @@ Ze složky tvého blogu se stane repozitář. Obsahuje tvůj obsah a několik ma
 
 Repozitář na GitHubu by měl zůstat zhruba pod 1 GB a jednotlivý soubor pod 100 MB. Blog s mnoha tisíci obrázků toho může dosáhnout; `--keep-originals` ho zvětšuje.
 
-### Zkratka pro části 5, 7 a 9
+## Část 5: Aplikace GitHub App pro přihlašování
 
-Je-li nainstalován a přihlášen program Vercel CLI (`npm i -g vercel`, poté `vercel login`), části 5, 7 a 9 vyřídí jediný příkaz. Spusťte jej ve složce blogu, jakmile je blog na GitHubu (část 4):
+Administrace přihlašuje lidi přes GitHub a ukládá s jejich právy. K tomu potřebuje aplikaci GitHub App, vytvořenou jednou v účtu, kterému patří repozitář blogu. Žádné heslo ani tajný klíč se nekopíruje.
+
+1. Na GitHubu: tvůj obrázek → „Settings“ → „Developer settings“ → „GitHub Apps“ → „New GitHub App“.
+2. „GitHub App name“: libovolný volný název, například název tvého blogu. „Homepage URL“: libovolná adresa, například adresa tvého repozitáře.
+3. „Callback URL“: nech prázdné. „Expire user authorization tokens“ nech zapnuté.
+4. „Enable Device Flow“: **zapni**. Díky tomu se přihlásíš zadáním krátkého kódu na GitHubu.
+5. „Webhook“: vypni „Active“.
+6. „Permissions“ → „Repository permissions“ → „Contents“: **Read and write**. Nic dalšího.
+7. „Where can this GitHub App be installed?“: „Only on this account“. Vytvoř aplikaci.
+8. Na stránce aplikace si poznamenej dvě věci: **Client ID** a **název v její adrese**, tedy poslední část `github.com/apps/<název>` („Public link“). Ani jedno není tajné.
+9. „Install App“ → nainstaluj ji pro svůj účet, „Only select repositories“ → repozitář blogu.
+
+## Část 6: Blog na Vercelu
+
+Jeden projekt obsahuje obojí: veřejný web a pod `/admin/` administraci.
+
+1. Otevři <https://vercel.com/signup>, zvol tarif **Hobby** a „Continue with GitHub“. Povol Vercelu vidět repozitář svého blogu (stačí jen ten).
+2. „Add New…“ → „Project“ → importuj repozitář blogu.
+3. „Project Name“: například `myblog`; stane se součástí adresy. Nastavení sestavení nech, jak jsou: jak se má sestavovat, říká soubor `vercel.json` v tvém blogu.
+4. „Environment Variables“: zadej dvě věci z části 5.
+
+   | Proměnná | Hodnota |
+   |---|---|
+   | `NUXT_OAUTH_GITHUB_CLIENT_ID` | Client ID aplikace GitHub App |
+   | `NUXT_EDITOR_APP_NAME` | název v adrese aplikace GitHub App |
+
+   Ve kterém repozitáři blog je, se sestavení dozví od Vercelu.
+
+5. „Deploy“. Sestavení nainstaluje software, sestaví web i administraci a trvá několik minut; velký importovaný blog potřebuje víc času.
+6. Blog je teď na adrese `https://<název projektu>.vercel.app`. Otevři `https://<název projektu>.vercel.app/admin/` a zvol „Přihlásit se přes GitHub“: administrace ukáže kód, ty ho zadáš na GitHubu a okno pokračuje samo. Dovnitř se dostane každý, kdo může zapisovat do repozitáře blogu.
+7. V administraci otevři „Nastavení“, zadej adresu blogu a ulož. Stránky ji potřebují pro svou kanonickou adresu a pro obrázky zobrazované při sdílení odkazu.
+
+Uložení v administraci je commit a každý commit, který mění něco viditelného, publikuje blog znovu. Samotný koncept nebo nahraný obrázek to nedělá. Samotná administrace se znovu sestavuje jen tehdy, když se změní software, šablona nebo nastavení.
+
+**Další pisatelé:** v repozitáři blogu „Settings“ → „Collaborators“ → „Add people“. Přihlašují se vlastním účtem GitHubu. Proměnná `NUXT_EDITOR_ALLOWED_USERS` (názvy účtů oddělené čárkami) přístup dále zužuje.
+
+**Trvalé přihlášení:** klíč, který pečetí přihlášení, vytvoří sestavení a uchovává se v mezipaměti sestavení Vercelu. Pokud Vercel tuto mezipaměť vyprázdní, všichni se musí přihlásit ještě jednou. Chceš-li to vyloučit, nastav proměnnou `NUXT_APP_SECRET` na náhodný řetězec o nejméně 32 znacích, například z příkazu `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`.
+
+### Zkratka pro část 6
+
+Je-li nainstalován a přihlášen program Vercel CLI (`npm i -g vercel`, poté `vercel login`), projekt nastaví jediný příkaz. Spusť ho ve složce blogu, jakmile je blog na GitHubu (část 4):
 
 ```bash
 npx gitpress deploy
 ```
 
-Zeptá se na názvy obou projektů a na doménu, vytvoří oba projekty s jejich nastavením sestavení, propojí je s repozitářem a uloží proměnné administrace. Tajný klíč relace vytvoří sám; na Client ID a Client secret aplikace GitHub App (část 6) se zeptá. Při psaní se nezobrazují a nejsou v žádném příkazovém řádku. `--dry-run` ukáže kroky a nic nezmění; příkaz lze bezpečně spustit znovu. Ručně zůstává samotná GitHub App a nasměrování domény na Vercel u registrátora.
+Zeptá se na název projektu, na doménu, pokud nějakou máš (část 8), a na dvě věci z části 5. Vytvoří projekt, propojí ho s repozitářem a uloží proměnné, mezi nimi náhodný `NUXT_APP_SECRET`. `--dry-run` ukáže kroky a nic nezmění; příkaz lze bezpečně spustit znovu. Blog se sestaví při dalším odeslání změn.
 
-## Část 5: Veřejný web na Vercelu
-
-1. Otevři <https://vercel.com/signup>, zvol tarif **Hobby** a „Continue with GitHub“. Povol Vercelu vidět repozitář svého blogu (stačí jen ten).
-2. „Add New…“ → „Project“ → importuj repozitář blogu.
-3. Před prvním nasazením nastav:
-
-   | Nastavení | Hodnota |
-   |---|---|
-   | Project Name | například `myblog`; stane se součástí adresy |
-   | Framework Preset | Other |
-   | Build Command | `npm run build` |
-   | Output Directory | `.output/public` |
-
-4. „Deploy“. Sestavení nainstaluje software, sestaví jím tvůj blog a trvá několik minut; velký importovaný blog potřebuje víc času.
-5. Web je teď na adrese `https://<název projektu>.vercel.app`. Zapiš tuto adresu jako `url` do `content/settings.yml`, vytvoř commit a odešli ho. Stránky ji potřebují pro svou kanonickou adresu a pro obrázky zobrazované při sdílení odkazu.
-6. „Settings“ → „Git“ → „Ignored Build Step“ → „Custom“: `node ignore-build.mjs`. Od té chvíle se web při uložení konceptu nebo nahrání obrázku znovu nesestavuje.
-
-Každé odeslání do `main` teď publikuje. Stejně publikuje i administrace: uložení v ní je commit.
-
-## Část 6: Aplikace GitHub App pro přihlašování
-
-Administrace přihlašuje lidi přes GitHub a ukládá s jejich právy. K tomu potřebuje aplikaci GitHub App, vytvořenou jednou v účtu, kterému patří repozitář blogu.
-
-Nejdřív se rozhodni pro adresu administrace: název projektu, který jí dáš v části 7, například `myblog-admin`, dává `https://myblog-admin.vercel.app`. Zvol název, který na blog neodkazuje, pokud nechceš, aby byly spojovány.
-
-1. Na GitHubu: tvůj obrázek → „Settings“ → „Developer settings“ → „GitHub Apps“ → „New GitHub App“.
-2. „GitHub App name“: libovolný volný název. „Homepage URL“: adresa tvého blogu.
-3. „Callback URL“: `https://<adresa administrace>/auth/github`. Pro vývoj přidej druhou: `http://localhost:3200/auth/github`.
-4. „Expire user authorization tokens“ nech zapnuté.
-5. „Webhook“: vypni „Active“.
-6. „Permissions“ → „Repository permissions“ → „Contents“: **Read and write**. Nic dalšího.
-7. „Where can this GitHub App be installed?“: „Only on this account“. Vytvoř aplikaci.
-8. Na stránce aplikace si poznamenej **Client ID**, pak „Generate a new client secret“ a tajný klíč hned zkopíruj; zobrazí se jen jednou.
-9. „Install App“ → nainstaluj ji pro svůj účet, „Only select repositories“ → repozitář blogu.
-
-## Část 7: Administrace na Vercelu
-
-Druhý projekt na Vercelu, ze stejného repozitáře.
-
-1. „Add New…“ → „Project“ → importuj repozitář blogu ještě jednou.
-2. Nastav:
-
-   | Nastavení | Hodnota |
-   |---|---|
-   | Project Name | název, který jsi zvolil v části 6, například `myblog-admin` |
-   | Framework Preset | Other |
-   | Build Command | `npm run build:admin` |
-   | Output Directory | nech prázdné |
-
-3. Proměnné prostředí:
-
-   | Proměnná | Hodnota |
-   |---|---|
-   | `NUXT_EDITOR_REPOSITORY` | `<účet>/<repozitář>` tvého blogu |
-   | `NUXT_OAUTH_GITHUB_CLIENT_ID` | Client ID aplikace GitHub App |
-   | `NUXT_OAUTH_GITHUB_CLIENT_SECRET` | Client Secret aplikace GitHub App |
-   | `NUXT_APP_SECRET` | náhodný řetězec o nejméně 32 znacích |
-
-   Náhodný řetězec získáš příkazem `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`.
-
-4. „Deploy“.
-5. „Settings“ → „Git“ → „Ignored Build Step“ → „Custom“:
-
-   ```bash
-   node ignore-build.mjs --admin
-   ```
-
-   Administrace čte a zapisuje texty přímo na GitHubu a při ukládání se nemusí znovu sestavovat.
-
-6. Otevři `https://<adresa administrace>` a přihlas se přes GitHub. Dovnitř se dostane každý, kdo může zapisovat do repozitáře blogu.
-
-**Další pisatelé:** v repozitáři blogu „Settings“ → „Collaborators“ → „Add people“. V administraci se přihlašují vlastním účtem GitHubu. `NUXT_EDITOR_ALLOWED_USERS` (názvy účtů oddělené čárkami) přístup dále zužuje.
-
-## Část 8: Ověř, že všechno funguje
+## Část 7: Ověř, že všechno funguje
 
 | Kontrola | Očekávaný výsledek |
 |---|---|
 | Otevři veřejný web | tvoje příspěvky, obrázek v záhlaví, nabídka |
 | Vyhledej slovo z prostředku příspěvku | příspěvek se najde |
-| Přihlas se do administrace | seznam příspěvků |
+| Přihlas se na `/admin/` | seznam příspěvků |
 | Vytvoř příspěvek jako koncept a ulož ho | commit v repozitáři; veřejný web se nemění a znovu se nesestavuje |
 | Publikuj ho | Vercel sestavuje; o několik minut později je příspěvek na webu |
 | Nahraj obrázek do knihovny médií | obrázek se tam objeví jako AVIF |
 | Hledej v administraci | najde publikované příspěvky i koncepty |
 
-## Část 9 (volitelně): Vlastní doména
+## Část 8 (volitelně): Vlastní doména
 
 1. Zaregistruj doménu u registrátora podle svého výběru.
-2. V projektu veřejného webu na Vercelu: „Settings“ → „Domains“ → přidej doménu. Vercel ukáže záznamy DNS, které je třeba zadat u registrátora.
-3. Až doména odpovídá, změň na ni `url` v `content/settings.yml`, vytvoř commit a odešli ho.
+2. V projektu na Vercelu: „Settings“ → „Domains“ → přidej doménu. Vercel ukáže záznamy DNS, které je třeba zadat u registrátora.
+3. Až doména odpovídá, zadej ji jako adresu blogu v nastavení administrace.
 4. Odeber adresu `.vercel.app` z „Domains“, pokud nechceš, aby byl blog dostupný dvakrát.
 
-Administrace si může adresu `.vercel.app` ponechat. Pokud ji změníš, změň i Callback URL v aplikaci GitHub App.
+Administrace se přesune s blogem: je na `/admin/` nové adresy. V aplikaci GitHub App se nic nemění.
 
 ## Udržování v aktuálním stavu
 
 - **Aktualizace samy od sebe:** workflow na GitHubu (`.github/workflows/update.yml`) se dívá každý den. Novou verzi softwaru nebo opravenou bezpečnostní díru převezme hned, všechno ostatní v pondělí, a jen pokud se s tím blog dá stále sestavit. Když se aktualizace nepodaří, oznámí to issue v repozitáři blogu. Ve veřejném repozitáři GitHub workflow po 60 dnech bez aktivity vypne; znovu ho zapneš přes „Actions“ → „Update“ → „Enable workflow“.
 - **Nová verze softwaru:** administrace si jí všimne. Kdo je přihlášen, uvidí upozornění s tlačítkem; tlačítko zvýší verzi v souboru `package.json` tvého blogu a tento commit s ní znovu sestaví veřejný web i administraci. Ručně to jde příkazem `npm install nuxt-gitpress@latest` ve složce svého blogu, potom vytvoř commit a odešli ho.
-- **Už nepíšeš:** smaž na Vercelu projekt administrace. Veřejný web běží dál i bez ní a nezůstane žádný server, který by mohl zastarat.
+- **Už nepíšeš:** v souboru `package.json` svého blogu změň `"build"` na `"gitpress generate"` a do `vercel.json` přidej `"outputDirectory": ".output/public"`. Veřejný web běží dál i bez administrace a nezůstane žádný server, který by mohl zastarat.
 - **Práce na vlastním počítači:** `git pull`, potom `npm install`, aby tvůj počítač měl tu verzi softwaru, kterou uvádí repozitář. Pro místní přihlašování zkopíruj `.env.example` do `.env` a vyplň ho.
 - **Vlastní vzhled:** zkopíruj složku `node_modules/nuxt-gitpress/themes/default` do svého blogu jako `theme/` a uveď ho v `nuxt.config.ts` (komentář tam říká jak). V souboru `theme/app/assets/css/main.css` změň řádek `@source "../../../../../layers";` na `@source "../../../../node_modules/nuxt-gitpress/layers";`: říká stylopisu, kde jsou komponenty softwaru. Oddíl README „Creating a theme“ vyjmenovává, co šablona poskytuje.
 
@@ -240,9 +207,14 @@ Administrace si může adresu `.vercel.app` ponechat. Pokud ji změníš, změň
 | Co vidíš | Příčina |
 |---|---|
 | `npm run dev` hlásí, že „gitpress“ nebylo nalezeno | ve složce blogu nebyl spuštěn `npm install` |
-| Přihlášení skončí hlášením „redirect_uri is not associated with this application“ | Callback URL v aplikaci GitHub App není přesně `https://<adresa administrace>/auth/github` |
-| Každá stránka administrace ukazuje chybu serveru, v logu je `appSecret is not set` | chybí `NUXT_APP_SECRET` |
-| „Not allowed“ při načítání příspěvků | `NUXT_EDITOR_REPOSITORY` uvádí jiný repozitář než ten, pro který je aplikace GitHub App nainstalována, nebo do něj účet nemůže zapisovat |
+| Administrace hlásí, že není nastavený žádný repozitář | projekt na Vercelu není propojený s repozitářem („Settings“ → „Git“), nebo byl sestaven dřív, než propojený byl; propoj ho a nasaď znovu |
+| „Přihlásit se přes GitHub“ hned selže | v aplikaci GitHub App je vypnuté „Enable Device Flow“, nebo `NUXT_OAUTH_GITHUB_CLIENT_ID` chybí či je chybné. Po změně proměnné nasaď znovu |
+| Přihlášení po tobě chce povolit přístup k repozitáři | aplikace GitHub App není nainstalována pro repozitář blogu, nebo do něj účet nemůže zapisovat |
+| Po sestavení se všichni musí přihlásit znovu | Vercel vyprázdnil mezipaměť sestavení; viz „Trvalé přihlášení“ v části 6 |
 | Příspěvky se v administraci nenačítají po přidání `trailingSlash` do `vercel.json` | odeber ho: přesměrovává i požadavky, které administrace posílá na GitHub |
 | Čerstvě nahraný obrázek odpovídá na veřejném webu kódem 404 | dostane se online s příštím sestavením, tedy až ho použije něco publikovaného |
 | Vyhledávání v administraci hlásí, že index není dostupný | `url` v `settings.yml` je prázdné nebo chybné, nebo veřejný web od té doby nebyl sestaven |
+
+## Blogy se dvěma projekty
+
+U dříve založených blogů je administrace druhým projektem na Vercelu s vlastní adresou a aplikace GitHub App má Client secret. Takový blog funguje dál tak, jak je, včetně aktualizací. Nic se měnit nemusí.

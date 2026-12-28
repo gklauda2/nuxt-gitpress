@@ -1,17 +1,16 @@
 #!/usr/bin/env node
 // Sets a blog up at Vercel: `gitpress deploy`.
 //
-//   gitpress deploy [--public <name>] [--admin <name>] [--domain <name>] [--dry-run]
+//   gitpress deploy [--project <name>] [--domain <name>] [--dry-run]
 //
 // Does by hand of the Vercel CLI what the setup guide describes for the
 // dashboard:
-// - two projects from the repository of the blog, the public site and the
-//   administration, with their build settings,
+// - one project from the repository of the blog, for the public site and the
+//   administration under /admin/; how to build is in `vercel.json`,
 // - the domain of the blog, with `www` leading to it (or the other way
 //   round), written into `vercel.json`,
-// - the variables of the administration: the repository, a session secret
-//   made up here (one that is there already is kept), and client ID and
-//   client secret of the GitHub App, which are asked for.
+// - the variables: client ID and name of the GitHub App, which are asked for,
+//   and a session secret made up here (one that is there already is kept).
 //
 // Needs the Vercel CLI, signed in (`npm i -g vercel`, `vercel login`), and
 // the repository of the blog at GitHub as the remote `origin`. Nothing is
@@ -25,7 +24,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'no
 import { tmpdir } from 'node:os'
 import { basename, join } from 'node:path'
 import { createInterface } from 'node:readline'
-import { deployPlan, domainPlan, projectName, quoteArg, repositoryOfRemote, withHostRedirect } from './deploy-plan.mjs'
+import { deployPlan, domainPlan, isOneProject, projectName, quoteArg, repositoryOfRemote, withHostRedirect } from './deploy-plan.mjs'
 
 const [siteDir, ...argv] = process.argv.slice(2)
 const flag = name => argv.includes(name)
@@ -41,6 +40,9 @@ function fail(message) {
 }
 
 if (!siteDir || !existsSync(join(siteDir, 'nuxt.config.ts'))) fail('No blog here: nuxt.config.ts is missing.')
+if (!isOneProject(JSON.parse(readFileSync(join(siteDir, 'package.json'), 'utf8')))) {
+  fail('This blog is set up as two projects (its "build" script does not say --one-project). It goes on working as it is; this command sets up new blogs only.')
+}
 
 function shell(command, args, options = {}) {
   const line = [command, ...args.map(quoteArg)].join(' ')
@@ -60,23 +62,9 @@ const account = who.stdout.trim().split(/\r?\n/).pop()
 // --- What to ask --------------------------------------------------------
 
 const terminal = createInterface({ input: process.stdin, output: process.stdout, terminal: true })
-let hidden = false
-// While a secret is typed, nothing of it is echoed.
-const writeOutput = terminal._writeToOutput.bind(terminal)
-terminal._writeToOutput = text => (hidden ? undefined : writeOutput(text))
-
 function ask(question, fallback) {
   return new Promise(done => terminal.question(fallback ? `${question} [${fallback}]: ` : `${question}: `, answer => done(answer.trim() || fallback || '')))
 }
-async function askHidden(question) {
-  process.stdout.write(`${question}: `)
-  hidden = true
-  const answer = await new Promise(done => terminal.question('', done))
-  hidden = false
-  process.stdout.write('\n')
-  return answer.trim()
-}
-
 async function named(flagName, question, fallback) {
   const given = valueOf(flagName)
   for (;;) {
@@ -92,36 +80,31 @@ Repository:     ${repository}
 `)
 
 const folder = projectName(basename(siteDir).toLowerCase().replace(/[^a-z0-9-]+/g, '-')) ?? 'blog'
-const publicProject = await named('--public', 'Name of the project for the public site', folder)
-// The name becomes part of the address of the administration, which is
-// linked nowhere: it should not tell which blog it belongs to.
-const adminProject = await named('--admin', 'Name of the project for the administration (unobtrusive)', `${folder.slice(0, 2)}admin`)
-if (adminProject === publicProject) fail('The two projects need different names.')
+const project = await named('--project', 'Name of the project', folder)
 
 const domainGiven = valueOf('--domain') ?? await ask('Domain of the blog, empty for none yet')
 const domain = domainGiven ? domainPlan(domainGiven) : undefined
 if (domainGiven && !domain) fail(`${domainGiven} is not a domain name.`)
 
-const steps = deployPlan({ publicProject, adminProject, repository, domain })
+const steps = deployPlan({ project, repository, domain })
 
 if (dryRun) {
   console.log('\nNothing is changed (--dry-run). The steps:\n')
-  for (const step of steps) console.log(`- ${step.label}\n    vercel ${step.args.map(quoteArg).join(' ')}${step.secret ? '   < value on standard input' : ''}`)
+  for (const step of steps) console.log(`- ${step.label}\n    vercel ${step.args.map(quoteArg).join(' ')}${step.value ? '   < value on standard input' : ''}`)
   if (domain?.other) console.log(`- vercel.json: ${domain.other} leads to ${domain.main}`)
   terminal.close()
   process.exit(0)
 }
 
-console.log('\nThe GitHub App of the editor (see docs/setup.md, "The GitHub App"):')
+console.log('\nThe GitHub App of the administration (see docs/setup.md, "The GitHub App"):')
 const clientId = await ask('Client ID, empty to enter it at Vercel later')
-const clientSecret = clientId ? await askHidden('Client secret (not shown while typing)') : ''
+const appName = clientId ? (await ask('Name of the App, as in github.com/apps/<name>')).replace(/^.*\/apps\//, '').replace(/\/.*$/, '') : ''
 terminal.close()
 
 const values = {
-  repository,
   random: randomBytes(36).toString('base64url'),
   clientId,
-  clientSecret
+  appName
 }
 
 // --- Doing it -----------------------------------------------------------
@@ -145,21 +128,21 @@ function discard(dir) {
   catch {}
 }
 
-// The variables the administration has already, by name: a session secret
+// The variables the project has already, by name: a session secret
 // that is there stays, since a new one would sign everybody out.
-const listed = shell('vercel', ['env', 'ls', 'production', '--project', adminProject])
+const listed = shell('vercel', ['env', 'ls', 'production', '--project', project])
 const present = new Set(`${listed.stdout ?? ''}`.match(/\bNUXT_[A-Z_]+\b/g) ?? [])
 
 const skipped = []
 let failed = 0
 for (const step of steps) {
-  const input = step.secret ? values[step.secret] : undefined
-  const name = step.secret ? step.args[2] : undefined
-  if (name && present.has(name) && (step.secret === 'random' || !input)) {
+  const input = step.value ? values[step.value] : undefined
+  const name = step.value ? step.args[2] : undefined
+  if (name && present.has(name) && (step.value === 'random' || !input)) {
     console.log(`✓ ${step.label} (kept as it is)`)
     continue
   }
-  if (step.secret && !input) {
+  if (step.value && !input) {
     skipped.push(name)
     console.log(`– ${step.label}: left out`)
     continue
@@ -194,17 +177,15 @@ console.log(`
 ${failed ? `${failed} step(s) failed; run the command again once that is solved.` : 'Vercel is set up.'}
 
 Left to you:
-- In the GitHub App, add the callback URL of the administration:
-    https://${adminProject}.vercel.app/auth/github
-  (Vercel shows the address of the project if that name was taken), and
-  install the app for ${repository}.${skipped.length
+- In the GitHub App, switch on "Enable Device Flow" if that is not done yet.${skipped.length
   ? `
-- At Vercel, in the project ${adminProject}, set ${skipped.join(' and ')}.`
+- At Vercel, in the project ${project}, set ${skipped.join(' and ')}.`
   : ''}${domain
   ? `
 - Point the domain to Vercel at your registrar (Vercel shows how under
   Settings → Domains), and set "url" in content/settings.yml to
   https://${domain.main}.`
   : ''}
-- Push a commit: Vercel builds both projects from then on.`)
+- Push a commit: Vercel builds the blog, from then on with every push. The
+  administration is at /admin/ of its address.`)
 process.exit(failed ? 1 : 0)

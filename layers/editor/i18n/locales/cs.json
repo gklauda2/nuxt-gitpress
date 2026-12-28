@@ -48,8 +48,22 @@
       "errors": {
         "account": "Tento účet GitHub nemá k editoru přístup.",
         "permission": "Tento účet GitHubu nesmí zapisovat do repozitáře blogu, nebo pro něj není nainstalována GitHub App.",
-        "setup": "Přihlášení ještě není nastaveno: na serveru chybí ID klienta a tajný klíč aplikace GitHub App.",
+        "setup": "Přihlášení ještě není nastaveno: na serveru chybí ID klienta aplikace GitHub App.",
         "login": "Přihlášení přes GitHub se nezdařilo. Zkuste to prosím znovu."
+      },
+      "device": {
+        "enter": "Pro přihlášení zadejte na GitHubu tento kód:",
+        "copy": "Kopírovat kód",
+        "copied": "Zkopírováno",
+        "open": "Otevřít GitHub",
+        "waiting": "Toto okno bude samo pokračovat, jakmile GitHub dostane kód.",
+        "warning": "Zadávejte jen kód, o který jste tady právě sami požádali.",
+        "expired": "Kód už neplatí. Požádejte prosím o nový.",
+        "denied": "Přihlášení bylo na GitHubu zrušeno.",
+        "access": "Na GitHubu jste přihlášeni. Zbývá jeden krok: povolte tam přístup k repozitáři svého blogu. Vyberte jen tento jeden repozitář.",
+        "install": "Povolit přístup na GitHubu",
+        "again": "Přístup je povolen",
+        "stillNoAccess": "GitHub stále hlásí, že do repozitáře blogu nelze zapisovat."
       }
     },
     "errors": {

@@ -6,11 +6,11 @@ När du är klar har du:
 
 - ett **repo** på GitHub med dina texter, bilder och inställningar,
 - en **publik webbplats**, levererad som statiska filer,
-- en **administration** på en andra adress, där du skriver och laddar upp.
+- en **administration** under `/admin/` på samma adress, där du skriver och laddar upp. [Prova en](https://nuxt-gitpress.vercel.app/admin/) innan du börjar: allt går att ändra där, inget sparas.
 
-Stegen använder GitHub för repot och Vercel för webbhotellet, båda i gratisnivån. Det enda som kostar pengar är en egen domän, och den är valfri. Andra webbhotell fungerar också: den publika webbplatsen består av vanliga statiska filer, administrationen behöver ett webbhotell som kör Node.
+Stegen använder GitHub för repot och Vercel för webbhotellet, båda i gratisnivån. Det enda som kostar pengar är en egen domän, och den är valfri. Andra webbhotell fungerar också, med mer eget arbete: den publika webbplatsen består av vanliga statiska filer, administrationen behöver ett webbhotell som kör Node (se README).
 
-Räkna med ungefär en timme. För del 2 till 4 behöver du vara van vid en terminal; allt därefter sker i webbläsaren.
+För del 2 till 4 behöver du vara van vid en terminal; allt därefter sker i webbläsaren.
 
 Namnen på knappar och menyer står här så som GitHub och Vercel visar dem på engelska.
 
@@ -35,7 +35,7 @@ git --version
 2. Bekräfta e-postadressen.
 3. Slå på tvåfaktorsautentisering (”Settings” → ”Password and authentication”). Den som kommer in på det här kontot kan ändra bloggen.
 
-Om flera personer skriver för bloggen behöver var och en ett eget konto. De bjuds in i del 7.
+Om flera personer skriver för bloggen behöver var och en ett eget konto. De bjuds in i del 6.
 
 ## Del 2: Skapa bloggen på din dator
 
@@ -66,7 +66,7 @@ Om flera personer skriver för bloggen behöver var och en ett eget konto. De bj
 
    | Fil | Vad du ändrar |
    |---|---|
-   | `content/settings.yml` | titel, underrubrik, meny, kanaler, sidfot. Lämna `url` tom tills du vet webbplatsens adress (del 5). |
+   | `content/settings.yml` | titel, underrubrik, meny, kanaler, sidfot. Lämna `url` tom tills du vet webbplatsens adress (del 6). |
    | `nuxt.config.ts` | `defaultLocale`: bloggens språk (`en`, `de`, `fr`, `it`, `es`, `nl`, `pl`, `pt`, `sv`, `cs`) |
    | `public/images/` | sidhuvudsbild och ikon; deras sökvägar står i `settings.yml` |
    | `content/posts/`, `content/pages/`, `content/sidebar/` | ta bort de exempel du inte vill ha |
@@ -123,115 +123,82 @@ Din bloggs mapp blir ett repo. Det rymmer ditt innehåll och några små konfigu
 
 Ett repo på GitHub bör hålla sig under ungefär 1 GB, och en enskild fil under 100 MB. En blogg med många tusen bilder kan nå dit; `--keep-originals` gör den större.
 
-### Genvägen för del 5, 7 och 9
+## Del 5: GitHub-appen för inloggning
 
-Om Vercel CLI är installerat och inloggat (`npm i -g vercel`, sedan `vercel login`) sköter ett enda kommando del 5, 7 och 9. Kör det i bloggens mapp när bloggen ligger på GitHub (del 4):
+Administrationen loggar in personer via GitHub och sparar med deras rättigheter. För det behöver den en GitHub App, som skapas en gång i det konto som äger bloggens repo. Det finns inget lösenord och ingen hemlighet att kopiera.
+
+1. På GitHub: din bild → ”Settings” → ”Developer settings” → ”GitHub Apps” → ”New GitHub App”.
+2. ”GitHub App name”: vilket ledigt namn som helst, till exempel din bloggs namn. ”Homepage URL”: vilken adress som helst, till exempel den till ditt repo.
+3. ”Callback URL”: lämna den tom. Låt ”Expire user authorization tokens” vara påslaget.
+4. ”Enable Device Flow”: slå **på** det. Då kan du logga in genom att ange en kort kod hos GitHub.
+5. ”Webhook”: slå av ”Active”.
+6. ”Permissions” → ”Repository permissions” → ”Contents”: **Read and write**. Inget annat.
+7. ”Where can this GitHub App be installed?”: ”Only on this account”. Skapa appen.
+8. Anteckna två saker på appens sida: **Client ID** och **namnet i appens adress**, den sista delen av `github.com/apps/<namn>` (”Public link”). Ingen av dem är hemlig.
+9. ”Install App” → installera den för ditt konto, ”Only select repositories” → bloggens repo.
+
+## Del 6: Bloggen hos Vercel
+
+Ett projekt rymmer båda: den publika webbplatsen och, under `/admin/`, administrationen.
+
+1. Öppna <https://vercel.com/signup>, välj nivån **Hobby** och ”Continue with GitHub”. Tillåt Vercel att se din bloggs repo (bara det behövs).
+2. ”Add New…” → ”Project” → importera bloggens repo.
+3. ”Project Name”: till exempel `myblog`; namnet blir en del av adressen. Låt bygginställningarna vara som de är: filen `vercel.json` i din blogg anger hur den ska byggas.
+4. ”Environment Variables”: ange de två uppgifterna från del 5.
+
+   | Variabel | Värde |
+   |---|---|
+   | `NUXT_OAUTH_GITHUB_CLIENT_ID` | GitHub-appens client ID |
+   | `NUXT_EDITOR_APP_NAME` | namnet i GitHub-appens adress |
+
+   Vilket repo bloggen ligger i får bygget veta av Vercel.
+
+5. ”Deploy”. Bygget installerar programvaran, bygger webbplatsen och administrationen och tar några minuter; en stor importerad blogg tar längre tid.
+6. Bloggen finns nu på `https://<projektnamn>.vercel.app`. Öppna `https://<projektnamn>.vercel.app/admin/` och välj ”Logga in med GitHub”: administrationen visar en kod, du anger den hos GitHub och fönstret går vidare av sig självt. Den som får skriva till bloggens repo kommer in.
+7. I administrationen, ”Inställningar”: ange bloggens adress och spara. Sidorna behöver den för sin kanoniska adress och för bilderna som visas när en länk delas.
+
+Att spara i administrationen är en commit, och varje commit som ändrar något synligt publicerar bloggen på nytt. Ett utkast eller en uppladdad bild gör det inte ensamt. Själva administrationen byggs om först när programvaran, temat eller inställningarna ändras.
+
+**Fler skribenter:** i bloggens repo, ”Settings” → ”Collaborators” → ”Add people”. De loggar in med sitt eget GitHub-konto. Variabeln `NUXT_EDITOR_ALLOWED_USERS` (kontonamn, åtskilda med kommatecken) begränsar åtkomsten ytterligare.
+
+**Förbli inloggad:** nyckeln som förseglar inloggningen skapas av bygget och sparas i Vercels byggcache. Om Vercel tömmer den cachen måste alla logga in en gång till. För att utesluta det sätter du variabeln `NUXT_APP_SECRET` till en slumpmässig sträng på minst 32 tecken, till exempel från `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`.
+
+### Genvägen för del 6
+
+Om Vercel CLI är installerat och inloggat (`npm i -g vercel`, sedan `vercel login`) sätter ett enda kommando upp projektet. Kör det i bloggens mapp när bloggen ligger på GitHub (del 4):
 
 ```bash
 npx gitpress deploy
 ```
 
-Det frågar efter namnen på de två projekten och efter domänen, skapar båda projekten med deras bygginställningar, kopplar dem till arkivet och sparar administrationens variabler. Sessionshemligheten skapar det självt; Client ID och Client secret för GitHub-appen (del 6) frågar det efter. De visas inte när du skriver och finns inte i någon kommandorad. `--dry-run` visar stegen och ändrar ingenting; kommandot kan köras igen utan risk. För hand återstår själva GitHub-appen och att peka domänen till Vercel hos din registrar.
+Det frågar efter projektets namn, efter en domän om du har en (del 8) och efter de två uppgifterna från del 5. Det skapar projektet, kopplar det till repot och sparar variablerna, däribland en slumpmässig `NUXT_APP_SECRET`. `--dry-run` visar stegen och ändrar ingenting; kommandot kan köras igen utan risk. Nästa push bygger bloggen.
 
-## Del 5: Den publika webbplatsen hos Vercel
-
-1. Öppna <https://vercel.com/signup>, välj nivån **Hobby** och ”Continue with GitHub”. Tillåt Vercel att se din bloggs repo (bara det behövs).
-2. ”Add New…” → ”Project” → importera bloggens repo.
-3. Ställ in följande före den första driftsättningen:
-
-   | Inställning | Värde |
-   |---|---|
-   | Project Name | till exempel `myblog`; namnet blir en del av adressen |
-   | Framework Preset | Other |
-   | Build Command | `npm run build` |
-   | Output Directory | `.output/public` |
-
-4. ”Deploy”. Bygget installerar programvaran, bygger din blogg med den och tar några minuter; en stor importerad blogg tar längre tid.
-5. Webbplatsen finns nu på `https://<projektnamn>.vercel.app`. Ange den adressen som `url` i `content/settings.yml`, committa och pusha. Sidorna behöver den för sin kanoniska adress och för bilderna som visas när en länk delas.
-6. ”Settings” → ”Git” → ”Ignored Build Step” → ”Custom”: `node ignore-build.mjs`. Därefter byggs webbplatsen inte om när ett utkast sparas eller en bild laddas upp.
-
-Varje push till `main` publicerar nu. Så publicerar också administrationen: att spara där är en commit.
-
-## Del 6: GitHub-appen för inloggning
-
-Administrationen loggar in personer via GitHub och sparar med deras rättigheter. För det behöver den en GitHub App, som skapas en gång i det konto som äger bloggens repo.
-
-Bestäm först administrationens adress: projektnamnet du ger den i del 7, till exempel `myblog-admin`, ger `https://myblog-admin.vercel.app`. Välj ett namn som inte pekar på bloggen om du inte vill att de två ska kopplas ihop.
-
-1. På GitHub: din bild → ”Settings” → ”Developer settings” → ”GitHub Apps” → ”New GitHub App”.
-2. ”GitHub App name”: vilket ledigt namn som helst. ”Homepage URL”: adressen till din blogg.
-3. ”Callback URL”: `https://<administrationens adress>/auth/github`. Lägg till en andra för utveckling: `http://localhost:3200/auth/github`.
-4. Låt ”Expire user authorization tokens” vara påslaget.
-5. ”Webhook”: slå av ”Active”.
-6. ”Permissions” → ”Repository permissions” → ”Contents”: **Read and write**. Inget annat.
-7. ”Where can this GitHub App be installed?”: ”Only on this account”. Skapa appen.
-8. Anteckna **Client ID** på appens sida, välj sedan ”Generate a new client secret” och kopiera hemligheten genast; den visas bara en gång.
-9. ”Install App” → installera den för ditt konto, ”Only select repositories” → bloggens repo.
-
-## Del 7: Administrationen hos Vercel
-
-Ett andra projekt hos Vercel, från samma repo.
-
-1. ”Add New…” → ”Project” → importera bloggens repo en gång till.
-2. Ställ in:
-
-   | Inställning | Värde |
-   |---|---|
-   | Project Name | namnet du valde i del 6, till exempel `myblog-admin` |
-   | Framework Preset | Other |
-   | Build Command | `npm run build:admin` |
-   | Output Directory | lämna tomt |
-
-3. Miljövariabler:
-
-   | Variabel | Värde |
-   |---|---|
-   | `NUXT_EDITOR_REPOSITORY` | `<konto>/<repo>` för din blogg |
-   | `NUXT_OAUTH_GITHUB_CLIENT_ID` | GitHub-appens client ID |
-   | `NUXT_OAUTH_GITHUB_CLIENT_SECRET` | GitHub-appens client secret |
-   | `NUXT_APP_SECRET` | en slumpmässig sträng på minst 32 tecken |
-
-   En slumpmässig sträng får du med `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`.
-
-4. ”Deploy”.
-5. ”Settings” → ”Git” → ”Ignored Build Step” → ”Custom”:
-
-   ```bash
-   node ignore-build.mjs --admin
-   ```
-
-   Administrationen läser och skriver texterna direkt hos GitHub och behöver inte byggas om när du sparar.
-
-6. Öppna `https://<administrationens adress>` och logga in med GitHub. Den som får skriva till bloggens repo kommer in.
-
-**Fler skribenter:** i bloggens repo, ”Settings” → ”Collaborators” → ”Add people”. De loggar in i administrationen med sitt eget GitHub-konto. `NUXT_EDITOR_ALLOWED_USERS` (kontonamn, åtskilda med kommatecken) begränsar åtkomsten ytterligare.
-
-## Del 8: Kontrollera att allt fungerar
+## Del 7: Kontrollera att allt fungerar
 
 | Kontroll | Förväntat |
 |---|---|
 | Öppna den publika webbplatsen | dina inlägg, sidhuvudsbild, meny |
 | Sök efter ett ord mitt i ett inlägg | inlägget hittas |
-| Logga in i administrationen | listan med inlägg |
+| Logga in på `/admin/` | listan med inlägg |
 | Skapa ett inlägg som utkast och spara | en commit i repot; den publika webbplatsen ändras inte och byggs inte om |
 | Publicera det | Vercel bygger; några minuter senare finns inlägget på webbplatsen |
 | Ladda upp en bild i mediabiblioteket | bilden visas där, som AVIF |
 | Sök i administrationen | hittar publicerade inlägg och utkast |
 
-## Del 9 (valfritt): En egen domän
+## Del 8 (valfritt): En egen domän
 
 1. Registrera en domän hos en registrar som du själv väljer.
-2. I Vercel-projektet för den publika webbplatsen: ”Settings” → ”Domains” → lägg till domänen. Vercel visar de DNS-poster som ska anges hos registraren.
-3. När domänen svarar ändrar du `url` i `content/settings.yml` till den, committar och pushar.
+2. I projektet hos Vercel: ”Settings” → ”Domains” → lägg till domänen. Vercel visar de DNS-poster som ska anges hos registraren.
+3. När domänen svarar anger du den som bloggens adress i administrationens inställningar.
 4. Ta bort `.vercel.app`-adressen under ”Domains” om du inte vill att bloggen ska kunna nås på två adresser.
 
-Administrationen kan behålla sin `.vercel.app`-adress. Om du ändrar den, ändra också callback URL i GitHub-appen.
+Administrationen följer med: den finns under `/admin/` på den nya adressen. Inget ändras i GitHub-appen.
 
 ## Hålla den uppdaterad
 
 - **Uppdateringar av sig själva:** ett workflow hos GitHub (`.github/workflows/update.yml`) tittar varje dag. En ny version av programvaran eller ett tätat säkerhetshål tas över genast, allt annat på måndagar, och bara om bloggen fortfarande går att bygga. Misslyckas en uppdatering meddelar ett issue i bloggens repo det. I ett publikt repo stänger GitHub av workflowet efter 60 dagar utan aktivitet; ”Actions” → ”Update” → ”Enable workflow” slår på det igen.
 - **Ny version av programvaran:** administrationen märker den. Den som är inloggad ser ett meddelande med en knapp; knappen höjer versionen i din bloggs `package.json`, och den commiten bygger om den publika webbplatsen och administrationen med den. För hand är det `npm install nuxt-gitpress@latest` i din bloggs mapp, sedan committa och pusha.
-- **Du skriver inte längre:** ta bort administrationens projekt hos Vercel. Den publika webbplatsen fortsätter utan den, och ingen server blir kvar som kan bli föråldrad.
+- **Du skriver inte längre:** ändra `"build"` till `"gitpress generate"` i din bloggs `package.json` och lägg till `"outputDirectory": ".output/public"` i `vercel.json`. Den publika webbplatsen fortsätter utan administrationen, och ingen server blir kvar som kan bli föråldrad.
 - **Arbeta lokalt:** `git pull`, sedan `npm install`, så att din dator har den version av programvaran som repot anger. För att logga in lokalt kopierar du `.env.example` till `.env` och fyller i den.
 - **Ett eget utseende:** kopiera mappen `node_modules/nuxt-gitpress/themes/default` till din blogg som `theme/` och ange det i `nuxt.config.ts` (kommentaren där säger hur). I `theme/app/assets/css/main.css` ändrar du raden `@source "../../../../../layers";` till `@source "../../../../node_modules/nuxt-gitpress/layers";`: den talar om för stilmallen var programvarans komponenter finns. README-avsnittet ”Creating a theme” räknar upp vad ett tema tillhandahåller.
 
@@ -240,9 +207,14 @@ Administrationen kan behålla sin `.vercel.app`-adress. Om du ändrar den, ändr
 | Vad du ser | Orsak |
 |---|---|
 | `npm run dev` säger att ”gitpress” inte hittas | `npm install` har inte körts i bloggens mapp |
-| Inloggningen slutar med ”redirect_uri is not associated with this application” | callback URL i GitHub-appen är inte exakt `https://<administrationens adress>/auth/github` |
-| Varje sida i administrationen visar ett serverfel, i loggen står `appSecret is not set` | `NUXT_APP_SECRET` saknas |
-| ”Not allowed” när inläggen laddas | `NUXT_EDITOR_REPOSITORY` anger ett annat repo än det som GitHub-appen är installerad för, eller så får kontot inte skriva till det |
+| Administrationen säger att inget repo är inställt | projektet hos Vercel är inte kopplat till repot (”Settings” → ”Git”), eller så byggdes det innan det var det; koppla det och driftsätt igen |
+| ”Logga in med GitHub” misslyckas direkt | ”Enable Device Flow” är avslaget i GitHub-appen, eller så saknas `NUXT_OAUTH_GITHUB_CLIENT_ID` eller är fel. Driftsätt igen efter att du har ändrat en variabel |
+| Vid inloggningen ombeds du att tillåta åtkomst till repot | GitHub-appen är inte installerad för bloggens repo, eller så får kontot inte skriva till det |
+| Alla måste logga in igen efter ett bygge | Vercel har tömt sin byggcache; se ”Förbli inloggad” i del 6 |
 | Inläggen laddas inte i administrationen efter att `trailingSlash` har lagts till i `vercel.json` | ta bort det: det omdirigerar också de anrop som administrationen skickar till GitHub |
 | En nyligen uppladdad bild svarar med 404 på den publika webbplatsen | den kommer ut med nästa bygge, alltså när något publicerat använder den |
 | Sökningen i administrationen säger att indexet inte är tillgängligt | `url` i `settings.yml` är tom eller fel, eller så har den publika webbplatsen inte byggts sedan dess |
+
+## Bloggar med två projekt
+
+I bloggar som satts upp tidigare är administrationen ett andra projekt hos Vercel med en egen adress, och GitHub-appen har en client secret. En sådan blogg fortsätter att fungera som den är, uppdateringar inräknade. Inget behöver ändras.

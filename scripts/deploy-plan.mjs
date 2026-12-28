@@ -1,17 +1,9 @@
 // What `gitpress deploy` does, as a list of steps: kept apart from running
 // them, so that it can be shown (`--dry-run`) and tested.
 
-export const PUBLIC_SETTINGS = {
-  framework: 'other',
-  buildCommand: 'npm run build',
-  outputDirectory: '.output/public',
-  ignoreCommand: 'node ignore-build.mjs'
-}
-
-export const ADMIN_SETTINGS = {
-  framework: 'other',
-  buildCommand: 'npm run build:admin',
-  ignoreCommand: 'node ignore-build.mjs --admin'
+/** Whether `npm run build` of the blog builds site and administration for one project. */
+export function isOneProject(manifest) {
+  return /\bgitpress build\b.*--one-project\b/.test(manifest?.scripts?.build ?? '')
 }
 
 /**
@@ -64,39 +56,27 @@ export function withHostRedirect(config, domain) {
 }
 
 /**
- * The calls of the Vercel CLI, in order. `secret` marks a step whose value
- * is typed by the user or made up here and handed over on standard input,
- * never as an argument and never printed.
+ * The calls of the Vercel CLI, in order. How to build is in the `vercel.json`
+ * of the blog. A step with `value` gets it on standard input, never as an
+ * argument; what is `secret` cannot be read at Vercel afterwards either.
  */
-export function deployPlan({ publicProject, adminProject, repository, domain }) {
-  const settings = (project, { framework, buildCommand, outputDirectory, ignoreCommand }) => ({
-    label: `Build settings of ${project}`,
-    args: ['project', 'update', project, '--framework', framework, '--build-command', buildCommand,
-      ...(outputDirectory ? ['--output-directory', outputDirectory] : []), '--ignore-command', ignoreCommand]
-  })
-  const steps = []
-  for (const project of [publicProject, adminProject]) {
-    steps.push({ label: `Project ${project}`, args: ['project', 'create', project], mayExist: true })
+export function deployPlan({ project, repository, domain }) {
+  const steps = [
+    { label: `Project ${project}`, args: ['project', 'create', project], mayExist: true },
+    { label: `Repository ${repository} for ${project}`, connect: project, args: ['git', 'connect', `https://github.com/${repository}`, '--yes'], mayExist: true }
+  ]
+  for (const name of [domain?.main, domain?.other].filter(Boolean)) {
+    steps.push({ label: `Domain ${name}`, args: ['domains', 'add', name, project], mayExist: true })
   }
-  steps.push(settings(publicProject, PUBLIC_SETTINGS), settings(adminProject, ADMIN_SETTINGS))
-  for (const project of [publicProject, adminProject]) {
-    steps.push({ label: `Repository ${repository} for ${project}`, connect: project, args: ['git', 'connect', `https://github.com/${repository}`, '--yes'], mayExist: true })
-  }
-  if (domain) {
-    for (const name of [domain.main, domain.other].filter(Boolean)) {
-      steps.push({ label: `Domain ${name}`, args: ['domains', 'add', name, publicProject], mayExist: true })
-    }
-  }
-  const variable = (name, source) => ({
-    label: `Variable ${name} of ${adminProject}`,
-    args: ['env', 'add', name, '--environment', 'production', '--project', adminProject, '--force', '--sensitive'],
-    secret: source
+  const variable = (name, value, secret = false) => ({
+    label: `Variable ${name}`,
+    args: ['env', 'add', name, '--environment', 'production', '--project', project, '--force', ...(secret ? ['--sensitive'] : [])],
+    value
   })
   steps.push(
-    variable('NUXT_EDITOR_REPOSITORY', 'repository'),
-    variable('NUXT_APP_SECRET', 'random'),
+    variable('NUXT_APP_SECRET', 'random', true),
     variable('NUXT_OAUTH_GITHUB_CLIENT_ID', 'clientId'),
-    variable('NUXT_OAUTH_GITHUB_CLIENT_SECRET', 'clientSecret')
+    variable('NUXT_EDITOR_APP_NAME', 'appName')
   )
   return steps
 }

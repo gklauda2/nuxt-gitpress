@@ -48,8 +48,22 @@
       "errors": {
         "account": "Esta cuenta de GitHub no tiene permiso para usar el editor.",
         "permission": "Esta cuenta de GitHub no puede escribir en el repositorio del blog, o la GitHub App no está instalada en él.",
-        "setup": "El inicio de sesión aún no está configurado: faltan en el servidor el ID de cliente y el secreto de la GitHub App.",
+        "setup": "El inicio de sesión aún no está configurado: falta en el servidor el ID de cliente de la GitHub App.",
         "login": "No se ha podido iniciar sesión con GitHub. Inténtalo de nuevo."
+      },
+      "device": {
+        "enter": "Introduce este código en GitHub para iniciar sesión:",
+        "copy": "Copiar el código",
+        "copied": "Copiado",
+        "open": "Abrir GitHub",
+        "waiting": "Esta ventana continúa sola en cuanto GitHub reciba el código.",
+        "warning": "Introduce solo un código que tú mismo acabes de pedir aquí.",
+        "expired": "El código ya no es válido. Pide uno nuevo.",
+        "denied": "El inicio de sesión se ha cancelado en GitHub.",
+        "access": "Has iniciado sesión en GitHub. Queda un paso: permite allí el acceso al repositorio de tu blog. Elige solo ese repositorio.",
+        "install": "Permitir el acceso en GitHub",
+        "again": "Ya he permitido el acceso",
+        "stillNoAccess": "GitHub sigue indicando que no hay permiso de escritura en el repositorio del blog."
       }
     },
     "errors": {

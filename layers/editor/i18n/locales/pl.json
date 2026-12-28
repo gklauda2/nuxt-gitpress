@@ -48,8 +48,22 @@
       "errors": {
         "account": "To konto GitHub nie ma dostępu do edytora.",
         "permission": "To konto GitHuba nie może zapisywać w repozytorium bloga albo aplikacja GitHub App nie jest w nim zainstalowana.",
-        "setup": "Logowanie nie jest jeszcze skonfigurowane: na serwerze brakuje identyfikatora klienta i sekretu aplikacji GitHub App.",
+        "setup": "Logowanie nie jest jeszcze skonfigurowane: na serwerze brakuje identyfikatora klienta aplikacji GitHub App.",
         "login": "Logowanie przez GitHub nie powiodło się. Spróbuj ponownie."
+      },
+      "device": {
+        "enter": "Aby się zalogować, wpisz ten kod na GitHubie:",
+        "copy": "Kopiuj kod",
+        "copied": "Skopiowano",
+        "open": "Otwórz GitHub",
+        "waiting": "To okno samo przejdzie dalej, gdy tylko GitHub otrzyma kod.",
+        "warning": "Wpisuj tylko kod, który przed chwilą pojawił się tutaj na twoją własną prośbę.",
+        "expired": "Kod nie jest już ważny. Poproś o nowy.",
+        "denied": "Logowanie zostało anulowane na GitHubie.",
+        "access": "Logowanie na GitHubie się udało. Został jeden krok: zezwól tam na dostęp do repozytorium swojego bloga. Wybierz tylko to jedno repozytorium.",
+        "install": "Zezwól na dostęp na GitHubie",
+        "again": "Dostęp został przyznany",
+        "stillNoAccess": "GitHub nadal zgłasza brak prawa zapisu w repozytorium bloga."
       }
     },
     "errors": {

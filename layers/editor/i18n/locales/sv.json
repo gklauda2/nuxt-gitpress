@@ -48,8 +48,22 @@
       "errors": {
         "account": "Det här GitHub-kontot har inte behörighet att använda redigeraren.",
         "permission": "Det här GitHub-kontot får inte skriva till bloggens repo, eller så är GitHub-appen inte installerad för det.",
-        "setup": "Inloggningen är inte konfigurerad än: GitHub-appens klient-ID och hemlighet saknas på servern.",
+        "setup": "Inloggningen är inte konfigurerad än: GitHub-appens klient-ID saknas på servern.",
         "login": "Inloggningen med GitHub misslyckades. Försök igen."
+      },
+      "device": {
+        "enter": "Ange den här koden hos GitHub för att logga in:",
+        "copy": "Kopiera koden",
+        "copied": "Kopierad",
+        "open": "Öppna GitHub",
+        "waiting": "Det här fönstret går vidare av sig självt så snart GitHub har fått koden.",
+        "warning": "Ange bara en kod som du själv just har begärt här.",
+        "expired": "Koden gäller inte längre. Begär en ny.",
+        "denied": "Inloggningen avbröts hos GitHub.",
+        "access": "Du är inloggad hos GitHub. Ett steg återstår: tillåt åtkomst till din bloggs repo där. Välj bara det här repot.",
+        "install": "Tillåt åtkomst hos GitHub",
+        "again": "Jag har tillåtit åtkomst",
+        "stillNoAccess": "GitHub rapporterar fortfarande ingen skrivåtkomst till bloggens repo."
       }
     },
     "errors": {

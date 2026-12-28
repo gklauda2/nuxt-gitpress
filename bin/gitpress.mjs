@@ -9,7 +9,7 @@
 //   gitpress typecheck [--admin]
 //   gitpress new <folder>          start a new blog
 //   gitpress import <export.xml> [--uploads <folder>] [--keep-originals] [--dry-run]
-//   gitpress deploy [--public <name>] [--admin <name>] [--domain <name>] [--dry-run]
+//   gitpress deploy [--project <name>] [--domain <name>] [--dry-run]
 //
 // All but `new` act on the blog in the current folder; `--dir <folder>`
 // names another one. `--admin` adds the editor; without it the public site
@@ -30,7 +30,7 @@ const USAGE = `Usage:
   gitpress typecheck [--admin]
   gitpress new <folder>
   gitpress import <export.xml> [--uploads <folder>] [--keep-originals] [--dry-run]
-  gitpress deploy [--public <name>] [--admin <name>] [--domain <name>] [--dry-run]
+  gitpress deploy [--project <name>] [--domain <name>] [--dry-run]
 
 All but "new" act on the blog in the current folder (--dir <folder> for another).`
 
@@ -119,7 +119,7 @@ else if (command === 'import') {
   process.exit(tool.status ?? 1)
 }
 else if (command === 'deploy') {
-  // Sets the blog up at Vercel: two projects, domain and variables.
+  // Sets the blog up at Vercel: project, domain and variables.
   const tool = spawnSync(process.execPath, [join(root, 'scripts', 'deploy.mjs'), resolve(dir), ...args], { stdio: 'inherit' })
   process.exit(tool.status ?? 1)
 }

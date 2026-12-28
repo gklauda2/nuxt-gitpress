@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "gitpress dev --admin",
     "dev:public": "gitpress dev",
-    "build": "gitpress generate",
+    "build": "gitpress build --one-project",
     "build:admin": "gitpress build --admin",
     "typecheck": "gitpress typecheck --admin",
     "import": "gitpress import"

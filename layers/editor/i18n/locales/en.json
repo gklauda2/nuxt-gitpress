@@ -48,7 +48,7 @@
       "errors": {
         "account": "This GitHub account is not allowed to use the editor.",
         "permission": "This GitHub account may not write to the repository of the blog, or the GitHub App is not installed for it.",
-        "setup": "Sign-in is not set up yet: the client ID and secret of the GitHub App are missing on the server.",
+        "setup": "Sign-in is not set up yet: the client ID of the GitHub App is missing on the server.",
         "login": "Signing in with GitHub failed. Please try again."
       },
       "device": {

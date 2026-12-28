@@ -6,11 +6,11 @@ Na końcu masz:
 
 - **repozytorium** na GitHubie, w którym leżą twoje teksty, obrazy i ustawienia,
 - **publiczną witrynę**, serwowaną jako pliki statyczne,
-- **panel administracyjny** pod drugim adresem, w którym piszesz i przesyłasz pliki.
+- **panel administracyjny** pod `/admin/` tego samego adresu, w którym piszesz i przesyłasz pliki. Zanim zaczniesz, [wypróbuj taki panel](https://nuxt-gitpress.vercel.app/admin/): można w nim zmienić wszystko, nic nie zostaje zapisane.
 
-Kroki korzystają z GitHuba jako miejsca na repozytorium i z Vercela jako hostingu, w obu przypadkach w planie bezpłatnym. Płatna jest tylko własna domena, a ta jest opcjonalna. Inne hostingi też się nadają: publiczna witryna to zwykłe pliki statyczne, a panel administracyjny wymaga hostingu, który uruchamia Node.
+Kroki korzystają z GitHuba jako miejsca na repozytorium i z Vercela jako hostingu, w obu przypadkach w planie bezpłatnym. Płatna jest tylko własna domena, a ta jest opcjonalna. Inne hostingi też się nadają, ale wymagają więcej własnej pracy: publiczna witryna to zwykłe pliki statyczne, a panel administracyjny wymaga hostingu, który uruchamia Node (zob. README).
 
-Zarezerwuj około godziny. W częściach od 2 do 4 musisz swobodnie posługiwać się terminalem; wszystko, co potem, dzieje się w przeglądarce.
+W częściach od 2 do 4 musisz swobodnie posługiwać się terminalem; wszystko, co potem, dzieje się w przeglądarce.
 
 Nazwy przycisków i menu podane są tutaj tak, jak GitHub i Vercel pokazują je po angielsku.
 
@@ -35,7 +35,7 @@ git --version
 2. Potwierdź adres e-mail.
 3. Włącz uwierzytelnianie dwuskładnikowe („Settings” → „Password and authentication”). Kto dostanie się na to konto, może zmieniać bloga.
 
-Jeśli na blogu pisze kilka osób, każda z nich potrzebuje własnego konta. Zaprasza się je w części 7.
+Jeśli na blogu pisze kilka osób, każda z nich potrzebuje własnego konta. Zaprasza się je w części 6.
 
 ## Część 2: Utwórz bloga na swoim komputerze
 
@@ -66,7 +66,7 @@ Jeśli na blogu pisze kilka osób, każda z nich potrzebuje własnego konta. Zap
 
    | Plik | Co zmienić |
    |---|---|
-   | `content/settings.yml` | tytuł, podtytuł, menu, kanały, stopka. Pole `url` zostaw puste, dopóki nie znasz adresu witryny (część 5). |
+   | `content/settings.yml` | tytuł, podtytuł, menu, kanały, stopka. Pole `url` zostaw puste, dopóki nie znasz adresu witryny (część 6). |
    | `nuxt.config.ts` | `defaultLocale`: język bloga (`en`, `de`, `fr`, `it`, `es`, `nl`, `pl`, `pt`, `sv`, `cs`) |
    | `public/images/` | obraz nagłówka i ikona; ich ścieżki są w `settings.yml` |
    | `content/posts/`, `content/pages/`, `content/sidebar/` | usuń przykłady, których nie chcesz |
@@ -123,115 +123,82 @@ Folder twojego bloga staje się repozytorium. Zawiera twoją treść i kilka ma�
 
 Repozytorium na GitHubie powinno mieć mniej niż około 1 GB, a pojedynczy plik mniej niż 100 MB. Blog z wieloma tysiącami obrazów może do tego dojść; `--keep-originals` go powiększa.
 
-### Skrót dla części 5, 7 i 9
+## Część 5: Aplikacja GitHub App do logowania
 
-Jeśli program Vercel CLI jest zainstalowany i zalogowany (`npm i -g vercel`, potem `vercel login`), części 5, 7 i 9 załatwia jedno polecenie. Uruchom je w folderze bloga, gdy blog jest już na GitHubie (część 4):
+Panel administracyjny loguje osoby przez GitHuba i zapisuje z ich uprawnieniami. Potrzebuje do tego aplikacji GitHub App, tworzonej raz na koncie, do którego należy repozytorium bloga. Nie trzeba kopiować żadnego hasła ani sekretu.
+
+1. Na GitHubie: twoje zdjęcie → „Settings” → „Developer settings” → „GitHub Apps” → „New GitHub App”.
+2. „GitHub App name”: dowolna wolna nazwa, na przykład nazwa twojego bloga. „Homepage URL”: dowolny adres, na przykład adres twojego repozytorium.
+3. „Callback URL”: zostaw puste. „Expire user authorization tokens” zostaw włączone.
+4. „Enable Device Flow”: **włącz**. Dzięki temu logujesz się, wpisując na GitHubie krótki kod.
+5. „Webhook”: wyłącz „Active”.
+6. „Permissions” → „Repository permissions” → „Contents”: **Read and write**. Nic więcej.
+7. „Where can this GitHub App be installed?”: „Only on this account”. Utwórz aplikację.
+8. Na stronie aplikacji zanotuj dwie rzeczy: **Client ID** oraz **nazwę w jej adresie**, czyli ostatnią część `github.com/apps/<nazwa>` („Public link”). Żadna z nich nie jest tajna.
+9. „Install App” → zainstaluj ją dla swojego konta, „Only select repositories” → repozytorium bloga.
+
+## Część 6: Blog na Vercelu
+
+Jeden projekt mieści jedno i drugie: publiczną witrynę oraz, pod `/admin/`, panel administracyjny.
+
+1. Otwórz <https://vercel.com/signup>, wybierz plan **Hobby** i „Continue with GitHub”. Pozwól Vercelowi widzieć repozytorium twojego bloga (potrzebne jest tylko ono).
+2. „Add New…” → „Project” → zaimportuj repozytorium bloga.
+3. „Project Name”: na przykład `myblog`; staje się częścią adresu. Ustawień budowania nie zmieniaj: o sposobie budowania mówi plik `vercel.json` w twoim blogu.
+4. „Environment Variables”: wpisz dwie rzeczy z części 5.
+
+   | Zmienna | Wartość |
+   |---|---|
+   | `NUXT_OAUTH_GITHUB_CLIENT_ID` | Client ID aplikacji GitHub App |
+   | `NUXT_EDITOR_APP_NAME` | nazwa w adresie aplikacji GitHub App |
+
+   W którym repozytorium leży blog, budowanie dowiaduje się od Vercela.
+
+5. „Deploy”. Budowanie instaluje oprogramowanie, buduje witrynę i panel administracyjny i trwa kilka minut; duży zaimportowany blog potrzebuje więcej czasu.
+6. Blog jest teraz pod adresem `https://<nazwa projektu>.vercel.app`. Otwórz `https://<nazwa projektu>.vercel.app/admin/` i wybierz „Zaloguj się przez GitHub”: panel administracyjny pokazuje kod, wpisujesz go na GitHubie, a okno samo przechodzi dalej. Wejdzie każdy, kto może zapisywać w repozytorium bloga.
+7. W panelu administracyjnym otwórz „Ustawienia”, wpisz adres bloga i zapisz. Strony potrzebują go do swojego adresu kanonicznego i do obrazów pokazywanych przy udostępnianiu odnośnika.
+
+Zapisanie w panelu administracyjnym jest commitem, a każdy commit, który zmienia coś widocznego, publikuje blog na nowo. Sam szkic albo sam przesłany obraz tego nie robi. Sam panel administracyjny jest budowany ponownie tylko wtedy, gdy zmieniają się oprogramowanie, motyw lub ustawienia.
+
+**Więcej piszących:** w repozytorium bloga „Settings” → „Collaborators” → „Add people”. Logują się własnym kontem GitHuba. Zmienna `NUXT_EDITOR_ALLOWED_USERS` (nazwy kont oddzielone przecinkami) dodatkowo zawęża dostęp.
+
+**Pozostawanie zalogowanym:** klucz, który pieczętuje logowanie, tworzy budowanie i jest on przechowywany w pamięci podręcznej budowania Vercela. Jeśli Vercel opróżni tę pamięć, wszyscy muszą zalogować się jeszcze raz. Aby to wykluczyć, ustaw zmienną `NUXT_APP_SECRET` na losowy ciąg co najmniej 32 znaków, na przykład otrzymany poleceniem `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`.
+
+### Skrót dla części 6
+
+Jeśli program Vercel CLI jest zainstalowany i zalogowany (`npm i -g vercel`, potem `vercel login`), projekt zakłada jedno polecenie. Uruchom je w folderze bloga, gdy blog jest już na GitHubie (część 4):
 
 ```bash
 npx gitpress deploy
 ```
 
-Polecenie pyta o nazwy obu projektów i o domenę, tworzy oba projekty z ich ustawieniami budowania, łączy je z repozytorium i zapisuje zmienne administracji. Sekret sesji tworzy samo; o Client ID i Client secret aplikacji GitHub App (część 6) pyta. Nie są pokazywane podczas wpisywania i nie występują w żadnym wierszu poleceń. `--dry-run` pokazuje kroki i niczego nie zmienia; polecenie można bezpiecznie uruchomić ponownie. Ręcznie pozostają sama GitHub App i skierowanie domeny na Vercel u rejestratora.
+Polecenie pyta o nazwę projektu, o domenę, jeśli ją masz (część 8), i o dwie rzeczy z części 5. Tworzy projekt, łączy go z repozytorium i zapisuje zmienne, w tym losowy `NUXT_APP_SECRET`. `--dry-run` pokazuje kroki i niczego nie zmienia; polecenie można bezpiecznie uruchomić ponownie. Następne wypchnięcie zmian buduje bloga.
 
-## Część 5: Publiczna witryna na Vercelu
-
-1. Otwórz <https://vercel.com/signup>, wybierz plan **Hobby** i „Continue with GitHub”. Pozwól Vercelowi widzieć repozytorium twojego bloga (potrzebne jest tylko ono).
-2. „Add New…” → „Project” → zaimportuj repozytorium bloga.
-3. Przed pierwszym wdrożeniem ustaw:
-
-   | Ustawienie | Wartość |
-   |---|---|
-   | Project Name | na przykład `myblog`; staje się częścią adresu |
-   | Framework Preset | Other |
-   | Build Command | `npm run build` |
-   | Output Directory | `.output/public` |
-
-4. „Deploy”. Budowanie instaluje oprogramowanie, buduje nim twojego bloga i trwa kilka minut; duży zaimportowany blog potrzebuje więcej czasu.
-5. Witryna jest teraz pod adresem `https://<nazwa projektu>.vercel.app`. Wpisz ten adres jako `url` w `content/settings.yml`, zrób commit i wypchnij zmiany. Strony potrzebują go do swojego adresu kanonicznego i do obrazów pokazywanych przy udostępnianiu odnośnika.
-6. „Settings” → „Git” → „Ignored Build Step” → „Custom”: `node ignore-build.mjs`. Od tej chwili zapisanie szkicu albo przesłanie obrazu nie powoduje ponownego budowania witryny.
-
-Każde wypchnięcie do `main` teraz publikuje. Tak samo publikuje panel administracyjny: zapisanie w nim jest commitem.
-
-## Część 6: Aplikacja GitHub App do logowania
-
-Panel administracyjny loguje osoby przez GitHuba i zapisuje z ich uprawnieniami. Potrzebuje do tego aplikacji GitHub App, tworzonej raz na koncie, do którego należy repozytorium bloga.
-
-Najpierw ustal adres panelu administracyjnego: nazwa projektu, którą nadasz mu w części 7, na przykład `myblog-admin`, daje `https://myblog-admin.vercel.app`. Wybierz nazwę, która nie wskazuje na bloga, jeśli nie chcesz, żeby jedno było kojarzone z drugim.
-
-1. Na GitHubie: twoje zdjęcie → „Settings” → „Developer settings” → „GitHub Apps” → „New GitHub App”.
-2. „GitHub App name”: dowolna wolna nazwa. „Homepage URL”: adres twojego bloga.
-3. „Callback URL”: `https://<adres panelu administracyjnego>/auth/github`. Na potrzeby pracy lokalnej dodaj drugi: `http://localhost:3200/auth/github`.
-4. „Expire user authorization tokens” zostaw włączone.
-5. „Webhook”: wyłącz „Active”.
-6. „Permissions” → „Repository permissions” → „Contents”: **Read and write**. Nic więcej.
-7. „Where can this GitHub App be installed?”: „Only on this account”. Utwórz aplikację.
-8. Na stronie aplikacji zanotuj **Client ID**, potem „Generate a new client secret” i od razu skopiuj sekret; jest pokazywany tylko raz.
-9. „Install App” → zainstaluj ją dla swojego konta, „Only select repositories” → repozytorium bloga.
-
-## Część 7: Panel administracyjny na Vercelu
-
-Drugi projekt na Vercelu, z tego samego repozytorium.
-
-1. „Add New…” → „Project” → zaimportuj repozytorium bloga jeszcze raz.
-2. Ustaw:
-
-   | Ustawienie | Wartość |
-   |---|---|
-   | Project Name | nazwa wybrana w części 6, na przykład `myblog-admin` |
-   | Framework Preset | Other |
-   | Build Command | `npm run build:admin` |
-   | Output Directory | zostaw puste |
-
-3. Zmienne środowiskowe:
-
-   | Zmienna | Wartość |
-   |---|---|
-   | `NUXT_EDITOR_REPOSITORY` | `<konto>/<repozytorium>` twojego bloga |
-   | `NUXT_OAUTH_GITHUB_CLIENT_ID` | Client ID aplikacji GitHub App |
-   | `NUXT_OAUTH_GITHUB_CLIENT_SECRET` | Client Secret aplikacji GitHub App |
-   | `NUXT_APP_SECRET` | losowy ciąg co najmniej 32 znaków |
-
-   Losowy ciąg otrzymasz poleceniem `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`.
-
-4. „Deploy”.
-5. „Settings” → „Git” → „Ignored Build Step” → „Custom”:
-
-   ```bash
-   node ignore-build.mjs --admin
-   ```
-
-   Panel administracyjny czyta i zapisuje teksty bezpośrednio na GitHubie i nie musi być budowany ponownie, gdy zapisujesz.
-
-6. Otwórz `https://<adres panelu administracyjnego>` i zaloguj się przez GitHuba. Wejdzie każdy, kto może zapisywać w repozytorium bloga.
-
-**Więcej piszących:** w repozytorium bloga „Settings” → „Collaborators” → „Add people”. Logują się w panelu administracyjnym własnym kontem GitHuba. `NUXT_EDITOR_ALLOWED_USERS` (nazwy kont oddzielone przecinkami) dodatkowo zawęża dostęp.
-
-## Część 8: Sprawdź, czy wszystko działa
+## Część 7: Sprawdź, czy wszystko działa
 
 | Sprawdzenie | Oczekiwany wynik |
 |---|---|
 | Otwórz publiczną witrynę | twoje wpisy, obraz nagłówka, menu |
 | Wyszukaj słowo ze środka wpisu | wpis zostaje znaleziony |
-| Zaloguj się w panelu administracyjnym | lista wpisów |
+| Zaloguj się pod `/admin/` | lista wpisów |
 | Utwórz wpis jako szkic i zapisz | commit w repozytorium; publiczna witryna się nie zmienia i nie jest budowana ponownie |
 | Opublikuj go | Vercel buduje; kilka minut później wpis jest na witrynie |
 | Prześlij obraz w bibliotece mediów | obraz pojawia się tam jako AVIF |
 | Wyszukaj w panelu administracyjnym | znajduje opublikowane wpisy i szkice |
 
-## Część 9 (opcjonalnie): Własna domena
+## Część 8 (opcjonalnie): Własna domena
 
 1. Zarejestruj domenę u wybranego rejestratora.
-2. W projekcie Vercela dla publicznej witryny: „Settings” → „Domains” → dodaj domenę. Vercel pokazuje rekordy DNS, które trzeba wpisać u rejestratora.
-3. Gdy domena odpowiada, zmień na nią `url` w `content/settings.yml`, zrób commit i wypchnij zmiany.
+2. W projekcie na Vercelu: „Settings” → „Domains” → dodaj domenę. Vercel pokazuje rekordy DNS, które trzeba wpisać u rejestratora.
+3. Gdy domena odpowiada, wpisz ją jako adres bloga w ustawieniach panelu administracyjnego.
 4. Usuń adres `.vercel.app` z „Domains”, jeśli nie chcesz, żeby blog był dostępny pod dwoma adresami.
 
-Panel administracyjny może zachować swój adres `.vercel.app`. Jeśli go zmienisz, zmień też Callback URL w aplikacji GitHub App.
+Panel administracyjny przenosi się razem z blogiem: jest pod `/admin/` nowego adresu. W aplikacji GitHub App nic się nie zmienia.
 
 ## Utrzymywanie aktualności
 
 - **Aktualizacje same z siebie:** workflow na GitHubie (`.github/workflows/update.yml`) sprawdza to codziennie. Nową wersję oprogramowania lub załataną lukę bezpieczeństwa przejmuje od razu, całą resztę w poniedziałki, i tylko wtedy, gdy blog nadal da się z nią zbudować. Jeśli aktualizacja się nie uda, informuje o tym issue w repozytorium bloga. W publicznym repozytorium GitHub wyłącza workflow po 60 dniach bez aktywności; „Actions” → „Update” → „Enable workflow” włącza go ponownie.
 - **Nowa wersja oprogramowania:** panel administracyjny ją zauważa. Zalogowana osoba widzi powiadomienie z przyciskiem; przycisk podnosi wersję w pliku `package.json` twojego bloga, a ten commit buduje z nią od nowa publiczną witrynę i panel administracyjny. Ręcznie robi się to poleceniem `npm install nuxt-gitpress@latest` w folderze swojego bloga, a potem commitem i wypchnięciem zmian.
-- **Już nie piszesz:** usuń na Vercelu projekt panelu administracyjnego. Publiczna witryna działa dalej bez niego i nie zostaje żaden serwer, który mógłby się zestarzeć.
+- **Już nie piszesz:** w `package.json` swojego bloga zmień `"build"` na `"gitpress generate"`, a w `vercel.json` dodaj `"outputDirectory": ".output/public"`. Publiczna witryna działa dalej bez panelu administracyjnego i nie zostaje żaden serwer, który mógłby się zestarzeć.
 - **Praca lokalna:** `git pull`, a potem `npm install`, żeby twój komputer miał tę wersję oprogramowania, którą wskazuje repozytorium. Żeby logować się lokalnie, skopiuj `.env.example` do `.env` i wypełnij go.
 - **Własny wygląd:** skopiuj folder `node_modules/nuxt-gitpress/themes/default` do swojego bloga jako `theme/` i wskaż go w `nuxt.config.ts` (komentarz w tym pliku mówi jak). W pliku `theme/app/assets/css/main.css` zmień wiersz `@source "../../../../../layers";` na `@source "../../../../node_modules/nuxt-gitpress/layers";`: mówi on arkuszowi stylów, gdzie znajdują się komponenty oprogramowania. Sekcja README „Creating a theme” wymienia, co motyw dostarcza.
 
@@ -240,9 +207,14 @@ Panel administracyjny może zachować swój adres `.vercel.app`. Jeśli go zmien
 | Co widzisz | Przyczyna |
 |---|---|
 | `npm run dev` informuje, że nie znaleziono „gitpress” | w folderze bloga nie uruchomiono `npm install` |
-| Logowanie kończy się komunikatem „redirect_uri is not associated with this application” | Callback URL w aplikacji GitHub App nie brzmi dokładnie `https://<adres panelu administracyjnego>/auth/github` |
-| Każda strona panelu administracyjnego pokazuje błąd serwera, w logu jest `appSecret is not set` | brakuje `NUXT_APP_SECRET` |
-| „Not allowed” przy wczytywaniu wpisów | `NUXT_EDITOR_REPOSITORY` wskazuje inne repozytorium niż to, dla którego zainstalowano aplikację GitHub App, albo konto nie może w nim zapisywać |
+| Panel administracyjny informuje, że nie skonfigurowano repozytorium | projekt na Vercelu nie jest połączony z repozytorium („Settings” → „Git”) albo został zbudowany, zanim je połączono; połącz go i wdróż ponownie |
+| „Zaloguj się przez GitHub” od razu kończy się niepowodzeniem | w aplikacji GitHub App wyłączone jest „Enable Device Flow” albo `NUXT_OAUTH_GITHUB_CLIENT_ID` brakuje lub jest błędne. Po zmianie zmiennej wdróż ponownie |
+| Logowanie prosi o przyznanie dostępu do repozytorium | aplikacja GitHub App nie jest zainstalowana dla repozytorium bloga albo konto nie może w nim zapisywać |
+| Po budowaniu wszyscy muszą logować się od nowa | Vercel opróżnił pamięć podręczną budowania; zob. „Pozostawanie zalogowanym” w części 6 |
 | Wpisy nie wczytują się w panelu administracyjnym po dodaniu `trailingSlash` do `vercel.json` | usuń to ustawienie: przekierowuje ono także żądania, które panel administracyjny wysyła do GitHuba |
 | Świeżo przesłany obraz odpowiada na publicznej witrynie kodem 404 | pojawia się online przy następnym budowaniu, czyli wtedy, gdy używa go coś opublikowanego |
 | Wyszukiwarka panelu administracyjnego informuje, że indeks jest niedostępny | `url` w `settings.yml` jest puste albo błędne, albo publiczna witryna nie była od tego czasu budowana |
+
+## Blogi z dwoma projektami
+
+W blogach założonych wcześniej panel administracyjny jest drugim projektem na Vercelu z własnym adresem, a aplikacja GitHub App ma Client secret. Taki blog działa dalej bez zmian, razem z aktualizacjami. Niczego nie trzeba zmieniać.

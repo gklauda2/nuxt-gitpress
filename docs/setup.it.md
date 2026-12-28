@@ -6,11 +6,11 @@ Alla fine hai:
 
 - un **repository** su GitHub che contiene i tuoi testi, le immagini e le impostazioni,
 - un **sito pubblico**, servito come file statici,
-- un’**amministrazione** a un secondo indirizzo, dove scrivi e carichi i file.
+- un’**amministrazione** sotto `/admin/` dello stesso indirizzo, dove scrivi e carichi i file. [Provane una](https://nuxt-gitpress.vercel.app/admin/) prima di cominciare: lì si può modificare tutto, non viene salvato nulla.
 
-I passaggi usano GitHub per il repository e Vercel per l’hosting, entrambi nel piano gratuito. A costare è soltanto un dominio tuo, ed è facoltativo. Vanno bene anche altri host: il sito pubblico è fatto di semplici file statici, l’amministrazione ha bisogno di un host che esegua Node.
+I passaggi usano GitHub per il repository e Vercel per l’hosting, entrambi nel piano gratuito. A costare è soltanto un dominio tuo, ed è facoltativo. Vanno bene anche altri host, con più lavoro da parte tua: il sito pubblico è fatto di semplici file statici, l’amministrazione ha bisogno di un host che esegua Node (vedi il README).
 
-Metti in conto circa un’ora. Per le parti da 2 a 4 devi avere dimestichezza con un terminale; tutto il resto avviene nel browser.
+Per le parti da 2 a 4 devi avere dimestichezza con un terminale; tutto il resto avviene nel browser.
 
 I nomi di pulsanti e menu sono riportati qui così come GitHub e Vercel li mostrano, in inglese.
 
@@ -35,7 +35,7 @@ git --version
 2. Conferma l’indirizzo e-mail.
 3. Attiva l’autenticazione a due fattori («Settings» → «Password and authentication»). Chi entra in questo account può modificare il blog.
 
-Se più persone scrivono per il blog, ognuna ha bisogno di un account proprio. Vengono invitate nella parte 7.
+Se più persone scrivono per il blog, ognuna ha bisogno di un account proprio. Vengono invitate nella parte 6.
 
 ## Parte 2: Creare il blog sul tuo computer
 
@@ -66,7 +66,7 @@ Se più persone scrivono per il blog, ognuna ha bisogno di un account proprio. V
 
    | File | Che cosa modificare |
    |---|---|
-   | `content/settings.yml` | titolo, sottotitolo, menu, canali, piè di pagina. Lascia `url` vuoto finché non conosci l’indirizzo del sito (parte 5). |
+   | `content/settings.yml` | titolo, sottotitolo, menu, canali, piè di pagina. Lascia `url` vuoto finché non conosci l’indirizzo del sito (parte 6). |
    | `nuxt.config.ts` | `defaultLocale`: la lingua del blog (`en`, `de`, `fr`, `it`, `es`, `nl`, `pl`, `pt`, `sv`, `cs`) |
    | `public/images/` | immagine di testata e icona; i loro percorsi sono in `settings.yml` |
    | `content/posts/`, `content/pages/`, `content/sidebar/` | elimina gli esempi che non vuoi |
@@ -123,115 +123,82 @@ La cartella del tuo blog diventa un repository. Contiene i tuoi contenuti e alcu
 
 Un repository su GitHub dovrebbe restare sotto circa 1 GB, e un singolo file sotto 100 MB. Un blog con molte migliaia di immagini può arrivarci; `--keep-originals` lo rende più grande.
 
-### La scorciatoia per le parti 5, 7 e 9
+## Parte 5: La GitHub App per l’accesso
 
-Se la CLI di Vercel è installata e con l’accesso effettuato (`npm i -g vercel`, poi `vercel login`), un solo comando svolge le parti 5, 7 e 9. Eseguilo nella cartella del blog dopo averlo caricato su GitHub (parte 4):
+L’amministrazione fa accedere le persone tramite GitHub e salva con i loro permessi. Per questo le serve una GitHub App, creata una sola volta nell’account che possiede il repository del blog. Non ci sono password né secret da copiare.
+
+1. Su GitHub: la tua immagine → «Settings» → «Developer settings» → «GitHub Apps» → «New GitHub App».
+2. «GitHub App name»: un qualsiasi nome libero, per esempio il nome del tuo blog. «Homepage URL»: un indirizzo qualsiasi, per esempio quello del tuo repository.
+3. «Callback URL»: lascia il campo vuoto. Lascia attivato «Expire user authorization tokens».
+4. «Enable Device Flow»: **attivalo**. Ti permette di accedere inserendo un breve codice su GitHub.
+5. «Webhook»: disattiva «Active».
+6. «Permissions» → «Repository permissions» → «Contents»: **Read and write**. Nient’altro.
+7. «Where can this GitHub App be installed?»: «Only on this account». Crea l’app.
+8. Nella pagina dell’app annota due cose: il **Client ID** e il **nome nel suo indirizzo**, l’ultima parte di `github.com/apps/<nome>` («Public link»). Nessuno dei due è segreto.
+9. «Install App» → installala per il tuo account, «Only select repositories» → il repository del blog.
+
+## Parte 6: Il blog su Vercel
+
+Un solo progetto contiene entrambi: il sito pubblico e, sotto `/admin/`, l’amministrazione.
+
+1. Apri <https://vercel.com/signup>, scegli il piano **Hobby** e «Continue with GitHub». Consenti a Vercel di vedere il repository del tuo blog (serve soltanto quello).
+2. «Add New…» → «Project» → importa il repository del blog.
+3. «Project Name»: per esempio `myblog`; diventa parte dell’indirizzo. Lascia le impostazioni di build così come sono: il file `vercel.json` nel tuo blog dice come costruire.
+4. «Environment Variables»: inserisci i due dati della parte 5.
+
+   | Variabile | Valore |
+   |---|---|
+   | `NUXT_OAUTH_GITHUB_CLIENT_ID` | il Client ID della GitHub App |
+   | `NUXT_EDITOR_APP_NAME` | il nome nell’indirizzo della GitHub App |
+
+   In quale repository si trovi il blog, la build lo viene a sapere da Vercel.
+
+5. «Deploy». La build installa il software, costruisce sito e amministrazione e richiede qualche minuto; un grande blog importato richiede più tempo.
+6. Il blog ora si trova all’indirizzo `https://<nome del progetto>.vercel.app`. Apri `https://<nome del progetto>.vercel.app/admin/` e scegli «Accedi con GitHub»: l’amministrazione mostra un codice, tu lo inserisci su GitHub e la finestra prosegue da sola. Entra chiunque possa scrivere nel repository del blog.
+7. Nell’amministrazione, «Impostazioni»: inserisci l’indirizzo del blog e salva. Le pagine ne hanno bisogno per il loro indirizzo canonico e per le immagini mostrate quando un link viene condiviso.
+
+Salvare nell’amministrazione è un commit, e ogni commit che cambia qualcosa di visibile pubblica di nuovo il blog. Una bozza o un’immagine caricata, da sole, no. L’amministrazione stessa viene ricostruita soltanto quando cambiano il software, il tema o le impostazioni.
+
+**Altri autori:** nel repository del blog, «Settings» → «Collaborators» → «Add people». Accedono con il proprio account GitHub. La variabile `NUXT_EDITOR_ALLOWED_USERS` (nomi degli account, separati da virgole) restringe ulteriormente l’accesso.
+
+**Restare connessi:** la chiave che sigilla l’accesso viene generata dalla build e conservata nella cache di build di Vercel. Se Vercel svuota quella cache, tutti devono accedere di nuovo una volta. Per escluderlo, imposta la variabile `NUXT_APP_SECRET` su una stringa casuale di almeno 32 caratteri, ottenuta per esempio con `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`.
+
+### La scorciatoia per la parte 6
+
+Se la CLI di Vercel è installata e con l’accesso effettuato (`npm i -g vercel`, poi `vercel login`), un solo comando configura il progetto. Eseguilo nella cartella del blog dopo averlo caricato su GitHub (parte 4):
 
 ```bash
 npx gitpress deploy
 ```
 
-Chiede i nomi dei due progetti e il dominio, crea entrambi i progetti con le loro impostazioni di build, li collega al repository e salva le variabili dell’amministrazione. Il segreto di sessione lo genera da sé; Client ID e Client secret della GitHub App (parte 6) li chiede. Non vengono mostrati mentre li scrivi e non compaiono in nessuna riga di comando. `--dry-run` mostra i passaggi senza cambiare nulla; il comando si può ripetere senza rischi. A mano restano la GitHub App stessa e il puntamento del dominio a Vercel presso il tuo registrar.
+Chiede il nome del progetto, un dominio se ne hai uno (parte 8) e i due dati della parte 5. Crea il progetto, lo collega al repository e salva le variabili, tra cui un `NUXT_APP_SECRET` casuale. `--dry-run` mostra i passaggi senza cambiare nulla; il comando si può ripetere senza rischi. Il push successivo costruisce il blog.
 
-## Parte 5: Il sito pubblico su Vercel
-
-1. Apri <https://vercel.com/signup>, scegli il piano **Hobby** e «Continue with GitHub». Consenti a Vercel di vedere il repository del tuo blog (serve soltanto quello).
-2. «Add New…» → «Project» → importa il repository del blog.
-3. Prima del primo deployment, imposta:
-
-   | Impostazione | Valore |
-   |---|---|
-   | Project Name | per esempio `myblog`; diventa parte dell’indirizzo |
-   | Framework Preset | Other |
-   | Build Command | `npm run build` |
-   | Output Directory | `.output/public` |
-
-4. «Deploy». La build installa il software, costruisce con esso il tuo blog e richiede qualche minuto; un grande blog importato richiede più tempo.
-5. Il sito ora si trova all’indirizzo `https://<nome del progetto>.vercel.app`. Inserisci questo indirizzo come `url` in `content/settings.yml`, fai un commit e un push. Le pagine ne hanno bisogno per il loro indirizzo canonico e per le immagini mostrate quando un link viene condiviso.
-6. «Settings» → «Git» → «Ignored Build Step» → «Custom»: `node ignore-build.mjs`. Da quel momento salvare una bozza o caricare un’immagine non ricostruisce più il sito.
-
-Ogni push su `main` ora pubblica. È così che pubblica anche l’amministrazione: lì salvare è un commit.
-
-## Parte 6: La GitHub App per l’accesso
-
-L’amministrazione fa accedere le persone tramite GitHub e salva con i loro permessi. Per questo le serve una GitHub App, creata una sola volta nell’account che possiede il repository del blog.
-
-Decidi prima l’indirizzo dell’amministrazione: il nome del progetto che le darai nella parte 7, per esempio `myblog-admin`, dà `https://myblog-admin.vercel.app`. Scegli un nome che non rimandi al blog se non vuoi che i due vengano collegati.
-
-1. Su GitHub: la tua immagine → «Settings» → «Developer settings» → «GitHub Apps» → «New GitHub App».
-2. «GitHub App name»: un qualsiasi nome libero. «Homepage URL»: l’indirizzo del tuo blog.
-3. «Callback URL»: `https://<indirizzo dell’amministrazione>/auth/github`. Per lo sviluppo aggiungine una seconda: `http://localhost:3200/auth/github`.
-4. Lascia attivato «Expire user authorization tokens».
-5. «Webhook»: disattiva «Active».
-6. «Permissions» → «Repository permissions» → «Contents»: **Read and write**. Nient’altro.
-7. «Where can this GitHub App be installed?»: «Only on this account». Crea l’app.
-8. Nella pagina dell’app annota il **Client ID**, poi «Generate a new client secret» e copia subito il secret; viene mostrato una sola volta.
-9. «Install App» → installala per il tuo account, «Only select repositories» → il repository del blog.
-
-## Parte 7: L’amministrazione su Vercel
-
-Un secondo progetto su Vercel, dallo stesso repository.
-
-1. «Add New…» → «Project» → importa di nuovo il repository del blog.
-2. Imposta:
-
-   | Impostazione | Valore |
-   |---|---|
-   | Project Name | il nome che hai scelto nella parte 6, per esempio `myblog-admin` |
-   | Framework Preset | Other |
-   | Build Command | `npm run build:admin` |
-   | Output Directory | lasciare vuoto |
-
-3. Variabili d’ambiente:
-
-   | Variabile | Valore |
-   |---|---|
-   | `NUXT_EDITOR_REPOSITORY` | `<account>/<repository>` del tuo blog |
-   | `NUXT_OAUTH_GITHUB_CLIENT_ID` | il Client ID della GitHub App |
-   | `NUXT_OAUTH_GITHUB_CLIENT_SECRET` | il client secret della GitHub App |
-   | `NUXT_APP_SECRET` | una stringa casuale di almeno 32 caratteri |
-
-   Una stringa casuale si ottiene con `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`.
-
-4. «Deploy».
-5. «Settings» → «Git» → «Ignored Build Step» → «Custom»:
-
-   ```bash
-   node ignore-build.mjs --admin
-   ```
-
-   L’amministrazione legge e scrive i testi direttamente su GitHub e non deve essere ricostruita quando salvi.
-
-6. Apri `https://<indirizzo dell’amministrazione>` e accedi con GitHub. Entra chiunque possa scrivere nel repository del blog.
-
-**Altri autori:** nel repository del blog, «Settings» → «Collaborators» → «Add people». Accedono all’amministrazione con il proprio account GitHub. `NUXT_EDITOR_ALLOWED_USERS` (nomi degli account, separati da virgole) restringe ulteriormente l’accesso.
-
-## Parte 8: Verificare che tutto funzioni
+## Parte 7: Verificare che tutto funzioni
 
 | Verifica | Risultato atteso |
 |---|---|
 | Aprire il sito pubblico | i tuoi articoli, l’immagine di testata, il menu |
 | Cercare una parola a metà di un articolo | l’articolo viene trovato |
-| Accedere all’amministrazione | l’elenco degli articoli |
+| Accedere sotto `/admin/` | l’elenco degli articoli |
 | Creare un articolo come bozza e salvare | un commit nel repository; il sito pubblico non cambia e non viene ricostruito |
 | Pubblicarlo | Vercel costruisce; qualche minuto dopo l’articolo è sul sito |
 | Caricare un’immagine nella libreria media | l’immagine compare lì, in AVIF |
 | Cercare nell’amministrazione | trova articoli pubblicati e bozze |
 
-## Parte 9 (facoltativa): Un dominio tuo
+## Parte 8 (facoltativa): Un dominio tuo
 
 1. Registra un dominio presso un registrar a tua scelta.
-2. Nel progetto Vercel del sito pubblico: «Settings» → «Domains» → aggiungi il dominio. Vercel mostra i record DNS da inserire presso il registrar.
-3. Quando il dominio risponde, cambia `url` in `content/settings.yml` con il dominio, fai un commit e un push.
+2. Nel progetto su Vercel: «Settings» → «Domains» → aggiungi il dominio. Vercel mostra i record DNS da inserire presso il registrar.
+3. Quando il dominio risponde, inseriscilo come indirizzo del blog nelle impostazioni dell’amministrazione.
 4. Rimuovi l’indirizzo `.vercel.app` da «Domains» se non vuoi che il blog sia raggiungibile due volte.
 
-L’amministrazione può tenere il suo indirizzo `.vercel.app`. Se lo cambi, cambia anche la Callback URL nella GitHub App.
+L’amministrazione si sposta insieme: si trova sotto `/admin/` del nuovo indirizzo. Nella GitHub App non cambia nulla.
 
 ## Tenerlo aggiornato
 
 - **Aggiornamenti automatici:** un workflow su GitHub (`.github/workflows/update.yml`) controlla ogni giorno. Una nuova versione del software o una falla di sicurezza corretta vengono riprese subito, tutto il resto il lunedì, e solo se il blog si può ancora costruire. Se un aggiornamento non riesce, lo segnala una issue nel repository del blog. In un repository pubblico GitHub disattiva il workflow dopo 60 giorni senza attività; «Actions» → «Update» → «Enable workflow» lo riattiva.
 - **Nuova versione del software:** l’amministrazione se ne accorge. Chi ha effettuato l’accesso vede un avviso con un pulsante; il pulsante alza la versione nel `package.json` del tuo blog, e quel commit ricostruisce il sito pubblico e con esso l’amministrazione. A mano si fa con `npm install nuxt-gitpress@latest` nella cartella del tuo blog, poi un commit e un push.
-- **Non scrivi più:** elimina su Vercel il progetto dell’amministrazione. Il sito pubblico continua senza di essa e non resta nessun server che possa invecchiare.
+- **Non scrivi più:** nel `package.json` del tuo blog, cambia `"build"` in `"gitpress generate"`, e in `vercel.json` aggiungi `"outputDirectory": ".output/public"`. Il sito pubblico continua senza l’amministrazione e non resta nessun server che possa invecchiare.
 - **Lavorare in locale:** `git pull`, poi `npm install`, in modo che il tuo computer abbia la versione del software indicata dal repository. Per accedere in locale, copia `.env.example` in `.env` e compilalo.
 - **Un aspetto tuo:** copia la cartella `node_modules/nuxt-gitpress/themes/default` nel tuo blog come `theme/` e indicala in `nuxt.config.ts` (il commento lì spiega come). In `theme/app/assets/css/main.css`, cambia la riga `@source "../../../../../layers";` in `@source "../../../../node_modules/nuxt-gitpress/layers";`: dice al foglio di stile dove si trovano i componenti del software. La sezione «Creating a theme» del README elenca ciò che un tema fornisce.
 
@@ -240,9 +207,14 @@ L’amministrazione può tenere il suo indirizzo `.vercel.app`. Se lo cambi, cam
 | Che cosa vedi | Causa |
 |---|---|
 | `npm run dev` dice che «gitpress» non è stato trovato | `npm install` non è stato eseguito nella cartella del blog |
-| L’accesso termina con «redirect_uri is not associated with this application» | la Callback URL nella GitHub App non è esattamente `https://<indirizzo dell’amministrazione>/auth/github` |
-| Ogni pagina dell’amministrazione mostra un errore del server, il log riporta `appSecret is not set` | manca `NUXT_APP_SECRET` |
-| «Not allowed» al caricamento degli articoli | `NUXT_EDITOR_REPOSITORY` indica un repository diverso da quello per cui è installata la GitHub App, oppure l’account non può scrivervi |
+| L’amministrazione dice che non è configurato nessun repository | il progetto su Vercel non è collegato al repository («Settings» → «Git»), oppure è stato costruito prima di esserlo; collegalo e fai di nuovo il deployment |
+| «Accedi con GitHub» fallisce subito | «Enable Device Flow» è disattivato nella GitHub App, oppure `NUXT_OAUTH_GITHUB_CLIENT_ID` manca o è errato. Dopo aver modificato una variabile, fai di nuovo il deployment |
+| L’accesso ti chiede di consentire l’accesso al repository | la GitHub App non è installata per il repository del blog, oppure l’account non può scrivervi |
+| Dopo una build tutti devono accedere di nuovo | Vercel ha svuotato la sua cache di build; vedi «Restare connessi» nella parte 6 |
 | Gli articoli non si caricano nell’amministrazione dopo aver aggiunto `trailingSlash` a `vercel.json` | rimuovilo: reindirizza anche le richieste che l’amministrazione invia a GitHub |
 | Un’immagine appena caricata risponde con 404 sul sito pubblico | va online con la prossima build, cioè quando qualcosa di pubblicato la usa |
 | La ricerca dell’amministrazione dice che l’indice non è disponibile | `url` in `settings.yml` è vuoto o errato, oppure il sito pubblico non è stato costruito da allora |
+
+## Blog con due progetti
+
+Nei blog configurati in precedenza l’amministrazione è un secondo progetto su Vercel con un indirizzo proprio, e la GitHub App ha un client secret. Un blog così continua a funzionare com’è, aggiornamenti compresi. Non c’è nulla da cambiare.

@@ -1,9 +1,6 @@
-// Decides for Vercel whether the public site has to be built again. Entered
-// in the settings of the project as "Ignored Build Step":
-//
-//   node ignore-build.mjs
-//
-// and for the project of the administration:
+// Decides for Vercel whether the blog has to be built again; `vercel.json`
+// names it as `ignoreCommand`. A blog that is still two projects enters it in
+// the settings of each as "Ignored Build Step", for the administration as
 //
 //   node ignore-build.mjs --admin
 //
