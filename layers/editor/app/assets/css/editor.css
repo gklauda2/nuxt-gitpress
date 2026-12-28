@@ -21,6 +21,23 @@ html:root:not([data-blog-preview]) {
   --ui-primary: revert-layer;
 }
 
+/* Where the values of Nuxt UI stay below a contrast of 4.5:1 for text: its
+   accents on white, and the greys for hints and placeholders. */
+html:root:not([data-blog-preview], .dark) {
+  --ui-primary: var(--ui-color-primary-700);
+  --ui-secondary: var(--ui-color-secondary-700);
+  --ui-success: var(--ui-color-success-700);
+  --ui-info: var(--ui-color-info-700);
+  --ui-warning: var(--ui-color-warning-700);
+  --ui-error: var(--ui-color-error-700);
+  --ui-text-dimmed: var(--ui-color-neutral-500);
+  --ui-text-muted: var(--ui-color-neutral-600);
+}
+
+html:root.dark:not([data-blog-preview]) {
+  --ui-text-dimmed: var(--ui-color-neutral-400);
+}
+
 /* Excerpt boundary in the visual editor: dashed line with a label. */
 .read-more-marker {
   display: flex;
