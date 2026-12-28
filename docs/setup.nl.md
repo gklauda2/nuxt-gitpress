@@ -31,6 +31,7 @@ Goed om te weten:
 - **Als iemand anders de sleutel heeft gezien:** open je App bij GitHub onder “Settings” → “Developer settings” → “GitHub Apps”, maak een nieuw client secret aan en verwijder het oude. Zet daarna het nieuwe in `github-app.json`. Alleen het bestand verwijderen is niet genoeg: de oude sleutel blijft in de geschiedenis van de repository staan.
 - **Back-up:** de beheeromgeving heeft daarvoor een knop onder “Instellingen”. Je krijgt een ZIP-bestand met alle teksten, afbeeldingen en instellingen, zonder de sleutel.
 - **Blogs van een organisatie:** de beheeromgeving maakt haar toegang alleen in je persoonlijke account aan. Hoort de repository bij een organisatie, volg dan de handmatige weg.
+- **Samen schrijven:** nodig de anderen uit in de repository bij GitHub, onder “Settings” → “Collaborators”. Ze openen `/admin/` en melden zich aan met hun eigen GitHub-account; ze hoeven niets in te richten. Heb je je blog met versie 0.9.0 gemaakt, open dan eerst je App bij GitHub en kies “Danger zone” → “Make public”. De repository blijft privé.
 
 ## De handmatige weg
 
@@ -157,7 +158,7 @@ De beheeromgeving meldt mensen aan via GitHub en slaat op met hun rechten. Daarv
 4. “Enable Device Flow”: schakel dit **in**. Daarmee meld je je aan door een korte code bij GitHub in te voeren.
 5. “Webhook”: schakel “Active” uit.
 6. “Permissions” → “Repository permissions” → “Contents”: **Read and write**, “Commit statuses”: **Read-only**. Met het tweede recht kan de beheeromgeving zeggen wanneer een wijziging online staat. Verder niets.
-7. “Where can this GitHub App be installed?”: “Only on this account”. Maak de app aan.
+7. “Where can this GitHub App be installed?”: “Any account”. Maak de app aan.
 8. Noteer op de pagina van de app twee dingen: de **Client ID** en de **naam in het adres van de app**, het laatste deel van `github.com/apps/<naam>` (“Public link”). Geen van beide is geheim.
 9. “Install App” → installeer de app voor je account, “Only select repositories” → de repository van het blog.
 

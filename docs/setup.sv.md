@@ -31,6 +31,7 @@ Bra att veta:
 - **Om någon annan har sett nyckeln:** öppna din app hos GitHub under ”Settings” → ”Developer settings” → ”GitHub Apps”, skapa en ny client secret och ta bort den gamla. Lägg sedan in den nya i `github-app.json`. Det räcker inte att bara ta bort filen: den gamla nyckeln finns kvar i repots historik.
 - **Säkerhetskopia:** för det har administrationen en knapp under ”Inställningar”. Du får en ZIP-fil med alla texter, bilder och inställningar, utan nyckeln.
 - **Bloggar som tillhör en organisation:** administrationen skapar sin åtkomst bara i ditt personliga konto. Om repot tillhör en organisation väljer du den manuella vägen.
+- **Skriva tillsammans:** bjud in de andra i repot hos GitHub, under ”Settings” → ”Collaborators”. De öppnar `/admin/` och loggar in med sitt eget GitHub-konto; de behöver inte ställa in något. Om du skapade bloggen med version 0.9.0, öppna först din App hos GitHub och välj ”Danger zone” → ”Make public”. Repot förblir privat.
 
 ## Den manuella vägen
 
@@ -157,7 +158,7 @@ Administrationen loggar in personer via GitHub och sparar med deras rättigheter
 4. ”Enable Device Flow”: slå **på** det. Då kan du logga in genom att ange en kort kod hos GitHub.
 5. ”Webhook”: slå av ”Active”.
 6. ”Permissions” → ”Repository permissions” → ”Contents”: **Read and write**, ”Commit statuses”: **Read-only**. Med den andra behörigheten kan administrationen säga när en ändring är publicerad. Inget annat.
-7. ”Where can this GitHub App be installed?”: ”Only on this account”. Skapa appen.
+7. ”Where can this GitHub App be installed?”: ”Any account”. Skapa appen.
 8. Anteckna två saker på appens sida: **Client ID** och **namnet i appens adress**, den sista delen av `github.com/apps/<namn>` (”Public link”). Ingen av dem är hemlig.
 9. ”Install App” → installera den för ditt konto, ”Only select repositories” → bloggens repo.
 

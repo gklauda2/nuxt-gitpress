@@ -31,6 +31,7 @@ Dobré vědět:
 - **Když klíč viděl někdo jiný:** otevři svou aplikaci na GitHubu v „Settings“ → „Developer settings“ → „GitHub Apps“, vygeneruj nový client secret a starý smaž. Potom nový zapiš do `github-app.json`. Jen smazat soubor nestačí: starý klíč zůstane v historii repozitáře.
 - **Záloha:** administrace na ni má tlačítko v „Nastavení“. Dostaneš soubor ZIP se všemi texty, obrázky a nastavením, bez klíče.
 - **Blogy organizace:** administrace vytváří svůj přístup jen ve tvém osobním účtu. Patří-li repozitář organizaci, zvol ruční cestu.
+- **Psát společně:** pozvi ostatní v repozitáři na GitHubu, v „Settings“ → „Collaborators“. Otevřou `/admin/` a přihlásí se vlastním účtem GitHubu; nic nastavovat nemusí. Pokud tvůj blog vznikl ve verzi 0.9.0, otevři nejdřív svou aplikaci na GitHubu a zvol „Danger zone“ → „Make public“. Repozitář zůstává soukromý.
 
 ## Ruční cesta
 
@@ -157,7 +158,7 @@ Administrace přihlašuje lidi přes GitHub a ukládá s jejich právy. K tomu p
 4. „Enable Device Flow“: **zapni**. Díky tomu se přihlásíš zadáním krátkého kódu na GitHubu.
 5. „Webhook“: vypni „Active“.
 6. „Permissions“ → „Repository permissions“ → „Contents“: **Read and write**, „Commit statuses“: **Read-only**. Díky druhému oprávnění může administrace říct, kdy je změna online. Nic dalšího.
-7. „Where can this GitHub App be installed?“: „Only on this account“. Vytvoř aplikaci.
+7. „Where can this GitHub App be installed?“: „Any account“. Vytvoř aplikaci.
 8. Na stránce aplikace si poznamenej dvě věci: **Client ID** a **název v její adrese**, tedy poslední část `github.com/apps/<název>` („Public link“). Ani jedno není tajné.
 9. „Install App“ → nainstaluj ji pro svůj účet, „Only select repositories“ → repozitář blogu.
 

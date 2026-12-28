@@ -31,6 +31,7 @@ Convém saber:
 - **Se outra pessoa viu a chave:** abre a tua App no GitHub, em «Settings» → «Developer settings» → «GitHub Apps», gera um novo client secret e elimina o antigo. Depois coloca o novo em `github-app.json`. Apagar só o ficheiro não chega: a chave antiga fica no histórico do repositório.
 - **Cópia de segurança:** a administração tem um botão para isso em «Opções». Recebes um ficheiro ZIP com todos os textos, imagens e opções, sem a chave.
 - **Blogues de uma organização:** a administração só cria o acesso na tua conta pessoal. Se o repositório pertencer a uma organização, segue o caminho manual.
+- **Escrever com outras pessoas:** convida-as no repositório do GitHub, em «Settings» → «Collaborators». Elas abrem `/admin/` e iniciam sessão com a sua própria conta do GitHub; não têm de configurar nada. Se criaste o teu blogue com a versão 0.9.0, abre primeiro a tua App no GitHub e escolhe «Danger zone» → «Make public». O repositório continua privado.
 
 ## O caminho manual
 
@@ -157,7 +158,7 @@ A administração identifica as pessoas através do GitHub e guarda com as permi
 4. «Enable Device Flow»: **ativa-o**. Permite iniciar sessão introduzindo um código curto no GitHub.
 5. «Webhook»: desativa «Active».
 6. «Permissions» → «Repository permissions» → «Contents»: **Read and write**, «Commit statuses»: **Read-only**. Com o segundo, a administração consegue dizer quando uma alteração está em linha. Mais nada.
-7. «Where can this GitHub App be installed?»: «Only on this account». Cria a app.
+7. «Where can this GitHub App be installed?»: «Any account». Cria a app.
 8. Na página da app, anota duas coisas: o **Client ID** e o **nome que está no endereço dela**, a última parte de `github.com/apps/<nome>` («Public link»). Nenhum dos dois é secreto.
 9. «Install App» → instala-a para a tua conta, «Only select repositories» → o repositório do blogue.
 

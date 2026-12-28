@@ -31,6 +31,7 @@ Bon à savoir :
 - **Si quelqu’un d’autre a vu la clé :** ouvrez votre App chez GitHub sous « Settings » → « Developer settings » → « GitHub Apps », générez un nouveau client secret et supprimez l’ancien. Saisissez ensuite le nouveau dans `github-app.json`. Supprimer seulement le fichier ne suffit pas : l’ancienne clé reste dans l’historique du dépôt.
 - **Sauvegarde :** l’administration a un bouton pour cela sous « Réglages ». Vous obtenez un fichier ZIP avec tous les textes, images et réglages, sans la clé.
 - **Blogs d’une organisation :** l’administration ne crée son accès que dans votre compte personnel. Si le dépôt appartient à une organisation, suivez le chemin manuel.
+- **Écrire à plusieurs :** invitez les autres dans le dépôt chez GitHub, sous « Settings » → « Collaborators ». Ils ouvrent `/admin/` et se connectent avec leur propre compte GitHub ; ils n’ont rien à configurer. Si vous avez créé votre blog avec la version 0.9.0, ouvrez d’abord votre App chez GitHub et choisissez « Danger zone » → « Make public ». Le dépôt reste privé.
 
 ## Le chemin manuel
 
@@ -157,7 +158,7 @@ L’administration connecte les personnes par GitHub et enregistre avec leurs dr
 4. « Enable Device Flow » : **activez-le**. Cette option vous permet de vous connecter en saisissant un court code chez GitHub.
 5. « Webhook » : désactivez « Active ».
 6. « Permissions » → « Repository permissions » → « Contents » : **Read and write**, « Commit statuses » : **Read-only**. Grâce au second droit, l’administration peut dire quand une modification est en ligne. N’accordez aucun autre droit.
-7. « Where can this GitHub App be installed? » : « Only on this account ». Créez l’application.
+7. « Where can this GitHub App be installed? » : « Any account ». Créez l’application.
 8. Sur la page de l’application, notez deux choses : le **Client ID**, et le **nom dans son adresse**, la dernière partie de `github.com/apps/<nom>` (« Public link »). Ni l’un ni l’autre n’est secret.
 9. « Install App » → installez-la pour votre compte, « Only select repositories » → le dépôt du blog.
 

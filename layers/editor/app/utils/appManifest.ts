@@ -23,7 +23,10 @@ export function appManifest(origin: string, base: string, suffix: string) {
     callback_urls: [`${admin}auth/github`],
     // Once the repository was chosen, the sign-in goes on by itself.
     setup_url: `${admin}auth/github`,
-    public: false,
+    // A private App can be authorized by its owner alone, and whoever was
+    // invited to write would be turned away by GitHub. A public one opens
+    // nothing: the server lets in who can write to the repository.
+    public: true,
     // Workflows: the one that keeps the blog current is put there by the
     // administration, because Vercel does not copy it.
     default_permissions: { contents: 'write', workflows: 'write', statuses: 'read' },

@@ -31,6 +31,7 @@ Gut zu wissen:
 - **Falls jemand anderes den Schlüssel gesehen hat:** Öffne deine App bei GitHub unter „Settings“ → „Developer settings“ → „GitHub Apps“, erzeuge ein neues Client Secret und lösche das alte. Trage das neue dann in `github-app.json` ein. Die Datei nur zu löschen genügt nicht: Der alte Schlüssel bleibt im Verlauf des Repositorys stehen.
 - **Sicherung:** Dafür hat die Verwaltung unter „Einstellungen“ einen Knopf. Du bekommst eine ZIP-Datei mit allen Texten, Bildern und Einstellungen, ohne den Schlüssel.
 - **Blogs einer Organisation:** Die Verwaltung legt ihren Zugang nur in deinem persönlichen Konto an. Gehört das Repository einer Organisation, nimm den Weg von Hand.
+- **Gemeinsam schreiben:** Lade die anderen im Repository bei GitHub unter „Settings“ → „Collaborators“ ein. Sie öffnen `/admin/` und melden sich mit ihrem eigenen GitHub-Konto an; einzurichten haben sie nichts. Hast du deinen Blog mit Version 0.9.0 angelegt, öffne vorher deine App bei GitHub und wähle „Danger zone“ → „Make public“. Das Repository bleibt privat.
 
 ## Der Weg von Hand
 
@@ -157,7 +158,7 @@ Die Verwaltung meldet Personen über GitHub an und speichert mit deren Rechten. 
 4. „Enable Device Flow“: **einschalten**. Damit meldest du dich an, indem du bei GitHub einen kurzen Code eingibst.
 5. „Webhook“: „Active“ ausschalten.
 6. „Permissions“ → „Repository permissions“ → „Contents“: **Read and write**, „Commit statuses“: **Read-only**. Mit dem zweiten Recht kann die Verwaltung sagen, wann eine Änderung online ist. Vergib sonst keine Rechte.
-7. „Where can this GitHub App be installed?“: „Only on this account“. App anlegen.
+7. „Where can this GitHub App be installed?“: „Any account“. App anlegen.
 8. Notiere auf der Seite der App zwei Angaben: die **Client ID** und den **Namen in ihrer Adresse**, den letzten Teil von `github.com/apps/<Name>` („Public link“). Beide sind nicht geheim.
 9. „Install App“ → für dein Konto installieren, „Only select repositories“ → das Repository des Blogs.
 

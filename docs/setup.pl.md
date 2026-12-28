@@ -31,6 +31,7 @@ Warto wiedzieć:
 - **Jeśli ktoś inny widział klucz:** otwórz swoją aplikację na GitHubie w „Settings” → „Developer settings” → „GitHub Apps”, wygeneruj nowy client secret i usuń stary. Potem wpisz nowy w `github-app.json`. Samo usunięcie pliku nie wystarczy: stary klucz zostaje w historii repozytorium.
 - **Kopia zapasowa:** panel administracyjny ma do tego przycisk w „Ustawieniach”. Dostajesz plik ZIP ze wszystkimi tekstami, obrazami i ustawieniami, bez klucza.
 - **Blogi organizacji:** panel administracyjny tworzy swój dostęp tylko na twoim osobistym koncie. Jeśli repozytorium należy do organizacji, wybierz drogę ręczną.
+- **Wspólne pisanie:** zaproś inne osoby w repozytorium na GitHubie, w „Settings” → „Collaborators”. Otwierają `/admin/` i logują się własnym kontem GitHuba; nie muszą niczego konfigurować. Jeśli twój blog powstał w wersji 0.9.0, otwórz najpierw swoją aplikację na GitHubie i wybierz „Danger zone” → „Make public”. Repozytorium pozostaje prywatne.
 
 ## Droga ręczna
 
@@ -157,7 +158,7 @@ Panel administracyjny loguje osoby przez GitHuba i zapisuje z ich uprawnieniami.
 4. „Enable Device Flow”: **włącz**. Dzięki temu logujesz się, wpisując na GitHubie krótki kod.
 5. „Webhook”: wyłącz „Active”.
 6. „Permissions” → „Repository permissions” → „Contents”: **Read and write**, „Commit statuses”: **Read-only**. Dzięki temu drugiemu uprawnieniu panel administracyjny może powiedzieć, kiedy zmiana jest online. Nic więcej.
-7. „Where can this GitHub App be installed?”: „Only on this account”. Utwórz aplikację.
+7. „Where can this GitHub App be installed?”: „Any account”. Utwórz aplikację.
 8. Na stronie aplikacji zanotuj dwie rzeczy: **Client ID** oraz **nazwę w jej adresie**, czyli ostatnią część `github.com/apps/<nazwa>` („Public link”). Żadna z nich nie jest tajna.
 9. „Install App” → zainstaluj ją dla swojego konta, „Only select repositories” → repozytorium bloga.
 

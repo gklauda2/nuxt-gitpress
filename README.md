@@ -381,7 +381,7 @@ Saving in the editor is a commit; the host then rebuilds the public site.
 
 ### Sign-in and saving through GitHub
 
-**Set up by the administration.** An administration at Vercel that has no App yet creates one with whoever opens it first: through the manifest of GitHub, in the account the repository belongs to, with the rights it needs. After the first sign-in it writes client ID, name, client secret and its own address into `github-app.json` in the root of the blog, together with the workflow for updates if that is missing, as one commit (`server/utils/githubApp.ts`). It asks for a private repository first and stores nothing before. The private key GitHub hands out is thrown away. `.gitattributes` marks the file as `export-ignore`, so that archives of the repository, the backup among them, come without it. If the repository is made public later, the sign-in warns of it. Under an address the file does not name, the sign-in page leads to the settings of the App, where the new callback URL belongs. Repositories of an organization are not covered: there the App is created by hand.
+**Set up by the administration.** An administration at Vercel that has no App yet creates one with whoever opens it first: through the manifest of GitHub, in the account the repository belongs to, with the rights it needs. After the first sign-in it writes client ID, name, client secret and its own address into `github-app.json` in the root of the blog, together with the workflow for updates if that is missing, as one commit (`server/utils/githubApp.ts`). It asks for a private repository first and stores nothing before. The private key GitHub hands out is thrown away. `.gitattributes` marks the file as `export-ignore`, so that archives of the repository, the backup among them, come without it. If the repository is made public later, the sign-in warns of it. Under an address the file does not name, the sign-in page leads to the settings of the App, where the new callback URL belongs. The App is a public one: a private App can be authorized by its owner only, so nobody invited to the repository could sign in. Apps created with 0.9.0 were private; the owner changes that at GitHub in the settings of the App, under "Danger zone" → "Make public". Repositories of an organization are not covered: there the App is created by hand.
 
 Sign-in runs through that GitHub App or one created by hand; the sign-in page is `/login`. There are two ways, and what is known of the App decides which one is used:
 
@@ -423,8 +423,9 @@ The defaults are in `layers/editor/nuxt.config.ts`; a site overrides paths in it
 2. Leave "Callback URL" empty and switch on "Enable Device Flow".
 3. Switch off "Webhook".
 4. "Repository permissions" → "Contents": "Read and write", "Commit statuses": "Read-only". Nothing else.
-5. Create the app, note the client ID and the name in its address.
-6. "Install App": install it only for the repository of the blog.
+5. "Where can this GitHub App be installed?": "Any account". With "Only on this account" nobody but the owner can sign in. Who gets in is still decided by the write access to the repository.
+6. Create the app, note the client ID and the name in its address.
+7. "Install App": install it only for the repository of the blog.
 
 For the sign-in over GitHub and back, enter `https://<address of the administration>/auth/github` as "Callback URL" instead (for development additionally `http://localhost:3200/auth/github`) and generate a client secret.
 

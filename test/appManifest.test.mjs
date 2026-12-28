@@ -5,7 +5,8 @@ import { appManifest } from '../layers/editor/app/utils/appManifest.ts'
 test('the App of a blog may write its files and workflows and nothing else', () => {
   const manifest = appManifest('https://www.example.org', '/admin/', '3f9a')
   assert.deepEqual(manifest.default_permissions, { contents: 'write', workflows: 'write', statuses: 'read' })
-  assert.equal(manifest.public, false)
+  // A private one can be authorized by its owner only, not by invited writers.
+  assert.equal(manifest.public, true)
   assert.equal(manifest.hook_attributes.active, false)
   assert.equal(manifest.name, 'example editor 3f9a')
 })
