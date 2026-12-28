@@ -55,6 +55,7 @@ A blog is a repository of its own with this content:
 - **`nuxt.config.ts`:** `extends: layers()`, with `layers` imported from `nuxt-gitpress`. Nuxt takes a layer from a folder and does not find one behind the name of a package, so the function returns the folders: the theme, the editor (only with `--admin`) and the core. `layers({ theme: './theme' })` puts your own theme in place of the default one.
 - **`content.config.ts`:** `defineBlogCollections` from `nuxt-gitpress/collections`.
 - **Versions:** the blog decides which version of the software it runs (`package.json` and its lockfile). A build never changes by itself; a new version arrives with a commit to the blog.
+- **Updates:** a new blog comes with a `renovate.json`. Once the [Renovate app](https://github.com/apps/renovate) is installed for the repository, a new version of the software arrives as a pull request, and the host builds a preview of it before it is merged. The file alone does nothing, and installing the app is up to the owner of the repository: the software cannot do that for a blog. Without it, raise the version by hand (`npm install nuxt-gitpress@latest`).
 
 The editor of an admin instance writes only to the repository of the blog; it cannot reach the software.
 
