@@ -1,9 +1,6 @@
 // What `gitpress deploy` does, as a list of steps: kept apart from running
 // them, so that it can be shown (`--dry-run`) and tested.
 
-/** Files whose change needs a new build of the administration. */
-const ADMIN_BUILD_PATHS = 'nuxt.config.ts content.config.ts package.json package-lock.json vercel.json theme themes'
-
 export const PUBLIC_SETTINGS = {
   framework: 'other',
   buildCommand: 'npm run build',
@@ -14,7 +11,7 @@ export const PUBLIC_SETTINGS = {
 export const ADMIN_SETTINGS = {
   framework: 'other',
   buildCommand: 'npm run build:admin',
-  ignoreCommand: `git diff --quiet HEAD^ HEAD -- ${ADMIN_BUILD_PATHS}`
+  ignoreCommand: 'node ignore-build.mjs --admin'
 }
 
 /**

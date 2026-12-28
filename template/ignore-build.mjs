@@ -3,7 +3,14 @@
 //
 //   node ignore-build.mjs
 //
+// and for the project of the administration:
+//
+//   node ignore-build.mjs --admin
+//
 // If the script ends with 0, Vercel skips the build; with 1 it builds.
+//
+// The administration reads and writes the texts at GitHub. It is built again
+// only if the software, the configuration, the theme or the settings change.
 //
 // No build is needed as long as nothing changes on the public site:
 // - a draft is created, saved or deleted (`draft: true`),
@@ -14,8 +21,10 @@
 // change that does not appear.
 import { execFileSync } from 'node:child_process'
 
-const DRAFTABLE = /^content\/(posts|pages)\/[^/]+\.md$/
+const DRAFTABLE = /^content\/(?:[a-z]{2}\/)?(posts|pages)\/[^/]+\.md$/
 const UPLOAD = /^public\/uploads\//
+const ADMIN = /^(?:(?:nuxt|content)\.config\.ts|package(?:-lock)?\.json|vercel\.json|content\/settings\.yml|themes?\/.+)$/
+const forAdmin = process.argv.includes('--admin')
 
 function git(...args) {
   return execFileSync('git', args, { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] })
@@ -35,7 +44,9 @@ function baseCommit() {
       return deployed
     }
     catch {
-      // That state lies outside of what Vercel checked out.
+      // That state lies outside of what Vercel checked out. The commit before
+      // this one would not tell the administration what it has missed.
+      if (forAdmin) build('the state shown last is not at hand')
     }
   }
   return 'HEAD^'
@@ -64,6 +75,12 @@ catch {
 }
 
 const parts = listing.split('\0').filter(Boolean)
+if (forAdmin) {
+  const path = parts.find((part, index) => index % 2 === 1 && ADMIN.test(part))
+  if (path) build(path)
+  console.log('No build needed: nothing the administration is made of has changed.')
+  process.exit(0)
+}
 for (let index = 0; index < parts.length; index += 2) {
   const status = parts[index]
   const path = parts[index + 1]
