@@ -330,7 +330,7 @@
         "main": "Hauptsprache",
         "mainHelp": "Die Beitragsliste und die Suche der Verwaltung zeigen diese Sprache. Ein späterer Wechsel verschiebt keine Dateien: Die Texte der bisherigen Hauptsprache müssten von Hand umziehen.",
         "afterBuild": "Die neuen Sprachen stehen in der Verwaltung nach dem nächsten Bau zur Verfügung.",
-        "textsIn": "Texte auf {language}",
+        "texts": "Texte in den anderen Sprachen",
         "menuLabel": "Menüeintrag „{label}“"
       }
     },

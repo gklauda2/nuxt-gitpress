@@ -330,7 +330,7 @@
         "main": "Língua principal",
         "mainHelp": "A lista de artigos e a pesquisa da administração mostram esta língua. Mudá-la mais tarde não move ficheiros: os textos da antiga língua principal teriam de ser movidos à mão.",
         "afterBuild": "As novas línguas ficam disponíveis na administração após a próxima compilação.",
-        "textsIn": "Textos em {language}",
+        "texts": "Textos nas outras línguas",
         "menuLabel": "Entrada de menu «{label}»"
       }
     },

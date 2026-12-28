@@ -330,7 +330,7 @@
         "main": "Język główny",
         "mainHelp": "Lista wpisów i wyszukiwanie w administracji pokazują ten język. Późniejsza zmiana nie przenosi plików: teksty dotychczasowego języka głównego trzeba by przenieść ręcznie.",
         "afterBuild": "Nowe języki będą dostępne w administracji po następnym zbudowaniu.",
-        "textsIn": "Teksty w języku: {language}",
+        "texts": "Teksty w pozostałych językach",
         "menuLabel": "Pozycja menu „{label}”"
       }
     },

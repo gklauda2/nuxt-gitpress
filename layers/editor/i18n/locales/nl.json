@@ -330,7 +330,7 @@
         "main": "Hoofdtaal",
         "mainHelp": "De berichtenlijst en de zoekfunctie van het beheer tonen deze taal. Later wijzigen verplaatst geen bestanden: de teksten van de oude hoofdtaal zouden met de hand verplaatst moeten worden.",
         "afterBuild": "De nieuwe talen zijn in het beheer beschikbaar na de volgende build.",
-        "textsIn": "Teksten in het {language}",
+        "texts": "Teksten in de andere talen",
         "menuLabel": "Menu-item “{label}”"
       }
     },

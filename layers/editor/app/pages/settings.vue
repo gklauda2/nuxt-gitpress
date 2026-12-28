@@ -41,6 +41,15 @@ const mainLanguage = computed({
   }
 })
 const otherLanguages = computed(() => draft.value.languages.length > 1 ? draft.value.languages.slice(1) : [])
+const translationTabs = computed(() => otherLanguages.value.map(code => ({ value: code, label: languageName(code) })))
+// The tab in front; if its language is taken out of the blog, the first one.
+const chosenTab = ref('')
+const translationTab = computed({
+  get: () => otherLanguages.value.includes(chosenTab.value) ? chosenTab.value : otherLanguages.value[0] ?? '',
+  set: (code: string) => {
+    chosenTab.value = code
+  }
+})
 // Every other language has its texts, with one label per entry of the menu.
 watchEffect(() => {
   const menu = draft.value.menu
@@ -326,53 +335,67 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.settin
           :title="t('editor.settings.languages.afterBuild')"
         />
 
-        <fieldset
-          v-for="code in otherLanguages"
-          :key="code"
-          class="grid gap-4 rounded-md border border-default p-4"
-        >
-          <legend class="px-1 text-sm font-semibold text-highlighted">
-            {{ t('editor.settings.languages.textsIn', { language: languageName(code) }) }}
-          </legend>
-          <template v-if="draft.translations[code]">
-            <UFormField :label="t('editor.settings.fields.title')">
-              <UInput
-                v-model="draft.translations[code].title"
-                :placeholder="draft.title"
-                :lang="code"
-                class="w-full"
-              />
-            </UFormField>
-            <UFormField :label="t('editor.settings.fields.tagline')">
-              <UInput
-                v-model="draft.translations[code].tagline"
-                :placeholder="draft.tagline"
-                :lang="code"
-                class="w-full"
-              />
-            </UFormField>
-            <UFormField :label="t('editor.settings.fields.footer')">
-              <UInput
-                v-model="draft.translations[code].footer"
-                :placeholder="draft.footer"
-                :lang="code"
-                class="w-full"
-              />
-            </UFormField>
-            <UFormField
-              v-for="(entry, index) in draft.menu"
-              :key="index"
-              :label="t('editor.settings.languages.menuLabel', { label: entry.label || entry.to })"
-            >
-              <UInput
-                v-model="draft.translations[code].menu[index]"
-                :placeholder="entry.label"
-                :lang="code"
-                class="w-full"
-              />
-            </UFormField>
-          </template>
-        </fieldset>
+        <div v-if="translationTabs.length">
+          <h3
+            id="settings-translations"
+            class="mb-2 text-sm font-semibold text-highlighted"
+          >
+            {{ t('editor.settings.languages.texts') }}
+          </h3>
+          <!-- One language at a time, however many the blog has. -->
+          <UTabs
+            v-model="translationTab"
+            :items="translationTabs"
+            color="neutral"
+            variant="link"
+            aria-labelledby="settings-translations"
+            :ui="{ list: 'overflow-x-auto', trigger: 'shrink-0' }"
+          >
+            <template #content="{ item }">
+              <div
+                v-if="draft.translations[item.value]"
+                class="grid gap-4 pt-2"
+              >
+                <UFormField :label="t('editor.settings.fields.title')">
+                  <UInput
+                    v-model="draft.translations[item.value]!.title"
+                    :placeholder="draft.title"
+                    :lang="item.value"
+                    class="w-full"
+                  />
+                </UFormField>
+                <UFormField :label="t('editor.settings.fields.tagline')">
+                  <UInput
+                    v-model="draft.translations[item.value]!.tagline"
+                    :placeholder="draft.tagline"
+                    :lang="item.value"
+                    class="w-full"
+                  />
+                </UFormField>
+                <UFormField :label="t('editor.settings.fields.footer')">
+                  <UInput
+                    v-model="draft.translations[item.value]!.footer"
+                    :placeholder="draft.footer"
+                    :lang="item.value"
+                    class="w-full"
+                  />
+                </UFormField>
+                <UFormField
+                  v-for="(entry, index) in draft.menu"
+                  :key="index"
+                  :label="t('editor.settings.languages.menuLabel', { label: entry.label || entry.to })"
+                >
+                  <UInput
+                    v-model="draft.translations[item.value]!.menu[index]"
+                    :placeholder="entry.label"
+                    :lang="item.value"
+                    class="w-full"
+                  />
+                </UFormField>
+              </div>
+            </template>
+          </UTabs>
+        </div>
       </section>
 
       <section

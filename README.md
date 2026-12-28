@@ -120,7 +120,7 @@ translations:
 - **Lists, categories, tags and the sidebar** show the posts and boxes of their language only. The search window looks through all languages.
 - `language: en` names a main language other than the first of the list. With several languages do not set `i18n.defaultLocale` in the site: the main language is the default.
 
-In the editor the languages and the main language are chosen in the settings, with the texts per language below them. A change takes effect with the next build of both instances. The list of posts shows the main language. The screen of a post or a page has a tab per language: a tab with a plus writes the text in that language for the first time, under the same file name, so date and slug are those of the main language there. A post that gets a new date or slug in the main language takes its other languages along. Categories and sidebar have the same tabs.
+In the editor the languages and the main language are chosen in the settings, with a tab for the texts of every other language below them. A change takes effect with the next build of both instances. The list of posts shows the main language. The screen of a post or a page has a tab per language: a tab with a plus writes the text in that language for the first time, under the same file name, so date and slug are those of the main language there. A post that gets a new date or slug in the main language takes its other languages along. Categories and sidebar have the same tabs.
 
 Deleting a post or a page in its list deletes it in every language. A single language of a text cannot be deleted in the editor yet; remove its file in the repository.
 

@@ -330,7 +330,7 @@
         "main": "Hlavní jazyk",
         "mainHelp": "Seznam příspěvků a vyhledávání v administraci zobrazují tento jazyk. Pozdější změna nepřesune žádné soubory: texty dosavadního hlavního jazyka by bylo nutné přesunout ručně.",
         "afterBuild": "Nové jazyky budou v administraci k dispozici po příštím sestavení.",
-        "textsIn": "Texty v jazyce: {language}",
+        "texts": "Texty v ostatních jazycích",
         "menuLabel": "Položka nabídky „{label}“"
       }
     },

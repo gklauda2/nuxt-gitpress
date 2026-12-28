@@ -330,7 +330,7 @@
         "main": "Huvudspråk",
         "mainHelp": "Inläggslistan och sökningen i administrationen visar det här språket. Ett senare byte flyttar inga filer: texterna på det tidigare huvudspråket måste flyttas för hand.",
         "afterBuild": "De nya språken finns i administrationen efter nästa bygge.",
-        "textsIn": "Texter på {language}",
+        "texts": "Texter på de andra språken",
         "menuLabel": "Menypost ”{label}”"
       }
     },

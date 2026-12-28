@@ -330,7 +330,7 @@
         "main": "Main language",
         "mainHelp": "The posts list and the search of the administration show this language. Changing it later moves no files: the texts of the old main language would have to be moved by hand.",
         "afterBuild": "The new languages are available in the administration after the next build.",
-        "textsIn": "Texts in {language}",
+        "texts": "Texts in the other languages",
         "menuLabel": "Menu entry “{label}”"
       }
     },

@@ -330,7 +330,7 @@
         "main": "Idioma principal",
         "mainHelp": "La lista de entradas y la búsqueda de la administración muestran este idioma. Cambiarlo más adelante no mueve ningún archivo: los textos del idioma principal anterior habría que moverlos a mano.",
         "afterBuild": "Los nuevos idiomas estarán disponibles en la administración tras la próxima compilación.",
-        "textsIn": "Textos en {language}",
+        "texts": "Textos en los otros idiomas",
         "menuLabel": "Entrada de menú «{label}»"
       }
     },

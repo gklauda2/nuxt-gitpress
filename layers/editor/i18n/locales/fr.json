@@ -330,7 +330,7 @@
         "main": "Langue principale",
         "mainHelp": "La liste des articles et la recherche de l’administration affichent cette langue. La changer plus tard ne déplace aucun fichier : les textes de l’ancienne langue principale devraient être déplacés à la main.",
         "afterBuild": "Les nouvelles langues seront disponibles dans l’administration après la prochaine construction.",
-        "textsIn": "Textes en {language}",
+        "texts": "Textes dans les autres langues",
         "menuLabel": "Entrée de menu « {label} »"
       }
     },
