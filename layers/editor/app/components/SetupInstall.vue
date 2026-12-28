@@ -20,7 +20,10 @@ const { pending, problem, startOver } = useStartOver()
       :description="problem"
     />
     <p>{{ t('editor.login.setup.install') }}</p>
-    <InstallPicture />
+    <SetupClicks
+      :title="t('editor.login.setup.installClicks')"
+      :clicks="[t('editor.login.setup.installOnly'), t('editor.login.setup.installPick'), t('editor.login.setup.installPress'), t('editor.login.setup.installSign')]"
+    />
     <!-- In this window: GitHub leads back to it. -->
     <UButton
       icon="i-simple-icons-github"

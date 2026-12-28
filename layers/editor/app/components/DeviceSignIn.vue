@@ -211,7 +211,10 @@ onBeforeUnmount(stop)
         class="space-y-4"
       >
         <p>{{ t('editor.login.setup.switch') }}</p>
-        <SwitchPicture />
+        <SetupClicks
+          :title="t('editor.login.setup.clicks')"
+          :clicks="[t('editor.login.setup.switchTick'), t('editor.login.setup.switchSave')]"
+        />
         <UButton
           icon="i-simple-icons-github"
           color="neutral"
@@ -249,7 +252,10 @@ onBeforeUnmount(stop)
         class="space-y-4"
       >
         <p>{{ t('editor.login.device.access') }}</p>
-        <InstallPicture />
+        <SetupClicks
+          :title="t('editor.login.setup.installClicks')"
+          :clicks="[t('editor.login.setup.installOnly'), t('editor.login.setup.installPick'), t('editor.login.setup.installPress')]"
+        />
         <UButton
           v-if="access.install"
           icon="i-simple-icons-github"
