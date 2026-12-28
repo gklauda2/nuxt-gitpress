@@ -100,6 +100,13 @@
       "savedDescription": "De site wordt nu opnieuw gebouwd.",
       "notSaved": "Niet opgeslagen",
       "confirmLeave": "Er zijn niet-opgeslagen wijzigingen. Toch verlaten?",
+      "restore": {
+        "title": "Niet-opgeslagen wijzigingen gevonden",
+        "description": "Versie van {date}, bewaard in deze browser.",
+        "outdated": "Versie van {date}, bewaard in deze browser. De opgeslagen versie is sindsdien gewijzigd: herstellen zet deze oudere tekst ervoor in de plaats.",
+        "restore": "Herstellen",
+        "discard": "Verwerpen"
+      },
       "saveHints": {
         "noRepository": "Geen repository ingesteld: de editor is alleen om te bekijken.",
         "clean": "Geen niet-opgeslagen wijzigingen",
@@ -325,6 +332,8 @@
       "bold": "Vet",
       "italic": "Cursief",
       "strike": "Doorhalen",
+      "code": "Code",
+      "codeBlock": "Codeblok",
       "bulletList": "Opsommingslijst",
       "orderedList": "Genummerde lijst",
       "blockquote": "Citaat",

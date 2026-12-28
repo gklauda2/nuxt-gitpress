@@ -100,6 +100,13 @@
       "savedDescription": "Webbplatsen byggs nu om.",
       "notSaved": "Inte sparat",
       "confirmLeave": "Det finns osparade ändringar. Vill du lämna sidan ändå?",
+      "restore": {
+        "title": "Osparade ändringar hittades",
+        "description": "Version från {date}, sparad i den här webbläsaren.",
+        "outdated": "Version från {date}, sparad i den här webbläsaren. Den sparade versionen har ändrats sedan dess: återställning ersätter den med den här äldre texten.",
+        "restore": "Återställ",
+        "discard": "Kasta"
+      },
       "saveHints": {
         "noRepository": "Inget repo är inställt: redigeraren är endast för visning.",
         "clean": "Inga osparade ändringar",
@@ -325,6 +332,8 @@
       "bold": "Fet",
       "italic": "Kursiv",
       "strike": "Genomstruken",
+      "code": "Kod",
+      "codeBlock": "Kodblock",
       "bulletList": "Punktlista",
       "orderedList": "Numrerad lista",
       "blockquote": "Citat",

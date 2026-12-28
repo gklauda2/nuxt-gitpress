@@ -48,12 +48,16 @@ export const readMore = Node.create<ReadMoreOptions>({
     name: 'readMore',
     level: 'block',
 
+    // Only a marker on a line of its own is the boundary. One that is quoted
+    // inside a sentence (as code, say) stays text: taken for the boundary, it
+    // would tear the paragraph apart as soon as the post is opened.
     start(src) {
-      return src.search(/<!--\s*more\s*-->/)
+      const match = /(^|\n) {0,3}<!--\s*more\s*-->[ \t]*(\n|$)/.exec(src)
+      return match ? match.index + match[1]!.length : -1
     },
 
     tokenize(src) {
-      const match = /^<!--\s*more\s*-->[ \t]*(?:\n+|$)/.exec(src)
+      const match = /^ {0,3}<!--\s*more\s*-->[ \t]*(?:\n+|$)/.exec(src)
       if (!match) return undefined
       return { type: 'readMore', raw: match[0] }
     }

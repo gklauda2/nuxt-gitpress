@@ -100,6 +100,13 @@
       "savedDescription": "Witryna jest teraz budowana od nowa.",
       "notSaved": "Nie zapisano",
       "confirmLeave": "Są niezapisane zmiany. Opuścić stronę mimo to?",
+      "restore": {
+        "title": "Znaleziono niezapisane zmiany",
+        "description": "Stan z {date}, przechowywany w tej przeglądarce.",
+        "outdated": "Stan z {date}, przechowywany w tej przeglądarce. Zapisana wersja została od tego czasu zmieniona: przywrócenie zastąpi ją tym starszym tekstem.",
+        "restore": "Przywróć",
+        "discard": "Odrzuć"
+      },
       "saveHints": {
         "noRepository": "Nie skonfigurowano repozytorium: edytor działa tylko w trybie podglądu.",
         "clean": "Brak niezapisanych zmian",
@@ -325,6 +332,8 @@
       "bold": "Pogrubienie",
       "italic": "Kursywa",
       "strike": "Przekreślenie",
+      "code": "Kod",
+      "codeBlock": "Blok kodu",
       "bulletList": "Lista punktowana",
       "orderedList": "Lista numerowana",
       "blockquote": "Cytat",

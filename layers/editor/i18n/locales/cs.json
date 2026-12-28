@@ -100,6 +100,13 @@
       "savedDescription": "Web se nyní znovu sestavuje.",
       "notSaved": "Neuloženo",
       "confirmLeave": "Máte neuložené změny. Přesto odejít?",
+      "restore": {
+        "title": "Nalezeny neuložené změny",
+        "description": "Stav z {date}, uchovaný v tomto prohlížeči.",
+        "outdated": "Stav z {date}, uchovaný v tomto prohlížeči. Uložená verze se od té doby změnila: obnovení ji nahradí tímto starším textem.",
+        "restore": "Obnovit",
+        "discard": "Zahodit"
+      },
       "saveHints": {
         "noRepository": "Není nastaven žádný repozitář: editor slouží pouze k prohlížení.",
         "clean": "Žádné neuložené změny",
@@ -325,6 +332,8 @@
       "bold": "Tučné",
       "italic": "Kurzíva",
       "strike": "Přeškrtnuté",
+      "code": "Kód",
+      "codeBlock": "Blok kódu",
       "bulletList": "Seznam s odrážkami",
       "orderedList": "Číslovaný seznam",
       "blockquote": "Citace",

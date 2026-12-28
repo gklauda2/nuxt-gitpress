@@ -100,6 +100,13 @@
       "savedDescription": "Die Seite wird jetzt neu gebaut.",
       "notSaved": "Nicht gespeichert",
       "confirmLeave": "Es gibt ungespeicherte Änderungen. Trotzdem verlassen?",
+      "restore": {
+        "title": "Ungespeicherte Änderungen gefunden",
+        "description": "Stand vom {date}, in diesem Browser aufbewahrt.",
+        "outdated": "Stand vom {date}, in diesem Browser aufbewahrt. Die gespeicherte Fassung wurde seitdem geändert: Wiederherstellen setzt diesen älteren Text an ihre Stelle.",
+        "restore": "Wiederherstellen",
+        "discard": "Verwerfen"
+      },
       "saveHints": {
         "noRepository": "Kein Repository eingestellt: Der Editor zeigt nur an.",
         "clean": "Keine ungespeicherten Änderungen",
@@ -325,6 +332,8 @@
       "bold": "Fett",
       "italic": "Kursiv",
       "strike": "Durchgestrichen",
+      "code": "Code",
+      "codeBlock": "Codeblock",
       "bulletList": "Aufzählung",
       "orderedList": "Nummerierte Liste",
       "blockquote": "Zitat",

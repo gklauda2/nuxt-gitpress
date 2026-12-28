@@ -100,6 +100,13 @@
       "savedDescription": "Il sito viene ora rigenerato.",
       "notSaved": "Non salvato",
       "confirmLeave": "Ci sono modifiche non salvate. Uscire comunque?",
+      "restore": {
+        "title": "Trovate modifiche non salvate",
+        "description": "Versione del {date}, conservata in questo browser.",
+        "outdated": "Versione del {date}, conservata in questo browser. La versione salvata è stata modificata nel frattempo: il ripristino la sostituisce con questo testo più vecchio.",
+        "restore": "Ripristina",
+        "discard": "Scarta"
+      },
       "saveHints": {
         "noRepository": "Nessun repository configurato: l’editor è in sola lettura.",
         "clean": "Nessuna modifica non salvata",
@@ -325,6 +332,8 @@
       "bold": "Grassetto",
       "italic": "Corsivo",
       "strike": "Barrato",
+      "code": "Codice",
+      "codeBlock": "Blocco di codice",
       "bulletList": "Elenco puntato",
       "orderedList": "Elenco numerato",
       "blockquote": "Citazione",

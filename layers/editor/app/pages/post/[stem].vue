@@ -47,6 +47,10 @@ const { dirty, saving, saveHint, saveDisabled, save } = useDraftSession({
   draft,
   canSave: store.canSave,
   problem: () => problem.value && problemTexts.value[problem.value],
+  storageKey: () => localDraftKey('post', editing.code, stored.value?.stem ?? stemParam),
+  baseVersion: () => stored.value?.sha ?? '',
+  // A new post keeps the number that is free now: the one in the copy may be taken since.
+  adoptCopy: kept => (stored.value ? kept : { ...kept, postId: draft.value.postId }),
   async save(snapshot) {
     const before = stored.value?.stem
     const result = await store.savePost(snapshot, stored.value)

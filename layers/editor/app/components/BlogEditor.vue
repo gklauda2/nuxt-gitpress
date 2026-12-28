@@ -93,6 +93,11 @@ const toolbarItems = computed(() => [
     mark: 'strike',
     icon: 'i-lucide-strikethrough',
     tooltip: { text: t('editor.toolbar.strike') }
+  }, {
+    kind: 'mark',
+    mark: 'code',
+    icon: 'i-lucide-code',
+    tooltip: { text: t('editor.toolbar.code') }
   }],
   [{
     kind: 'bulletList',
@@ -104,8 +109,12 @@ const toolbarItems = computed(() => [
     tooltip: { text: t('editor.toolbar.orderedList') }
   }, {
     kind: 'blockquote',
-    icon: 'i-lucide-text-quote',
+    icon: 'i-lucide-quote',
     tooltip: { text: t('editor.toolbar.blockquote') }
+  }, {
+    kind: 'codeBlock',
+    icon: 'i-lucide-square-code',
+    tooltip: { text: t('editor.toolbar.codeBlock') }
   }, {
     kind: 'horizontalRule',
     icon: 'i-lucide-minus',

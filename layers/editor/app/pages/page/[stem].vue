@@ -49,6 +49,8 @@ const { dirty, saving, saveHint, saveDisabled, save } = useDraftSession({
   draft,
   canSave: store.canSave,
   problem: () => problem.value && problemTexts.value[problem.value],
+  storageKey: () => localDraftKey('page', editing.code, stored.value?.stem ?? stemParam),
+  baseVersion: () => stored.value?.sha ?? '',
   async save(snapshot) {
     // A changed slug moves the file: the store creates the new one and removes the old one.
     const before = stored.value?.stem

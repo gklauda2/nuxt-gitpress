@@ -100,6 +100,13 @@
       "savedDescription": "The site is now being rebuilt.",
       "notSaved": "Not saved",
       "confirmLeave": "There are unsaved changes. Leave anyway?",
+      "restore": {
+        "title": "Unsaved changes found",
+        "description": "From {date}, kept in this browser.",
+        "outdated": "From {date}, kept in this browser. The saved version has changed since then: restoring puts this older text in its place.",
+        "restore": "Restore",
+        "discard": "Discard"
+      },
       "saveHints": {
         "noRepository": "No repository configured: the editor is view only.",
         "clean": "No unsaved changes",
@@ -325,6 +332,8 @@
       "bold": "Bold",
       "italic": "Italic",
       "strike": "Strikethrough",
+      "code": "Code",
+      "codeBlock": "Code block",
       "bulletList": "Bulleted list",
       "orderedList": "Numbered list",
       "blockquote": "Quote",

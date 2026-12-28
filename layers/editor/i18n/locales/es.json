@@ -100,6 +100,13 @@
       "savedDescription": "El sitio se está reconstruyendo ahora.",
       "notSaved": "No guardado",
       "confirmLeave": "Hay cambios sin guardar. ¿Salir de todos modos?",
+      "restore": {
+        "title": "Se han encontrado cambios sin guardar",
+        "description": "Estado del {date}, conservado en este navegador.",
+        "outdated": "Estado del {date}, conservado en este navegador. La versión guardada ha cambiado desde entonces: al restaurar, este texto más antiguo ocupa su lugar.",
+        "restore": "Restaurar",
+        "discard": "Descartar"
+      },
       "saveHints": {
         "noRepository": "No hay ningún repositorio configurado: el editor es de solo lectura.",
         "clean": "No hay cambios sin guardar",
@@ -325,6 +332,8 @@
       "bold": "Negrita",
       "italic": "Cursiva",
       "strike": "Tachado",
+      "code": "Código",
+      "codeBlock": "Bloque de código",
       "bulletList": "Lista con viñetas",
       "orderedList": "Lista numerada",
       "blockquote": "Cita",

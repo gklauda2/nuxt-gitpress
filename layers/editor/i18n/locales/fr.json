@@ -100,6 +100,13 @@
       "savedDescription": "Le site est en cours de reconstruction.",
       "notSaved": "Non enregistré",
       "confirmLeave": "Des modifications ne sont pas enregistrées. Quitter quand même ?",
+      "restore": {
+        "title": "Modifications non enregistrées trouvées",
+        "description": "État du {date}, conservé dans ce navigateur.",
+        "outdated": "État du {date}, conservé dans ce navigateur. La version enregistrée a été modifiée depuis : la restauration la remplace par ce texte plus ancien.",
+        "restore": "Restaurer",
+        "discard": "Ignorer"
+      },
       "saveHints": {
         "noRepository": "Aucun dépôt configuré : l’éditeur est en lecture seule.",
         "clean": "Aucune modification non enregistrée",
@@ -325,6 +332,8 @@
       "bold": "Gras",
       "italic": "Italique",
       "strike": "Barré",
+      "code": "Code",
+      "codeBlock": "Bloc de code",
       "bulletList": "Liste à puces",
       "orderedList": "Liste numérotée",
       "blockquote": "Citation",

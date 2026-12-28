@@ -343,6 +343,7 @@ Sign-in runs through a GitHub App (`nuxt-auth-utils`); the sign-in page is `/log
 - **Writing:** the front matter of a file is preserved as far as it has not changed, including fields the editor does not know (`shared/utils/contentFile.ts`, used for posts, pages and sidebar boxes). If the date or the slug of a post changes, or the slug of a page, the file name changes: the new file is created, then the old one is removed (two commits).
 - **Conflict:** if the file was changed elsewhere since it was loaded, GitHub rejects the save. The editor reports this and overwrites nothing. The same holds for the order of the sidebar boxes: every file is compared with the version that was loaded before the commit is built, and the branch only moves forward.
 - Ctrl+S saves on the screens for a post, a page and the settings. Unsaved changes are marked in the header, and the editor asks before you leave them.
+- While a post or a page has unsaved changes, the editor keeps a copy of the draft in the storage of the browser. If the browser crashes or the tab is closed, the same post offers that copy the next time it is opened: "Restore" takes it over, "Discard" removes it. The copy never leaves the browser and is removed with the next save.
 
 
 | Environment variable | Meaning |
