@@ -58,6 +58,7 @@
         "open": "Open GitHub",
         "waiting": "This window goes on by itself as soon as GitHub has the code.",
         "warning": "Only enter a code you have just asked for here yourself.",
+        "place": "GitHub also names a place the request comes from. That is the server of your blog, not your own location.",
         "expired": "The code is no longer valid. Please ask for a new one.",
         "denied": "The sign-in was cancelled at GitHub.",
         "access": "You are signed in at GitHub. One step is left: allow access to the repository of your blog there. Choose only this one repository.",

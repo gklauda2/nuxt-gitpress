@@ -58,6 +58,7 @@
         "open": "Abrir o GitHub",
         "waiting": "Esta janela continua sozinha assim que o GitHub receber o código.",
         "warning": "Introduza apenas um código que tenha acabado de pedir aqui.",
+        "place": "O GitHub indica também um local de onde vem o pedido. É o do servidor do blogue, não o seu.",
         "expired": "O código já não é válido. Peça um novo.",
         "denied": "O início de sessão foi cancelado no GitHub.",
         "access": "Tem sessão iniciada no GitHub. Falta um passo: permita lá o acesso ao repositório do seu blogue. Escolha apenas esse repositório.",

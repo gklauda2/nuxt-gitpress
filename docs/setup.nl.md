@@ -129,7 +129,7 @@ De beheeromgeving meldt mensen aan via GitHub en slaat op met hun rechten. Daarv
 
 1. Op GitHub: je afbeelding → “Settings” → “Developer settings” → “GitHub Apps” → “New GitHub App”.
 2. “GitHub App name”: een willekeurige vrije naam, bijvoorbeeld de naam van je blog. “Homepage URL”: een willekeurig adres, bijvoorbeeld dat van je repository.
-3. “Callback URL”: leeg laten. Laat “Expire user authorization tokens” ingeschakeld.
+3. “Callback URL” / “Redirect URI”: leeg laten. Laat “Expire user authorization tokens” ingeschakeld.
 4. “Enable Device Flow”: schakel dit **in**. Daarmee meld je je aan door een korte code bij GitHub in te voeren.
 5. “Webhook”: schakel “Active” uit.
 6. “Permissions” → “Repository permissions” → “Contents”: **Read and write**. Verder niets.
@@ -154,7 +154,7 @@ Eén project bevat beide: de openbare site en, onder `/admin/`, de beheeromgevin
    In welke repository het blog staat, verneemt de build van Vercel.
 
 5. “Deploy”. De build installeert de software, bouwt de site en de beheeromgeving en duurt een paar minuten; een groot geïmporteerd blog duurt langer.
-6. Het blog staat nu op `https://<projectnaam>.vercel.app`. Open `https://<projectnaam>.vercel.app/admin/` en kies “Inloggen met GitHub”: de beheeromgeving toont een code, je voert die bij GitHub in en het venster gaat vanzelf verder. Wie naar de repository van het blog mag schrijven, komt binnen.
+6. Het blog staat nu op `https://<projectnaam>.vercel.app`. Open `https://<projectnaam>.vercel.app/admin/` en kies “Inloggen met GitHub”: de beheeromgeving toont een code, je voert die bij GitHub in en het venster gaat vanzelf verder. GitHub noemt ook een plaats waar het verzoek vandaan komt, bijvoorbeeld Ashburn: dat is de server van je blog, niet je eigen locatie. Wie naar de repository van het blog mag schrijven, komt binnen.
 7. In de beheeromgeving, “Instellingen”: vul het adres van het blog in en sla op. De pagina's hebben het nodig voor hun canonieke adres en voor de afbeeldingen die worden getoond wanneer een link wordt gedeeld.
 
 Opslaan in de beheeromgeving is een commit, en elke commit die iets zichtbaars verandert, publiceert het blog opnieuw. Een concept of een geüploade afbeelding alleen doet dat niet. De beheeromgeving zelf wordt alleen opnieuw gebouwd wanneer de software, het thema of de instellingen veranderen.

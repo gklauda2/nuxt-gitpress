@@ -129,7 +129,7 @@ The administration signs people in through GitHub and saves with their rights. F
 
 1. On GitHub: your picture → "Settings" → "Developer settings" → "GitHub Apps" → "New GitHub App".
 2. "GitHub App name": any free name, for example the name of your blog. "Homepage URL": any address, for example that of your repository.
-3. "Callback URL": leave it empty. Leave "Expire user authorization tokens" switched on.
+3. "Callback URL" / "Redirect URI": leave it empty. Leave "Expire user authorization tokens" switched on.
 4. "Enable Device Flow": switch it **on**. It lets you sign in by entering a short code at GitHub.
 5. "Webhook": switch "Active" off.
 6. "Permissions" → "Repository permissions" → "Contents": **Read and write**. Nothing else.
@@ -154,7 +154,7 @@ One project holds both: the public site and, under `/admin/`, the administration
    Which repository the blog lives in, the build learns from Vercel.
 
 5. "Deploy". The build installs the software, builds site and administration and takes a few minutes; a large imported blog takes longer.
-6. The blog is now at `https://<project name>.vercel.app`. Open `https://<project name>.vercel.app/admin/` and choose "Sign in with GitHub": the administration shows a code, you enter it at GitHub, and the window goes on by itself. Whoever can write to the repository of the blog gets in.
+6. The blog is now at `https://<project name>.vercel.app`. Open `https://<project name>.vercel.app/admin/` and choose "Sign in with GitHub": the administration shows a code, you enter it at GitHub, and the window goes on by itself. GitHub names a place the request comes from, for example Ashburn: that is the server of your blog, not your own location. Whoever can write to the repository of the blog gets in.
 7. In the administration, "Settings": enter the address of the blog and save. The pages need it for their canonical address and for the pictures shown when a link is shared.
 
 Saving in the administration is a commit, and every commit that changes something visible publishes the blog anew. A draft or an uploaded image alone does not. The administration itself is only built again when the software, the theme or the settings change.

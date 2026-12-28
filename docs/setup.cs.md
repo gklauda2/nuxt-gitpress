@@ -129,7 +129,7 @@ Administrace přihlašuje lidi přes GitHub a ukládá s jejich právy. K tomu p
 
 1. Na GitHubu: tvůj obrázek → „Settings“ → „Developer settings“ → „GitHub Apps“ → „New GitHub App“.
 2. „GitHub App name“: libovolný volný název, například název tvého blogu. „Homepage URL“: libovolná adresa, například adresa tvého repozitáře.
-3. „Callback URL“: nech prázdné. „Expire user authorization tokens“ nech zapnuté.
+3. „Callback URL“ / „Redirect URI“: nech prázdné. „Expire user authorization tokens“ nech zapnuté.
 4. „Enable Device Flow“: **zapni**. Díky tomu se přihlásíš zadáním krátkého kódu na GitHubu.
 5. „Webhook“: vypni „Active“.
 6. „Permissions“ → „Repository permissions“ → „Contents“: **Read and write**. Nic dalšího.
@@ -154,7 +154,7 @@ Jeden projekt obsahuje obojí: veřejný web a pod `/admin/` administraci.
    Ve kterém repozitáři blog je, se sestavení dozví od Vercelu.
 
 5. „Deploy“. Sestavení nainstaluje software, sestaví web i administraci a trvá několik minut; velký importovaný blog potřebuje víc času.
-6. Blog je teď na adrese `https://<název projektu>.vercel.app`. Otevři `https://<název projektu>.vercel.app/admin/` a zvol „Přihlásit se přes GitHub“: administrace ukáže kód, ty ho zadáš na GitHubu a okno pokračuje samo. Dovnitř se dostane každý, kdo může zapisovat do repozitáře blogu.
+6. Blog je teď na adrese `https://<název projektu>.vercel.app`. Otevři `https://<název projektu>.vercel.app/admin/` a zvol „Přihlásit se přes GitHub“: administrace ukáže kód, ty ho zadáš na GitHubu a okno pokračuje samo. GitHub uvádí také místo, odkud žádost přichází, například Ashburn: je to server blogu, ne tvoje vlastní poloha. Dovnitř se dostane každý, kdo může zapisovat do repozitáře blogu.
 7. V administraci otevři „Nastavení“, zadej adresu blogu a ulož. Stránky ji potřebují pro svou kanonickou adresu a pro obrázky zobrazované při sdílení odkazu.
 
 Uložení v administraci je commit a každý commit, který mění něco viditelného, publikuje blog znovu. Samotný koncept nebo nahraný obrázek to nedělá. Samotná administrace se znovu sestavuje jen tehdy, když se změní software, šablona nebo nastavení.

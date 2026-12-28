@@ -129,7 +129,7 @@ Die Verwaltung meldet Personen über GitHub an und speichert mit deren Rechten. 
 
 1. Bei GitHub: dein Bild → „Settings“ → „Developer settings“ → „GitHub Apps“ → „New GitHub App“.
 2. „GitHub App name“: ein beliebiger freier Name, zum Beispiel der deines Blogs. „Homepage URL“: eine beliebige Adresse, zum Beispiel die deines Repositorys.
-3. „Callback URL“ bleibt leer. „Expire user authorization tokens“ bleibt eingeschaltet.
+3. „Callback URL“ / „Redirect URI“ bleibt leer. „Expire user authorization tokens“ bleibt eingeschaltet.
 4. „Enable Device Flow“: **einschalten**. Damit meldest du dich an, indem du bei GitHub einen kurzen Code eingibst.
 5. „Webhook“: „Active“ ausschalten.
 6. „Permissions“ → „Repository permissions“ → „Contents“: **Read and write**. Sonst nichts.
@@ -154,7 +154,7 @@ Ein Projekt enthält beides: die öffentliche Seite und unter `/admin/` die Verw
    In welchem Repository der Blog liegt, erfährt der Bau von Vercel.
 
 5. „Deploy“. Der Bau installiert die Software, baut Seite und Verwaltung und dauert einige Minuten; ein großer übernommener Blog braucht länger.
-6. Der Blog liegt jetzt unter `https://<Projektname>.vercel.app`. Öffne `https://<Projektname>.vercel.app/admin/` und wähle „Mit GitHub anmelden“: Die Verwaltung zeigt einen Code, du gibst ihn bei GitHub ein, und das Fenster geht von selbst weiter. Hinein kommt, wer in das Repository des Blogs schreiben darf.
+6. Der Blog liegt jetzt unter `https://<Projektname>.vercel.app`. Öffne `https://<Projektname>.vercel.app/admin/` und wähle „Mit GitHub anmelden“: Die Verwaltung zeigt einen Code, du gibst ihn bei GitHub ein, und das Fenster geht von selbst weiter. GitHub nennt dabei einen Ort, von dem die Anfrage kommt, zum Beispiel Ashburn: Das ist der Server deines Blogs, nicht dein eigener Standort. Hinein kommt, wer in das Repository des Blogs schreiben darf.
 7. In der Verwaltung unter „Einstellungen“: Trage die Adresse des Blogs ein und speichere. Die Seiten brauchen sie für ihre kanonische Adresse und für die Bilder, die beim Teilen eines Links gezeigt werden.
 
 Speichern ist in der Verwaltung ein Commit, und jeder Commit, der etwas Sichtbares ändert, veröffentlicht den Blog neu. Ein Entwurf oder ein hochgeladenes Bild allein tut das nicht. Die Verwaltung selbst wird nur neu gebaut, wenn sich die Software, das Theme oder die Einstellungen ändern.

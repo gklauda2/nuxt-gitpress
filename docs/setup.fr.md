@@ -129,7 +129,7 @@ L’administration connecte les personnes par GitHub et enregistre avec leurs dr
 
 1. Sur GitHub : votre image → « Settings » → « Developer settings » → « GitHub Apps » → « New GitHub App ».
 2. « GitHub App name » : n’importe quel nom libre, par exemple le nom de votre blog. « Homepage URL » : n’importe quelle adresse, par exemple celle de votre dépôt.
-3. « Callback URL » : laissez ce champ vide. Laissez « Expire user authorization tokens » activé.
+3. « Callback URL » / « Redirect URI » : laissez ce champ vide. Laissez « Expire user authorization tokens » activé.
 4. « Enable Device Flow » : **activez-le**. Cette option vous permet de vous connecter en saisissant un court code chez GitHub.
 5. « Webhook » : désactivez « Active ».
 6. « Permissions » → « Repository permissions » → « Contents » : **Read and write**. Rien d’autre.
@@ -154,7 +154,7 @@ Un seul projet contient les deux : le site public et, sous `/admin/`, l’admin
    Le dépôt dans lequel se trouve le blog, la construction l’apprend de Vercel.
 
 5. « Deploy ». La construction installe le logiciel, construit le site et l’administration et prend quelques minutes ; un grand blog importé prend plus de temps.
-6. Le blog se trouve maintenant à l’adresse `https://<nom du projet>.vercel.app`. Ouvrez `https://<nom du projet>.vercel.app/admin/` et choisissez « Se connecter avec GitHub » : l’administration affiche un code, vous le saisissez chez GitHub, et la fenêtre poursuit d’elle-même. Quiconque peut écrire dans le dépôt du blog y a accès.
+6. Le blog se trouve maintenant à l’adresse `https://<nom du projet>.vercel.app`. Ouvrez `https://<nom du projet>.vercel.app/admin/` et choisissez « Se connecter avec GitHub » : l’administration affiche un code, vous le saisissez chez GitHub, et la fenêtre poursuit d’elle-même. GitHub indique aussi un lieu d’où provient la demande, par exemple Ashburn : c’est celui du serveur de votre blog, pas le vôtre. Quiconque peut écrire dans le dépôt du blog y a accès.
 7. Dans l’administration, « Réglages » : saisissez l’adresse du blog et enregistrez. Les pages en ont besoin pour leur adresse canonique et pour les images affichées quand un lien est partagé.
 
 Enregistrer dans l’administration, c’est faire un commit, et chaque commit qui modifie quelque chose de visible publie le blog à nouveau. Un brouillon ou une image téléversée à eux seuls ne le font pas. L’administration elle-même n’est reconstruite que lorsque le logiciel, le thème ou les réglages changent.

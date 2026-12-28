@@ -129,7 +129,7 @@ La administración identifica a las personas a través de GitHub y guarda con su
 
 1. En GitHub: tu imagen → «Settings» → «Developer settings» → «GitHub Apps» → «New GitHub App».
 2. «GitHub App name»: cualquier nombre que esté libre, por ejemplo el nombre de tu blog. «Homepage URL»: cualquier dirección, por ejemplo la de tu repositorio.
-3. «Callback URL»: déjalo vacío. Deja activado «Expire user authorization tokens».
+3. «Callback URL» / «Redirect URI»: déjalo vacío. Deja activado «Expire user authorization tokens».
 4. «Enable Device Flow»: **actívalo**. Permite iniciar sesión introduciendo un código corto en GitHub.
 5. «Webhook»: desactiva «Active».
 6. «Permissions» → «Repository permissions» → «Contents»: **Read and write**. Nada más.
@@ -154,7 +154,7 @@ Un solo proyecto contiene las dos cosas: el sitio público y, en `/admin/`, la a
    En qué repositorio está el blog, la compilación lo sabe por Vercel.
 
 5. «Deploy». La compilación instala el software, construye el sitio y la administración y tarda unos minutos; un blog importado grande tarda más.
-6. El blog está ahora en `https://<nombre del proyecto>.vercel.app`. Abre `https://<nombre del proyecto>.vercel.app/admin/` y elige «Iniciar sesión con GitHub»: la administración muestra un código, lo introduces en GitHub y la ventana continúa sola. Entra quien pueda escribir en el repositorio del blog.
+6. El blog está ahora en `https://<nombre del proyecto>.vercel.app`. Abre `https://<nombre del proyecto>.vercel.app/admin/` y elige «Iniciar sesión con GitHub»: la administración muestra un código, lo introduces en GitHub y la ventana continúa sola. GitHub indica también un lugar del que procede la solicitud, por ejemplo Ashburn: es el del servidor de tu blog, no el tuyo. Entra quien pueda escribir en el repositorio del blog.
 7. En la administración, «Ajustes»: introduce la dirección del blog y guarda. Las páginas la necesitan para su dirección canónica y para las imágenes que se muestran cuando se comparte un enlace.
 
 Guardar en la administración es un commit, y cada commit que cambia algo visible vuelve a publicar el blog. Un borrador o una imagen subida, por sí solos, no. La propia administración solo se vuelve a compilar cuando cambian el software, el tema o los ajustes.

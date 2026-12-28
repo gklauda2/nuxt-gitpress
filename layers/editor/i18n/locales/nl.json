@@ -58,6 +58,7 @@
         "open": "GitHub openen",
         "waiting": "Dit venster gaat vanzelf verder zodra GitHub de code heeft.",
         "warning": "Voer alleen een code in die je zojuist zelf hier hebt aangevraagd.",
+        "place": "GitHub noemt ook een plaats waar het verzoek vandaan komt. Dat is de server van je blog, niet je eigen locatie.",
         "expired": "De code is niet meer geldig. Vraag een nieuwe aan.",
         "denied": "Het inloggen is bij GitHub geannuleerd.",
         "access": "Je bent ingelogd bij GitHub. Er is nog één stap: geef daar toegang tot de repository van je blog. Kies alleen deze ene repository.",

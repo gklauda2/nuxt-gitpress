@@ -129,7 +129,7 @@ Administrationen loggar in personer via GitHub och sparar med deras rättigheter
 
 1. På GitHub: din bild → ”Settings” → ”Developer settings” → ”GitHub Apps” → ”New GitHub App”.
 2. ”GitHub App name”: vilket ledigt namn som helst, till exempel din bloggs namn. ”Homepage URL”: vilken adress som helst, till exempel den till ditt repo.
-3. ”Callback URL”: lämna den tom. Låt ”Expire user authorization tokens” vara påslaget.
+3. ”Callback URL” / ”Redirect URI”: lämna den tom. Låt ”Expire user authorization tokens” vara påslaget.
 4. ”Enable Device Flow”: slå **på** det. Då kan du logga in genom att ange en kort kod hos GitHub.
 5. ”Webhook”: slå av ”Active”.
 6. ”Permissions” → ”Repository permissions” → ”Contents”: **Read and write**. Inget annat.
@@ -154,7 +154,7 @@ Ett projekt rymmer båda: den publika webbplatsen och, under `/admin/`, administ
    Vilket repo bloggen ligger i får bygget veta av Vercel.
 
 5. ”Deploy”. Bygget installerar programvaran, bygger webbplatsen och administrationen och tar några minuter; en stor importerad blogg tar längre tid.
-6. Bloggen finns nu på `https://<projektnamn>.vercel.app`. Öppna `https://<projektnamn>.vercel.app/admin/` och välj ”Logga in med GitHub”: administrationen visar en kod, du anger den hos GitHub och fönstret går vidare av sig självt. Den som får skriva till bloggens repo kommer in.
+6. Bloggen finns nu på `https://<projektnamn>.vercel.app`. Öppna `https://<projektnamn>.vercel.app/admin/` och välj ”Logga in med GitHub”: administrationen visar en kod, du anger den hos GitHub och fönstret går vidare av sig självt. GitHub anger också en plats som begäran kommer från, till exempel Ashburn: det är bloggens server, inte din egen plats. Den som får skriva till bloggens repo kommer in.
 7. I administrationen, ”Inställningar”: ange bloggens adress och spara. Sidorna behöver den för sin kanoniska adress och för bilderna som visas när en länk delas.
 
 Att spara i administrationen är en commit, och varje commit som ändrar något synligt publicerar bloggen på nytt. Ett utkast eller en uppladdad bild gör det inte ensamt. Själva administrationen byggs om först när programvaran, temat eller inställningarna ändras.

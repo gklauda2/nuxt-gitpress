@@ -58,6 +58,7 @@
         "open": "Otevřít GitHub",
         "waiting": "Toto okno bude samo pokračovat, jakmile GitHub dostane kód.",
         "warning": "Zadávejte jen kód, o který jste tady právě sami požádali.",
+        "place": "GitHub uvádí také místo, odkud žádost přichází. Je to server blogu, ne vaše vlastní poloha.",
         "expired": "Kód už neplatí. Požádejte prosím o nový.",
         "denied": "Přihlášení bylo na GitHubu zrušeno.",
         "access": "Na GitHubu jste přihlášeni. Zbývá jeden krok: povolte tam přístup k repozitáři svého blogu. Vyberte jen tento jeden repozitář.",

@@ -58,6 +58,7 @@
         "open": "Apri GitHub",
         "waiting": "Questa finestra prosegue da sola appena GitHub ha ricevuto il codice.",
         "warning": "Inserisci soltanto un codice che hai appena richiesto tu qui.",
+        "place": "GitHub indica anche un luogo da cui proviene la richiesta. È quello del server del tuo blog, non il tuo.",
         "expired": "Il codice non è più valido. Richiedine uno nuovo.",
         "denied": "L’accesso è stato annullato su GitHub.",
         "access": "Hai effettuato l’accesso su GitHub. Resta un passaggio: consenti lì l’accesso al repository del tuo blog. Scegli soltanto questo repository.",

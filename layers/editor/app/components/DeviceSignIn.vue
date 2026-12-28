@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useClipboard, useTimeoutFn } from '@vueuse/core'
+import { useClipboard, useEventListener, useTimeoutFn } from '@vueuse/core'
 
 // Sign-in by code: the server gets a short code from GitHub, the user enters
 // it there, and this window goes on by itself once that happened.
@@ -23,15 +23,38 @@ const access = ref<{ install?: string }>()
 const wait = ref(5000)
 const { start: checkLater, stop } = useTimeoutFn(check, wait, { immediate: false })
 
+function showCode(answer: { code: string, address: string, interval: number }) {
+  given.value = answer
+  wait.value = answer.interval * 1000
+  checkLater()
+}
+
+// Goes on where this browser was before the page was loaded anew.
+onMounted(async () => {
+  pending.value = true
+  try {
+    const answer = await $fetch('/api/sign-in/state')
+    if (answer.state === 'pending') showCode(answer)
+    else if (answer.state === 'access') await check()
+  } catch {
+    // Then the sign-in begins with the button.
+  } finally {
+    pending.value = false
+  }
+})
+
+// Back from GitHub, where the App was given access: no need to say so.
+useEventListener('focus', () => {
+  if (access.value && !pending.value) check()
+})
+
 async function begin() {
   pending.value = true
   problem.value = undefined
   access.value = undefined
   try {
     const answer = await $fetch<{ code: string, address: string, interval: number }>('/api/sign-in/start', { method: 'POST' })
-    given.value = answer
-    wait.value = answer.interval * 1000
-    checkLater()
+    showCode(answer)
   } catch {
     problem.value = t('editor.login.errors.login')
   } finally {
@@ -39,7 +62,15 @@ async function begin() {
   }
 }
 
-async function check() {
+// One question at a time: coming back to the window and pressing its button
+// happen in the same moment.
+let asking: Promise<void> | undefined
+function check() {
+  asking ??= ask().finally(() => { asking = undefined })
+  return asking
+}
+
+async function ask() {
   let answer: { state: State, interval?: number, install?: string }
   try {
     answer = await $fetch('/api/sign-in/check', { method: 'POST' })
@@ -121,6 +152,9 @@ onBeforeUnmount(stop)
             class="shrink-0 animate-spin motion-reduce:animate-none"
           />
           {{ t('editor.login.device.waiting') }}
+        </p>
+        <p class="text-muted">
+          {{ t('editor.login.device.place') }}
         </p>
         <p class="text-muted">
           {{ t('editor.login.device.warning') }}

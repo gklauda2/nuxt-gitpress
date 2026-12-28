@@ -129,7 +129,7 @@ Panel administracyjny loguje osoby przez GitHuba i zapisuje z ich uprawnieniami.
 
 1. Na GitHubie: twoje zdjęcie → „Settings” → „Developer settings” → „GitHub Apps” → „New GitHub App”.
 2. „GitHub App name”: dowolna wolna nazwa, na przykład nazwa twojego bloga. „Homepage URL”: dowolny adres, na przykład adres twojego repozytorium.
-3. „Callback URL”: zostaw puste. „Expire user authorization tokens” zostaw włączone.
+3. „Callback URL” / „Redirect URI”: zostaw puste. „Expire user authorization tokens” zostaw włączone.
 4. „Enable Device Flow”: **włącz**. Dzięki temu logujesz się, wpisując na GitHubie krótki kod.
 5. „Webhook”: wyłącz „Active”.
 6. „Permissions” → „Repository permissions” → „Contents”: **Read and write**. Nic więcej.
@@ -154,7 +154,7 @@ Jeden projekt mieści jedno i drugie: publiczną witrynę oraz, pod `/admin/`, p
    W którym repozytorium leży blog, budowanie dowiaduje się od Vercela.
 
 5. „Deploy”. Budowanie instaluje oprogramowanie, buduje witrynę i panel administracyjny i trwa kilka minut; duży zaimportowany blog potrzebuje więcej czasu.
-6. Blog jest teraz pod adresem `https://<nazwa projektu>.vercel.app`. Otwórz `https://<nazwa projektu>.vercel.app/admin/` i wybierz „Zaloguj się przez GitHub”: panel administracyjny pokazuje kod, wpisujesz go na GitHubie, a okno samo przechodzi dalej. Wejdzie każdy, kto może zapisywać w repozytorium bloga.
+6. Blog jest teraz pod adresem `https://<nazwa projektu>.vercel.app`. Otwórz `https://<nazwa projektu>.vercel.app/admin/` i wybierz „Zaloguj się przez GitHub”: panel administracyjny pokazuje kod, wpisujesz go na GitHubie, a okno samo przechodzi dalej. GitHub podaje też miejsce, z którego pochodzi żądanie, na przykład Ashburn: to serwer bloga, a nie twoja lokalizacja. Wejdzie każdy, kto może zapisywać w repozytorium bloga.
 7. W panelu administracyjnym otwórz „Ustawienia”, wpisz adres bloga i zapisz. Strony potrzebują go do swojego adresu kanonicznego i do obrazów pokazywanych przy udostępnianiu odnośnika.
 
 Zapisanie w panelu administracyjnym jest commitem, a każdy commit, który zmienia coś widocznego, publikuje blog na nowo. Sam szkic albo sam przesłany obraz tego nie robi. Sam panel administracyjny jest budowany ponownie tylko wtedy, gdy zmieniają się oprogramowanie, motyw lub ustawienia.

@@ -129,7 +129,7 @@ L’amministrazione fa accedere le persone tramite GitHub e salva con i loro per
 
 1. Su GitHub: la tua immagine → «Settings» → «Developer settings» → «GitHub Apps» → «New GitHub App».
 2. «GitHub App name»: un qualsiasi nome libero, per esempio il nome del tuo blog. «Homepage URL»: un indirizzo qualsiasi, per esempio quello del tuo repository.
-3. «Callback URL»: lascia il campo vuoto. Lascia attivato «Expire user authorization tokens».
+3. «Callback URL» / «Redirect URI»: lascia il campo vuoto. Lascia attivato «Expire user authorization tokens».
 4. «Enable Device Flow»: **attivalo**. Ti permette di accedere inserendo un breve codice su GitHub.
 5. «Webhook»: disattiva «Active».
 6. «Permissions» → «Repository permissions» → «Contents»: **Read and write**. Nient’altro.
@@ -154,7 +154,7 @@ Un solo progetto contiene entrambi: il sito pubblico e, sotto `/admin/`, l’amm
    In quale repository si trovi il blog, la build lo viene a sapere da Vercel.
 
 5. «Deploy». La build installa il software, costruisce sito e amministrazione e richiede qualche minuto; un grande blog importato richiede più tempo.
-6. Il blog ora si trova all’indirizzo `https://<nome del progetto>.vercel.app`. Apri `https://<nome del progetto>.vercel.app/admin/` e scegli «Accedi con GitHub»: l’amministrazione mostra un codice, tu lo inserisci su GitHub e la finestra prosegue da sola. Entra chiunque possa scrivere nel repository del blog.
+6. Il blog ora si trova all’indirizzo `https://<nome del progetto>.vercel.app`. Apri `https://<nome del progetto>.vercel.app/admin/` e scegli «Accedi con GitHub»: l’amministrazione mostra un codice, tu lo inserisci su GitHub e la finestra prosegue da sola. GitHub indica anche un luogo da cui proviene la richiesta, per esempio Ashburn: è quello del server del tuo blog, non il tuo. Entra chiunque possa scrivere nel repository del blog.
 7. Nell’amministrazione, «Impostazioni»: inserisci l’indirizzo del blog e salva. Le pagine ne hanno bisogno per il loro indirizzo canonico e per le immagini mostrate quando un link viene condiviso.
 
 Salvare nell’amministrazione è un commit, e ogni commit che cambia qualcosa di visibile pubblica di nuovo il blog. Una bozza o un’immagine caricata, da sole, no. L’amministrazione stessa viene ricostruita soltanto quando cambiano il software, il tema o le impostazioni.

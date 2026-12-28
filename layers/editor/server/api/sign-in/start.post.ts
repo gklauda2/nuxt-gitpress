@@ -17,6 +17,8 @@ export default defineEventHandler(async (event) => {
     secure: {
       device: {
         deviceCode: answer.device_code,
+        userCode: answer.user_code,
+        address: answer.verification_uri,
         expiresAt: Date.now() + expiresIn * 1000,
         nextPollAt: Date.now() + interval * 1000,
         interval

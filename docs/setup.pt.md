@@ -129,7 +129,7 @@ A administração identifica as pessoas através do GitHub e guarda com as permi
 
 1. No GitHub: a tua imagem → «Settings» → «Developer settings» → «GitHub Apps» → «New GitHub App».
 2. «GitHub App name»: qualquer nome que esteja livre, por exemplo o nome do teu blogue. «Homepage URL»: um endereço qualquer, por exemplo o do teu repositório.
-3. «Callback URL»: deixa vazio. Deixa «Expire user authorization tokens» ativado.
+3. «Callback URL» / «Redirect URI»: deixa vazio. Deixa «Expire user authorization tokens» ativado.
 4. «Enable Device Flow»: **ativa-o**. Permite iniciar sessão introduzindo um código curto no GitHub.
 5. «Webhook»: desativa «Active».
 6. «Permissions» → «Repository permissions» → «Contents»: **Read and write**. Mais nada.
@@ -154,7 +154,7 @@ Um único projeto contém as duas coisas: o site público e, em `/admin/`, a adm
    Em que repositório está o blogue, a compilação fica a saber pela Vercel.
 
 5. «Deploy». A compilação instala o software, constrói o site e a administração e demora alguns minutos; um blogue importado grande demora mais.
-6. O blogue está agora em `https://<nome do projeto>.vercel.app`. Abre `https://<nome do projeto>.vercel.app/admin/` e escolhe «Iniciar sessão com o GitHub»: a administração mostra um código, introdu-lo no GitHub e a janela continua sozinha. Entra quem puder escrever no repositório do blogue.
+6. O blogue está agora em `https://<nome do projeto>.vercel.app`. Abre `https://<nome do projeto>.vercel.app/admin/` e escolhe «Iniciar sessão com o GitHub»: a administração mostra um código, introdu-lo no GitHub e a janela continua sozinha. O GitHub indica também um local de onde vem o pedido, por exemplo Ashburn: é o do servidor do blogue, não o teu. Entra quem puder escrever no repositório do blogue.
 7. Na administração, «Opções»: introduz o endereço do blogue e guarda. As páginas precisam dele para o seu endereço canónico e para as imagens mostradas quando uma ligação é partilhada.
 
 Guardar na administração é um commit, e cada commit que muda algo visível publica o blogue de novo. Um rascunho ou uma imagem carregada, por si só, não. A própria administração só é compilada de novo quando o software, o tema ou as opções mudam.

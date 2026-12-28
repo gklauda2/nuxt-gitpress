@@ -58,6 +58,7 @@
         "open": "Otwórz GitHub",
         "waiting": "To okno samo przejdzie dalej, gdy tylko GitHub otrzyma kod.",
         "warning": "Wpisuj tylko kod, który przed chwilą pojawił się tutaj na twoją własną prośbę.",
+        "place": "GitHub podaje też miejsce, z którego pochodzi żądanie. To serwer bloga, a nie twoja lokalizacja.",
         "expired": "Kod nie jest już ważny. Poproś o nowy.",
         "denied": "Logowanie zostało anulowane na GitHubie.",
         "access": "Logowanie na GitHubie się udało. Został jeden krok: zezwól tam na dostęp do repozytorium swojego bloga. Wybierz tylko to jedno repozytorium.",

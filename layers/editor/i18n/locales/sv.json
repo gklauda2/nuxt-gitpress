@@ -58,6 +58,7 @@
         "open": "Öppna GitHub",
         "waiting": "Det här fönstret går vidare av sig självt så snart GitHub har fått koden.",
         "warning": "Ange bara en kod som du själv just har begärt här.",
+        "place": "GitHub anger också en plats som begäran kommer från. Det är bloggens server, inte din egen plats.",
         "expired": "Koden gäller inte längre. Begär en ny.",
         "denied": "Inloggningen avbröts hos GitHub.",
         "access": "Du är inloggad hos GitHub. Ett steg återstår: tillåt åtkomst till din bloggs repo där. Välj bara det här repot.",

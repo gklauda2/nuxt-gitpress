@@ -8,6 +8,9 @@ import type { H3Event } from 'h3'
 
 export interface PendingSignIn {
   deviceCode: string
+  // What the user enters, and where: shown again after the page was reloaded.
+  userCode: string
+  address: string
   // Points in time in milliseconds.
   expiresAt: number
   nextPollAt: number

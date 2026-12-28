@@ -58,6 +58,7 @@
         "open": "GitHub öffnen",
         "waiting": "Sobald GitHub den Code hat, geht es hier von selbst weiter.",
         "warning": "Nur einen Code eingeben, der gerade hier selbst angefordert wurde.",
+        "place": "GitHub nennt dabei einen Ort, von dem die Anfrage kommt. Das ist der Server deines Blogs, nicht dein eigener Standort.",
         "expired": "Der Code gilt nicht mehr. Bitte einen neuen anfordern.",
         "denied": "Die Anmeldung wurde bei GitHub abgebrochen.",
         "access": "Die Anmeldung bei GitHub ist erfolgt. Ein Schritt fehlt noch: dort den Zugriff auf das Repository des Blogs erlauben. Nur dieses eine Repository auswählen.",
