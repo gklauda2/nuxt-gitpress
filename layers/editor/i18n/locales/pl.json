@@ -50,7 +50,10 @@
         "permission": "To konto GitHuba nie może zapisywać w repozytorium bloga albo aplikacja GitHub App nie jest w nim zainstalowana.",
         "setup": "Logowanie nie jest jeszcze skonfigurowane: na serwerze brakuje identyfikatora klienta aplikacji GitHub App.",
         "repository": "Panel administracyjny nie zna repozytorium, w którym mógłby zapisywać. Ustaw w hostingu zmienną NUXT_EDITOR_REPOSITORY i zbuduj ponownie.",
-        "login": "Logowanie przez GitHub nie powiodło się. Spróbuj ponownie."
+        "login": "Logowanie przez GitHub nie powiodło się. Spróbuj ponownie.",
+        "app": "GitHub nie zgłosił nowego dostępu. Utwórz go jeszcze raz.",
+        "permissionOf": "Na GitHubie używasz konta „{account}”. To konto nie ma dostępu do repozytorium twojego bloga. Albo twój blog nie został jeszcze wybrany dla tego dostępu, albo należy do innego konta GitHub: wtedy przełącz konto na GitHubie i spróbuj ponownie.",
+        "owner": "Dostęp powstał na koncie GitHub „{account}”, ale twój blog należy do innego, więc to nie mogłoby działać. Przełącz konto na GitHubie i utwórz dostęp jeszcze raz. Ten właśnie utworzony możesz tam usunąć."
       },
       "device": {
         "enter": "Aby się zalogować, wpisz ten kod na GitHubie:",
@@ -62,10 +65,75 @@
         "place": "GitHub podaje też miejsce, z którego pochodzi żądanie. To serwer bloga, a nie twoja lokalizacja.",
         "expired": "Kod nie jest już ważny. Poproś o nowy.",
         "denied": "Logowanie zostało anulowane na GitHubie.",
-        "access": "Logowanie na GitHubie się udało. Został jeden krok: zezwól tam na dostęp do repozytorium swojego bloga. Wybierz tylko to jedno repozytorium.",
+        "access": "Logowanie się udało. Teraz zezwól jeszcze na dostęp do swojego bloga.",
         "install": "Zezwól na dostęp na GitHubie",
         "again": "Dostęp został przyznany",
-        "stillNoAccess": "GitHub nadal zgłasza brak prawa zapisu w repozytorium bloga."
+        "stillNoAccess": "GitHub nadal zgłasza brak prawa zapisu w repozytorium bloga. Używasz tam konta „{account}”. Czy blog należy do innego konta?"
+      },
+      "setup": {
+        "title": "Skonfiguruj panel administracyjny",
+        "intro": "Robisz to tylko raz i zajmuje to kilka minut. Potem już tylko się logujesz.",
+        "steps": {
+          "app": "Dostęp",
+          "code": "Logowanie",
+          "access": "Twój blog"
+        },
+        "which": "Z którego chcesz korzystać?",
+        "shared": {
+          "title": "Dostęp autora pakietu",
+          "lead": "W ten sposób obdarzasz zaufaniem autora nuxt-gitpress: dajesz prywatnej osobie dostęp do treści swojego bloga. Rób to tylko wtedy, gdy znasz go osobiście.",
+          "easier": "Na GitHubie nie trzeba nic tworzyć",
+          "support": "Autor może obejrzeć twój blog i ci pomóc",
+          "dependent": "Brak niezależności: autor ma techniczną możliwość odczytywania i zmieniania udostępnionego repozytorium. Bez tego dostępu nikt się nie zaloguje, a autor może go wyłączyć.",
+          "trust": "Znam autora nuxt-gitpress osobiście i mam do niego zaufanie.",
+          "button": "Użyj dostępu autora"
+        },
+        "own": {
+          "title": "Własny dostęp",
+          "independent": "Niezależność: należy tylko do ciebie",
+          "private": "Nikt inny nie dostanie się przez niego do twojego bloga",
+          "more": "Kilka kliknięć więcej na GitHubie, każde objaśnione",
+          "button": "Utwórz własny dostęp"
+        },
+        "later": "Później można to zmienić.",
+        "create": "Zaloguj się na GitHubie na konto, do którego należy twój blog. Wszystko jest tam już wypełnione: przewiń na dół i kliknij zielony przycisk „Create GitHub App for …”. W miejscu kropek widnieje nazwa twojego konta, bo dostęp należy do ciebie. Potem wrócisz tutaj.",
+        "switch": "Aby można było logować się kodem, trzeba zaznaczyć jeszcze jedno pole. Może to zrobić tylko właściciel dostępu.",
+        "openSwitch": "Otwórz stronę na GitHubie",
+        "switched": "Pole jest zaznaczone",
+        "switchWaiting": "Gdy wrócisz do tego okna, wszystko ruszy dalej samo.",
+        "stillOff": "GitHub nadal zgłasza, że pole nie jest zaznaczone. Czy przycisk „Save changes” został kliknięty?",
+        "startOver": "Zacznij jeszcze raz od początku",
+        "unfinished": "Logowanie się udało, ale dostępu nie udało się zapisać w twoim blogu. Wyloguj się i zaloguj ponownie, aby to powtórzyć; inaczej następne logowanie zacznie się od początku.",
+        "brings": "Zaleta",
+        "costs": "Wada",
+        "why": "Panel administracyjny zapisuje twoje teksty na GitHubie i potrzebuje do tego dostępu. GitHub nazywa go „GitHub App”.",
+        "install": "Twój dostęp jest utworzony. Teraz udostępnij mu swój blog.",
+        "openInstall": "Wybierz blog na GitHubie",
+        "installed": "Już wybrany, zaloguj się",
+        "private": {
+          "title": "Twoje szkice mógłby czytać każdy",
+          "why": "Repozytorium twojego bloga jest na GitHubie publiczne. Musi być prywatne, zanim konfiguracja pójdzie dalej. Sam blog pozostaje widoczny dla wszystkich.",
+          "how": "Otwórz ustawienia repozytorium, przejdź na sam dół do „Change repository visibility”, kliknij „Change visibility”, wybierz „Change to private” i potwierdź.",
+          "open": "Otwórz ustawienia na GitHubie",
+          "done": "Jest już prywatne",
+          "still": "GitHub nadal zgłasza, że repozytorium jest publiczne."
+        },
+        "installOnly": "Zaznacz „Only select repositories”, a nie „All repositories”",
+        "installPick": "Z listy poniżej wybierz repozytorium swojego bloga",
+        "installPress": "Kliknij zielony przycisk „Install”",
+        "switchTick": "Zaznacz „Enable Device Flow”",
+        "switchSave": "Niżej kliknij zielony przycisk „Save changes”",
+        "clicks": "Co kliknąć na GitHubie",
+        "installClicks": "Co kliknąć na GitHubie, tylko dla tego jednego bloga",
+        "installSign": "Potwierdź logowanie przyciskiem „Authorize”"
+      },
+      "moved": {
+        "title": "Twój blog ma nowy adres",
+        "text": "GitHub jeszcze go nie zna. Dodaj tam {address} jako „Callback URL”, zapisz i zaloguj się tutaj."
+      },
+      "public": {
+        "title": "Klucz twojego dostępu jest publiczny",
+        "text": "Repozytorium twojego bloga może czytać każdy, a jest w nim klucz. Ustaw je na GitHubie znowu jako prywatne. Ktoś mógł w tym czasie skopiować klucz: usuń tam więc także GitHub App swojego bloga i plik github-app.json. Potem panel administracyjny poprowadzi cię przez tworzenie nowego dostępu."
       }
     },
     "errors": {
@@ -549,6 +617,35 @@
       "write": "Napisz w języku: {language}",
       "saveFirst": "Najpierw zapisz; potem tekst można napisać w pozostałych językach.",
       "linkedHelp": "Data pochodzi z języka głównego: ta sama nazwa pliku sprawia, że to jeden tekst w kilku językach. Slug podany tutaj nazywa tekst tylko w adresie tego języka; pusty oznacza slug języka głównego."
+    },
+    "backup": {
+      "title": "Kopia zapasowa",
+      "help": "Pobiera wszystkie wpisy, strony, obrazki i ustawienia jako plik ZIP. Przechowuj go na własnym komputerze: dzięki niemu blog nie przepadnie, nawet jeśli stracisz dostęp do GitHuba.",
+      "button": "Pobierz kopię zapasową",
+      "failed": "GitHub nie wydał kopii zapasowej. Spróbuj ponownie."
+    },
+    "publish": {
+      "building": "Twój blog jest budowany od nowa",
+      "buildingHint": "Zwykle trwa to od jednej do trzech minut. W tym czasie możesz dalej pracować.",
+      "ready": "Twoje zmiany są online",
+      "readyHint": "Wszyscy widzą już nowy stan.",
+      "reloadHint": "Wczytaj tę stronę ponownie, aby pracować z nową wersją. Najpierw zapisz swoją pracę.",
+      "failed": "Ponowne budowanie się nie udało",
+      "failedHint": "Twoja zmiana jest zapisana, ale blog pokazuje jeszcze poprzedni stan. Przyczynę podaje dziennik w hostingu.",
+      "saved": "Twoja zmiana jest zapisana",
+      "silent": "Hosting nie informuje o postępie. Zwykle mija kilka minut, zanim wszyscy zobaczą zmianę.",
+      "forbidden": "Za kilka minut zobaczą to wszyscy. Aby to okno mogło powiedzieć kiedy, twój dostęp na GitHubie potrzebuje uprawnienia „Commit statuses: Read-only”.",
+      "steps": {
+        "saved": "Zapisano",
+        "building": "Blog jest budowany",
+        "built": "Blog jest zbudowany",
+        "online": "Online"
+      },
+      "view": "Zobacz blog",
+      "log": "Dziennik w hostingu",
+      "reload": "Wczytaj ponownie",
+      "goOn": "Pracuj dalej",
+      "close": "Zamknij"
     }
   }
 }

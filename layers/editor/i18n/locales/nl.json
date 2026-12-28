@@ -50,7 +50,10 @@
         "permission": "Dit GitHub-account mag niet naar de repository van het blog schrijven, of de GitHub App is er niet voor geïnstalleerd.",
         "setup": "Inloggen is nog niet ingericht: de client-ID van de GitHub App ontbreekt op de server.",
         "repository": "Het beheer kent geen repository om in op te slaan. Stel bij je hostingdienst de variabele NUXT_EDITOR_REPOSITORY in en bouw opnieuw.",
-        "login": "Inloggen met GitHub is mislukt. Probeer het opnieuw."
+        "login": "Inloggen met GitHub is mislukt. Probeer het opnieuw.",
+        "app": "GitHub heeft de nieuwe toegang niet gemeld. Maak hem nog een keer aan.",
+        "permissionOf": "Je bent bij GitHub ingelogd als “{account}”. Dit account kan niet bij de repository van je blog. Je blog is nog niet voor de toegang vrijgegeven, of het blog hoort bij een ander GitHub-account: wissel in dat geval bij GitHub van account en probeer het opnieuw.",
+        "owner": "De toegang is aangemaakt in het GitHub-account “{account}”, maar je blog hoort bij een ander account. Zo kon het niet werken. Wissel bij GitHub van account en maak de toegang opnieuw aan. De toegang die je net hebt aangemaakt, kun je daar verwijderen."
       },
       "device": {
         "enter": "Voer deze code in bij GitHub om in te loggen:",
@@ -62,10 +65,75 @@
         "place": "GitHub noemt ook een plaats waar het verzoek vandaan komt. Dat is de server van je blog, niet je eigen locatie.",
         "expired": "De code is niet meer geldig. Vraag een nieuwe aan.",
         "denied": "Het inloggen is bij GitHub geannuleerd.",
-        "access": "Je bent ingelogd bij GitHub. Er is nog één stap: geef daar toegang tot de repository van je blog. Kies alleen deze ene repository.",
+        "access": "Het inloggen is gelukt. Geef nu nog toegang tot je blog.",
         "install": "Toegang geven bij GitHub",
         "again": "Ik heb toegang gegeven",
-        "stillNoAccess": "GitHub meldt nog steeds geen schrijftoegang tot de repository van het blog."
+        "stillNoAccess": "GitHub meldt nog steeds geen schrijftoegang tot de repository van het blog. Je bent daar ingelogd als “{account}”. Hoort het blog bij een ander account?"
+      },
+      "setup": {
+        "title": "Het beheer inrichten",
+        "intro": "Dit doe je maar één keer, het duurt een paar minuten. Daarna hoef je alleen nog in te loggen.",
+        "steps": {
+          "app": "Toegang",
+          "code": "Inloggen",
+          "access": "Je blog"
+        },
+        "which": "Welke wil je gebruiken?",
+        "shared": {
+          "title": "Toegang van de pakketauteur",
+          "lead": "Hiermee stel je vertrouwen in de auteur van nuxt-gitpress: je geeft een privépersoon toegang tot de inhoud van je blog. Doe dit alleen als je de auteur persoonlijk kent.",
+          "easier": "Bij GitHub hoef je niets aan te maken",
+          "support": "De auteur kan je blog bekijken en je helpen",
+          "dependent": "Je bent niet onafhankelijk: de auteur kan de repository die je vrijgeeft technisch gezien lezen en wijzigen. Zonder deze toegang kan niemand inloggen, en de auteur kan hem beëindigen.",
+          "trust": "Ik ken de auteur van nuxt-gitpress persoonlijk en heb vertrouwen in deze persoon.",
+          "button": "Toegang van de auteur gebruiken"
+        },
+        "own": {
+          "title": "Een eigen toegang",
+          "independent": "Onafhankelijk: hij is alleen van jou",
+          "private": "Niemand anders kan ermee bij je blog",
+          "more": "Een paar klikken meer bij GitHub, stap voor stap uitgelegd",
+          "button": "Eigen toegang aanmaken"
+        },
+        "later": "Je kunt dit later nog veranderen.",
+        "create": "Zorg dat je bij GitHub bent ingelogd met het account waar je blog bij hoort. Alles is daar al ingevuld: scrol naar beneden en klik op de groene knop “Create GitHub App for …”. Erachter staat de naam van je eigen account, want de toegang is van jou. Daarna ga je hier weer verder.",
+        "switch": "Er ontbreekt nog één vinkje voordat je met een code kunt inloggen, en alleen de eigenaar van de toegang kan het zetten.",
+        "openSwitch": "De pagina bij GitHub openen",
+        "switched": "Het vinkje is gezet",
+        "switchWaiting": "Kom je terug in dit venster, dan gaat het vanzelf verder.",
+        "stillOff": "GitHub meldt dat het vinkje nog niet is gezet. Heb je op “Save changes” geklikt?",
+        "startOver": "Van voren af aan beginnen",
+        "unfinished": "Je bent ingelogd, maar de toegang kon niet in je blog worden opgeslagen. Log uit en weer in om het te herhalen; anders begin je de volgende keer weer van voren af aan.",
+        "brings": "Voordeel",
+        "costs": "Nadeel",
+        "why": "Het beheer slaat je teksten op bij GitHub en heeft daar een toegang voor nodig. GitHub noemt die een “GitHub App”.",
+        "install": "Je toegang is aangemaakt. Geef je blog er nu voor vrij.",
+        "openInstall": "Het blog kiezen bij GitHub",
+        "installed": "Al gekozen, inloggen",
+        "private": {
+          "title": "Iedereen zou je concepten kunnen lezen",
+          "why": "De repository van je blog is bij GitHub openbaar. Ze moet privé zijn voordat het inrichten verdergaat. Je blog zelf blijft voor iedereen zichtbaar.",
+          "how": "Open de instellingen van de repository, ga helemaal onderaan naar “Change repository visibility”, klik op “Change visibility”, kies “Change to private” en bevestig.",
+          "open": "De instellingen bij GitHub openen",
+          "done": "Ze is nu privé",
+          "still": "GitHub meldt dat de repository nog openbaar is."
+        },
+        "installOnly": "Vink “Only select repositories” aan, niet “All repositories”",
+        "installPick": "Kies in de lijst eronder de repository van je blog",
+        "installPress": "Klik op de groene knop “Install”",
+        "switchTick": "Vink “Enable Device Flow” aan",
+        "switchSave": "Klik verder naar beneden op de groene knop “Save changes”",
+        "clicks": "Hierop klik je bij GitHub",
+        "installClicks": "Hierop klik je bij GitHub, alleen voor dit ene blog",
+        "installSign": "Bevestig het inloggen met “Authorize”"
+      },
+      "moved": {
+        "title": "Je blog heeft een nieuw adres",
+        "text": "GitHub kent het nog niet. Vul daar {address} in als “Callback URL”, sla op en log dan hier in."
+      },
+      "public": {
+        "title": "De sleutel van je toegang is openbaar",
+        "text": "Iedereen kan de repository van je blog lezen, en de sleutel staat erin. Zet de repository bij GitHub weer op privé. Iemand kan de sleutel intussen hebben gekopieerd: verwijder daar daarom ook de GitHub App van je blog en het bestand github-app.json. Daarna leidt het beheer je door het aanmaken van een nieuwe toegang."
       }
     },
     "errors": {
@@ -549,6 +617,35 @@
       "write": "Schrijven in het {language}",
       "saveFirst": "Sla eerst op; daarna kan de tekst in de andere talen worden geschreven.",
       "linkedHelp": "De datum is die van de hoofdtaal: dezelfde bestandsnaam maakt er één tekst in meerdere talen van. Een slug hier benoemt de tekst alleen in het adres van deze taal; leeg geldt die van de hoofdtaal."
+    },
+    "backup": {
+      "title": "Back-up",
+      "help": "Downloadt alle berichten, pagina's, afbeeldingen en instellingen als ZIP-bestand. Bewaar het op je eigen computer: zo raak je je blog niet kwijt, ook niet als je de toegang tot GitHub verliest.",
+      "button": "Back-up downloaden",
+      "failed": "GitHub heeft geen back-up geleverd. Probeer het opnieuw."
+    },
+    "publish": {
+      "building": "Je blog wordt opnieuw gebouwd",
+      "buildingHint": "Meestal duurt dit een tot drie minuten. Je kunt intussen doorwerken.",
+      "ready": "Je wijzigingen staan online",
+      "readyHint": "Iedereen ziet nu de nieuwe versie.",
+      "reloadHint": "Laad deze pagina opnieuw om met de nieuwe versie te werken. Sla eerst je werk op.",
+      "failed": "Het opnieuw bouwen is niet gelukt",
+      "failedHint": "Je wijziging is opgeslagen, maar het blog toont nog de vorige versie. Waarom, staat in het logboek bij de host.",
+      "saved": "Je wijziging is opgeslagen",
+      "silent": "De host meldt niet hoe ver hij is. Meestal duurt het een paar minuten tot iedereen de wijziging ziet.",
+      "forbidden": "Over een paar minuten ziet iedereen het. Dit venster kan alleen melden wanneer het zover is als je toegang bij GitHub het recht “Commit statuses: Read-only” heeft.",
+      "steps": {
+        "saved": "Opgeslagen",
+        "building": "Het blog wordt gebouwd",
+        "built": "Het blog is gebouwd",
+        "online": "Online"
+      },
+      "view": "Blog bekijken",
+      "log": "Logboek bij de host",
+      "reload": "Opnieuw laden",
+      "goOn": "Doorwerken",
+      "close": "Sluiten"
     }
   }
 }

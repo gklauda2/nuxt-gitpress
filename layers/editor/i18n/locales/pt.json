@@ -50,7 +50,10 @@
         "permission": "Esta conta do GitHub não pode escrever no repositório do blogue, ou a GitHub App não está instalada nele.",
         "setup": "O início de sessão ainda não está configurado: falta no servidor o ID de cliente da GitHub App.",
         "repository": "A administração não conhece nenhum repositório onde guardar. Defina a variável NUXT_EDITOR_REPOSITORY no seu alojamento e volte a compilar.",
-        "login": "Não foi possível iniciar sessão com o GitHub. Tente novamente."
+        "login": "Não foi possível iniciar sessão com o GitHub. Tente novamente.",
+        "app": "O GitHub não comunicou o novo acesso. Crie-o mais uma vez, por favor.",
+        "permissionOf": "Tem sessão iniciada no GitHub como «{account}». Esta conta não tem acesso ao repositório do seu blogue. Ou o acesso ainda não tem permissão para o seu blogue, ou o blogue pertence a outra conta do GitHub: nesse caso, mude de conta no GitHub e tente novamente.",
+        "owner": "O acesso foi criado na conta do GitHub «{account}», mas o seu blogue pertence a outra, por isso não poderia funcionar. Mude de conta no GitHub e crie o acesso novamente. Pode eliminar lá o que acabou de criar."
       },
       "device": {
         "enter": "Introduza este código no GitHub para iniciar sessão:",
@@ -62,10 +65,75 @@
         "place": "O GitHub indica também um local de onde vem o pedido. É o do servidor do blogue, não o seu.",
         "expired": "O código já não é válido. Peça um novo.",
         "denied": "O início de sessão foi cancelado no GitHub.",
-        "access": "Tem sessão iniciada no GitHub. Falta um passo: permita lá o acesso ao repositório do seu blogue. Escolha apenas esse repositório.",
+        "access": "Sessão iniciada. Agora só falta autorizar o acesso ao seu blogue.",
         "install": "Permitir o acesso no GitHub",
         "again": "Já permiti o acesso",
-        "stillNoAccess": "O GitHub continua a indicar que não há permissão de escrita no repositório do blogue."
+        "stillNoAccess": "O GitHub continua a indicar que não há permissão de escrita no repositório do blogue. A sessão lá está iniciada como «{account}». O blogue pertence a outra conta?"
+      },
+      "setup": {
+        "title": "Configurar a administração",
+        "intro": "Faz-se uma única vez e demora alguns minutos. Depois basta iniciar sessão.",
+        "steps": {
+          "app": "Acesso",
+          "code": "Iniciar sessão",
+          "access": "O seu blogue"
+        },
+        "which": "Qual quer utilizar?",
+        "shared": {
+          "title": "Acesso do autor do pacote",
+          "lead": "Com esta opção confia no autor do nuxt-gitpress: dá a um particular acesso aos conteúdos do seu blogue. Faça-o apenas se o conhecer pessoalmente.",
+          "easier": "Não é preciso criar nada no GitHub",
+          "support": "O autor pode ver o seu blogue e ajudar",
+          "dependent": "Não fica independente: tecnicamente, o autor pode ler e alterar o repositório que autorizar. Sem este acesso ninguém consegue iniciar sessão, e o autor pode revogá-lo.",
+          "trust": "Conheço pessoalmente o autor do nuxt-gitpress e confio nele.",
+          "button": "Utilizar o acesso do autor"
+        },
+        "own": {
+          "title": "Um acesso próprio",
+          "independent": "Independente: pertence só a si",
+          "private": "Mais ninguém consegue aceder ao seu blogue com ele",
+          "more": "Mais alguns cliques no GitHub, explicados um a um",
+          "button": "Criar o meu próprio acesso"
+        },
+        "later": "Pode mudar isto mais tarde.",
+        "create": "Inicie sessão no GitHub com a conta a que pertence o seu blogue. Lá já está tudo preenchido: deslize até ao fim e prima o botão verde «Create GitHub App for …». A seguir aparece o nome da sua conta, porque o acesso é seu. Depois regressa a esta página.",
+        "switch": "Falta assinalar uma caixa para poder iniciar sessão com um código, e só o proprietário do acesso o pode fazer.",
+        "openSwitch": "Abrir a página no GitHub",
+        "switched": "A caixa está assinalada",
+        "switchWaiting": "Quando voltar a esta janela, ela continua sozinha.",
+        "stillOff": "O GitHub continua a indicar que a caixa não está assinalada. Premiu «Save changes»?",
+        "startOver": "Recomeçar do início",
+        "unfinished": "Tem sessão iniciada, mas não foi possível guardar o acesso no seu blogue. Termine a sessão e inicie-a novamente para repetir; caso contrário, o próximo início de sessão começa do princípio.",
+        "brings": "Vantagem",
+        "costs": "Desvantagem",
+        "why": "A administração guarda os seus textos no GitHub e para isso precisa lá de um acesso, a que o GitHub chama «GitHub App».",
+        "install": "O seu acesso está criado. Agora dê-lhe permissão para o seu blogue.",
+        "openInstall": "Escolher o blogue no GitHub",
+        "installed": "Já está escolhido, iniciar sessão",
+        "private": {
+          "title": "Qualquer pessoa poderia ler os seus rascunhos",
+          "why": "O repositório do seu blogue é público no GitHub. Tem de ser privado antes de a configuração continuar. O blogue em si continua visível para toda a gente.",
+          "how": "Abra as definições do repositório, vá mesmo até ao fim, a «Change repository visibility», prima «Change visibility», escolha «Change to private» e confirme.",
+          "open": "Abrir as definições no GitHub",
+          "done": "Já é privado",
+          "still": "O GitHub continua a indicar que o repositório é público."
+        },
+        "installOnly": "Assinale «Only select repositories», não «All repositories»",
+        "installPick": "Na lista por baixo, escolha o repositório do seu blogue",
+        "installPress": "Prima o botão verde «Install»",
+        "switchTick": "Assinale «Enable Device Flow»",
+        "switchSave": "Mais abaixo, prima o botão verde «Save changes»",
+        "clicks": "Onde clicar no GitHub",
+        "installClicks": "Onde clicar no GitHub, apenas para este blogue",
+        "installSign": "Confirme o início de sessão com «Authorize»"
+      },
+      "moved": {
+        "title": "O seu blogue tem um endereço novo",
+        "text": "O GitHub ainda não o conhece. Acrescente lá {address} como «Callback URL», guarde e inicie sessão aqui."
+      },
+      "public": {
+        "title": "A chave do seu acesso está pública",
+        "text": "Qualquer pessoa pode ler o repositório do seu blogue, e a chave está lá dentro. Volte a tornar o repositório privado no GitHub. Entretanto, alguém pode ter copiado a chave: por isso, elimine lá também a GitHub App do seu blogue e o ficheiro github-app.json. Depois a administração guia-o na criação de um novo acesso."
       }
     },
     "errors": {
@@ -549,6 +617,35 @@
       "write": "Escrever em {language}",
       "saveFirst": "Guarde primeiro; depois o texto pode ser escrito nas outras línguas.",
       "linkedHelp": "A data é a da língua principal: é o mesmo nome de ficheiro que faz dele um só texto em várias línguas. Um slug aqui dá nome ao texto apenas no endereço desta língua; vazio, vale o da língua principal."
+    },
+    "backup": {
+      "title": "Cópia de segurança",
+      "help": "Descarrega todos os artigos, páginas, imagens e opções num ficheiro ZIP. Guarde-o no seu próprio computador: assim não perde o blogue, mesmo que perca o acesso ao GitHub.",
+      "button": "Descarregar uma cópia de segurança",
+      "failed": "O GitHub não entregou a cópia de segurança. Tente novamente."
+    },
+    "publish": {
+      "building": "O seu blogue está a ser reconstruído",
+      "buildingHint": "Normalmente demora um a três minutos. Entretanto pode continuar a trabalhar.",
+      "ready": "As suas alterações já estão em linha",
+      "readyHint": "Toda a gente vê agora a nova versão.",
+      "reloadHint": "Recarregue esta página para trabalhar com a nova versão. Guarde antes o seu trabalho.",
+      "failed": "A reconstrução não resultou",
+      "failedHint": "A sua alteração está guardada, mas o blogue ainda mostra a versão anterior. O registo no alojamento diz porquê.",
+      "saved": "A sua alteração está guardada",
+      "silent": "O alojamento não informa em que ponto está. Normalmente passam alguns minutos até toda a gente ver a alteração.",
+      "forbidden": "Dentro de alguns minutos toda a gente verá a alteração. Para esta janela poder dizer quando, o seu acesso no GitHub precisa da permissão «Commit statuses: Read-only».",
+      "steps": {
+        "saved": "Guardado",
+        "building": "O blogue está a ser construído",
+        "built": "O blogue está construído",
+        "online": "Em linha"
+      },
+      "view": "Ver o blogue",
+      "log": "Registo no alojamento",
+      "reload": "Recarregar",
+      "goOn": "Continuar a trabalhar",
+      "close": "Fechar"
     }
   }
 }

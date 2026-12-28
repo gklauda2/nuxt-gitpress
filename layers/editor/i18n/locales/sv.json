@@ -50,7 +50,10 @@
         "permission": "Det här GitHub-kontot får inte skriva till bloggens repo, eller så är GitHub-appen inte installerad för det.",
         "setup": "Inloggningen är inte konfigurerad än: GitHub-appens klient-ID saknas på servern.",
         "repository": "Administrationen känner inte till något repo att spara i. Ange variabeln NUXT_EDITOR_REPOSITORY hos din värdtjänst och bygg om.",
-        "login": "Inloggningen med GitHub misslyckades. Försök igen."
+        "login": "Inloggningen med GitHub misslyckades. Försök igen.",
+        "app": "GitHub har inte meddelat den nya åtkomsten. Skapa den en gång till.",
+        "permissionOf": "Du är inloggad hos GitHub som ”{account}”. Det kontot kommer inte åt din bloggs repo. Antingen har din blogg inte valts för åtkomsten än, eller så hör bloggen till ett annat GitHub-konto: byt då konto hos GitHub och försök igen.",
+        "owner": "Åtkomsten skapades i GitHub-kontot ”{account}”, men din blogg hör till ett annat. Så kunde det inte fungera. Byt konto hos GitHub och skapa åtkomsten igen. Den du just skapade kan du ta bort där."
       },
       "device": {
         "enter": "Ange den här koden hos GitHub för att logga in:",
@@ -62,10 +65,75 @@
         "place": "GitHub anger också en plats som begäran kommer från. Det är bloggens server, inte din egen plats.",
         "expired": "Koden gäller inte längre. Begär en ny.",
         "denied": "Inloggningen avbröts hos GitHub.",
-        "access": "Du är inloggad hos GitHub. Ett steg återstår: tillåt åtkomst till din bloggs repo där. Välj bara det här repot.",
+        "access": "Inloggningen lyckades. Ge nu åtkomsten tillgång till din blogg.",
         "install": "Tillåt åtkomst hos GitHub",
         "again": "Jag har tillåtit åtkomst",
-        "stillNoAccess": "GitHub rapporterar fortfarande ingen skrivåtkomst till bloggens repo."
+        "stillNoAccess": "GitHub rapporterar fortfarande ingen skrivåtkomst till bloggens repo. Du är inloggad där som ”{account}”. Hör bloggen till ett annat konto?"
+      },
+      "setup": {
+        "title": "Ställ in administrationen",
+        "intro": "Det här gör du bara en gång, och det tar några minuter. Sedan behöver du bara logga in.",
+        "steps": {
+          "app": "Åtkomst",
+          "code": "Logga in",
+          "access": "Din blogg"
+        },
+        "which": "Vilken vill du använda?",
+        "shared": {
+          "title": "Paketförfattarens åtkomst",
+          "lead": "Med den här visar du författaren till nuxt-gitpress förtroende: du ger en privatperson tillgång till innehållet i din blogg. Gör det bara om du känner personen personligen.",
+          "easier": "Inget att skapa hos GitHub",
+          "support": "Författaren kan titta på din blogg och hjälpa dig",
+          "dependent": "Du är inte oberoende: författaren kan rent tekniskt läsa och ändra det repo du ger tillgång till. Utan den här åtkomsten kan ingen logga in, och författaren kan avsluta den.",
+          "trust": "Jag känner författaren till nuxt-gitpress personligen och litar på hen.",
+          "button": "Använd författarens åtkomst"
+        },
+        "own": {
+          "title": "En egen åtkomst",
+          "independent": "Oberoende: den är bara din",
+          "private": "Ingen annan kommer åt din blogg med den",
+          "more": "Några klick till hos GitHub, förklarade ett i taget",
+          "button": "Skapa en egen åtkomst"
+        },
+        "later": "Du kan ändra det senare.",
+        "create": "Se till att du är inloggad hos GitHub med det konto som din blogg hör till. Allt är redan ifyllt där: rulla nedåt och klicka på den gröna knappen ”Create GitHub App for …”. I stället för punkterna står namnet på ditt eget konto, för åtkomsten är din. Sedan kommer du tillbaka hit.",
+        "switch": "En ruta måste kryssas i innan du kan logga in med en kod, och bara ägaren till åtkomsten kan göra det.",
+        "openSwitch": "Öppna sidan hos GitHub",
+        "switched": "Rutan är ikryssad",
+        "switchWaiting": "När du kommer tillbaka till det här fönstret går det vidare av sig självt.",
+        "stillOff": "GitHub rapporterar att rutan fortfarande inte är ikryssad. Klickade du på ”Save changes”?",
+        "startOver": "Börja om från början",
+        "unfinished": "Du är inloggad, men åtkomsten kunde inte sparas i din blogg. Logga ut och in igen för att göra om det; annars börjar nästa inloggning från början.",
+        "brings": "Fördel",
+        "costs": "Nackdel",
+        "why": "Administrationen sparar dina texter hos GitHub och behöver en åtkomst dit. GitHub kallar den en ”GitHub App”.",
+        "install": "Din åtkomst är skapad. Ge den nu tillgång till din blogg.",
+        "openInstall": "Välj bloggen hos GitHub",
+        "installed": "Redan vald, logga in",
+        "private": {
+          "title": "Vem som helst skulle kunna läsa dina utkast",
+          "why": "Din bloggs repo är publikt hos GitHub. Det måste vara privat innan konfigurationen kan fortsätta. Själva bloggen syns fortfarande för alla.",
+          "how": "Öppna repots inställningar, gå längst ner till ”Change repository visibility”, klicka på ”Change visibility”, välj ”Change to private” och bekräfta.",
+          "open": "Öppna inställningarna hos GitHub",
+          "done": "Nu är det privat",
+          "still": "GitHub rapporterar fortfarande att repot är publikt."
+        },
+        "installOnly": "Kryssa i ”Only select repositories”, inte ”All repositories”",
+        "installPick": "Välj din bloggs repo i listan under",
+        "installPress": "Klicka på den gröna knappen ”Install”",
+        "switchTick": "Kryssa i ”Enable Device Flow”",
+        "switchSave": "Klicka på den gröna knappen ”Save changes” längre ner",
+        "clicks": "Det här klickar du på hos GitHub",
+        "installClicks": "Det här klickar du på hos GitHub, bara för den här bloggen",
+        "installSign": "Bekräfta inloggningen med ”Authorize”"
+      },
+      "moved": {
+        "title": "Din blogg har fått en ny adress",
+        "text": "GitHub känner inte till den än. Lägg in {address} som ”Callback URL” där, spara och logga sedan in här."
+      },
+      "public": {
+        "title": "Nyckeln till din åtkomst är offentlig",
+        "text": "Vem som helst kan läsa din bloggs repo, och nyckeln finns där. Gör repot privat igen hos GitHub. Någon kan ha kopierat nyckeln under tiden: ta därför också bort din bloggs GitHub App och filen github-app.json där. Sedan guidar administrationen dig till en ny åtkomst."
       }
     },
     "errors": {
@@ -549,6 +617,35 @@
       "write": "Skriv på {language}",
       "saveFirst": "Spara först; sedan kan texten skrivas på de andra språken.",
       "linkedHelp": "Datumet är huvudspråkets: samma filnamn gör det till en text på flera språk. En slug här namnger texten bara i adressen för det här språket; tom gäller huvudspråkets."
+    },
+    "backup": {
+      "title": "Säkerhetskopia",
+      "help": "Laddar ner alla inlägg, sidor, bilder och inställningar som en ZIP-fil. Spara den på din egen dator: då går din blogg inte förlorad, även om du mister åtkomsten till GitHub.",
+      "button": "Ladda ner säkerhetskopia",
+      "failed": "GitHub lämnade inte ut någon säkerhetskopia. Försök igen."
+    },
+    "publish": {
+      "building": "Din blogg byggs om",
+      "buildingHint": "Oftast tar det en till tre minuter. Du kan fortsätta arbeta under tiden.",
+      "ready": "Dina ändringar är publicerade",
+      "readyHint": "Nu ser alla den nya versionen.",
+      "reloadHint": "Ladda om den här sidan för att arbeta med den nya versionen. Spara ditt arbete först.",
+      "failed": "Ombyggnaden lyckades inte",
+      "failedHint": "Din ändring är sparad, men bloggen visar fortfarande den förra versionen. Loggen hos webbhotellet berättar varför.",
+      "saved": "Din ändring är sparad",
+      "silent": "Webbhotellet meddelar inte hur långt det har kommit. Oftast dröjer det några minuter innan alla ser ändringen.",
+      "forbidden": "Om några minuter ser alla den. För att det här fönstret ska kunna säga när det sker behöver din åtkomst hos GitHub behörigheten ”Commit statuses: Read-only”.",
+      "steps": {
+        "saved": "Sparat",
+        "building": "Bloggen byggs",
+        "built": "Bloggen är byggd",
+        "online": "Online"
+      },
+      "view": "Visa bloggen",
+      "log": "Loggen hos webbhotellet",
+      "reload": "Ladda om",
+      "goOn": "Fortsätt arbeta",
+      "close": "Stäng"
     }
   }
 }

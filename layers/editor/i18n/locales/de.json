@@ -96,16 +96,16 @@
           "button": "Eigenen Zugang anlegen"
         },
         "later": "Du kannst das später ändern.",
-        "create": "Sei bei GitHub mit dem Konto angemeldet, dem dein Blog gehört. Dort ist alles schon ausgefüllt: Scrolle nach unten und klicke auf den grünen Knopf „Create GitHub App for …“. Dahinter steht dein eigener Kontoname, denn der Zugang gehört dir. Danach geht es hier weiter.",
-        "switch": "Für die Anmeldung mit Code fehlt noch ein Schalter, den nur der Besitzer des Zugangs setzen kann.",
+        "create": "Sei bei GitHub mit dem Konto angemeldet, dem dein Blog gehört. Dort ist alles schon ausgefüllt: Scrolle nach unten und klicke auf den grünen Knopf „Create GitHub App for …“. Am Ende steht dort dein eigener Kontoname, denn der Zugang gehört dir. Danach geht es hier weiter.",
+        "switch": "Für die Anmeldung mit Code fehlt noch ein Häkchen, das nur der Besitzer des Zugangs setzen kann.",
         "openSwitch": "Seite bei GitHub öffnen",
-        "switched": "Häkchen ist gesetzt",
+        "switched": "Das Häkchen ist gesetzt",
         "switchWaiting": "Wenn du in dieses Fenster zurückkommst, geht es von selbst weiter.",
-        "stillOff": "GitHub meldet den Schalter noch als aus. Hast du auf „Save changes“ geklickt?",
+        "stillOff": "GitHub meldet, dass das Häkchen noch fehlt. Hast du auf „Save changes“ geklickt?",
         "startOver": "Noch einmal von vorn beginnen",
         "unfinished": "Du bist angemeldet, aber der Zugang ließ sich nicht in deinem Blog speichern. Melde dich ab und wieder an, um es zu wiederholen; sonst beginnt die nächste Anmeldung von vorn.",
         "brings": "Vorteil",
-        "costs": "Kosten",
+        "costs": "Nachteil",
         "why": "Die Verwaltung speichert deine Texte bei GitHub und braucht dafür einen Zugang. GitHub nennt ihn „GitHub App“.",
         "install": "Dein Zugang ist angelegt. Gib ihm jetzt deinen Blog frei.",
         "openInstall": "Blog bei GitHub auswählen",
@@ -118,7 +118,7 @@
           "done": "Ist jetzt privat",
           "still": "GitHub meldet das Repository noch als öffentlich."
         },
-        "installOnly": "„Only select repositories“ ankreuzen, nicht „All repositories“",
+        "installOnly": "„Only select repositories“ auswählen, nicht „All repositories“",
         "installPick": "In der Liste darunter das Repository deines Blogs wählen",
         "installPress": "Auf den grünen Knopf „Install“ klicken",
         "switchTick": "„Enable Device Flow“ ankreuzen",
@@ -133,7 +133,7 @@
       },
       "public": {
         "title": "Der Schlüssel deines Zugangs ist öffentlich",
-        "text": "Das Repository deines Blogs kann jeder lesen, und der Schlüssel steht darin. Stell das Repository bei GitHub wieder auf privat. Soll es öffentlich bleiben, lösche dort die GitHub App deines Blogs und die Datei github-app.json; danach führt dich die Verwaltung durch einen neuen Zugang."
+        "text": "Das Repository deines Blogs kann jeder lesen, und der Schlüssel steht darin. Stell das Repository bei GitHub wieder auf privat. Jemand könnte den Schlüssel inzwischen kopiert haben: Lösche dort deshalb auch die GitHub App deines Blogs und die Datei github-app.json. Danach führt dich die Verwaltung durch einen neuen Zugang."
       }
     },
     "errors": {

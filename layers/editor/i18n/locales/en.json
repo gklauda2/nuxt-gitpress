@@ -52,7 +52,7 @@
         "repository": "The administration knows no repository to save to. Set the variable NUXT_EDITOR_REPOSITORY at your host and build again.",
         "login": "Signing in with GitHub failed. Please try again.",
         "app": "GitHub did not report the new access. Please create it once more.",
-        "permissionOf": "You are signed in at GitHub as “{account}”. This account cannot reach the repository of your blog. Either the access has not been given your blog yet, or the blog belongs to another GitHub account: then switch accounts at GitHub and try again.",
+        "permissionOf": "You are signed in at GitHub as “{account}”. This account cannot reach the repository of your blog. Either your blog has not been selected for the access yet, or the blog belongs to another GitHub account: then switch accounts at GitHub and try again.",
         "owner": "The access was made in the GitHub account “{account}”, but your blog belongs to another one, so it could not work. Switch accounts at GitHub and create the access again. You can delete the one just made there."
       },
       "device": {
@@ -96,16 +96,16 @@
           "button": "Create my own access"
         },
         "later": "You can change this later.",
-        "create": "At GitHub, be signed in to the account your blog belongs to. Everything is filled in there: scroll down and press the green button “Create GitHub App for …”. Behind it stands the name of your account, because the access is yours. You are then led back here.",
-        "switch": "One switch is missing before you can sign in by code, and only the owner of the access can turn it on.",
+        "create": "At GitHub, be signed in to the account your blog belongs to. Everything is filled in there: scroll down and press the green button “Create GitHub App for …”. It ends with the name of your account, because the access is yours. You are then led back here.",
+        "switch": "One checkbox is still missing before you can sign in by code, and only the owner of the access can tick it.",
         "openSwitch": "Open the page at GitHub",
-        "switched": "The switch is on",
+        "switched": "The checkbox is ticked",
         "switchWaiting": "When you come back to this window, it goes on by itself.",
-        "stillOff": "GitHub still reports the switch as off. Did you press “Save changes”?",
+        "stillOff": "GitHub reports that the checkbox is not ticked yet. Did you press “Save changes”?",
         "startOver": "Start again from the beginning",
         "unfinished": "You are signed in, but the access could not be saved to your blog. Sign out and in again to repeat it; otherwise the next sign-in starts from the beginning.",
         "brings": "Advantage",
-        "costs": "Cost",
+        "costs": "Drawback",
         "why": "The administration saves your texts to GitHub and needs an access there, which GitHub calls a “GitHub App”.",
         "install": "Your access is made. Now give it your blog.",
         "openInstall": "Choose the blog at GitHub",
@@ -118,7 +118,7 @@
           "done": "It is private now",
           "still": "GitHub still reports the repository as public."
         },
-        "installOnly": "Tick “Only select repositories”, not “All repositories”",
+        "installOnly": "Select “Only select repositories”, not “All repositories”",
         "installPick": "Pick the repository of your blog from the list below it",
         "installPress": "Press the green button “Install”",
         "switchTick": "Tick “Enable Device Flow”",
@@ -133,7 +133,7 @@
       },
       "public": {
         "title": "The key of your access is public",
-        "text": "The repository of your blog can be read by everyone, and the key is in it. Make the repository private again at GitHub. If it is to stay public, delete the GitHub App of your blog and the file github-app.json there; the administration then leads you through a new access."
+        "text": "The repository of your blog can be read by everyone, and the key is in it. Make the repository private again at GitHub. Someone may have copied the key in the meantime: so also delete the GitHub App of your blog and the file github-app.json there. The administration then leads you through a new access."
       }
     },
     "errors": {
@@ -622,14 +622,14 @@
       "title": "Backup",
       "help": "Downloads all posts, pages, images and settings as a ZIP file. Keep it on your own computer: with it your blog is not lost, even if you lose your access to GitHub.",
       "button": "Download a backup",
-      "failed": "GitHub did not hand out a backup. Please try again."
+      "failed": "GitHub did not deliver a backup. Please try again."
     },
     "publish": {
       "building": "Your blog is being rebuilt",
       "buildingHint": "Usually this takes one to three minutes. You can go on working meanwhile.",
       "ready": "Your changes are online",
       "readyHint": "Everyone sees the new state now.",
-      "reloadHint": "Load this page anew to work with the new version. Save your work first.",
+      "reloadHint": "Reload this page to work with the new version. Save your work first.",
       "failed": "The rebuild did not succeed",
       "failedHint": "Your change is saved, but the blog still shows the previous state. The log at the host tells why.",
       "saved": "Your change is saved",
@@ -643,7 +643,7 @@
       },
       "view": "View the blog",
       "log": "Log at the host",
-      "reload": "Load anew",
+      "reload": "Reload",
       "goOn": "Go on working",
       "close": "Close"
     }

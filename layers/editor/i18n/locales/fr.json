@@ -50,7 +50,10 @@
         "permission": "Ce compte GitHub n’a pas le droit d’écrire dans le dépôt du blog, ou l’application GitHub n’y est pas installée.",
         "setup": "La connexion n’est pas encore configurée : l’identifiant client de l’application GitHub manque sur le serveur.",
         "repository": "L’administration ne connaît aucun dépôt où enregistrer. Définissez la variable NUXT_EDITOR_REPOSITORY chez votre hébergeur et relancez la construction.",
-        "login": "La connexion avec GitHub a échoué. Veuillez réessayer."
+        "login": "La connexion avec GitHub a échoué. Veuillez réessayer.",
+        "app": "GitHub n’a pas signalé le nouvel accès. Veuillez le créer encore une fois.",
+        "permissionOf": "Vous êtes connecté chez GitHub sous « {account} ». Ce compte n’a pas accès au dépôt de votre blog. Soit l’accès n’a pas encore été autorisé pour votre blog, soit celui-ci appartient à un autre compte GitHub : dans ce cas, changez de compte chez GitHub et réessayez.",
+        "owner": "L’accès a été créé dans le compte GitHub « {account} », mais votre blog appartient à un autre compte. Cela ne pouvait donc pas fonctionner. Changez de compte chez GitHub et créez l’accès à nouveau. Vous pouvez y supprimer celui que vous venez de créer."
       },
       "device": {
         "enter": "Saisissez ce code chez GitHub pour vous connecter :",
@@ -62,10 +65,75 @@
         "place": "GitHub indique aussi un lieu d’où provient la demande. C’est celui du serveur de votre blog, pas le vôtre.",
         "expired": "Le code n’est plus valable. Veuillez en demander un nouveau.",
         "denied": "La connexion a été annulée chez GitHub.",
-        "access": "Vous êtes connecté chez GitHub. Il reste une étape : autorisez-y l’accès au dépôt de votre blog. Choisissez uniquement ce dépôt.",
+        "access": "La connexion a réussi. Autorisez maintenant l’accès à votre blog.",
         "install": "Autoriser l’accès chez GitHub",
         "again": "J’ai autorisé l’accès",
-        "stillNoAccess": "GitHub ne signale toujours aucun droit d’écriture sur le dépôt du blog."
+        "stillNoAccess": "GitHub ne signale toujours aucun droit d’écriture sur le dépôt du blog. Vous y êtes connecté sous « {account} ». Le blog appartient-il à un autre compte ?"
+      },
+      "setup": {
+        "title": "Configurer l’administration",
+        "intro": "Vous ne le faites qu’une fois, et cela prend quelques minutes. Ensuite, il vous suffit de vous connecter.",
+        "steps": {
+          "app": "Accès",
+          "code": "Connexion",
+          "access": "Votre blog"
+        },
+        "which": "Lequel voulez-vous utiliser ?",
+        "shared": {
+          "title": "Accès de l’auteur du paquet",
+          "lead": "Vous accordez ainsi votre confiance à l’auteur de nuxt-gitpress : vous donnez à un particulier accès aux contenus de votre blog. Ne le faites que si vous le connaissez personnellement.",
+          "easier": "Rien à créer chez GitHub",
+          "support": "L’auteur peut consulter votre blog et vous aider",
+          "dependent": "Vous n’êtes pas indépendant : l’auteur peut techniquement lire et modifier le dépôt auquel vous donnez accès. Sans cet accès, personne ne peut se connecter, et l’auteur peut y mettre fin.",
+          "trust": "Je connais personnellement l’auteur de nuxt-gitpress et je lui fais confiance.",
+          "button": "Utiliser l’accès de l’auteur"
+        },
+        "own": {
+          "title": "Votre propre accès",
+          "independent": "Indépendant : il n’appartient qu’à vous",
+          "private": "Personne d’autre ne peut accéder à votre blog par ce biais",
+          "more": "Quelques clics de plus chez GitHub, expliqués un par un",
+          "button": "Créer mon propre accès"
+        },
+        "later": "Vous pourrez changer cela plus tard.",
+        "create": "Chez GitHub, connectez-vous au compte auquel appartient votre blog. Tout y est déjà rempli : faites défiler vers le bas et cliquez sur le bouton vert « Create GitHub App for … ». Il se termine par le nom de votre propre compte, car l’accès est à vous. Vous revenez ensuite ici.",
+        "switch": "Il reste une case à cocher pour pouvoir vous connecter avec un code, et seul le propriétaire de l’accès peut le faire.",
+        "openSwitch": "Ouvrir la page chez GitHub",
+        "switched": "La case est cochée",
+        "switchWaiting": "Quand vous revenez dans cette fenêtre, la configuration se poursuit d’elle-même.",
+        "stillOff": "GitHub signale que la case n’est pas encore cochée. Avez-vous cliqué sur « Save changes » ?",
+        "startOver": "Recommencer depuis le début",
+        "unfinished": "Vous êtes connecté, mais l’accès n’a pas pu être enregistré dans votre blog. Déconnectez-vous puis reconnectez-vous pour réessayer ; sinon, la prochaine connexion reprendra depuis le début.",
+        "brings": "Avantage",
+        "costs": "Inconvénient",
+        "why": "L’administration enregistre vos textes chez GitHub et a besoin pour cela d’un accès, que GitHub appelle une « GitHub App ».",
+        "install": "Votre accès est créé. Autorisez-le maintenant pour votre blog.",
+        "openInstall": "Choisir le blog chez GitHub",
+        "installed": "Déjà choisi, se connecter",
+        "private": {
+          "title": "Tout le monde pourrait lire vos brouillons",
+          "why": "Le dépôt de votre blog est public chez GitHub. Il doit être privé pour que la configuration puisse continuer. Votre blog, lui, reste visible par tous.",
+          "how": "Ouvrez les réglages du dépôt, allez tout en bas à « Change repository visibility », cliquez sur « Change visibility », choisissez « Change to private » et confirmez.",
+          "open": "Ouvrir les réglages chez GitHub",
+          "done": "Il est privé maintenant",
+          "still": "GitHub signale que le dépôt est encore public."
+        },
+        "installOnly": "Cocher « Only select repositories », pas « All repositories »",
+        "installPick": "Dans la liste en dessous, choisir le dépôt de votre blog",
+        "installPress": "Cliquer sur le bouton vert « Install »",
+        "switchTick": "Cocher « Enable Device Flow »",
+        "switchSave": "Plus bas, cliquer sur le bouton vert « Save changes »",
+        "clicks": "Voici où cliquer chez GitHub",
+        "installClicks": "Voici où cliquer chez GitHub, uniquement pour ce blog",
+        "installSign": "Confirmer la connexion avec « Authorize »"
+      },
+      "moved": {
+        "title": "Votre blog a une nouvelle adresse",
+        "text": "GitHub ne la connaît pas encore. Ajoutez-y {address} comme « Callback URL », enregistrez, puis connectez-vous ici."
+      },
+      "public": {
+        "title": "La clé de votre accès est publique",
+        "text": "Tout le monde peut lire le dépôt de votre blog, et la clé s’y trouve. Remettez le dépôt en privé chez GitHub. Quelqu’un a pu copier la clé entre-temps : supprimez-y donc aussi la GitHub App de votre blog et le fichier github-app.json. L’administration vous guidera ensuite pour créer un nouvel accès."
       }
     },
     "errors": {
@@ -549,6 +617,35 @@
       "write": "Écrire en {language}",
       "saveFirst": "Enregistrez d’abord ; le texte pourra ensuite être écrit dans les autres langues.",
       "linkedHelp": "La date est celle de la langue principale : c’est le même nom de fichier qui en fait un seul texte en plusieurs langues. Un slug saisi ici ne nomme le texte que dans l’adresse de cette langue ; vide, c’est celui de la langue principale."
+    },
+    "backup": {
+      "title": "Sauvegarde",
+      "help": "Télécharge tous les articles, pages, images et réglages dans un fichier ZIP. Conservez-le sur votre propre ordinateur : ainsi, votre blog n’est pas perdu, même si vous perdez votre accès à GitHub.",
+      "button": "Télécharger une sauvegarde",
+      "failed": "GitHub n’a pas fourni de sauvegarde. Veuillez réessayer."
+    },
+    "publish": {
+      "building": "Votre blog est en cours de reconstruction",
+      "buildingHint": "Cela prend généralement d’une à trois minutes. Vous pouvez continuer à travailler en attendant.",
+      "ready": "Vos modifications sont en ligne",
+      "readyHint": "Tout le monde voit maintenant la nouvelle version.",
+      "reloadHint": "Rechargez cette page pour travailler avec la nouvelle version. Enregistrez d’abord votre travail.",
+      "failed": "La reconstruction a échoué",
+      "failedHint": "Votre modification est enregistrée, mais le blog affiche encore la version précédente. Le journal chez l’hébergeur indique pourquoi.",
+      "saved": "Votre modification est enregistrée",
+      "silent": "L’hébergeur n’indique pas où il en est. Il faut généralement quelques minutes pour que tout le monde voie la modification.",
+      "forbidden": "Dans quelques minutes, tout le monde la verra. Pour que cette fenêtre puisse dire quand, votre accès chez GitHub a besoin du droit « Commit statuses: Read-only ».",
+      "steps": {
+        "saved": "Enregistré",
+        "building": "Construction du blog en cours",
+        "built": "Le blog est construit",
+        "online": "En ligne"
+      },
+      "view": "Voir le blog",
+      "log": "Journal chez l’hébergeur",
+      "reload": "Recharger",
+      "goOn": "Continuer à travailler",
+      "close": "Fermer"
     }
   }
 }

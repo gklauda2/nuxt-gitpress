@@ -50,7 +50,10 @@
         "permission": "Tento účet GitHubu nesmí zapisovat do repozitáře blogu, nebo pro něj není nainstalována GitHub App.",
         "setup": "Přihlášení ještě není nastaveno: na serveru chybí ID klienta aplikace GitHub App.",
         "repository": "Administrace nezná žádný repozitář, do kterého by mohla ukládat. Nastavte u hostingu proměnnou NUXT_EDITOR_REPOSITORY a sestavte web znovu.",
-        "login": "Přihlášení přes GitHub se nezdařilo. Zkuste to prosím znovu."
+        "login": "Přihlášení přes GitHub se nezdařilo. Zkuste to prosím znovu.",
+        "app": "GitHub nenahlásil nový přístup. Vytvořte ho prosím ještě jednou.",
+        "permissionOf": "Na GitHubu používáte účet „{account}“. Ten se do repozitáře vašeho blogu nedostane. Buď pro přístup ještě není vybraný váš blog, nebo blog patří jinému účtu GitHub: pak na GitHubu přepněte účet a zkuste to znovu.",
+        "owner": "Přístup vznikl v účtu GitHub „{account}“, váš blog ale patří jinému, takže by to nefungovalo. Přepněte na GitHubu účet a vytvořte přístup znovu. Ten právě vytvořený tam můžete smazat."
       },
       "device": {
         "enter": "Pro přihlášení zadejte na GitHubu tento kód:",
@@ -62,10 +65,75 @@
         "place": "GitHub uvádí také místo, odkud žádost přichází. Je to server blogu, ne vaše vlastní poloha.",
         "expired": "Kód už neplatí. Požádejte prosím o nový.",
         "denied": "Přihlášení bylo na GitHubu zrušeno.",
-        "access": "Na GitHubu jste přihlášeni. Zbývá jeden krok: povolte tam přístup k repozitáři svého blogu. Vyberte jen tento jeden repozitář.",
+        "access": "Přihlášení se povedlo. Teď ještě povolte přístup ke svému blogu.",
         "install": "Povolit přístup na GitHubu",
         "again": "Přístup je povolen",
-        "stillNoAccess": "GitHub stále hlásí, že do repozitáře blogu nelze zapisovat."
+        "stillNoAccess": "GitHub stále hlásí, že do repozitáře blogu nelze zapisovat. Jste tam pod účtem „{account}“. Nepatří blog jinému účtu?"
+      },
+      "setup": {
+        "title": "Nastavení administrace",
+        "intro": "Děláte to jen jednou a trvá to pár minut. Potom se už jen přihlašujete.",
+        "steps": {
+          "app": "Přístup",
+          "code": "Přihlášení",
+          "access": "Váš blog"
+        },
+        "which": "Který chcete používat?",
+        "shared": {
+          "title": "Přístup autora balíčku",
+          "lead": "Tím dáváte autorovi nuxt-gitpress svou důvěru: soukromá osoba získá přístup k obsahu vašeho blogu. Udělejte to jen tehdy, když ho znáte osobně.",
+          "easier": "Na GitHubu není potřeba nic vytvářet",
+          "support": "Autor se může podívat na váš blog a pomoci vám",
+          "dependent": "Závislost na autorovi: technicky může povolený repozitář číst i měnit. Bez tohoto přístupu se nikdo nepřihlásí a autor ho může zrušit.",
+          "trust": "Znám autora nuxt-gitpress osobně a důvěřuji mu.",
+          "button": "Použít přístup autora"
+        },
+        "own": {
+          "title": "Vlastní přístup",
+          "independent": "Nezávislost: patří jen vám",
+          "private": "Nikdo jiný se přes něj k vašemu blogu nedostane",
+          "more": "O pár kliknutí víc na GitHubu, každé vysvětlené",
+          "button": "Vytvořit vlastní přístup"
+        },
+        "later": "Později to můžete změnit.",
+        "create": "Na GitHubu buďte přihlášeni k účtu, kterému patří váš blog. Všechno je tam už vyplněné: sjeďte dolů a klikněte na zelené tlačítko „Create GitHub App for …“. Místo teček je tam název vašeho účtu, protože přístup patří vám. Potom se vrátíte sem.",
+        "switch": "Pro přihlášení kódem je potřeba zaškrtnout ještě jedno políčko. Může to udělat jen vlastník přístupu.",
+        "openSwitch": "Otevřít stránku na GitHubu",
+        "switched": "Políčko je zaškrtnuté",
+        "switchWaiting": "Až se vrátíte do tohoto okna, bude se pokračovat samo.",
+        "stillOff": "GitHub stále hlásí, že políčko není zaškrtnuté. Klikli jste na „Save changes“?",
+        "startOver": "Začít znovu od začátku",
+        "unfinished": "Přihlášení se povedlo, ale přístup se nepodařilo uložit do vašeho blogu. Odhlaste se a znovu přihlaste, ať se to zopakuje; jinak začne příští přihlášení od začátku.",
+        "brings": "Výhoda",
+        "costs": "Nevýhoda",
+        "why": "Administrace ukládá vaše texty na GitHub a potřebuje k tomu přístup. GitHub mu říká „GitHub App“.",
+        "install": "Váš přístup je vytvořený. Teď mu zpřístupněte svůj blog.",
+        "openInstall": "Vybrat blog na GitHubu",
+        "installed": "Už je vybraný, přihlásit se",
+        "private": {
+          "title": "Vaše koncepty by si mohl přečíst kdokoli",
+          "why": "Repozitář vašeho blogu je na GitHubu veřejný. Než bude nastavení pokračovat, musí být soukromý. Samotný blog zůstane viditelný pro všechny.",
+          "how": "Otevřete nastavení repozitáře, sjeďte úplně dolů k „Change repository visibility“, klikněte na „Change visibility“, zvolte „Change to private“ a potvrďte.",
+          "open": "Otevřít nastavení na GitHubu",
+          "done": "Už je soukromý",
+          "still": "GitHub stále hlásí, že je repozitář veřejný."
+        },
+        "installOnly": "Zaškrtněte „Only select repositories“, ne „All repositories“",
+        "installPick": "V seznamu pod tím vyberte repozitář svého blogu",
+        "installPress": "Klikněte na zelené tlačítko „Install“",
+        "switchTick": "Zaškrtněte „Enable Device Flow“",
+        "switchSave": "Níže klikněte na zelené tlačítko „Save changes“",
+        "clicks": "Na co kliknout na GitHubu",
+        "installClicks": "Na co kliknout na GitHubu, jen pro tento jeden blog",
+        "installSign": "Potvrďte přihlášení tlačítkem „Authorize“"
+      },
+      "moved": {
+        "title": "Váš blog má novou adresu",
+        "text": "GitHub ji ještě nezná. Přidejte tam {address} jako „Callback URL“, uložte a přihlaste se tady."
+      },
+      "public": {
+        "title": "Klíč vašeho přístupu je veřejný",
+        "text": "Repozitář vašeho blogu si může přečíst kdokoli a je v něm klíč. Nastavte ho na GitHubu znovu jako soukromý. Klíč si mezitím mohl někdo zkopírovat: smažte tam proto i GitHub App svého blogu a soubor github-app.json. Administrace vás potom provede vytvořením nového přístupu."
       }
     },
     "errors": {
@@ -539,16 +607,45 @@
     },
     "update": {
       "title": "Je k dispozici nová verze softwaru",
-      "description": "Administrace zatím běží na předchozí. Aktualizace se uloží jako commit a znovu ji sestaví; trvá to několik minut a do té doby můžeš pracovat dál.",
+      "description": "Administrace zatím běží na předchozí. Aktualizace se uloží jako commit a znovu ji sestaví; trvá to několik minut a do té doby můžete pracovat dál.",
       "action": "Aktualizovat administraci",
       "failed": "Nové sestavení se nepodařilo spustit",
-      "failedHint": "Zkus to znovu nebo spusť u svého hostingu nové nasazení administrace."
+      "failedHint": "Zkuste to znovu nebo spusťte u svého hostingu nové nasazení administrace."
     },
     "languages": {
       "label": "Jazyky blogu",
       "write": "Psát v jazyce: {language}",
       "saveFirst": "Nejprve uložte; poté lze text napsat v ostatních jazycích.",
       "linkedHelp": "Datum je převzato z hlavního jazyka: stejný název souboru z nich dělá jeden text ve více jazycích. Slug zadaný zde pojmenuje text jen v adrese tohoto jazyka; prázdný znamená slug hlavního jazyka."
+    },
+    "backup": {
+      "title": "Záloha",
+      "help": "Stáhne všechny příspěvky, stránky, obrázky a nastavení jako soubor ZIP. Uchovejte ho ve vlastním počítači: díky němu o blog nepřijdete, ani když ztratíte přístup ke GitHubu.",
+      "button": "Stáhnout zálohu",
+      "failed": "GitHub zálohu neposkytl. Zkuste to prosím znovu."
+    },
+    "publish": {
+      "building": "Váš blog se znovu sestavuje",
+      "buildingHint": "Obvykle to trvá jednu až tři minuty. Mezitím můžete pracovat dál.",
+      "ready": "Vaše změny jsou online",
+      "readyHint": "Všichni už vidí nový stav.",
+      "reloadHint": "Chcete-li pracovat s novou verzí, načtěte tuto stránku znovu. Nejdřív si uložte práci.",
+      "failed": "Nové sestavení se nepovedlo",
+      "failedHint": "Vaše změna je uložená, ale blog zatím ukazuje předchozí stav. Důvod najdete v protokolu u hostingu.",
+      "saved": "Vaše změna je uložená",
+      "silent": "Hosting nehlásí, jak daleko je. Obvykle trvá pár minut, než změnu uvidí všichni.",
+      "forbidden": "Za pár minut to uvidí všichni. Aby toto okno mohlo říct kdy, potřebuje váš přístup na GitHubu oprávnění „Commit statuses: Read-only“.",
+      "steps": {
+        "saved": "Uloženo",
+        "building": "Blog se sestavuje",
+        "built": "Blog je sestavený",
+        "online": "Online"
+      },
+      "view": "Zobrazit blog",
+      "log": "Protokol u hostingu",
+      "reload": "Načíst znovu",
+      "goOn": "Pokračovat v práci",
+      "close": "Zavřít"
     }
   }
 }
