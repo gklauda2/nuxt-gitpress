@@ -10,9 +10,31 @@ Am Ende hast du:
 
 Die Schritte nutzen GitHub für das Repository und Vercel für das Hosting, beide im kostenlosen Tarif. Geld kostet nur eine eigene Domain, und die ist freiwillig. Andere Hoster gehen auch, mit mehr eigener Arbeit: Die öffentliche Seite besteht aus einfachen statischen Dateien, die Verwaltung braucht einen Hoster, der Node ausführt (siehe README).
 
-Für die Teile 2 bis 4 solltest du mit einem Terminal umgehen können; alles danach geschieht im Browser.
-
 Die Namen von Schaltflächen und Menüs stehen hier so, wie GitHub und Vercel sie auf Englisch zeigen.
+
+## Der kurze Weg: per Knopfdruck
+
+Ohne Terminal, und zu installieren ist nichts. Drei Schritte:
+
+1. **GitHub-Konto:** Hast du noch keins, lege unter <https://github.com/signup> eins an. Dort liegen deine Texte und Bilder.
+2. **Vercel-Konto:** Lege es unter <https://vercel.com/signup> mit „Continue with GitHub“ an; der kostenlose Tarif heißt **Hobby**. Vercel stellt deinen Blog ins Netz. Angeboten werden auch GitLab und Bitbucket, die Verwaltung arbeitet aber nur mit GitHub.
+3. **Dein Blog:** [Lege ihn mit diesem Knopf an](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fgklauda2%2Fgitpress-starter&project-name=my-blog&repository-name=my-blog). Trage statt `my-blog` einen eigenen Namen ein, er wird Teil der Adresse, und lass das Repository **privat**. Warte dann, bis der Blog fertig ist. Gelbe Warnungen unterwegs haben nichts zu bedeuten.
+
+Fragt Vercel, welches Repository du importieren willst, hat es beim Anlegen deines Kontos den Knopf aus den Augen verloren: Komm hierher zurück und drück ihn noch einmal.
+
+Öffne jetzt die Adresse deines Blogs mit `/admin/` am Ende. Die Verwaltung führt dich durch das Anlegen ihres Zugangs zu GitHub. Das geschieht einmal, danach meldest du dich nur noch an.
+
+Gut zu wissen:
+
+- **Die Adresse:** Ist dein Name schon vergeben, hängt Vercel ein Wort an. Ändern kannst du die Adresse im Projekt bei Vercel unter „Settings“ → „Domains“, am besten bevor du die Verwaltung zum ersten Mal öffnest. Später zeigt dir die Anmeldeseite, wo du die neue Adresse bei GitHub einträgst.
+- **Privat:** Das Repository muss privat sein. Es enthält deine Entwürfe und in der Datei `github-app.json` den Schlüssel deines Zugangs. Der Blog selbst ist trotzdem für alle sichtbar.
+- **Falls jemand anderes den Schlüssel gesehen hat:** Öffne deine App bei GitHub unter „Settings“ → „Developer settings“ → „GitHub Apps“, erzeuge ein neues Client Secret und lösche das alte. Trage das neue dann in `github-app.json` ein. Die Datei nur zu löschen genügt nicht: Der alte Schlüssel bleibt im Verlauf des Repositorys stehen.
+- **Sicherung:** Dafür hat die Verwaltung unter „Einstellungen“ einen Knopf. Du bekommst eine ZIP-Datei mit allen Texten, Bildern und Einstellungen, ohne den Schlüssel.
+- **Blogs einer Organisation:** Die Verwaltung legt ihren Zugang nur in deinem persönlichen Konto an. Gehört das Repository einer Organisation, nimm den Weg von Hand.
+
+## Der Weg von Hand
+
+Für die Teile 2 bis 4 solltest du mit einem Terminal umgehen können; alles danach geschieht im Browser.
 
 ## Was du brauchst
 
@@ -125,6 +147,8 @@ Ein Repository bei GitHub sollte unter etwa 1 GB bleiben, eine einzelne Datei un
 
 ## Teil 5: Die GitHub App für die Anmeldung
 
+**Ist das Repository privat und gehört es deinem persönlichen Konto? Dann überspring diesen Teil.** Die Verwaltung legt die App selbst an, wenn du sie zum ersten Mal öffnest.
+
 Die Verwaltung meldet Personen über GitHub an und speichert mit deren Rechten. Dafür braucht sie eine GitHub App, einmal angelegt in dem Konto, dem das Repository des Blogs gehört. Ein Passwort oder Secret musst du nirgends kopieren.
 
 1. Bei GitHub: dein Bild → „Settings“ → „Developer settings“ → „GitHub Apps“ → „New GitHub App“.
@@ -132,7 +156,7 @@ Die Verwaltung meldet Personen über GitHub an und speichert mit deren Rechten. 
 3. „Callback URL“ / „Redirect URI“ bleibt leer. „Expire user authorization tokens“ bleibt eingeschaltet.
 4. „Enable Device Flow“: **einschalten**. Damit meldest du dich an, indem du bei GitHub einen kurzen Code eingibst.
 5. „Webhook“: „Active“ ausschalten.
-6. „Permissions“ → „Repository permissions“ → „Contents“: **Read and write**. Sonst nichts.
+6. „Permissions“ → „Repository permissions“ → „Contents“: **Read and write**, „Commit statuses“: **Read-only**. Mit dem zweiten Recht kann die Verwaltung sagen, wann eine Änderung online ist. Vergib sonst keine Rechte.
 7. „Where can this GitHub App be installed?“: „Only on this account“. App anlegen.
 8. Notiere auf der Seite der App zwei Angaben: die **Client ID** und den **Namen in ihrer Adresse**, den letzten Teil von `github.com/apps/<Name>` („Public link“). Beide sind nicht geheim.
 9. „Install App“ → für dein Konto installieren, „Only select repositories“ → das Repository des Blogs.
@@ -144,7 +168,7 @@ Ein Projekt enthält beides: die öffentliche Seite und unter `/admin/` die Verw
 1. Öffne <https://vercel.com/signup>, wähle den Tarif **Hobby** und „Continue with GitHub“. Erlaube Vercel, das Repository deines Blogs zu sehen (nur dieses ist nötig).
 2. „Add New…“ → „Project“ → das Repository des Blogs importieren.
 3. „Project Name“: zum Beispiel `myblog`; er wird Teil der Adresse. Die Bau-Einstellungen bleiben, wie sie sind: Wie gebaut wird, steht in der Datei `vercel.json` deines Blogs.
-4. „Environment Variables“: Trage die beiden Angaben aus Teil 5 ein.
+4. „Environment Variables“: Trage die beiden Angaben aus Teil 5 ein. Hast du ihn übersprungen, trage nichts ein.
 
    | Variable | Wert |
    |---|---|
@@ -192,7 +216,7 @@ Er fragt nach dem Namen des Projekts, nach einer Domain, falls du eine hast (Tei
 3. Antwortet die Domain, trage sie in den Einstellungen der Verwaltung als Adresse des Blogs ein.
 4. Entferne die `.vercel.app`-Adresse unter „Domains“, wenn der Blog nicht doppelt erreichbar sein soll.
 
-Die Verwaltung zieht mit um: Sie liegt unter `/admin/` der neuen Adresse. An der GitHub App ändert sich nichts.
+Die Verwaltung zieht mit um: Sie liegt unter `/admin/` der neuen Adresse. Hat sie ihre GitHub App selbst angelegt, zeigt dir die Anmeldeseite dort, wo du die neue Adresse bei GitHub einträgst. Sonst ändert sich an der App nichts.
 
 ## Auf dem Stand bleiben
 

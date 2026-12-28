@@ -10,9 +10,31 @@ Al final tienes:
 
 Los pasos usan GitHub para el repositorio y Vercel para el alojamiento, ambos en su plan gratuito. Lo único que cuesta dinero es un dominio propio, y es opcional. Otros proveedores de alojamiento también sirven, con más trabajo por tu parte: el sitio público son simples archivos estáticos, la administración necesita un proveedor que ejecute Node (consulta el README).
 
-Para las partes 2 a 4 tienes que manejarte con un terminal; todo lo que viene después ocurre en el navegador.
-
 Los nombres de botones y menús aparecen aquí tal como GitHub y Vercel los muestran en inglés.
+
+## El camino corto: con solo pulsar un botón
+
+Sin terminal y sin instalar nada. Tres pasos:
+
+1. **Cuenta de GitHub:** si no tienes ninguna, créala en <https://github.com/signup>. Allí se guardan tus textos e imágenes.
+2. **Cuenta de Vercel:** créala en <https://vercel.com/signup> con «Continue with GitHub»; el plan gratuito se llama **Hobby**. Vercel pone tu blog en internet. También ofrece GitLab y Bitbucket, pero la administración solo funciona con GitHub.
+3. **Tu blog:** [créalo con este botón](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fgklauda2%2Fgitpress-starter&project-name=my-blog&repository-name=my-blog). Escribe un nombre de tu elección en lugar de `my-blog`, porque pasa a formar parte de la dirección, y deja el repositorio **privado**. Luego espera a que el blog esté listo. Los avisos amarillos que salgan por el camino no tienen importancia.
+
+Si Vercel te pregunta qué repositorio quieres importar, es que ha perdido de vista el botón mientras se creaba tu cuenta: vuelve aquí y púlsalo otra vez.
+
+Abre ahora la dirección de tu blog con `/admin/` al final. La administración te guía para crear su acceso a GitHub. Eso se hace una sola vez; después solo tendrás que iniciar sesión.
+
+Conviene saber:
+
+- **La dirección:** si el nombre elegido ya está ocupado, Vercel le añade una palabra. Puedes cambiar la dirección en el proyecto de Vercel, en «Settings» → «Domains», preferiblemente antes de abrir la administración por primera vez. Más adelante, la página de inicio de sesión muestra dónde introducir la nueva dirección en GitHub.
+- **Privado:** el repositorio tiene que ser privado. Contiene tus borradores y, en el archivo `github-app.json`, la clave de tu acceso. El blog en sí es visible para todo el mundo de todos modos.
+- **Si otra persona ha visto la clave:** abre tu App en GitHub, en «Settings» → «Developer settings» → «GitHub Apps», genera un nuevo client secret y borra el antiguo. Después escribe el nuevo en `github-app.json`. Borrar solo el archivo no basta: la clave antigua se queda en el historial del repositorio.
+- **Copia de seguridad:** la administración tiene un botón para ello en «Ajustes». Recibes un archivo ZIP con todos los textos, imágenes y ajustes, sin la clave.
+- **Blogs de una organización:** la administración solo crea su acceso en tu cuenta personal. Si el repositorio pertenece a una organización, sigue el camino manual.
+
+## El camino manual
+
+Para las partes 2 a 4 tienes que manejarte con un terminal; todo lo que viene después ocurre en el navegador.
 
 ## Qué necesitas
 
@@ -125,6 +147,8 @@ Un repositorio en GitHub debería quedarse por debajo de 1 GB aproximadamente, y
 
 ## Parte 5: La GitHub App para iniciar sesión
 
+**¿El repositorio es privado y pertenece a tu cuenta personal? Entonces sáltate esta parte.** La administración crea la App por sí sola cuando la abres por primera vez.
+
 La administración identifica a las personas a través de GitHub y guarda con sus permisos. Para eso necesita una GitHub App, creada una sola vez en la cuenta a la que pertenece el repositorio del blog. No hay que copiar ninguna contraseña ni ningún secreto.
 
 1. En GitHub: tu imagen → «Settings» → «Developer settings» → «GitHub Apps» → «New GitHub App».
@@ -132,7 +156,7 @@ La administración identifica a las personas a través de GitHub y guarda con su
 3. «Callback URL» / «Redirect URI»: déjalo vacío. Deja activado «Expire user authorization tokens».
 4. «Enable Device Flow»: **actívalo**. Permite iniciar sesión introduciendo un código corto en GitHub.
 5. «Webhook»: desactiva «Active».
-6. «Permissions» → «Repository permissions» → «Contents»: **Read and write**. Nada más.
+6. «Permissions» → «Repository permissions» → «Contents»: **Read and write**, «Commit statuses»: **Read-only**. Con el segundo, la administración puede avisar de cuándo un cambio está en línea. Nada más.
 7. «Where can this GitHub App be installed?»: «Only on this account». Crea la app.
 8. En la página de la app, anota dos cosas: el **Client ID** y el **nombre que aparece en su dirección**, la última parte de `github.com/apps/<nombre>` («Public link»). Ninguno de los dos es secreto.
 9. «Install App» → instálala para tu cuenta, «Only select repositories» → el repositorio del blog.
@@ -144,7 +168,7 @@ Un solo proyecto contiene las dos cosas: el sitio público y, en `/admin/`, la a
 1. Abre <https://vercel.com/signup>, elige el plan **Hobby** y «Continue with GitHub». Permite que Vercel vea el repositorio de tu blog (solo hace falta ese).
 2. «Add New…» → «Project» → importa el repositorio del blog.
 3. «Project Name»: por ejemplo `myblog`; pasa a formar parte de la dirección. Deja los ajustes de compilación como están: el archivo `vercel.json` de tu blog indica cómo compilar.
-4. «Environment Variables»: introduce las dos cosas de la parte 5.
+4. «Environment Variables»: introduce los dos valores de la parte 5. Si te la has saltado, no introduzcas nada.
 
    | Variable | Valor |
    |---|---|
@@ -192,7 +216,7 @@ Pregunta por el nombre del proyecto, por un dominio si tienes uno (parte 8) y po
 3. Cuando el dominio responda, introdúcelo como dirección del blog en los ajustes de la administración.
 4. Quita la dirección `.vercel.app` de «Domains» si no quieres que el blog sea accesible por dos direcciones.
 
-La administración se traslada con él: está en `/admin/` de la nueva dirección. En la GitHub App no cambia nada.
+La administración se traslada con él: está en `/admin/` de la nueva dirección. Si creó por sí sola su GitHub App, la página de inicio de sesión que hay allí muestra dónde introducir la nueva dirección en GitHub. Si no, en la App no cambia nada.
 
 ## Mantenerlo al día
 

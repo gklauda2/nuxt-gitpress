@@ -10,9 +10,31 @@ De zéro à un blog en service, avec sa propre administration. English version: 
 
 Les étapes utilisent GitHub pour le dépôt et Vercel pour l’hébergement, tous deux dans leur offre gratuite. Seul un nom de domaine à vous coûte de l’argent, et il est facultatif. D’autres hébergeurs conviennent aussi, avec plus de travail de votre part : le site public se compose de simples fichiers statiques, l’administration a besoin d’un hébergeur qui exécute Node (voir le README).
 
-Vous devez être à l’aise avec un terminal pour les parties 2 à 4 ; tout le reste se passe dans le navigateur.
-
 Les noms des boutons et des menus sont donnés ici tels que GitHub et Vercel les affichent, en anglais.
+
+## Le chemin court : en un clic
+
+Sans terminal, et rien à installer. Trois étapes :
+
+1. **Compte GitHub :** si vous n’en avez pas, créez-en un sur <https://github.com/signup>. C’est là que sont conservés vos textes et vos images.
+2. **Compte Vercel :** créez-en un sur <https://vercel.com/signup> avec « Continue with GitHub » ; l’offre gratuite s’appelle **Hobby**. Vercel met votre blog en ligne. GitLab et Bitbucket sont aussi proposés, mais l’administration ne fonctionne qu’avec GitHub.
+3. **Votre blog :** [créez-le avec ce bouton](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fgklauda2%2Fgitpress-starter&project-name=my-blog&repository-name=my-blog). Saisissez un nom de votre choix à la place de `my-blog` (il fera partie de l’adresse) et laissez le dépôt **privé**. Attendez ensuite que le blog soit prêt. Les avertissements jaunes en cours de route sont sans importance.
+
+Si Vercel vous demande quel dépôt importer, c’est qu’il a perdu de vue le bouton pendant la création de votre compte : revenez ici et cliquez dessus encore une fois.
+
+Ouvrez maintenant l’adresse de votre blog suivie de `/admin/`. L’administration vous guide pour créer son accès à GitHub. Cela ne se fait qu’une fois ; ensuite, il vous suffit de vous connecter.
+
+Bon à savoir :
+
+- **L’adresse :** si votre nom est déjà pris, Vercel y ajoute un mot. Vous pouvez changer l’adresse dans le projet chez Vercel, sous « Settings » → « Domains », de préférence avant d’ouvrir l’administration pour la première fois. Plus tard, la page de connexion vous indique où saisir la nouvelle adresse chez GitHub.
+- **Privé :** le dépôt doit être privé. Il contient vos brouillons et, dans le fichier `github-app.json`, la clé de votre accès. Le blog lui-même reste visible par tous.
+- **Si quelqu’un d’autre a vu la clé :** ouvrez votre App chez GitHub sous « Settings » → « Developer settings » → « GitHub Apps », générez un nouveau client secret et supprimez l’ancien. Saisissez ensuite le nouveau dans `github-app.json`. Supprimer seulement le fichier ne suffit pas : l’ancienne clé reste dans l’historique du dépôt.
+- **Sauvegarde :** l’administration a un bouton pour cela sous « Réglages ». Vous obtenez un fichier ZIP avec tous les textes, images et réglages, sans la clé.
+- **Blogs d’une organisation :** l’administration ne crée son accès que dans votre compte personnel. Si le dépôt appartient à une organisation, suivez le chemin manuel.
+
+## Le chemin manuel
+
+Vous devez être à l’aise avec un terminal pour les parties 2 à 4 ; tout le reste se passe dans le navigateur.
 
 ## Ce qu’il vous faut
 
@@ -125,6 +147,8 @@ Un dépôt sur GitHub devrait rester en dessous d’environ 1 Go, et un fichier 
 
 ## Partie 5 : La GitHub App pour la connexion
 
+**Le dépôt est-il privé et appartient-il à votre compte personnel ? Alors sautez cette partie.** L’administration crée elle-même l’App quand vous l’ouvrez pour la première fois.
+
 L’administration connecte les personnes par GitHub et enregistre avec leurs droits. Elle a besoin pour cela d’une GitHub App, créée une seule fois dans le compte auquel appartient le dépôt du blog. Il n’y a ni mot de passe ni secret à copier.
 
 1. Sur GitHub : votre image → « Settings » → « Developer settings » → « GitHub Apps » → « New GitHub App ».
@@ -132,7 +156,7 @@ L’administration connecte les personnes par GitHub et enregistre avec leurs dr
 3. « Callback URL » / « Redirect URI » : laissez ce champ vide. Laissez « Expire user authorization tokens » activé.
 4. « Enable Device Flow » : **activez-le**. Cette option vous permet de vous connecter en saisissant un court code chez GitHub.
 5. « Webhook » : désactivez « Active ».
-6. « Permissions » → « Repository permissions » → « Contents » : **Read and write**. Rien d’autre.
+6. « Permissions » → « Repository permissions » → « Contents » : **Read and write**, « Commit statuses » : **Read-only**. Grâce au second droit, l’administration peut dire quand une modification est en ligne. N’accordez aucun autre droit.
 7. « Where can this GitHub App be installed? » : « Only on this account ». Créez l’application.
 8. Sur la page de l’application, notez deux choses : le **Client ID**, et le **nom dans son adresse**, la dernière partie de `github.com/apps/<nom>` (« Public link »). Ni l’un ni l’autre n’est secret.
 9. « Install App » → installez-la pour votre compte, « Only select repositories » → le dépôt du blog.
@@ -144,7 +168,7 @@ Un seul projet contient les deux : le site public et, sous `/admin/`, l’admin
 1. Ouvrez <https://vercel.com/signup>, choisissez l’offre **Hobby** puis « Continue with GitHub ». Autorisez Vercel à voir le dépôt de votre blog (seul celui-ci est nécessaire).
 2. « Add New… » → « Project » → importez le dépôt du blog.
 3. « Project Name » : par exemple `myblog` ; il fait partie de l’adresse. Laissez les réglages de construction tels quels : le fichier `vercel.json` de votre blog indique comment construire.
-4. « Environment Variables » : saisissez les deux éléments de la partie 5.
+4. « Environment Variables » : saisissez les deux éléments de la partie 5. Si vous l’avez sautée, ne saisissez rien.
 
    | Variable | Valeur |
    |---|---|
@@ -192,7 +216,7 @@ Elle demande le nom du projet, un domaine si vous en avez un (partie 8), et les 
 3. Quand le domaine répond, saisissez-le comme adresse du blog dans les réglages de l’administration.
 4. Retirez l’adresse `.vercel.app` de « Domains » si vous ne voulez pas que le blog soit accessible à deux adresses.
 
-L’administration suit : elle se trouve sous `/admin/` à la nouvelle adresse. Rien ne change dans la GitHub App.
+L’administration suit : elle se trouve sous `/admin/` à la nouvelle adresse. Si elle a créé elle-même sa GitHub App, la page de connexion y indique où saisir la nouvelle adresse chez GitHub. Sinon, rien ne change pour l’App.
 
 ## Rester à jour
 

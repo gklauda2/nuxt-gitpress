@@ -12,6 +12,28 @@ At the end you have:
 
 The steps use GitHub for the repository and Vercel for hosting, both in their free plans. What costs money is only a domain of your own, and that is optional. Other hosts work too, with more work of your own: the public site is plain static files, the administration needs a host that runs Node (see the README).
 
+## The short way: at the push of a button
+
+No terminal and nothing to install. Three steps:
+
+1. **GitHub account:** if you have none, create one at <https://github.com/signup>. Your texts and images are kept there.
+2. **Vercel account:** create one at <https://vercel.com/signup> with "Continue with GitHub"; the free plan is called **Hobby**. Vercel puts your blog online. It offers GitLab and Bitbucket as well, but the administration works with GitHub only.
+3. **Your blog:** [create it with this button](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fgklauda2%2Fgitpress-starter&project-name=my-blog&repository-name=my-blog). Enter a name of your own instead of `my-blog`, it becomes part of the address, and leave the repository **private**. Then wait until the blog is ready. Yellow warnings on the way do not matter.
+
+If Vercel asks which repository you want to import, it has lost sight of the button while your account was created: come back here and press it once more.
+
+Now open the address of your blog with `/admin/` at the end. The administration leads you through creating its access to GitHub. That happens once; afterwards you only sign in.
+
+Good to know:
+
+- **The address:** if your name is taken, Vercel adds a word to it. You can change the address in the project at Vercel under "Settings" → "Domains", best before you open the administration for the first time. Later the sign-in page shows where to enter the new address at GitHub.
+- **Private:** the repository has to be private. It holds your drafts and, in the file `github-app.json`, the key of your access. The blog itself is visible to everyone all the same.
+- **If someone else has seen the key:** open your App at GitHub under "Settings" → "Developer settings" → "GitHub Apps", generate a new client secret and delete the old one. Then put the new one into `github-app.json`. Deleting the file alone is not enough: the old key stays in the history of the repository.
+- **Backup:** the administration has a button for it under "Settings". You get a ZIP file with all texts, images and settings, without the key.
+- **Blogs of an organization:** the administration creates its access in your personal account only. If the repository belongs to an organization, take the way by hand.
+
+## The way by hand
+
 You need to be comfortable with a terminal for parts 2 to 4; everything after that happens in the browser.
 
 ## What you need
@@ -125,6 +147,8 @@ A repository on GitHub should stay below about 1 GB, and a single file below 100
 
 ## Part 5: The GitHub App for signing in
 
+**Is the repository private, and does it belong to your personal account? Then skip this part.** The administration creates the App itself when you open it for the first time.
+
 The administration signs people in through GitHub and saves with their rights. For that it needs a GitHub App, created once in the account that owns the repository of the blog. There is no password or secret to copy.
 
 1. On GitHub: your picture → "Settings" → "Developer settings" → "GitHub Apps" → "New GitHub App".
@@ -132,7 +156,7 @@ The administration signs people in through GitHub and saves with their rights. F
 3. "Callback URL" / "Redirect URI": leave it empty. Leave "Expire user authorization tokens" switched on.
 4. "Enable Device Flow": switch it **on**. It lets you sign in by entering a short code at GitHub.
 5. "Webhook": switch "Active" off.
-6. "Permissions" → "Repository permissions" → "Contents": **Read and write**. Nothing else.
+6. "Permissions" → "Repository permissions" → "Contents": **Read and write**, "Commit statuses": **Read-only**. With the second one the administration can tell when a change is online. Grant nothing else.
 7. "Where can this GitHub App be installed?": "Only on this account". Create the app.
 8. On the page of the app, note two things: the **Client ID**, and the **name in its address**, the last part of `github.com/apps/<name>` ("Public link"). Neither is a secret.
 9. "Install App" → install it for your account, "Only select repositories" → the repository of the blog.
@@ -144,7 +168,7 @@ One project holds both: the public site and, under `/admin/`, the administration
 1. Open <https://vercel.com/signup>, choose the **Hobby** plan and "Continue with GitHub". Allow Vercel to see the repository of your blog (only that one is needed).
 2. "Add New…" → "Project" → import the repository of the blog.
 3. "Project Name": for example `myblog`; it becomes part of the address. Leave the build settings as they are: the file `vercel.json` in your blog says how to build.
-4. "Environment Variables": enter the two things from part 5.
+4. "Environment Variables": enter the two values from Part 5. If you skipped it, enter nothing.
 
    | Variable | Value |
    |---|---|
@@ -192,7 +216,7 @@ It asks for the name of the project, for a domain if you have one (part 8), and 
 3. When the domain answers, enter it as the address of the blog in the settings of the administration.
 4. Remove the `.vercel.app` address from "Domains" if you do not want the blog to be reachable twice.
 
-The administration moves along: it is at `/admin/` of the new address. Nothing changes in the GitHub App.
+The administration moves along: it is found under `/admin/` of the new address. If it created its GitHub App itself, the sign-in page there shows where to enter the new address at GitHub. Otherwise nothing changes about the App.
 
 ## Keeping it up to date
 

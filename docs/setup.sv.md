@@ -10,9 +10,31 @@ När du är klar har du:
 
 Stegen använder GitHub för repot och Vercel för webbhotellet, båda i gratisnivån. Det enda som kostar pengar är en egen domän, och den är valfri. Andra webbhotell fungerar också, med mer eget arbete: den publika webbplatsen består av vanliga statiska filer, administrationen behöver ett webbhotell som kör Node (se README).
 
-För del 2 till 4 behöver du vara van vid en terminal; allt därefter sker i webbläsaren.
-
 Namnen på knappar och menyer står här så som GitHub och Vercel visar dem på engelska.
+
+## Den korta vägen: med en knapptryckning
+
+Ingen terminal och inget att installera. Tre steg:
+
+1. **GitHub-konto:** har du inget, skapa ett på <https://github.com/signup>. Där sparas dina texter och bilder.
+2. **Vercel-konto:** skapa det på <https://vercel.com/signup> med ”Continue with GitHub”; gratisnivån heter **Hobby**. Vercel lägger ut din blogg på nätet. Där erbjuds även GitLab och Bitbucket, men administrationen fungerar bara med GitHub.
+3. **Din blogg:** [skapa den med den här knappen](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fgklauda2%2Fgitpress-starter&project-name=my-blog&repository-name=my-blog). Skriv ett eget namn i stället för `my-blog`, det blir en del av adressen, och låt repot vara **privat**. Vänta sedan tills bloggen är klar. Gula varningar på vägen gör ingenting.
+
+Om Vercel frågar vilket repo du vill importera har det tappat bort knappen medan ditt konto skapades: kom tillbaka hit och klicka på den en gång till.
+
+Öppna nu din bloggs adress med `/admin/` på slutet. Administrationen guidar dig när dess åtkomst till GitHub ska skapas. Det gör du bara en gång; sedan behöver du bara logga in.
+
+Bra att veta:
+
+- **Adressen:** om namnet du har valt är upptaget lägger Vercel till ett ord. Du kan ändra adressen i projektet hos Vercel under ”Settings” → ”Domains”, helst innan du öppnar administrationen för första gången. Senare visar inloggningssidan var du anger den nya adressen hos GitHub.
+- **Privat:** repot måste vara privat. Det innehåller dina utkast och, i filen `github-app.json`, nyckeln till din åtkomst. Själva bloggen syns ändå för alla.
+- **Om någon annan har sett nyckeln:** öppna din app hos GitHub under ”Settings” → ”Developer settings” → ”GitHub Apps”, skapa en ny client secret och ta bort den gamla. Lägg sedan in den nya i `github-app.json`. Det räcker inte att bara ta bort filen: den gamla nyckeln finns kvar i repots historik.
+- **Säkerhetskopia:** för det har administrationen en knapp under ”Inställningar”. Du får en ZIP-fil med alla texter, bilder och inställningar, utan nyckeln.
+- **Bloggar som tillhör en organisation:** administrationen skapar sin åtkomst bara i ditt personliga konto. Om repot tillhör en organisation väljer du den manuella vägen.
+
+## Den manuella vägen
+
+För del 2 till 4 behöver du vara van vid en terminal; allt därefter sker i webbläsaren.
 
 ## Det här behöver du
 
@@ -125,6 +147,8 @@ Ett repo på GitHub bör hålla sig under ungefär 1 GB, och en enskild fil unde
 
 ## Del 5: GitHub-appen för inloggning
 
+**Är repot privat och tillhör det ditt personliga konto? Hoppa då över den här delen.** Administrationen skapar själv appen när du öppnar den för första gången.
+
 Administrationen loggar in personer via GitHub och sparar med deras rättigheter. För det behöver den en GitHub App, som skapas en gång i det konto som äger bloggens repo. Det finns inget lösenord och ingen hemlighet att kopiera.
 
 1. På GitHub: din bild → ”Settings” → ”Developer settings” → ”GitHub Apps” → ”New GitHub App”.
@@ -132,7 +156,7 @@ Administrationen loggar in personer via GitHub och sparar med deras rättigheter
 3. ”Callback URL” / ”Redirect URI”: lämna den tom. Låt ”Expire user authorization tokens” vara påslaget.
 4. ”Enable Device Flow”: slå **på** det. Då kan du logga in genom att ange en kort kod hos GitHub.
 5. ”Webhook”: slå av ”Active”.
-6. ”Permissions” → ”Repository permissions” → ”Contents”: **Read and write**. Inget annat.
+6. ”Permissions” → ”Repository permissions” → ”Contents”: **Read and write**, ”Commit statuses”: **Read-only**. Med den andra behörigheten kan administrationen säga när en ändring är publicerad. Inget annat.
 7. ”Where can this GitHub App be installed?”: ”Only on this account”. Skapa appen.
 8. Anteckna två saker på appens sida: **Client ID** och **namnet i appens adress**, den sista delen av `github.com/apps/<namn>` (”Public link”). Ingen av dem är hemlig.
 9. ”Install App” → installera den för ditt konto, ”Only select repositories” → bloggens repo.
@@ -144,7 +168,7 @@ Ett projekt rymmer båda: den publika webbplatsen och, under `/admin/`, administ
 1. Öppna <https://vercel.com/signup>, välj nivån **Hobby** och ”Continue with GitHub”. Tillåt Vercel att se din bloggs repo (bara det behövs).
 2. ”Add New…” → ”Project” → importera bloggens repo.
 3. ”Project Name”: till exempel `myblog`; namnet blir en del av adressen. Låt bygginställningarna vara som de är: filen `vercel.json` i din blogg anger hur den ska byggas.
-4. ”Environment Variables”: ange de två uppgifterna från del 5.
+4. ”Environment Variables”: ange de två uppgifterna från del 5. Om du hoppade över den delen anger du ingenting.
 
    | Variabel | Värde |
    |---|---|
@@ -192,7 +216,7 @@ Det frågar efter projektets namn, efter en domän om du har en (del 8) och efte
 3. När domänen svarar anger du den som bloggens adress i administrationens inställningar.
 4. Ta bort `.vercel.app`-adressen under ”Domains” om du inte vill att bloggen ska kunna nås på två adresser.
 
-Administrationen följer med: den finns under `/admin/` på den nya adressen. Inget ändras i GitHub-appen.
+Administrationen följer med: den finns under `/admin/` på den nya adressen. Om den själv skapade sin GitHub App visar inloggningssidan där var du anger den nya adressen hos GitHub. Annars ändras inget i appen.
 
 ## Hålla den uppdaterad
 

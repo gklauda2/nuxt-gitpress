@@ -10,9 +10,31 @@ Aan het eind heb je:
 
 De stappen gebruiken GitHub voor de repository en Vercel voor de hosting, beide in het gratis abonnement. Alleen een eigen domein kost geld, en dat is optioneel. Andere hosts werken ook, met meer eigen werk: de openbare site bestaat uit gewone statische bestanden, de beheeromgeving heeft een host nodig die Node uitvoert (zie de README).
 
-Voor deel 2 tot en met 4 moet je overweg kunnen met een terminal; alles daarna gebeurt in de browser.
-
 De namen van knoppen en menu's staan hier zoals GitHub en Vercel ze in het Engels tonen.
+
+## De korte weg: met één druk op de knop
+
+Zonder terminal, en je hoeft niets te installeren. Drie stappen:
+
+1. **GitHub-account:** heb je er nog geen, maak er dan een aan op <https://github.com/signup>. Daar worden je teksten en afbeeldingen bewaard.
+2. **Vercel-account:** maak het aan op <https://vercel.com/signup> met “Continue with GitHub”; het gratis abonnement heet **Hobby**. Vercel zet je blog online. Het biedt ook GitLab en Bitbucket aan, maar de beheeromgeving werkt alleen met GitHub.
+3. **Je blog:** [maak het aan met deze knop](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fgklauda2%2Fgitpress-starter&project-name=my-blog&repository-name=my-blog). Vul in plaats van `my-blog` een eigen naam in, die wordt deel van het adres, en laat de repository **privé**. Wacht dan tot het blog klaar is. Gele waarschuwingen onderweg maken niet uit.
+
+Vraagt Vercel welke repository je wilt importeren, dan is het de knop uit het oog verloren terwijl je account werd aangemaakt: kom hier terug en klik er nog een keer op.
+
+Open nu het adres van je blog met `/admin/` erachter. De beheeromgeving leidt je door het aanmaken van haar toegang tot GitHub. Dat gebeurt één keer; daarna hoef je je alleen nog aan te melden.
+
+Goed om te weten:
+
+- **Het adres:** is de gekozen naam al bezet, dan plakt Vercel er een woord aan. Je kunt het adres in het project bij Vercel wijzigen onder “Settings” → “Domains”, het liefst voordat je de beheeromgeving voor het eerst opent. Later laat de aanmeldpagina zien waar je het nieuwe adres bij GitHub invult.
+- **Privé:** de repository moet privé zijn. Er staan je concepten in en, in het bestand `github-app.json`, de sleutel van je toegang. Het blog zelf is wel gewoon voor iedereen zichtbaar.
+- **Als iemand anders de sleutel heeft gezien:** open je App bij GitHub onder “Settings” → “Developer settings” → “GitHub Apps”, maak een nieuw client secret aan en verwijder het oude. Zet daarna het nieuwe in `github-app.json`. Alleen het bestand verwijderen is niet genoeg: de oude sleutel blijft in de geschiedenis van de repository staan.
+- **Back-up:** de beheeromgeving heeft daarvoor een knop onder “Instellingen”. Je krijgt een ZIP-bestand met alle teksten, afbeeldingen en instellingen, zonder de sleutel.
+- **Blogs van een organisatie:** de beheeromgeving maakt haar toegang alleen in je persoonlijke account aan. Hoort de repository bij een organisatie, volg dan de handmatige weg.
+
+## De handmatige weg
+
+Voor deel 2 tot en met 4 moet je overweg kunnen met een terminal; alles daarna gebeurt in de browser.
 
 ## Wat je nodig hebt
 
@@ -125,6 +147,8 @@ Een repository op GitHub hoort onder ongeveer 1 GB te blijven, een enkel bestand
 
 ## Deel 5: De GitHub App voor het aanmelden
 
+**Is de repository privé en hoort ze bij je persoonlijke account? Sla dit deel dan over.** De beheeromgeving maakt de App zelf aan wanneer je haar voor het eerst opent.
+
 De beheeromgeving meldt mensen aan via GitHub en slaat op met hun rechten. Daarvoor heeft ze een GitHub App nodig, die één keer wordt aangemaakt in het account waarvan de repository van het blog is. Er hoeft geen wachtwoord of secret te worden gekopieerd.
 
 1. Op GitHub: je afbeelding → “Settings” → “Developer settings” → “GitHub Apps” → “New GitHub App”.
@@ -132,7 +156,7 @@ De beheeromgeving meldt mensen aan via GitHub en slaat op met hun rechten. Daarv
 3. “Callback URL” / “Redirect URI”: leeg laten. Laat “Expire user authorization tokens” ingeschakeld.
 4. “Enable Device Flow”: schakel dit **in**. Daarmee meld je je aan door een korte code bij GitHub in te voeren.
 5. “Webhook”: schakel “Active” uit.
-6. “Permissions” → “Repository permissions” → “Contents”: **Read and write**. Verder niets.
+6. “Permissions” → “Repository permissions” → “Contents”: **Read and write**, “Commit statuses”: **Read-only**. Met het tweede recht kan de beheeromgeving zeggen wanneer een wijziging online staat. Verder niets.
 7. “Where can this GitHub App be installed?”: “Only on this account”. Maak de app aan.
 8. Noteer op de pagina van de app twee dingen: de **Client ID** en de **naam in het adres van de app**, het laatste deel van `github.com/apps/<naam>` (“Public link”). Geen van beide is geheim.
 9. “Install App” → installeer de app voor je account, “Only select repositories” → de repository van het blog.
@@ -144,7 +168,7 @@ Eén project bevat beide: de openbare site en, onder `/admin/`, de beheeromgevin
 1. Open <https://vercel.com/signup>, kies het abonnement **Hobby** en “Continue with GitHub”. Geef Vercel toestemming om de repository van je blog te zien (alleen die is nodig).
 2. “Add New…” → “Project” → importeer de repository van het blog.
 3. “Project Name”: bijvoorbeeld `myblog`; de naam wordt deel van het adres. Laat de bouwinstellingen zoals ze zijn: het bestand `vercel.json` in je blog zegt hoe er gebouwd wordt.
-4. “Environment Variables”: voer de twee gegevens uit deel 5 in.
+4. “Environment Variables”: voer de twee gegevens uit deel 5 in. Heb je dat deel overgeslagen, vul dan niets in.
 
    | Variabele | Waarde |
    |---|---|
@@ -192,7 +216,7 @@ De opdracht vraagt naar de naam van het project, naar een domein als je er een h
 3. Reageert het domein, vul het dan in de instellingen van de beheeromgeving in als adres van het blog.
 4. Verwijder het `.vercel.app`-adres onder “Domains” als je niet wilt dat het blog op twee adressen bereikbaar is.
 
-De beheeromgeving verhuist mee: ze staat onder `/admin/` van het nieuwe adres. In de GitHub App verandert niets.
+De beheeromgeving verhuist mee: ze staat onder `/admin/` van het nieuwe adres. Heeft ze haar GitHub App zelf aangemaakt, dan laat de aanmeldpagina daar zien waar je het nieuwe adres bij GitHub invult. Anders verandert er niets aan de App.
 
 ## Up-to-date blijven
 

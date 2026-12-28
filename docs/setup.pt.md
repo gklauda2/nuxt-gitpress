@@ -10,9 +10,31 @@ No fim tens:
 
 Os passos usam o GitHub para o repositório e a Vercel para o alojamento, ambos no plano gratuito. A única coisa que custa dinheiro é um domínio próprio, e é opcional. Outros serviços de alojamento também servem, com mais trabalho da tua parte: o site público são simples ficheiros estáticos, a administração precisa de um serviço que execute Node (ver o README).
 
-Para as partes 2 a 4 tens de estar à vontade com um terminal; tudo o que vem depois acontece no navegador.
-
 Os nomes de botões e menus aparecem aqui tal como o GitHub e a Vercel os mostram em inglês.
+
+## O caminho curto: basta premir um botão
+
+Sem terminal e sem nada para instalar. Três passos:
+
+1. **Conta do GitHub:** se não tens nenhuma, cria uma em <https://github.com/signup>. É lá que ficam os teus textos e imagens.
+2. **Conta da Vercel:** cria uma em <https://vercel.com/signup> com «Continue with GitHub»; o plano gratuito chama-se **Hobby**. A Vercel põe o teu blogue na internet. Também oferece GitLab e Bitbucket, mas a administração só funciona com o GitHub.
+3. **O teu blogue:** [cria-o com este botão](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fgklauda2%2Fgitpress-starter&project-name=my-blog&repository-name=my-blog). Escreve um nome à tua escolha em vez de `my-blog`, porque passa a fazer parte do endereço, e deixa o repositório **privado**. Depois espera até o blogue estar pronto. Os avisos amarelos pelo caminho não têm importância.
+
+Se a Vercel perguntar que repositório queres importar, é porque perdeu o botão de vista enquanto a tua conta era criada: volta aqui e prime-o mais uma vez.
+
+Abre agora o endereço do teu blogue com `/admin/` no fim. A administração guia-te na criação do acesso dela ao GitHub. Isso faz-se uma única vez; depois basta iniciares sessão.
+
+Convém saber:
+
+- **O endereço:** se o nome escolhido já estiver ocupado, a Vercel acrescenta-lhe uma palavra. Podes mudar o endereço no projeto da Vercel, em «Settings» → «Domains», de preferência antes de abrires a administração pela primeira vez. Mais tarde, a página de início de sessão mostra onde introduzir o novo endereço no GitHub.
+- **Privado:** o repositório tem de ser privado. Contém os teus rascunhos e, no ficheiro `github-app.json`, a chave do teu acesso. O blogue em si é visível para toda a gente na mesma.
+- **Se outra pessoa viu a chave:** abre a tua App no GitHub, em «Settings» → «Developer settings» → «GitHub Apps», gera um novo client secret e elimina o antigo. Depois coloca o novo em `github-app.json`. Apagar só o ficheiro não chega: a chave antiga fica no histórico do repositório.
+- **Cópia de segurança:** a administração tem um botão para isso em «Opções». Recebes um ficheiro ZIP com todos os textos, imagens e opções, sem a chave.
+- **Blogues de uma organização:** a administração só cria o acesso na tua conta pessoal. Se o repositório pertencer a uma organização, segue o caminho manual.
+
+## O caminho manual
+
+Para as partes 2 a 4 tens de estar à vontade com um terminal; tudo o que vem depois acontece no navegador.
 
 ## O que precisas
 
@@ -125,6 +147,8 @@ Um repositório no GitHub deve ficar abaixo de cerca de 1 GB, e um ficheiro indi
 
 ## Parte 5: A GitHub App para iniciar sessão
 
+**O repositório é privado e pertence à tua conta pessoal? Então salta esta parte.** A administração cria a App sozinha quando a abres pela primeira vez.
+
 A administração identifica as pessoas através do GitHub e guarda com as permissões delas. Para isso precisa de uma GitHub App, criada uma única vez na conta a que pertence o repositório do blogue. Não há nenhuma palavra-passe nem segredo para copiar.
 
 1. No GitHub: a tua imagem → «Settings» → «Developer settings» → «GitHub Apps» → «New GitHub App».
@@ -132,7 +156,7 @@ A administração identifica as pessoas através do GitHub e guarda com as permi
 3. «Callback URL» / «Redirect URI»: deixa vazio. Deixa «Expire user authorization tokens» ativado.
 4. «Enable Device Flow»: **ativa-o**. Permite iniciar sessão introduzindo um código curto no GitHub.
 5. «Webhook»: desativa «Active».
-6. «Permissions» → «Repository permissions» → «Contents»: **Read and write**. Mais nada.
+6. «Permissions» → «Repository permissions» → «Contents»: **Read and write**, «Commit statuses»: **Read-only**. Com o segundo, a administração consegue dizer quando uma alteração está em linha. Mais nada.
 7. «Where can this GitHub App be installed?»: «Only on this account». Cria a app.
 8. Na página da app, anota duas coisas: o **Client ID** e o **nome que está no endereço dela**, a última parte de `github.com/apps/<nome>` («Public link»). Nenhum dos dois é secreto.
 9. «Install App» → instala-a para a tua conta, «Only select repositories» → o repositório do blogue.
@@ -144,7 +168,7 @@ Um único projeto contém as duas coisas: o site público e, em `/admin/`, a adm
 1. Abre <https://vercel.com/signup>, escolhe o plano **Hobby** e «Continue with GitHub». Permite que a Vercel veja o repositório do teu blogue (só esse é necessário).
 2. «Add New…» → «Project» → importa o repositório do blogue.
 3. «Project Name»: por exemplo `myblog`; passa a fazer parte do endereço. Deixa as definições de compilação como estão: o ficheiro `vercel.json` do teu blogue diz como compilar.
-4. «Environment Variables»: introduz as duas coisas da parte 5.
+4. «Environment Variables»: introduz os dois valores da parte 5. Se a saltaste, não introduzas nada.
 
    | Variável | Valor |
    |---|---|
@@ -192,7 +216,7 @@ Pergunta o nome do projeto, um domínio, se tiveres um (parte 8), e as duas cois
 3. Quando o domínio responder, introduz-o como endereço do blogue nas opções da administração.
 4. Remove o endereço `.vercel.app` de «Domains» se não quiseres que o blogue esteja acessível por dois endereços.
 
-A administração muda-se com ele: está em `/admin/` do novo endereço. Na GitHub App nada muda.
+A administração muda-se com ele: está em `/admin/` do novo endereço. Se criou sozinha a sua GitHub App, a página de início de sessão que lá está mostra onde introduzir o novo endereço no GitHub. Caso contrário, nada muda na App.
 
 ## Mantê-lo atualizado
 

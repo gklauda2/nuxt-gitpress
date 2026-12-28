@@ -10,9 +10,31 @@ Na końcu masz:
 
 Kroki korzystają z GitHuba jako miejsca na repozytorium i z Vercela jako hostingu, w obu przypadkach w planie bezpłatnym. Płatna jest tylko własna domena, a ta jest opcjonalna. Inne hostingi też się nadają, ale wymagają więcej własnej pracy: publiczna witryna to zwykłe pliki statyczne, a panel administracyjny wymaga hostingu, który uruchamia Node (zob. README).
 
-W częściach od 2 do 4 musisz swobodnie posługiwać się terminalem; wszystko, co potem, dzieje się w przeglądarce.
-
 Nazwy przycisków i menu podane są tutaj tak, jak GitHub i Vercel pokazują je po angielsku.
+
+## Krótka droga: jednym przyciskiem
+
+Bez terminala i bez instalowania czegokolwiek. Trzy kroki:
+
+1. **Konto na GitHubie:** jeśli go nie masz, załóż je na stronie <https://github.com/signup>. Tam będą przechowywane twoje teksty i obrazy.
+2. **Konto na Vercelu:** załóż je na stronie <https://vercel.com/signup> przez „Continue with GitHub”; bezpłatny plan nazywa się **Hobby**. Vercel udostępnia twój blog w internecie. Oferuje też GitLab i Bitbucket, ale panel administracyjny działa tylko z GitHubem.
+3. **Twój blog:** [utwórz go tym przyciskiem](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fgklauda2%2Fgitpress-starter&project-name=my-blog&repository-name=my-blog). Zamiast `my-blog` wpisz własną nazwę, stanie się częścią adresu, a repozytorium zostaw **prywatne**. Potem poczekaj, aż blog będzie gotowy. Żółte ostrzeżenia po drodze nie mają znaczenia.
+
+Jeśli Vercel pyta, które repozytorium chcesz zaimportować, to przy zakładaniu konta zgubił przycisk: wróć tutaj i kliknij go jeszcze raz.
+
+Teraz otwórz adres swojego bloga z `/admin/` na końcu. Panel administracyjny przeprowadzi cię przez utworzenie dostępu do GitHuba. Robi się to raz, potem już tylko się logujesz.
+
+Warto wiedzieć:
+
+- **Adres:** jeśli twoja nazwa jest zajęta, Vercel dodaje do niej słowo. Adres możesz zmienić w projekcie na Vercelu w „Settings” → „Domains”, najlepiej zanim pierwszy raz otworzysz panel administracyjny. Później strona logowania pokaże, gdzie wpisać nowy adres na GitHubie.
+- **Prywatność:** repozytorium musi być prywatne. Zawiera twoje szkice i, w pliku `github-app.json`, klucz twojego dostępu. Sam blog i tak jest widoczny dla wszystkich.
+- **Jeśli ktoś inny widział klucz:** otwórz swoją aplikację na GitHubie w „Settings” → „Developer settings” → „GitHub Apps”, wygeneruj nowy client secret i usuń stary. Potem wpisz nowy w `github-app.json`. Samo usunięcie pliku nie wystarczy: stary klucz zostaje w historii repozytorium.
+- **Kopia zapasowa:** panel administracyjny ma do tego przycisk w „Ustawieniach”. Dostajesz plik ZIP ze wszystkimi tekstami, obrazami i ustawieniami, bez klucza.
+- **Blogi organizacji:** panel administracyjny tworzy swój dostęp tylko na twoim osobistym koncie. Jeśli repozytorium należy do organizacji, wybierz drogę ręczną.
+
+## Droga ręczna
+
+W częściach od 2 do 4 musisz swobodnie posługiwać się terminalem; wszystko, co potem, dzieje się w przeglądarce.
 
 ## Czego potrzebujesz
 
@@ -125,6 +147,8 @@ Repozytorium na GitHubie powinno mieć mniej niż około 1 GB, a pojedynczy plik
 
 ## Część 5: Aplikacja GitHub App do logowania
 
+**Czy repozytorium jest prywatne i należy do twojego osobistego konta? Wtedy pomiń tę część.** Panel administracyjny sam utworzy aplikację, gdy otworzysz go pierwszy raz.
+
 Panel administracyjny loguje osoby przez GitHuba i zapisuje z ich uprawnieniami. Potrzebuje do tego aplikacji GitHub App, tworzonej raz na koncie, do którego należy repozytorium bloga. Nie trzeba kopiować żadnego hasła ani sekretu.
 
 1. Na GitHubie: twoje zdjęcie → „Settings” → „Developer settings” → „GitHub Apps” → „New GitHub App”.
@@ -132,7 +156,7 @@ Panel administracyjny loguje osoby przez GitHuba i zapisuje z ich uprawnieniami.
 3. „Callback URL” / „Redirect URI”: zostaw puste. „Expire user authorization tokens” zostaw włączone.
 4. „Enable Device Flow”: **włącz**. Dzięki temu logujesz się, wpisując na GitHubie krótki kod.
 5. „Webhook”: wyłącz „Active”.
-6. „Permissions” → „Repository permissions” → „Contents”: **Read and write**. Nic więcej.
+6. „Permissions” → „Repository permissions” → „Contents”: **Read and write**, „Commit statuses”: **Read-only**. Dzięki temu drugiemu uprawnieniu panel administracyjny może powiedzieć, kiedy zmiana jest online. Nic więcej.
 7. „Where can this GitHub App be installed?”: „Only on this account”. Utwórz aplikację.
 8. Na stronie aplikacji zanotuj dwie rzeczy: **Client ID** oraz **nazwę w jej adresie**, czyli ostatnią część `github.com/apps/<nazwa>` („Public link”). Żadna z nich nie jest tajna.
 9. „Install App” → zainstaluj ją dla swojego konta, „Only select repositories” → repozytorium bloga.
@@ -144,7 +168,7 @@ Jeden projekt mieści jedno i drugie: publiczną witrynę oraz, pod `/admin/`, p
 1. Otwórz <https://vercel.com/signup>, wybierz plan **Hobby** i „Continue with GitHub”. Pozwól Vercelowi widzieć repozytorium twojego bloga (potrzebne jest tylko ono).
 2. „Add New…” → „Project” → zaimportuj repozytorium bloga.
 3. „Project Name”: na przykład `myblog`; staje się częścią adresu. Ustawień budowania nie zmieniaj: o sposobie budowania mówi plik `vercel.json` w twoim blogu.
-4. „Environment Variables”: wpisz dwie rzeczy z części 5.
+4. „Environment Variables”: wpisz dwie wartości z części 5. Jeśli ta część została pominięta, nie wpisuj nic.
 
    | Zmienna | Wartość |
    |---|---|
@@ -192,7 +216,7 @@ Polecenie pyta o nazwę projektu, o domenę, jeśli ją masz (część 8), i o d
 3. Gdy domena odpowiada, wpisz ją jako adres bloga w ustawieniach panelu administracyjnego.
 4. Usuń adres `.vercel.app` z „Domains”, jeśli nie chcesz, żeby blog był dostępny pod dwoma adresami.
 
-Panel administracyjny przenosi się razem z blogiem: jest pod `/admin/` nowego adresu. W aplikacji GitHub App nic się nie zmienia.
+Panel administracyjny przenosi się razem z blogiem: jest pod `/admin/` nowego adresu. Jeśli sam utworzył swoją GitHub App, strona logowania pokaże tam, gdzie wpisać nowy adres na GitHubie. W przeciwnym razie w aplikacji nic się nie zmienia.
 
 ## Utrzymywanie aktualności
 

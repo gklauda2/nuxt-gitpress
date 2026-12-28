@@ -10,9 +10,31 @@ Alla fine hai:
 
 I passaggi usano GitHub per il repository e Vercel per l’hosting, entrambi nel piano gratuito. A costare è soltanto un dominio tuo, ed è facoltativo. Vanno bene anche altri host, con più lavoro da parte tua: il sito pubblico è fatto di semplici file statici, l’amministrazione ha bisogno di un host che esegua Node (vedi il README).
 
-Per le parti da 2 a 4 devi avere dimestichezza con un terminale; tutto il resto avviene nel browser.
-
 I nomi di pulsanti e menu sono riportati qui così come GitHub e Vercel li mostrano, in inglese.
+
+## La via breve: con un clic
+
+Senza terminale, e non c’è nulla da installare. Tre passaggi:
+
+1. **Account GitHub:** se non ne hai ancora uno, creane uno su <https://github.com/signup>. Lì stanno i tuoi testi e le tue immagini.
+2. **Account Vercel:** crealo su <https://vercel.com/signup> con «Continue with GitHub»; il piano gratuito si chiama **Hobby**. Vercel mette online il tuo blog. Propone anche GitLab e Bitbucket, ma l’amministrazione funziona solo con GitHub.
+3. **Il tuo blog:** [crealo con questo pulsante](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fgklauda2%2Fgitpress-starter&project-name=my-blog&repository-name=my-blog). Al posto di `my-blog` inserisci un nome tuo, che diventa parte dell’indirizzo, e lascia il repository **privato**. Poi aspetta che il blog sia pronto. Gli avvisi gialli lungo il percorso non hanno importanza.
+
+Se Vercel chiede quale repository vuoi importare, significa che ha perso di vista il pulsante mentre creavi l’account: torna qui e premilo ancora una volta.
+
+Ora apri l’indirizzo del tuo blog con `/admin/` in fondo. L’amministrazione ti guida nella creazione del suo accesso a GitHub. Succede una volta sola; dopo ti basta accedere.
+
+Buono a sapersi:
+
+- **L’indirizzo:** se il nome è già preso, Vercel aggiunge una parola. Puoi cambiare l’indirizzo nel progetto su Vercel in «Settings» → «Domains», meglio se prima di aprire l’amministrazione per la prima volta. Più tardi la pagina di accesso ti mostra dove inserire il nuovo indirizzo su GitHub.
+- **Privato:** il repository deve essere privato. Contiene le tue bozze e, nel file `github-app.json`, la chiave del tuo accesso. Il blog, invece, è comunque visibile a tutti.
+- **Se qualcun altro ha visto la chiave:** apri la tua App su GitHub in «Settings» → «Developer settings» → «GitHub Apps», genera un nuovo client secret ed elimina quello vecchio. Poi inserisci quello nuovo in `github-app.json`. Eliminare solo il file non basta: la vecchia chiave resta nella cronologia del repository.
+- **Backup:** l’amministrazione ha un pulsante apposito in «Impostazioni». Ottieni un file ZIP con tutti i testi, le immagini e le impostazioni, senza la chiave.
+- **Blog di un’organizzazione:** l’amministrazione crea il suo accesso solo nel tuo account personale. Se il repository appartiene a un’organizzazione, segui la via manuale.
+
+## La via manuale
+
+Per le parti da 2 a 4 devi avere dimestichezza con un terminale; tutto il resto avviene nel browser.
 
 ## Che cosa ti serve
 
@@ -125,6 +147,8 @@ Un repository su GitHub dovrebbe restare sotto circa 1 GB, e un singolo file sot
 
 ## Parte 5: La GitHub App per l’accesso
 
+**Il repository è privato e appartiene al tuo account personale? Allora salta questa parte.** L’amministrazione crea l’App da sola quando la apri per la prima volta.
+
 L’amministrazione fa accedere le persone tramite GitHub e salva con i loro permessi. Per questo le serve una GitHub App, creata una sola volta nell’account che possiede il repository del blog. Non ci sono password né secret da copiare.
 
 1. Su GitHub: la tua immagine → «Settings» → «Developer settings» → «GitHub Apps» → «New GitHub App».
@@ -132,7 +156,7 @@ L’amministrazione fa accedere le persone tramite GitHub e salva con i loro per
 3. «Callback URL» / «Redirect URI»: lascia il campo vuoto. Lascia attivato «Expire user authorization tokens».
 4. «Enable Device Flow»: **attivalo**. Ti permette di accedere inserendo un breve codice su GitHub.
 5. «Webhook»: disattiva «Active».
-6. «Permissions» → «Repository permissions» → «Contents»: **Read and write**. Nient’altro.
+6. «Permissions» → «Repository permissions» → «Contents»: **Read and write**, «Commit statuses»: **Read-only**. Con il secondo permesso l’amministrazione può dire quando una modifica è online. Non concedere altri permessi.
 7. «Where can this GitHub App be installed?»: «Only on this account». Crea l’app.
 8. Nella pagina dell’app annota due cose: il **Client ID** e il **nome nel suo indirizzo**, l’ultima parte di `github.com/apps/<nome>` («Public link»). Nessuno dei due è segreto.
 9. «Install App» → installala per il tuo account, «Only select repositories» → il repository del blog.
@@ -144,7 +168,7 @@ Un solo progetto contiene entrambi: il sito pubblico e, sotto `/admin/`, l’amm
 1. Apri <https://vercel.com/signup>, scegli il piano **Hobby** e «Continue with GitHub». Consenti a Vercel di vedere il repository del tuo blog (serve soltanto quello).
 2. «Add New…» → «Project» → importa il repository del blog.
 3. «Project Name»: per esempio `myblog`; diventa parte dell’indirizzo. Lascia le impostazioni di build così come sono: il file `vercel.json` nel tuo blog dice come costruire.
-4. «Environment Variables»: inserisci i due dati della parte 5.
+4. «Environment Variables»: inserisci i due dati della parte 5. Se l’hai saltata, non inserire nulla.
 
    | Variabile | Valore |
    |---|---|
@@ -192,7 +216,7 @@ Chiede il nome del progetto, un dominio se ne hai uno (parte 8) e i due dati del
 3. Quando il dominio risponde, inseriscilo come indirizzo del blog nelle impostazioni dell’amministrazione.
 4. Rimuovi l’indirizzo `.vercel.app` da «Domains» se non vuoi che il blog sia raggiungibile due volte.
 
-L’amministrazione si sposta insieme: si trova sotto `/admin/` del nuovo indirizzo. Nella GitHub App non cambia nulla.
+L’amministrazione si sposta insieme: si trova sotto `/admin/` del nuovo indirizzo. Se ha creato da sola la sua GitHub App, la pagina di accesso lì ti mostra dove inserire il nuovo indirizzo su GitHub. Altrimenti per l’App non cambia nulla.
 
 ## Tenerlo aggiornato
 

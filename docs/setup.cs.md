@@ -10,9 +10,31 @@ Na konci máš:
 
 Kroky používají GitHub pro repozitář a Vercel pro hosting, obojí v bezplatném tarifu. Peníze stojí jen vlastní doména, a ta je volitelná. Jiné hostingy fungují také, jen s větším množstvím vlastní práce: veřejný web jsou obyčejné statické soubory, administrace potřebuje hosting, který spouští Node (viz README).
 
-V částech 2 až 4 bys měl umět pracovat s terminálem; všechno další se odehrává v prohlížeči.
-
 Názvy tlačítek a nabídek jsou tu uvedeny tak, jak je GitHub a Vercel zobrazují v angličtině.
+
+## Krátká cesta: jedním tlačítkem
+
+Bez terminálu a bez instalace. Tři kroky:
+
+1. **Účet na GitHubu:** pokud žádný nemáš, vytvoř si ho na <https://github.com/signup>. Tam budou uložené tvoje texty a obrázky.
+2. **Účet na Vercelu:** vytvoř si ho na <https://vercel.com/signup> přes „Continue with GitHub“; bezplatný tarif se jmenuje **Hobby**. Vercel dá tvůj blog na internet. Nabízí také GitLab a Bitbucket, ale administrace funguje jen s GitHubem.
+3. **Tvůj blog:** [vytvoř ho tímto tlačítkem](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fgklauda2%2Fgitpress-starter&project-name=my-blog&repository-name=my-blog). Místo `my-blog` zadej vlastní název, stane se součástí adresy, a repozitář nech **soukromý**. Pak počkej, až bude blog hotový. Žlutá varování po cestě nic neznamenají.
+
+Když se Vercel ptá, který repozitář chceš importovat, při zakládání účtu na tlačítko zapomněl: vrať se sem a klikni na něj ještě jednou.
+
+Teď otevři adresu svého blogu s `/admin/` na konci. Administrace tě provede vytvořením svého přístupu ke GitHubu. To se dělá jen jednou, potom se už jen přihlašuješ.
+
+Dobré vědět:
+
+- **Adresa:** je-li tvůj název obsazený, Vercel k němu přidá slovo. Adresu můžeš změnit v projektu na Vercelu v „Settings“ → „Domains“, nejlépe dřív, než poprvé otevřeš administraci. Později ti přihlašovací stránka ukáže, kde na GitHubu zadat novou adresu.
+- **Soukromí:** repozitář musí být soukromý. Jsou v něm tvoje koncepty a v souboru `github-app.json` klíč tvého přístupu. Samotný blog je přesto viditelný pro všechny.
+- **Když klíč viděl někdo jiný:** otevři svou aplikaci na GitHubu v „Settings“ → „Developer settings“ → „GitHub Apps“, vygeneruj nový client secret a starý smaž. Potom nový zapiš do `github-app.json`. Jen smazat soubor nestačí: starý klíč zůstane v historii repozitáře.
+- **Záloha:** administrace na ni má tlačítko v „Nastavení“. Dostaneš soubor ZIP se všemi texty, obrázky a nastavením, bez klíče.
+- **Blogy organizace:** administrace vytváří svůj přístup jen ve tvém osobním účtu. Patří-li repozitář organizaci, zvol ruční cestu.
+
+## Ruční cesta
+
+V částech 2 až 4 bys měl umět pracovat s terminálem; všechno další se odehrává v prohlížeči.
 
 ## Co potřebuješ
 
@@ -125,6 +147,8 @@ Repozitář na GitHubu by měl zůstat zhruba pod 1 GB a jednotlivý soubor pod 
 
 ## Část 5: Aplikace GitHub App pro přihlašování
 
+**Je repozitář soukromý a patří tvému osobnímu účtu? Pak tuto část přeskoč.** Administrace si aplikaci vytvoří sama, když ji poprvé otevřeš.
+
 Administrace přihlašuje lidi přes GitHub a ukládá s jejich právy. K tomu potřebuje aplikaci GitHub App, vytvořenou jednou v účtu, kterému patří repozitář blogu. Žádné heslo ani tajný klíč se nekopíruje.
 
 1. Na GitHubu: tvůj obrázek → „Settings“ → „Developer settings“ → „GitHub Apps“ → „New GitHub App“.
@@ -132,7 +156,7 @@ Administrace přihlašuje lidi přes GitHub a ukládá s jejich právy. K tomu p
 3. „Callback URL“ / „Redirect URI“: nech prázdné. „Expire user authorization tokens“ nech zapnuté.
 4. „Enable Device Flow“: **zapni**. Díky tomu se přihlásíš zadáním krátkého kódu na GitHubu.
 5. „Webhook“: vypni „Active“.
-6. „Permissions“ → „Repository permissions“ → „Contents“: **Read and write**. Nic dalšího.
+6. „Permissions“ → „Repository permissions“ → „Contents“: **Read and write**, „Commit statuses“: **Read-only**. Díky druhému oprávnění může administrace říct, kdy je změna online. Nic dalšího.
 7. „Where can this GitHub App be installed?“: „Only on this account“. Vytvoř aplikaci.
 8. Na stránce aplikace si poznamenej dvě věci: **Client ID** a **název v její adrese**, tedy poslední část `github.com/apps/<název>` („Public link“). Ani jedno není tajné.
 9. „Install App“ → nainstaluj ji pro svůj účet, „Only select repositories“ → repozitář blogu.
@@ -144,7 +168,7 @@ Jeden projekt obsahuje obojí: veřejný web a pod `/admin/` administraci.
 1. Otevři <https://vercel.com/signup>, zvol tarif **Hobby** a „Continue with GitHub“. Povol Vercelu vidět repozitář svého blogu (stačí jen ten).
 2. „Add New…“ → „Project“ → importuj repozitář blogu.
 3. „Project Name“: například `myblog`; stane se součástí adresy. Nastavení sestavení nech, jak jsou: jak se má sestavovat, říká soubor `vercel.json` v tvém blogu.
-4. „Environment Variables“: zadej dvě věci z části 5.
+4. „Environment Variables“: zadej dvě hodnoty z části 5. Pokud je tahle část přeskočená, nezadávej nic.
 
    | Proměnná | Hodnota |
    |---|---|
@@ -192,7 +216,7 @@ Zeptá se na název projektu, na doménu, pokud nějakou máš (část 8), a na 
 3. Až doména odpovídá, zadej ji jako adresu blogu v nastavení administrace.
 4. Odeber adresu `.vercel.app` z „Domains“, pokud nechceš, aby byl blog dostupný dvakrát.
 
-Administrace se přesune s blogem: je na `/admin/` nové adresy. V aplikaci GitHub App se nic nemění.
+Administrace se přesune s blogem: najdeš ji na `/admin/` nové adresy. Pokud si svou GitHub App vytvořila sama, přihlašovací stránka tam ukáže, kde na GitHubu zadat novou adresu. V opačném případě se v aplikaci nic nemění.
 
 ## Udržování v aktuálním stavu
 

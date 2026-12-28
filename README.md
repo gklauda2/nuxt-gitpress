@@ -6,7 +6,7 @@ Blog software for statically served blogs, with an administration to write in. T
 
 **Try the administration:** [nuxt-gitpress.vercel.app/admin/](https://nuxt-gitpress.vercel.app/admin/) is open to everyone, without an account. Everything can be changed there, and nothing is saved.
 
-**Set up a blog:** [docs/setup.md](docs/setup.md) leads from the GitHub account to the running blog, step by step.
+**Create a blog at the push of a button:** with an account at GitHub and one at Vercel, both free, [this button](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fgklauda2%2Fgitpress-starter&project-name=my-blog&repository-name=my-blog) copies the [starting blog](https://github.com/gklauda2/gitpress-starter) and puts it online. `/admin/` at its address leads through the rest. [docs/setup.md](docs/setup.md) has the details, and the way by hand.
 
 ## Layout
 
@@ -381,7 +381,9 @@ Saving in the editor is a commit; the host then rebuilds the public site.
 
 ### Sign-in and saving through GitHub
 
-Sign-in runs through a GitHub App; the sign-in page is `/login`. There are two ways, and the variables decide which one is used:
+**Set up by the administration.** An administration at Vercel that has no App yet creates one with whoever opens it first: through the manifest of GitHub, in the account the repository belongs to, with the rights it needs. After the first sign-in it writes client ID, name, client secret and its own address into `github-app.json` in the root of the blog, together with the workflow for updates if that is missing, as one commit (`server/utils/githubApp.ts`). It asks for a private repository first and stores nothing before. The private key GitHub hands out is thrown away. `.gitattributes` marks the file as `export-ignore`, so that archives of the repository, the backup among them, come without it. If the repository is made public later, the sign-in warns of it. Under an address the file does not name, the sign-in page leads to the settings of the App, where the new callback URL belongs. Repositories of an organization are not covered: there the App is created by hand.
+
+Sign-in runs through that GitHub App or one created by hand; the sign-in page is `/login`. There are two ways, and what is known of the App decides which one is used:
 
 - **By code** (the device flow of GitHub), with a client ID and no client secret: the administration shows a short code, the user enters it at GitHub, and the server asks GitHub until that happened. Nothing secret has to be stored and no callback address registered. If the App does not reach the repository yet, the administration leads to the page where it is installed. What this way cannot prevent: whoever talks an editor into entering a code they asked for themselves is signed in with that editor's rights. The sign-in page and the setup guide warn of it; a client secret, that is the other way, rules it out. Tested with GitHub and Vercel; the renewal of the sign-in after eight hours so far against a mock only.
 - **Over GitHub and back**, with a client secret as well (`nuxt-auth-utils`): the App needs the callback URL of the administration.
@@ -393,6 +395,8 @@ The server puts the token into an encrypted session cookie that scripts in the b
 - **Token expiry:** tokens of a GitHub App are valid for eight hours; the server renews them on its own. If that fails, the session ends and the editor asks for a new sign-in.
 - **Reading:** with a repository configured, the editor reads posts, pages, sidebar boxes and settings from GitHub, not from the build. The build lags one deploy behind every save.
 - **Writing:** the front matter of a file is preserved as far as it has not changed, including fields the editor does not know (`shared/utils/contentFile.ts`, used for posts, pages and sidebar boxes). If the date or the slug of a post changes, or the slug of a page, the file name changes: the new file is created, then the old one is removed (two commits).
+- **Backup:** the settings hand out the whole blog as a ZIP file. GitHub packs it; the server only passes on its address, valid for a few minutes (`server/api/backup.post.ts`).
+- **Until it is online:** the host reports every build to GitHub as the status of its commit. The administration follows the commits it writes (`PublishStatus.vue`) and says when a change is online or its build failed, in a dialog after a change of the look or an update of the software, otherwise in a notice. The App needs the right "Commit statuses: Read-only" for it; an App without it goes on working, and only the notice is missing.
 - **Conflict:** if the file was changed elsewhere since it was loaded, GitHub rejects the save. The editor reports this and overwrites nothing. The same holds for the order of the sidebar boxes: every file is compared with the version that was loaded before the commit is built, and the branch only moves forward.
 - Ctrl+S saves on the screens for a post, a page and the settings. Unsaved changes are marked in the header, and the editor asks before you leave them.
 - While a post or a page has unsaved changes, the editor keeps a copy of the draft in the storage of the browser. If the browser crashes or the tab is closed, the same post offers that copy the next time it is opened: "Restore" takes it over, "Discard" removes it. The copy never leaves the browser and is removed with the next save.
@@ -418,7 +422,7 @@ The defaults are in `layers/editor/nuxt.config.ts`; a site overrides paths in it
 1. "Settings" → "Developer settings" → "GitHub Apps" → "New GitHub App".
 2. Leave "Callback URL" empty and switch on "Enable Device Flow".
 3. Switch off "Webhook".
-4. "Repository permissions" → "Contents": "Read and write". Nothing else.
+4. "Repository permissions" → "Contents": "Read and write", "Commit statuses": "Read-only". Nothing else.
 5. Create the app, note the client ID and the name in its address.
 6. "Install App": install it only for the repository of the blog.
 
