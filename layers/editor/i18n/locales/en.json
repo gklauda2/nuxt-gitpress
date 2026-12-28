@@ -50,7 +50,8 @@
         "permission": "This GitHub account may not write to the repository of the blog, or the GitHub App is not installed for it.",
         "setup": "Sign-in is not set up yet: the client ID of the GitHub App is missing on the server.",
         "repository": "The administration knows no repository to save to. Set the variable NUXT_EDITOR_REPOSITORY at your host and build again.",
-        "login": "Signing in with GitHub failed. Please try again."
+        "login": "Signing in with GitHub failed. Please try again.",
+        "app": "GitHub did not report the new access. Please create it once more."
       },
       "device": {
         "enter": "Enter this code at GitHub to sign in:",
@@ -66,6 +67,46 @@
         "install": "Allow access at GitHub",
         "again": "I have allowed access",
         "stillNoAccess": "GitHub still reports no write access to the repository of the blog."
+      },
+      "setup": {
+        "title": "Set up the administration",
+        "intro": "Once, and it takes a few minutes. Afterwards you only sign in.",
+        "steps": {
+          "app": "Access",
+          "switch": "Switch",
+          "code": "Sign in",
+          "access": "Your blog"
+        },
+        "which": "Which one do you want to use?",
+        "shared": {
+          "title": "Access of the package author",
+          "lead": "With this you put your trust in the author of nuxt-gitpress: you give a private person access to the contents of your blog. Only do this if you know them personally.",
+          "easier": "Two steps fewer to set up",
+          "support": "The author can look at your blog and help you",
+          "dependent": "You are not independent: the author can technically read and change the repository you allow. Without this access nobody can sign in, and the author can end it.",
+          "trust": "I know the author of nuxt-gitpress personally and trust them.",
+          "button": "Use the access of the author"
+        },
+        "own": {
+          "title": "An access of your own",
+          "independent": "Independent: it belongs to you alone",
+          "private": "Nobody else can reach your blog with it",
+          "more": "A few clicks more at GitHub, shown with pictures",
+          "button": "Create my own access"
+        },
+        "later": "You can change this later.",
+        "create": "GitHub opens with everything filled in. Scroll down there and press the green button “Create GitHub App”. You are then led back here.",
+        "switch": "Your access is made. One switch is still off, and only you can turn it on: tick “Enable Device Flow” at GitHub and press the green button “Save changes” further down.",
+        "openSwitch": "Open the page at GitHub",
+        "switched": "The switch is on",
+        "switchWaiting": "When you come back to this window, it goes on by itself.",
+        "stillOff": "GitHub still reports the switch as off. Did you press “Save changes”?",
+        "picture": "Part of the page at GitHub: the box “Enable Device Flow” with a tick, further down the green button “Save changes”.",
+        "startOver": "Start again from the beginning",
+        "unfinished": "You are signed in, but the access could not be saved to your blog. Sign out and in again to repeat it; otherwise the next sign-in starts from the beginning.",
+        "brings": "Advantage",
+        "costs": "Cost",
+        "why": "The administration saves your texts to GitHub and needs an access there, which GitHub calls a “GitHub App”."
       }
     },
     "errors": {

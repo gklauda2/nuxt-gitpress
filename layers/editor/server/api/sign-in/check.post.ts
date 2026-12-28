@@ -3,7 +3,7 @@
 // access to the repository, without a new code.
 type State = 'pending' | 'expired' | 'denied' | 'done' | 'account' | 'access'
 
-export default defineEventHandler(async (event): Promise<{ state: State, interval?: number, install?: string }> => {
+export default defineEventHandler(async (event): Promise<{ state: State, interval?: number, install?: string, unfinished?: boolean }> => {
   requireDeviceSignIn(event)
   requireOwnOrigin(event)
   setResponseHeader(event, 'Cache-Control', 'no-store')
@@ -19,16 +19,17 @@ export default defineEventHandler(async (event): Promise<{ state: State, interva
   const wait = Math.ceil((device.nextPollAt - Date.now()) / 1000)
   if (wait > 0) return { state: 'pending', interval: wait }
 
-  const { clientId, tokenURL } = useRuntimeConfig(event).oauth.github
+  const clientId = githubApp(event)!.clientId
+  const { tokenURL } = useRuntimeConfig(event).oauth.github
   const answer = await askGithub<{ access_token?: string, refresh_token?: string, expires_in?: number, interval?: number }>(String(tokenURL), {
-    client_id: String(clientId),
+    client_id: clientId,
     device_code: device.deviceCode,
     grant_type: 'urn:ietf:params:oauth:grant-type:device_code'
   })
   if (answer.access_token) {
     // GitHub hands out the token once. It is kept before anything else is
     // asked, so that an answer that fails to come does not cost the sign-in.
-    const tokens = tokensFromResponse(answer)
+    const tokens = { ...tokensFromResponse(answer), clientId }
     await replaceUserSession(event, { secure: { waiting: tokens } })
     try {
       return await finishDeviceSignIn(event, tokens)

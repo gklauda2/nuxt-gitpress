@@ -23,10 +23,14 @@ interface DeviceSession {
   waiting?: StoredTokens
 }
 
-/** How this instance signs in: with a secret over GitHub and back, without one by code. */
-export function signInMethod(event?: H3Event): 'web' | 'device' {
-  const { clientId, clientSecret } = useRuntimeConfig(event).oauth.github
-  return clientId && !clientSecret ? 'device' : 'web'
+/**
+ * How this instance signs in: with a secret over GitHub and back, without one
+ * by code. A new blog without an App has to be given one first.
+ */
+export function signInMethod(event: H3Event): 'web' | 'device' | 'setup' {
+  const { clientSecret } = useRuntimeConfig(event).oauth.github
+  if (clientSecret) return 'web'
+  return githubApp(event) ? 'device' : 'setup'
 }
 
 export function requireDeviceSignIn(event: H3Event) {
@@ -41,25 +45,32 @@ export async function deviceSession(event: H3Event): Promise<DeviceSession> {
 
 /** Where the App is given access to a repository; nothing if its name is not known. */
 export function installAddress(event: H3Event): string | undefined {
-  const { appName, githubURL } = useRuntimeConfig(event).editor
-  return appName ? `${githubURL}/apps/${encodeURIComponent(String(appName))}/installations/new` : undefined
+  const name = githubApp(event)?.name
+  return name ? `${useRuntimeConfig(event).editor.githubURL}/apps/${encodeURIComponent(name)}/installations/new` : undefined
 }
 
-/** A call to one of the sign-in addresses of GitHub, which report problems in the body of a 200. */
+/** Where the owner of the App switches on that it signs in by code; nothing if its name is not known. */
+export function switchAddress(event: H3Event): string | undefined {
+  const name = githubApp(event)?.name
+  return name ? `${useRuntimeConfig(event).editor.githubURL}/settings/apps/${encodeURIComponent(name)}` : undefined
+}
+
+/** A call to one of the sign-in addresses of GitHub, which name problems in the body, whatever the status. */
 export async function askGithub<T>(address: string, fields: Record<string, string>): Promise<T & { error?: string }> {
   try {
     return await $fetch<T & { error?: string }>(address, {
       method: 'POST',
       headers: { 'Accept': 'application/json', 'User-Agent': 'blog-editor' },
-      body: new URLSearchParams(fields)
-    })
+      body: new URLSearchParams(fields),
+      ignoreResponseError: true
+    }) ?? {} as T
   } catch {
     throw createError({ statusCode: 502, statusMessage: 'GitHub unreachable' })
   }
 }
 
 /** Opens the session if the account may write; otherwise keeps the token until the App reaches the repository. */
-export async function finishDeviceSignIn(event: H3Event, tokens: StoredTokens): Promise<{ state: 'done' | 'account' | 'access' | 'expired', install?: string }> {
+export async function finishDeviceSignIn(event: H3Event, tokens: StoredTokens): Promise<{ state: 'done' | 'account' | 'access' | 'expired', install?: string, unfinished?: boolean }> {
   const config = useRuntimeConfig(event)
   let account: { login?: string, name?: string, avatar_url?: string }
   try {
@@ -84,9 +95,12 @@ export async function finishDeviceSignIn(event: H3Event, tokens: StoredTokens): 
     await replaceUserSession(event, { secure: { waiting: tokens } })
     return { state: 'access', install: installAddress(event) }
   }
+  // A blog that was just given its App learns it here for good.
+  const chosen = chosenApp(event)
+  const unfinished = chosen ? !await rememberApp(event, chosen, tokens.accessToken) : false
   await replaceUserSession(event, {
     user: { login, name: account.name || login, avatarUrl: account.avatar_url ?? '' },
     secure: tokens
   })
-  return { state: 'done' }
+  return { state: 'done', ...(unfinished ? { unfinished } : {}) }
 }

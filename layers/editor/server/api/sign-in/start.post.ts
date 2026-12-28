@@ -1,11 +1,14 @@
 // Begins a sign-in by code: GitHub makes the code the user enters there.
-export default defineEventHandler(async (event) => {
+export default defineEventHandler(async (event): Promise<{ switchAt: string } | { code: string, address: string, interval: number }> => {
   requireDeviceSignIn(event)
   requireOwnOrigin(event)
   setResponseHeader(event, 'Cache-Control', 'no-store')
 
-  const { editor, oauth } = useRuntimeConfig(event)
-  const answer = await askGithub<{ device_code?: string, user_code?: string, verification_uri?: string, expires_in?: number, interval?: number }>(String(editor.deviceURL), { client_id: String(oauth.github.clientId) })
+  const answer = await askGithub<{ device_code?: string, user_code?: string, verification_uri?: string, expires_in?: number, interval?: number }>(String(useRuntimeConfig(event).editor.deviceURL), { client_id: githubApp(event)!.clientId })
+  // A new App does not sign in by code until its owner allows it. GitHub has
+  // no way to ask for that while the App is made.
+  const switchAt = switchAddress(event)
+  if (answer.error === 'device_flow_disabled' && switchAt) return { switchAt }
   if (!answer.device_code || !answer.user_code || !answer.verification_uri) {
     console.error('GitHub sign-in by code:', answer.error ?? 'no code received')
     throw createError({ statusCode: 502, statusMessage: 'No code received' })
@@ -25,5 +28,5 @@ export default defineEventHandler(async (event) => {
       }
     }
   })
-  return { code: answer.user_code, address: answer.verification_uri, interval, expiresIn }
+  return { code: answer.user_code, address: answer.verification_uri, interval }
 })

@@ -4,9 +4,14 @@ definePageMeta({ layout: 'admin' })
 const route = useRoute()
 const { t } = useI18n()
 const { configured, signedIn } = useEditorSession()
-const signInMethod = useState<'web' | 'device'>('editor-sign-in', () => 'web')
+const signInMethod = useState<'web' | 'device' | 'setup'>('editor-sign-in', () => 'web')
 // Built without a repository: there is nothing a sign-in could be checked against.
 const incomplete = useState('editor-incomplete', () => false)
+
+// A new blog whose administration is given its GitHub App here.
+const setup = useState<{ chosen?: 'own' | 'shared', shared: boolean }>('editor-setup', () => ({ shared: false }))
+const settingUp = computed(() => !incomplete.value && (signInMethod.value === 'setup' || !!setup.value.chosen))
+const step = ref<SetupStep>('app')
 
 // Only targets within the editor, so that the address cannot lead elsewhere.
 const nextPath = computed(() => {
@@ -20,7 +25,8 @@ const problems = computed<Record<string, string>>(() => ({
   account: t('editor.login.errors.account'),
   permission: t('editor.login.errors.permission'),
   setup: t('editor.login.errors.setup'),
-  login: t('editor.login.errors.login')
+  login: t('editor.login.errors.login'),
+  app: t('editor.login.errors.app')
 }))
 const problem = computed(() => incomplete.value ? t('editor.login.errors.repository') : problems.value[String(route.query.error ?? '')])
 
@@ -39,14 +45,24 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.login.title')
 </script>
 
 <template>
-  <div class="mx-auto max-w-md p-4 pt-16">
+  <div
+    class="mx-auto p-4 pt-16"
+    :class="settingUp ? 'max-w-2xl' : 'max-w-md'"
+  >
     <h1 class="mb-1 text-xl font-semibold">
-      {{ t('editor.login.title') }}
+      {{ settingUp ? t('editor.login.setup.title') : t('editor.login.title') }}
     </h1>
     <!-- Seen by everyone who finds this address: it does not say which repository. -->
     <p class="mb-5 text-muted">
-      {{ t('editor.login.intro') }}
+      {{ settingUp ? t('editor.login.setup.intro') : t('editor.login.intro') }}
     </p>
+
+    <SetupSteps
+      v-if="settingUp"
+      :step="step"
+      :own="setup.chosen !== 'shared'"
+      class="mb-8"
+    />
 
     <UAlert
       v-if="problem"
@@ -57,9 +73,15 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.login.title')
       class="mb-4"
     />
 
+    <SetupChoice
+      v-if="signInMethod === 'setup' && !incomplete"
+      :shared="setup.shared"
+    />
     <DeviceSignIn
-      v-if="signInMethod === 'device' && !incomplete"
+      v-else-if="signInMethod === 'device' && !incomplete"
       :next="nextPath"
+      :setting-up="settingUp"
+      @step="step = $event"
     />
     <UButton
       v-else-if="!incomplete"

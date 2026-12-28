@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { createResolver } from 'nuxt/kit'
 
 const { resolve } = createResolver(import.meta.url)
@@ -27,6 +28,21 @@ const oneProject = process.env.BLOG_ONE_PROJECT === '1'
 // An administration for everyone to try out: `gitpress build … --demo`. It has
 // no repository, whatever else is set, so there is nowhere to save to.
 const demo = process.env.BLOG_DEMO === '1'
+
+// The GitHub App of the sign-in, written into the repository of the blog by
+// the administration when it was set up (server/utils/githubApp.ts). Variables
+// of the instance win. Nuxt is started in the folder of the blog.
+function chosenApp(): { clientId: string, name: string } {
+  const none = { clientId: '', name: '' }
+  try {
+    const { clientId, name } = JSON.parse(readFileSync(join(process.cwd(), 'github-app.json'), 'utf8')) as { clientId?: unknown, name?: unknown }
+    return typeof clientId === 'string' && typeof name === 'string' ? { clientId, name } : none
+  }
+  catch {
+    return none
+  }
+}
+const app = demo ? { clientId: '', name: '' } : chosenApp()
 
 // The editor, with a small server part for the sign-in via GitHub. It is the
 // whole of the administration: the pages of the blog are not part of it.
@@ -90,7 +106,10 @@ export default defineNuxtConfig({
       // For the sign-in by code (server/utils/deviceSignIn.ts): the name of the
       // GitHub App in github.com/apps/<name>, so that the administration can
       // lead to where it is installed. NUXT_EDITOR_APP_NAME
-      appName: '',
+      appName: app.name,
+      // An App that serves every blog that wants it: its client ID and name.
+      // A new blog can then choose between this one and one of its own.
+      sharedApp: { clientId: '', name: '' },
       // Only a test changes these addresses.
       deviceURL: 'https://github.com/login/device/code',
       githubURL: 'https://github.com'
@@ -101,7 +120,7 @@ export default defineNuxtConfig({
     // Flow"). Only a test changes the addresses.
     oauth: {
       github: {
-        clientId: '',
+        clientId: app.clientId,
         clientSecret: '',
         authorizationURL: 'https://github.com/login/oauth/authorize',
         tokenURL: 'https://github.com/login/oauth/access_token',

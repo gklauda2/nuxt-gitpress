@@ -9,6 +9,8 @@ export interface StoredTokens {
   refreshToken?: string
   // Point in time in milliseconds; missing for tokens without expiry.
   expiresAt?: number
+  // The GitHub App that gave the token, and that alone can renew it.
+  clientId?: string
 }
 
 interface TokenResponse {
@@ -35,20 +37,20 @@ export function tokensFromResponse(tokens: TokenResponse): StoredTokens {
 // lose, then the user signs in again.
 const refreshing = new Map<string, Promise<StoredTokens>>()
 
-async function refresh(refreshToken: string): Promise<StoredTokens> {
+async function refresh(refreshToken: string, clientId?: string): Promise<StoredTokens> {
   const config = useRuntimeConfig().oauth.github
   const tokens = await $fetch<TokenResponse>(String(config.tokenURL), {
     method: 'POST',
     headers: { Accept: 'application/json' },
     body: new URLSearchParams({
       grant_type: 'refresh_token',
-      client_id: String(config.clientId),
+      client_id: clientId || String(config.clientId),
       // A sign-in by code has none, and GitHub asks for none to renew it.
       ...(config.clientSecret ? { client_secret: String(config.clientSecret) } : {}),
       refresh_token: refreshToken
     })
   })
-  return tokensFromResponse(tokens)
+  return { ...tokensFromResponse(tokens), ...(clientId ? { clientId } : {}) }
 }
 
 /** The valid token of the session; refreshes it if it has expired. Without a sign-in 401. */
@@ -68,7 +70,7 @@ export async function freshAccessToken(event: H3Event): Promise<string> {
 
   let job = refreshing.get(refreshToken)
   if (!job) {
-    job = refresh(refreshToken).finally(() => refreshing.delete(refreshToken))
+    job = refresh(refreshToken, stored.clientId).finally(() => refreshing.delete(refreshToken))
     refreshing.set(refreshToken, job)
   }
   try {

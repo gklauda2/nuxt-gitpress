@@ -6,7 +6,12 @@ import { useClipboard, useEventListener, useTimeoutFn } from '@vueuse/core'
 const props = defineProps<{
   // Where to go afterwards, a path of the editor.
   next: string
+  // The blog is being given its GitHub App: the steps follow each other
+  // without a button to begin with.
+  settingUp?: boolean
 }>()
+
+const emit = defineEmits<{ step: [step: SetupStep] }>()
 
 type State = 'pending' | 'expired' | 'denied' | 'done' | 'account' | 'access'
 
@@ -19,6 +24,9 @@ const given = ref<{ code: string, address: string }>()
 const problem = ref<string>()
 // Signed in at GitHub, but the App has no access to the repository yet.
 const access = ref<{ install?: string }>()
+// The App does not sign in by code yet; its owner allows that at GitHub.
+const switchAt = ref<string>()
+const toast = useToast()
 
 const wait = ref(5000)
 const { start: checkLater, stop } = useTimeoutFn(check, wait, { immediate: false })
@@ -36,6 +44,7 @@ onMounted(async () => {
     const answer = await $fetch('/api/sign-in/state')
     if (answer.state === 'pending') showCode(answer)
     else if (answer.state === 'access') await check()
+    else if (props.settingUp) await begin()
   } catch {
     // Then the sign-in begins with the button.
   } finally {
@@ -43,9 +52,15 @@ onMounted(async () => {
   }
 })
 
-// Back from GitHub, where the App was given access: no need to say so.
+// Back from GitHub, where the App was allowed something: no need to say so.
 useEventListener('focus', () => {
-  if (access.value && !pending.value) check()
+  if (pending.value) return
+  if (access.value) check()
+  else if (switchAt.value) begin()
+})
+
+watchEffect(() => {
+  emit('step', switchAt.value ? 'switch' : access.value ? 'access' : 'code')
 })
 
 async function begin() {
@@ -53,7 +68,12 @@ async function begin() {
   problem.value = undefined
   access.value = undefined
   try {
-    const answer = await $fetch<{ code: string, address: string, interval: number }>('/api/sign-in/start', { method: 'POST' })
+    const answer = await $fetch('/api/sign-in/start', { method: 'POST' })
+    if ('switchAt' in answer) {
+      switchAt.value = answer.switchAt
+      return
+    }
+    switchAt.value = undefined
     showCode(answer)
   } catch {
     problem.value = t('editor.login.errors.login')
@@ -78,7 +98,7 @@ async function inTurn(task: () => Promise<void>) {
 }
 
 async function ask() {
-  let answer: { state: State, interval?: number, install?: string }
+  let answer: { state: State, interval?: number, install?: string, unfinished?: boolean }
   try {
     answer = await $fetch('/api/sign-in/check', { method: 'POST' })
   } catch {
@@ -95,12 +115,29 @@ async function ask() {
   given.value = undefined
   if (answer.state === 'done') {
     await loadSession()
+    if (answer.unfinished) toast.add({ title: t('editor.login.setup.unfinished'), color: 'warning', icon: 'i-lucide-triangle-alert', duration: 0 })
     await navigateTo(props.next, { replace: true })
   } else if (answer.state === 'access') {
     access.value = { install: answer.install }
   } else {
     access.value = undefined
     problem.value = answer.state === 'account' ? t('editor.login.errors.account') : t(`editor.login.device.${answer.state}`)
+  }
+}
+
+async function switched() {
+  await begin()
+  if (switchAt.value) problem.value = t('editor.login.setup.stillOff')
+}
+
+async function startOver() {
+  pending.value = true
+  try {
+    await $fetch('/api/sign-in/app', { method: 'DELETE' })
+    reloadNuxtApp({ force: true })
+  } catch {
+    problem.value = t('editor.login.errors.login')
+    pending.value = false
   }
 }
 
@@ -169,6 +206,37 @@ onBeforeUnmount(stop)
       </div>
 
       <div
+        v-else-if="switchAt"
+        class="space-y-4"
+      >
+        <p>{{ t('editor.login.setup.switch') }}</p>
+        <SwitchPicture />
+        <UButton
+          icon="i-simple-icons-github"
+          color="neutral"
+          size="lg"
+          block
+          :to="switchAt"
+          target="_blank"
+        >
+          {{ t('editor.login.setup.openSwitch') }}
+        </UButton>
+        <UButton
+          color="neutral"
+          variant="outline"
+          size="lg"
+          block
+          :loading="pending"
+          @click="switched"
+        >
+          {{ t('editor.login.setup.switched') }}
+        </UButton>
+        <p class="text-muted">
+          {{ t('editor.login.setup.switchWaiting') }}
+        </p>
+      </div>
+
+      <div
         v-else-if="access"
         class="space-y-4"
       >
@@ -198,7 +266,7 @@ onBeforeUnmount(stop)
     </div>
 
     <UButton
-      v-if="!given && !access"
+      v-if="!given && !access && !switchAt"
       icon="i-simple-icons-github"
       color="neutral"
       size="lg"
@@ -207,6 +275,17 @@ onBeforeUnmount(stop)
       @click="begin"
     >
       {{ t('editor.login.signIn') }}
+    </UButton>
+
+    <UButton
+      v-if="settingUp"
+      color="neutral"
+      variant="link"
+      class="mt-4 px-0"
+      :disabled="pending"
+      @click="startOver"
+    >
+      {{ t('editor.login.setup.startOver') }}
     </UButton>
   </div>
 </template>
