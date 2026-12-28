@@ -197,7 +197,7 @@ Druhý projekt na Vercelu, ze stejného repozitáře.
 5. „Settings“ → „Git“ → „Ignored Build Step“ → „Custom“:
 
    ```bash
-   git diff --quiet HEAD^ HEAD -- nuxt.config.ts content.config.ts package.json package-lock.json vercel.json theme themes content/settings.yml
+   node ignore-build.mjs --admin
    ```
 
    Administrace čte a zapisuje texty přímo na GitHubu a při ukládání se nemusí znovu sestavovat.
@@ -229,7 +229,9 @@ Administrace si může adresu `.vercel.app` ponechat. Pokud ji změníš, změň
 
 ## Udržování v aktuálním stavu
 
-- **Nová verze softwaru:** administrace si jí všimne. Kdo je přihlášen, uvidí upozornění s tlačítkem; tlačítko zvýší verzi v souboru `package.json` tvého blogu a tento commit s ní znovu sestaví veřejný web i administraci. Ručně to jde příkazem `npm install nuxt-gitpress@latest` ve složce svého blogu, potom vytvoř commit a odešli ho. Dokud se nestane jedno z toho, zůstává tvůj blog u verze, kterou má.
+- **Aktualizace samy od sebe:** workflow na GitHubu (`.github/workflows/update.yml`) se dívá každý den. Novou verzi softwaru nebo opravenou bezpečnostní díru převezme hned, všechno ostatní v pondělí, a jen pokud se s tím blog dá stále sestavit. Když se aktualizace nepodaří, oznámí to issue v repozitáři blogu. Ve veřejném repozitáři GitHub workflow po 60 dnech bez aktivity vypne; znovu ho zapneš přes „Actions“ → „Update“ → „Enable workflow“.
+- **Nová verze softwaru:** administrace si jí všimne. Kdo je přihlášen, uvidí upozornění s tlačítkem; tlačítko zvýší verzi v souboru `package.json` tvého blogu a tento commit s ní znovu sestaví veřejný web i administraci. Ručně to jde příkazem `npm install nuxt-gitpress@latest` ve složce svého blogu, potom vytvoř commit a odešli ho.
+- **Už nepíšeš:** smaž na Vercelu projekt administrace. Veřejný web běží dál i bez ní a nezůstane žádný server, který by mohl zastarat.
 - **Práce na vlastním počítači:** `git pull`, potom `npm install`, aby tvůj počítač měl tu verzi softwaru, kterou uvádí repozitář. Pro místní přihlašování zkopíruj `.env.example` do `.env` a vyplň ho.
 - **Vlastní vzhled:** zkopíruj složku `node_modules/nuxt-gitpress/themes/default` do svého blogu jako `theme/` a uveď ho v `nuxt.config.ts` (komentář tam říká jak). V souboru `theme/app/assets/css/main.css` změň řádek `@source "../../../../../layers";` na `@source "../../../../node_modules/nuxt-gitpress/layers";`: říká stylopisu, kde jsou komponenty softwaru. Oddíl README „Creating a theme“ vyjmenovává, co šablona poskytuje.
 

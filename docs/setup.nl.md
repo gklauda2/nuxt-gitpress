@@ -197,7 +197,7 @@ Een tweede project bij Vercel, uit dezelfde repository.
 5. “Settings” → “Git” → “Ignored Build Step” → “Custom”:
 
    ```bash
-   git diff --quiet HEAD^ HEAD -- nuxt.config.ts content.config.ts package.json package-lock.json vercel.json theme themes content/settings.yml
+   node ignore-build.mjs --admin
    ```
 
    De beheeromgeving leest en schrijft de teksten rechtstreeks bij GitHub en hoeft niet opnieuw te worden gebouwd wanneer je opslaat.
@@ -229,7 +229,9 @@ De beheeromgeving kan haar `.vercel.app`-adres houden. Wijzig je het, wijzig dan
 
 ## Up-to-date blijven
 
-- **Nieuwe versie van de software:** de beheeromgeving merkt die op. Wie is aangemeld, ziet een melding met een knop; de knop verhoogt de versie in de `package.json` van je blog, en die commit bouwt de openbare site en de beheeromgeving daarmee opnieuw. Met de hand is het `npm install nuxt-gitpress@latest` in de map van je blog, daarna commit en push. Tot een van de twee gebeurt, blijft je blog op de versie die het heeft.
+- **Updates vanzelf:** een workflow bij GitHub (`.github/workflows/update.yml`) kijkt elke dag. Een nieuwe versie van de software of een gedicht beveiligingslek neemt hij meteen over, al het andere op maandag, en alleen als het blog er nog mee gebouwd kan worden. Mislukt een update, dan meldt een issue in de repository van het blog dat. In een openbare repository schakelt GitHub de workflow na 60 dagen zonder activiteit uit; "Actions" → "Update" → "Enable workflow" zet hem weer aan.
+- **Nieuwe versie van de software:** de beheeromgeving merkt die op. Wie is aangemeld, ziet een melding met een knop; de knop verhoogt de versie in de `package.json` van je blog, en die commit bouwt de openbare site en de beheeromgeving daarmee opnieuw. Met de hand is het `npm install nuxt-gitpress@latest` in de map van je blog, daarna commit en push.
+- **Je schrijft niet meer:** verwijder bij Vercel het project van de beheeromgeving. De openbare site draait zonder verder, en er blijft geen server achter die kan verouderen.
 - **Lokaal werken:** `git pull`, daarna `npm install`, zodat je computer de versie van de software heeft die de repository noemt. Om je lokaal aan te melden kopieer je `.env.example` naar `.env` en vul je het in.
 - **Een eigen uiterlijk:** kopieer de map `node_modules/nuxt-gitpress/themes/default` als `theme/` naar je blog en noem het in `nuxt.config.ts` (de opmerking daar zegt hoe). Wijzig in `theme/app/assets/css/main.css` de regel `@source "../../../../../layers";` in `@source "../../../../node_modules/nuxt-gitpress/layers";`: die vertelt de stylesheet waar de componenten van de software staan. Het README-gedeelte “Creating a theme” somt op wat een thema levert.
 

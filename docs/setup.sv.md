@@ -197,7 +197,7 @@ Ett andra projekt hos Vercel, från samma repo.
 5. ”Settings” → ”Git” → ”Ignored Build Step” → ”Custom”:
 
    ```bash
-   git diff --quiet HEAD^ HEAD -- nuxt.config.ts content.config.ts package.json package-lock.json vercel.json theme themes content/settings.yml
+   node ignore-build.mjs --admin
    ```
 
    Administrationen läser och skriver texterna direkt hos GitHub och behöver inte byggas om när du sparar.
@@ -229,7 +229,9 @@ Administrationen kan behålla sin `.vercel.app`-adress. Om du ändrar den, ändr
 
 ## Hålla den uppdaterad
 
-- **Ny version av programvaran:** administrationen märker den. Den som är inloggad ser ett meddelande med en knapp; knappen höjer versionen i din bloggs `package.json`, och den commiten bygger om den publika webbplatsen och administrationen med den. För hand är det `npm install nuxt-gitpress@latest` i din bloggs mapp, sedan committa och pusha. Tills något av de två sker stannar din blogg på den version den har.
+- **Uppdateringar av sig själva:** ett workflow hos GitHub (`.github/workflows/update.yml`) tittar varje dag. En ny version av programvaran eller ett tätat säkerhetshål tas över genast, allt annat på måndagar, och bara om bloggen fortfarande går att bygga. Misslyckas en uppdatering meddelar ett issue i bloggens repo det. I ett publikt repo stänger GitHub av workflowet efter 60 dagar utan aktivitet; ”Actions” → ”Update” → ”Enable workflow” slår på det igen.
+- **Ny version av programvaran:** administrationen märker den. Den som är inloggad ser ett meddelande med en knapp; knappen höjer versionen i din bloggs `package.json`, och den commiten bygger om den publika webbplatsen och administrationen med den. För hand är det `npm install nuxt-gitpress@latest` i din bloggs mapp, sedan committa och pusha.
+- **Du skriver inte längre:** ta bort administrationens projekt hos Vercel. Den publika webbplatsen fortsätter utan den, och ingen server blir kvar som kan bli föråldrad.
 - **Arbeta lokalt:** `git pull`, sedan `npm install`, så att din dator har den version av programvaran som repot anger. För att logga in lokalt kopierar du `.env.example` till `.env` och fyller i den.
 - **Ett eget utseende:** kopiera mappen `node_modules/nuxt-gitpress/themes/default` till din blogg som `theme/` och ange det i `nuxt.config.ts` (kommentaren där säger hur). I `theme/app/assets/css/main.css` ändrar du raden `@source "../../../../../layers";` till `@source "../../../../node_modules/nuxt-gitpress/layers";`: den talar om för stilmallen var programvarans komponenter finns. README-avsnittet ”Creating a theme” räknar upp vad ett tema tillhandahåller.
 

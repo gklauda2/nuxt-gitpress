@@ -1,0 +1,211 @@
+name: Update
+
+# Keeps the blog current without anybody signing in or installing an app: the
+# software and everything it depends on is raised, built as a trial, and
+# committed only if that succeeds. The host then deploys the commit like any
+# other.
+#
+# It looks every day, but acts at once only if the software has a new version
+# or the update closes a known security hole. Everything else waits for Monday.
+#
+# Separate jobs, so that no package gets hold of the repository:
+# - resolve picks the versions and runs no code of the packages,
+# - build runs that code, has read access only, and hands nothing on,
+# - commit may write, and takes the files of the first job by checksum,
+# - report opens an issue if one of them fails, and closes it after the next
+#   update that succeeds.
+
+on:
+  schedule:
+    - cron: '23 4 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: update
+
+jobs:
+  resolve:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      changed: ${{ steps.resolve.outputs.changed }}
+      version: ${{ steps.resolve.outputs.version }}
+      base: ${{ steps.resolve.outputs.base }}
+      sums: ${{ steps.resolve.outputs.sums }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Pick the versions
+        id: resolve
+        # Versions of others have to be three days old: a hijacked package is
+        # usually noticed by then. The software itself comes at once, and so do
+        # packages its newest version names in `gitpress.releaseAgeExclude`, for
+        # a fix that cannot wait.
+        run: |
+          git ls-files --error-unmatch package-lock.json
+          test "$(npm config get min-release-age --min-release-age=3)" = 3
+          echo "base=$(git rev-parse HEAD:package.json HEAD:package-lock.json | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+          cp package-lock.json "$RUNNER_TEMP/before.json"
+          npm audit --package-lock-only --json > "$RUNNER_TEMP/audit-before.json" || true
+          options="--package-lock-only --ignore-scripts --no-audit --no-fund --allow-git=none --min-release-age=3 --min-release-age-exclude=nuxt-gitpress"
+          for name in $(npm view nuxt-gitpress@latest gitpress.releaseAgeExclude --json | node -e '
+            const names = JSON.parse(require("fs").readFileSync(0, "utf8") || "[]")
+            console.log([names].flat().filter(name => /^(@[a-z0-9][a-z0-9._-]*\/)?[a-z0-9][a-z0-9._-]*$/.test(name)).join(" "))'); do
+            options="$options --min-release-age-exclude=$name"
+          done
+          npm install $options nuxt-gitpress@latest
+          npm update $options
+          node -e '
+            const { packages } = require("./package-lock.json")
+            const foreign = Object.entries(packages).filter(([path, entry]) => path && !entry.inBundle && !(
+              /^https:\/\/registry\.npmjs\.org\//.test(entry.resolved ?? "") && /^sha512-/.test(entry.integrity ?? "")))
+            if (foreign.length) {
+              console.error("Not from the npm registry:", foreign.map(([path]) => path))
+              process.exit(1)
+            }'
+          npm audit --package-lock-only --json > "$RUNNER_TEMP/audit-after.json" || true
+          if git diff --quiet -- package.json package-lock.json; then
+            changed=false
+            echo "Everything is current."
+          elif [ "$GITHUB_EVENT_NAME" != schedule ] || [ "$(date -u +%u)" = 1 ]; then
+            changed=true
+            echo "Regular update."
+          else
+            changed=$(node -e '
+              const read = name => JSON.parse(require("fs").readFileSync(process.env.RUNNER_TEMP + "/" + name, "utf8"))
+              const software = lock => lock.packages["node_modules/nuxt-gitpress"].version
+              const holes = report => {
+                if (!report.vulnerabilities) throw new Error("npm audit gave no answer.")
+                return new Set(Object.values(report.vulnerabilities).flatMap(entry => entry.via).filter(via => via.source).map(via => via.source))
+              }
+              const released = software(read("before.json")) !== software(JSON.parse(require("fs").readFileSync("package-lock.json", "utf8")))
+              const after = holes(read("audit-after.json"))
+              const closed = [...holes(read("audit-before.json"))].filter(hole => !after.has(hole))
+              console.error(released ? "New version of the software." : "Same version of the software.", "Known holes closed: " + closed.length + ", left: " + after.size + ".")
+              console.log(released || closed.length > 0)')
+          fi
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+          echo "version=$(node -p 'require("./package-lock.json").packages["node_modules/nuxt-gitpress"].version')" >> "$GITHUB_OUTPUT"
+          echo "sums=$(sha256sum package.json package-lock.json | base64 -w0)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.resolve.outputs.changed == 'true'
+        with:
+          name: packages
+          path: |
+            package.json
+            package-lock.json
+          retention-days: 1
+
+  build:
+    needs: resolve
+    if: needs.resolve.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: packages
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Build the public site
+        run: |
+          npm run build
+          test -s .output/public/index.html
+      - name: Build the administration and start it once
+        run: |
+          npm run build:admin
+          export NUXT_APP_SECRET="$(openssl rand -hex 32)" PORT=3999
+          node .output/server/index.mjs &
+          server=$!
+          curl --silent --show-error --fail --output /dev/null --retry 10 --retry-delay 2 --retry-connrefused http://localhost:3999/
+          kill "$server"
+
+  commit:
+    needs: [resolve, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Never into the checkout: an artifact could bring a .git/config along.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: packages
+          path: ${{ runner.temp }}/packages
+      - name: Commit
+        env:
+          VERSION: ${{ needs.resolve.outputs.version }}
+          BASE: ${{ needs.resolve.outputs.base }}
+          SUMS: ${{ needs.resolve.outputs.sums }}
+          OWNER: ${{ github.repository_owner }}
+          OWNER_ID: ${{ github.repository_owner_id }}
+        run: |
+          case "$VERSION" in *[!0-9A-Za-z.-]*|'') echo "Unexpected version"; exit 1;; esac
+          (cd "$RUNNER_TEMP/packages" && echo "$SUMS" | base64 -d | sha256sum --check --strict)
+          if [ "$(git rev-parse HEAD:package.json HEAD:package-lock.json | tr '\n' ' ')" != "$BASE" ]; then
+            echo "::notice::The packages were changed in the meantime; the next run starts from there."
+            exit 0
+          fi
+          cp "$RUNNER_TEMP/packages/package.json" "$RUNNER_TEMP/packages/package-lock.json" .
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add package.json package-lock.json
+          # The owner as author, by the address GitHub gives every account:
+          # Vercel's free plan deploys private repositories only for commits of
+          # the owner. The bot stays visible as the one who committed.
+          git commit --author "$OWNER <$OWNER_ID+$OWNER@users.noreply.github.com>" \
+            -m "Dependencies updated, nuxt-gitpress $VERSION" \
+            -m "Made automatically by the workflow .github/workflows/update.yml."
+          # A post saved meanwhile is no reason to give up.
+          for attempt in 1 2 3; do
+            if git push origin "HEAD:$GITHUB_REF_NAME"; then exit 0; fi
+            git fetch origin "$GITHUB_REF_NAME"
+            git rebase FETCH_HEAD
+          done
+          exit 1
+
+  report:
+    needs: [resolve, build, commit]
+    if: ${{ !cancelled() && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || needs.commit.result == 'success') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Report
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          DONE: ${{ needs.commit.result == 'success' }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          TITLE: The blog could not update itself
+        run: |
+          open="$(gh issue list --state open --limit 200 --json number,title --jq '.[] | select(.title == env.TITLE) | .number')"
+          if [ "$DONE" = true ]; then
+            for number in $open; do
+              gh issue close "$number" --comment "An update has succeeded: $RUN"
+            done
+          elif [ -z "$open" ]; then
+            gh issue create --title "$TITLE" --body "The automatic update of the software behind this blog has failed. The blog is still online and unchanged, but it stays on its present version, without the latest security fixes.
+
+          Often this passes by itself: the update is tried again, and this issue closes once it succeeds. If it is still open after a week, something needs a look: $RUN shows which step failed."
+          fi

@@ -197,7 +197,7 @@ Um segundo projeto na Vercel, a partir do mesmo repositório.
 5. «Settings» → «Git» → «Ignored Build Step» → «Custom»:
 
    ```bash
-   git diff --quiet HEAD^ HEAD -- nuxt.config.ts content.config.ts package.json package-lock.json vercel.json theme themes content/settings.yml
+   node ignore-build.mjs --admin
    ```
 
    A administração lê e escreve os textos diretamente no GitHub e não precisa de ser compilada de novo quando guardas.
@@ -229,7 +229,9 @@ A administração pode manter o seu endereço `.vercel.app`. Se o mudares, muda 
 
 ## Mantê-lo atualizado
 
-- **Nova versão do software:** a administração dá por ela. Quem tiver sessão iniciada vê um aviso com um botão; o botão sobe a versão no `package.json` do teu blogue, e esse commit volta a compilar com ela o site público e a administração. À mão é `npm install nuxt-gitpress@latest` na pasta do teu blogue, e depois commit e push. Enquanto nenhuma das duas coisas acontecer, o teu blogue fica na versão que tem.
+- **Atualizações automáticas:** um workflow no GitHub (`.github/workflows/update.yml`) verifica todos os dias. Uma nova versão do software ou uma falha de segurança corrigida é adotada de imediato, tudo o resto às segundas-feiras, e só se o blogue ainda puder ser compilado com ela. Se uma atualização falhar, uma issue no repositório do blogue avisa. Num repositório público, o GitHub desliga o workflow após 60 dias sem atividade; “Actions” → “Update” → “Enable workflow” volta a ligá-lo.
+- **Nova versão do software:** a administração dá por ela. Quem tiver sessão iniciada vê um aviso com um botão; o botão sobe a versão no `package.json` do teu blogue, e esse commit volta a compilar com ela o site público e a administração. À mão é `npm install nuxt-gitpress@latest` na pasta do teu blogue, e depois commit e push.
+- **Já não escreves:** elimina no Vercel o projeto da administração. O site público continua sem ela, e não fica nenhum servidor que possa envelhecer.
 - **Trabalhar localmente:** `git pull` e depois `npm install`, para que o teu computador tenha a versão do software que o repositório indica. Para iniciar sessão localmente, copia `.env.example` para `.env` e preenche-o.
 - **Um aspeto próprio:** copia a pasta `node_modules/nuxt-gitpress/themes/default` para o teu blogue como `theme/` e indica-o em `nuxt.config.ts` (o comentário que lá está explica como). Em `theme/app/assets/css/main.css`, muda a linha `@source "../../../../../layers";` para `@source "../../../../node_modules/nuxt-gitpress/layers";`: diz à folha de estilos onde estão os componentes do software. A secção «Creating a theme» do README lista o que um tema fornece.
 

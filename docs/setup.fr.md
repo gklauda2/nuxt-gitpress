@@ -197,7 +197,7 @@ Un second projet chez Vercel, à partir du même dépôt.
 5. « Settings » → « Git » → « Ignored Build Step » → « Custom » :
 
    ```bash
-   git diff --quiet HEAD^ HEAD -- nuxt.config.ts content.config.ts package.json package-lock.json vercel.json theme themes content/settings.yml
+   node ignore-build.mjs --admin
    ```
 
    L’administration lit et écrit les textes directement chez GitHub et n’a pas besoin d’être reconstruite quand vous enregistrez.
@@ -229,7 +229,9 @@ L’administration peut garder son adresse `.vercel.app`. Si vous la changez, ch
 
 ## Rester à jour
 
-- **Nouvelle version du logiciel :** l’administration la remarque. Toute personne connectée voit un avis avec un bouton ; le bouton relève la version dans le `package.json` de votre blog, et ce commit reconstruit le site public ainsi que l’administration. À la main, c’est `npm install nuxt-gitpress@latest` dans le dossier de votre blog, puis un commit et un push. Tant que ni l’un ni l’autre n’a lieu, votre blog reste à la version qu’il a.
+- **Mises à jour automatiques :** un workflow chez GitHub (`.github/workflows/update.yml`) vérifie chaque jour. Il reprend aussitôt une nouvelle version du logiciel ou une faille de sécurité corrigée, et tout le reste le lundi, à condition que le blog puisse toujours être construit. Si une mise à jour échoue, une issue dans le dépôt du blog le signale. Dans un dépôt public, GitHub désactive le workflow après 60 jours sans activité ; « Actions » → « Update » → « Enable workflow » le réactive.
+- **Nouvelle version du logiciel :** l’administration la remarque. Toute personne connectée voit un avis avec un bouton ; le bouton relève la version dans le `package.json` de votre blog, et ce commit reconstruit le site public ainsi que l’administration. À la main, c’est `npm install nuxt-gitpress@latest` dans le dossier de votre blog, puis un commit et un push.
+- **Vous n’écrivez plus :** supprimez chez Vercel le projet de l’administration. Le site public continue sans elle, et il ne reste aucun serveur susceptible de vieillir.
 - **Travailler en local :** `git pull`, puis `npm install`, pour que votre ordinateur dispose de la version du logiciel que le dépôt désigne. Pour vous connecter en local, copiez le fichier `.env.example` vers `.env` et remplissez-le.
 - **Une apparence à vous :** copiez le dossier `node_modules/nuxt-gitpress/themes/default` dans votre blog sous le nom `theme/` et indiquez-le dans `nuxt.config.ts` (le commentaire qui s’y trouve explique comment). Dans `theme/app/assets/css/main.css`, remplacez la ligne `@source "../../../../../layers";` par `@source "../../../../node_modules/nuxt-gitpress/layers";` : elle indique à la feuille de style où se trouvent les composants du logiciel. La section « Creating a theme » du README énumère ce qu’un thème fournit.
 
