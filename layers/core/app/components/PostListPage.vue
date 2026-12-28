@@ -22,8 +22,10 @@ if (props.page === 1) {
   useTranslations(() => Object.fromEntries(blogLanguages.map(code => [code, '/'])), () => '/')
 }
 
+const pageTitle = props.page > 1 ? `${t('list.pageTitle', { page: props.page })} – ${settings.value.title}` : settings.value.title
 useSeoMeta({
-  title: props.page > 1 ? `${t('list.pageTitle', { page: props.page })} – ${settings.value.title}` : settings.value.title,
+  title: pageTitle,
+  ogTitle: pageTitle,
   description: settings.value.tagline
 })
 </script>

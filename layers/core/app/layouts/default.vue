@@ -2,7 +2,7 @@
 import { shareSite, shareSiteLarge } from '#build/share-images.mjs'
 import type { ViewedImage } from '../utils/imageViewer'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const route = useRoute()
 const settings = await useBlogSettings()
 const { blog } = useAppConfig()
@@ -17,8 +17,13 @@ useHead({
   link: () => canonical.value ? [{ rel: 'canonical', key: 'canonical', href: canonical.value }] : []
 })
 // What a messenger or a social network shows for a shared link. A post
-// replaces title, description and picture with its own.
+// replaces title, description and picture with its own. Title, description
+// and language are said outright, also for the home page and the lists:
+// left to guess, a service takes what it finds first.
 useSeoMeta({
+  ogTitle: () => settings.value.title,
+  ogDescription: () => settings.value.tagline || undefined,
+  ogLocale: () => shareLocale(locale.value),
   ogUrl: () => canonical.value,
   ogSiteName: () => settings.value.title,
   ogType: 'website',

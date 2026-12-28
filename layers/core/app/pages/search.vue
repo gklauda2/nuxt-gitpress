@@ -14,9 +14,8 @@ const index = await useSearchIndex()
 const term = computed(() => (typeof route.query.q === 'string' ? route.query.q : '').trim())
 const matching = computed(() => searchPosts(index.value, term.value))
 
-useSeoMeta({
-  title: () => `${t('search.title')} – ${settings.value.title}`
-})
+const pageTitle = computed(() => `${t('search.title')} – ${settings.value.title}`)
+useSeoMeta({ title: pageTitle, ogTitle: pageTitle })
 </script>
 
 <template>

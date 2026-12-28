@@ -21,13 +21,12 @@ if (!term.value.total || props.page > pageCount(term.value.total, settings.value
 
 const label = computed(() => props.kind === 'category' ? t('term.category') : t('term.tag'))
 
-useSeoMeta({
-  title: () => [
+const pageTitle = computed(() => [
     `${label.value}: ${term.value.name}`,
     ...(props.page > 1 ? [t('list.pageTitle', { page: props.page })] : []),
-    settings.value.title
-  ].join(' – ')
-})
+  settings.value.title
+].join(' – '))
+useSeoMeta({ title: pageTitle, ogTitle: pageTitle })
 </script>
 
 <template>
