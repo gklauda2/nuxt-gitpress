@@ -24,6 +24,8 @@ const signIn = (app: GithubApp | undefined) => defineOAuthGitHubEventHandler({
     const login = String(user.login ?? '')
     const accessToken = String(tokens.access_token ?? '')
     const problem = await accessProblem(event, login, accessToken)
+    // Named only here: the account may write to it, and everyone can see it.
+    if (problem === 'public') return sendRedirect(event, inApp(event, `/login?error=public&repository=${encodeURIComponent(editorRepository(event))}`))
     if (problem) return sendRedirect(event, loginPage(event, problem, login))
 
     // A blog that was just given its App learns it here for good, and one
@@ -41,6 +43,7 @@ const signIn = (app: GithubApp | undefined) => defineOAuthGitHubEventHandler({
       secure: { ...tokensFromResponse(tokens), ...(app ? { clientId: app.clientId } : {}) }
     })
     if (!finished) return sendRedirect(event, inApp(event, '/?setup=unfinished'))
+    if (await secretIsPublic(event, accessToken)) return sendRedirect(event, inApp(event, '/?setup=public'))
 
     // Back to where the sign-in was demanded, but only within the editor.
     const next = getCookie(event, NEXT_COOKIE) ?? ''

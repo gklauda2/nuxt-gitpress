@@ -470,5 +470,7 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.settin
         </p>
       </section>
     </UForm>
+
+    <BackupSection />
   </AdminPanel>
 </template>

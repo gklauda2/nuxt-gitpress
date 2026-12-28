@@ -25,6 +25,9 @@ if (!configured.value || signedIn.value) await navigateTo(nextPath.value, { repl
 // address, so only what can be the name of an account.
 const account = computed(() => /^[\w-]{1,39}$/.exec(String(route.query.account ?? ''))?.[0])
 
+// The repository everyone can read still; the setup waits until it is private.
+const open = computed(() => route.query.error === 'public' ? /^[\w.-]+\/[\w.-]+$/.exec(String(route.query.repository ?? ''))?.[0] : undefined)
+
 const problems = computed<Record<string, string>>(() => ({
   account: t('editor.login.errors.account'),
   permission: account.value ? t('editor.login.errors.permissionOf', { account: account.value }) : t('editor.login.errors.permission'),
@@ -101,6 +104,12 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.login.title')
       :next="nextPath"
       :setting-up="settingUp"
       @step="step = $event"
+    />
+    <SetupPrivate
+      v-else-if="setup.install && open && !incomplete"
+      :repository="open"
+      :pending="pending"
+      @again="signIn"
     />
     <SetupInstall
       v-else-if="setup.install && !incomplete"

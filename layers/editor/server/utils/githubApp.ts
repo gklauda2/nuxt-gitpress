@@ -30,6 +30,8 @@ type Setup = {
 
 /** Read by the build, see `nuxt.config.ts` of this layer. */
 const APP_FILE = 'github-app.json'
+/** Has GitHub leave the file with the secret out of every archive of the repository, and so out of a backup. */
+const LEFT_OUT = `${APP_FILE} export-ignore`
 /** Keeps the blog current by itself. Vercel leaves it out when it copies a blog to start from. */
 const UPDATE_FILE = '.github/workflows/update.yml'
 
@@ -118,6 +120,21 @@ export function knowsHost(event: H3Event, app: GithubApp | undefined): boolean {
   return !app?.clientSecret || !app.hosts?.length || app.hosts.includes(getRequestURL(event).host)
 }
 
+/** Whether everyone can read the secret of the App, because its repository was made public. */
+export async function secretIsPublic(event: H3Event, accessToken: string): Promise<boolean> {
+  const app = builtApp(event)
+  // Only an App from the file in the repository names its hosts.
+  if (!app?.clientSecret || !app.hosts?.length) return false
+  try {
+    const { private: hidden } = await $fetch<{ private?: boolean }>(`${useRuntimeConfig(event).oauth.github.apiURL}/repos/${editorRepository(event)}`, {
+      headers: { 'Accept': 'application/vnd.github+json', 'Authorization': `Bearer ${accessToken}`, 'User-Agent': 'blog-editor' }
+    })
+    return hidden === false
+  } catch {
+    return false
+  }
+}
+
 /**
  * Writes what the setup brought into the repository of the blog, as one commit
  * and with the rights of the account that has just signed in: the App, which
@@ -125,7 +142,7 @@ export function knowsHost(event: H3Event, app: GithubApp | undefined): boolean {
  * current, if it is missing. Also adds the address of the blog when it has
  * changed. Returns whether everything the sign-in needs is there now.
  *
- * A repository everyone can read gets no secret: there the sign-in goes by code.
+ * A repository everyone can read gets nothing: the secret would be public.
  */
 export async function rememberApp(event: H3Event, app: GithubApp, accessToken: string): Promise<boolean> {
   const { oauth, public: { editor } } = useRuntimeConfig(event)
@@ -133,7 +150,9 @@ export async function rememberApp(event: H3Event, app: GithubApp, accessToken: s
   const repository = editorRepository(event)
   const branch = String(editor.branch)
   const headers = { 'Accept': 'application/vnd.github+json', 'Authorization': `Bearer ${accessToken}`, 'User-Agent': 'blog-editor' }
-  const appPath = [...String(editor.contentPath).split('/').slice(0, -1), APP_FILE].join('/')
+  const folder = String(editor.contentPath).split('/').slice(0, -1)
+  const appPath = [...folder, APP_FILE].join('/')
+  const attributesPath = [...folder, '.gitattributes'].join('/')
   const encode = (text: string) => Buffer.from(text).toString('base64')
 
   const read = async (path: string): Promise<string | undefined> => {
@@ -170,25 +189,32 @@ export async function rememberApp(event: H3Event, app: GithubApp, accessToken: s
     if (known && (!known.clientSecret || known.hosts?.includes(host))) return true
 
     const { private: hidden } = await $fetch<{ private?: boolean }>(`${apiURL}/repos/${repository}`, { headers })
+    if (hidden !== true) return false
     const { object } = await $fetch<{ object: { sha: string } }>(`${apiURL}/repos/${repository}/git/ref/heads/${branch}`, { headers })
     const kept: GithubApp = {
       clientId: app.clientId,
       name: app.name,
-      ...(app.clientSecret && hidden === true
+      ...(app.clientSecret
         ? { clientSecret: app.clientSecret, hosts: [...new Set([...known?.hosts ?? app.hosts ?? [], host])] }
         : {})
     }
-    const file = { path: appPath, contents: encode(`${JSON.stringify(kept, null, 2)}\n`) }
+    const files = [{ path: appPath, contents: encode(`${JSON.stringify(kept, null, 2)}\n`) }]
+    if (kept.clientSecret) {
+      const attributes = await read(attributesPath) ?? ''
+      if (!attributes.split(/\r?\n/).includes(LEFT_OUT)) {
+        files.push({ path: attributesPath, contents: encode(`${attributes.trimEnd()}\n\n# The key of the sign-in stays out of backups.\n${LEFT_OUT}\n`.trimStart()) })
+      }
+    }
     const workflow = !known && await read(UPDATE_FILE) === undefined
       ? [{ path: UPDATE_FILE, contents: encode(updateWorkflow) }]
       : []
     try {
-      await commit([file, ...workflow], object.sha)
+      await commit([...files, ...workflow], object.sha)
     } catch (error) {
       // The App may lack the right to write workflows; the sign-in matters more.
       if (!workflow.length) throw error
       console.error('Update workflow not written:', (error as Error).message)
-      await commit([file], object.sha)
+      await commit(files, object.sha)
     }
     return true
   } catch (error) {

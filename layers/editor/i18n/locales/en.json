@@ -112,11 +112,23 @@
         "install": "Your access is made. Now choose your blog: tick “Only select repositories” at GitHub, pick the repository of your blog and press “Install”. Then confirm the sign-in with “Authorize”, and you are in.",
         "openInstall": "Choose the blog at GitHub",
         "installed": "Already chosen, sign in",
-        "installPicture": "Part of the page at GitHub: “Only select repositories” is ticked instead of “All repositories”, below it the list “Select repositories” and the green button “Install”."
+        "installPicture": "Part of the page at GitHub: “Only select repositories” is ticked instead of “All repositories”, below it the list “Select repositories” and the green button “Install”.",
+        "private": {
+          "title": "Your drafts could be read by everyone",
+          "why": "The repository of your blog is public at GitHub. It has to be private before the setup goes on. Your blog itself stays visible to everyone.",
+          "how": "Open the settings of the repository, go to “Change repository visibility” at the very bottom, press “Change visibility”, choose “Change to private” and confirm.",
+          "open": "Open the settings at GitHub",
+          "done": "It is private now",
+          "still": "GitHub still reports the repository as public."
+        }
       },
       "moved": {
         "title": "Your blog has a new address",
         "text": "GitHub does not know it yet. Add {address} as a “Callback URL” there, save, and sign in here."
+      },
+      "public": {
+        "title": "The key of your access is public",
+        "text": "The repository of your blog can be read by everyone, and the key is in it. Make the repository private again at GitHub. If it is to stay public, delete the GitHub App of your blog and the file github-app.json there; the administration then leads you through a new access."
       }
     },
     "errors": {
@@ -602,6 +614,12 @@
       "write": "Write in {language}",
       "saveFirst": "Save the post first; then it can be written in the other languages.",
       "linkedHelp": "The date is that of the main language: the same file name is what makes it one text in several languages. A slug here names the text in the address of this language only; empty, it is the one of the main language."
+    },
+    "backup": {
+      "title": "Backup",
+      "help": "Downloads all posts, pages, images and settings as a ZIP file. Keep it on your own computer: with it your blog is not lost, even if you lose your access to GitHub.",
+      "button": "Download a backup",
+      "failed": "GitHub did not hand out a backup. Please try again."
     }
   }
 }

@@ -71,7 +71,7 @@ export async function askGithub<T>(address: string, fields: Record<string, strin
 }
 
 /** Opens the session if the account may write; otherwise keeps the token until the App reaches the repository. */
-export async function finishDeviceSignIn(event: H3Event, tokens: StoredTokens): Promise<{ state: 'done' | 'account' | 'access' | 'expired', install?: string, login?: string, unfinished?: boolean }> {
+export async function finishDeviceSignIn(event: H3Event, tokens: StoredTokens): Promise<{ state: 'done' | 'account' | 'access' | 'public' | 'expired', install?: string, repository?: string, login?: string, unfinished?: boolean }> {
   const config = useRuntimeConfig(event)
   let account: { login?: string, name?: string, avatar_url?: string }
   try {
@@ -94,6 +94,7 @@ export async function finishDeviceSignIn(event: H3Event, tokens: StoredTokens): 
   }
   if (problem) {
     await replaceUserSession(event, { secure: { waiting: tokens } })
+    if (problem === 'public') return { state: 'public', repository: editorRepository(event) }
     return { state: 'access', install: await installAddress(event), login }
   }
   // A blog that was just given its App learns it here for good.

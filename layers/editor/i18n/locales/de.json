@@ -112,11 +112,23 @@
         "install": "Dein Zugang ist angelegt. Wähle jetzt deinen Blog aus: Kreuze bei GitHub „Only select repositories“ an, wähle das Repository deines Blogs und klicke auf „Install“. Bestätige danach die Anmeldung mit „Authorize“, dann bist du drin.",
         "openInstall": "Blog bei GitHub auswählen",
         "installed": "Schon ausgewählt, anmelden",
-        "installPicture": "Ausschnitt der Seite bei GitHub: Statt „All repositories“ ist „Only select repositories“ angekreuzt, darunter die Liste „Select repositories“ und der grüne Knopf „Install“."
+        "installPicture": "Ausschnitt der Seite bei GitHub: Statt „All repositories“ ist „Only select repositories“ angekreuzt, darunter die Liste „Select repositories“ und der grüne Knopf „Install“.",
+        "private": {
+          "title": "Deine Entwürfe könnte jeder lesen",
+          "why": "Das Repository deines Blogs ist bei GitHub öffentlich. Es muss privat sein, bevor die Einrichtung weitergeht. Dein Blog selbst bleibt für alle sichtbar.",
+          "how": "Öffne die Einstellungen des Repositorys, geh ganz unten zu „Change repository visibility“, klicke auf „Change visibility“, wähle „Change to private“ und bestätige.",
+          "open": "Einstellungen bei GitHub öffnen",
+          "done": "Ist jetzt privat",
+          "still": "GitHub meldet das Repository noch als öffentlich."
+        }
       },
       "moved": {
         "title": "Dein Blog hat eine neue Adresse",
         "text": "GitHub kennt sie noch nicht. Trag dort {address} als „Callback URL“ ein, speichere und melde dich dann hier an."
+      },
+      "public": {
+        "title": "Der Schlüssel deines Zugangs ist öffentlich",
+        "text": "Das Repository deines Blogs kann jeder lesen, und der Schlüssel steht darin. Stell das Repository bei GitHub wieder auf privat. Soll es öffentlich bleiben, lösche dort die GitHub App deines Blogs und die Datei github-app.json; danach führt dich die Verwaltung durch einen neuen Zugang."
       }
     },
     "errors": {
@@ -602,6 +614,12 @@
       "write": "Auf {language} schreiben",
       "saveFirst": "Erst speichern; danach lässt sich der Text in den anderen Sprachen schreiben.",
       "linkedHelp": "Das Datum ist das der Hauptsprache: Der gleiche Dateiname macht daraus einen Text in mehreren Sprachen. Ein Slug hier benennt den Text nur in der Adresse dieser Sprache; leer gilt der der Hauptsprache."
+    },
+    "backup": {
+      "title": "Sicherung",
+      "help": "Lädt alle Beiträge, Seiten, Bilder und Einstellungen als ZIP-Datei herunter. Bewahre sie auf deinem eigenen Rechner auf: Damit ist dein Blog auch dann nicht verloren, wenn du den Zugang zu GitHub verlierst.",
+      "button": "Sicherung herunterladen",
+      "failed": "GitHub hat keine Sicherung geliefert. Bitte versuch es noch einmal."
     }
   }
 }

@@ -13,7 +13,7 @@ const props = defineProps<{
 
 const emit = defineEmits<{ step: [step: SetupStep] }>()
 
-type State = 'pending' | 'expired' | 'denied' | 'done' | 'account' | 'access'
+type State = 'pending' | 'expired' | 'denied' | 'done' | 'account' | 'access' | 'public'
 
 const { t } = useI18n()
 const { fetch: loadSession } = useUserSession()
@@ -24,6 +24,8 @@ const given = ref<{ code: string, address: string }>()
 const problem = ref<string>()
 // Signed in at GitHub, but the App has no access to the repository yet.
 const access = ref<{ install?: string, login?: string }>()
+// The repository, as long as everyone can read it.
+const open = ref<string>()
 // The App does not sign in by code yet; its owner allows that at GitHub.
 // The link names the words to look for, so that the browser scrolls to them.
 const switchAt = ref<string>()
@@ -58,12 +60,12 @@ onMounted(async () => {
 // Back from GitHub, where the App was allowed something: no need to say so.
 useEventListener('focus', () => {
   if (pending.value) return
-  if (access.value) check()
+  if (access.value || open.value) check()
   else if (switchAt.value) begin()
 })
 
 watchEffect(() => {
-  emit('step', access.value ? 'access' : 'code')
+  emit('step', access.value || open.value ? 'access' : 'code')
 })
 
 async function begin() {
@@ -101,7 +103,7 @@ async function inTurn(task: () => Promise<void>) {
 }
 
 async function ask() {
-  let answer: { state: State, interval?: number, install?: string, login?: string, unfinished?: boolean }
+  let answer: { state: State, interval?: number, install?: string, repository?: string, login?: string, unfinished?: boolean }
   try {
     answer = await $fetch('/api/sign-in/check', { method: 'POST' })
   } catch {
@@ -116,6 +118,12 @@ async function ask() {
     return
   }
   given.value = undefined
+  open.value = answer.state === 'public' ? answer.repository : undefined
+  if (open.value) {
+    access.value = undefined
+    problem.value = undefined
+    return
+  }
   if (answer.state === 'done') {
     await loadSession()
     if (answer.unfinished) toast.add({ title: t('editor.login.setup.unfinished'), color: 'warning', icon: 'i-lucide-triangle-alert', duration: 0 })
@@ -137,6 +145,7 @@ async function checkAgain() {
   pending.value = true
   problem.value = undefined
   await check()
+  if (open.value) problem.value = t('editor.login.setup.private.still')
   if (access.value) problem.value = t('editor.login.device.stillNoAccess', { account: access.value.login ?? '' })
   pending.value = false
 }
@@ -228,6 +237,13 @@ onBeforeUnmount(stop)
         </p>
       </div>
 
+      <SetupPrivate
+        v-else-if="open"
+        :repository="open"
+        :pending="pending"
+        @again="checkAgain"
+      />
+
       <div
         v-else-if="access"
         class="space-y-4"
@@ -259,7 +275,7 @@ onBeforeUnmount(stop)
     </div>
 
     <UButton
-      v-if="!given && !access && !switchAt"
+      v-if="!given && !access && !open && !switchAt"
       icon="i-simple-icons-github"
       color="neutral"
       size="lg"

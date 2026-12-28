@@ -137,6 +137,7 @@ export default defineNuxtConfig({
       themes: [],
       defaultTheme: '',
       editor: {
+        githubURL: 'https://github.com',
         branch: 'main',
         // Content folder of the project, seen from the root of the repository.
         contentPath: 'content',

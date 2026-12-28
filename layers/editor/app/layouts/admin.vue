@@ -31,10 +31,15 @@ if (import.meta.client) {
   }, { immediate: true })
 }
 
-// Signed in, but the access of a new blog could not be saved to it.
+// What the sign-in has found: the access of a new blog could not be saved to
+// it, or everyone can read the key of the access.
 const toast = useToast()
-if (import.meta.client && route.query.setup === 'unfinished') {
-  onMounted(() => toast.add({ title: t('editor.login.setup.unfinished'), color: 'warning', icon: 'i-lucide-triangle-alert', duration: 0 }))
+if (import.meta.client) {
+  onMounted(() => {
+    const found = route.query.setup
+    if (found === 'unfinished') toast.add({ title: t('editor.login.setup.unfinished'), color: 'warning', icon: 'i-lucide-triangle-alert', duration: 0 })
+    if (found === 'public') toast.add({ title: t('editor.login.public.title'), description: t('editor.login.public.text'), color: 'error', icon: 'i-lucide-triangle-alert', duration: 0 })
+  })
 }
 
 // The screens for a post or a page need the width for their two columns: the

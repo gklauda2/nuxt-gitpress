@@ -1,9 +1,9 @@
 // Asks GitHub whether the code has been entered, and lets the account in if
 // it may write to the repository. Also called again after the App was given
 // access to the repository, without a new code.
-type State = 'pending' | 'expired' | 'denied' | 'done' | 'account' | 'access'
+type State = 'pending' | 'expired' | 'denied' | 'done' | 'account' | 'access' | 'public'
 
-export default defineEventHandler(async (event): Promise<{ state: State, interval?: number, install?: string, login?: string, unfinished?: boolean }> => {
+export default defineEventHandler(async (event): Promise<{ state: State, interval?: number, install?: string, repository?: string, login?: string, unfinished?: boolean }> => {
   await requireDeviceSignIn(event)
   requireOwnOrigin(event)
   setResponseHeader(event, 'Cache-Control', 'no-store')
