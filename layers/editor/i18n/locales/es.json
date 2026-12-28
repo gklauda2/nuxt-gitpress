@@ -325,8 +325,6 @@
     "toolbar": {
       "undo": "Deshacer",
       "redo": "Rehacer",
-      "blockFormat": "Formato de párrafo",
-      "paragraph": "Párrafo",
       "heading": "Encabezado",
       "subheading": "Subencabezado",
       "bold": "Negrita",

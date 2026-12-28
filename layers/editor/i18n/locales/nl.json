@@ -325,8 +325,6 @@
     "toolbar": {
       "undo": "Ongedaan maken",
       "redo": "Opnieuw uitvoeren",
-      "blockFormat": "Alinea-opmaak",
-      "paragraph": "Paragraaf",
       "heading": "Kop",
       "subheading": "Tussenkop",
       "bold": "Vet",

@@ -325,8 +325,6 @@
     "toolbar": {
       "undo": "Ångra",
       "redo": "Gör om",
-      "blockFormat": "Styckeformat",
-      "paragraph": "Stycke",
       "heading": "Rubrik",
       "subheading": "Underrubrik",
       "bold": "Fet",

@@ -325,8 +325,6 @@
     "toolbar": {
       "undo": "Anular",
       "redo": "Refazer",
-      "blockFormat": "Formato de parágrafo",
-      "paragraph": "Parágrafo",
       "heading": "Título",
       "subheading": "Subtítulo",
       "bold": "Negrito",

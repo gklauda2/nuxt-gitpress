@@ -325,8 +325,6 @@
     "toolbar": {
       "undo": "Annuler",
       "redo": "Rétablir",
-      "blockFormat": "Format de paragraphe",
-      "paragraph": "Paragraphe",
       "heading": "Titre",
       "subheading": "Sous-titre",
       "bold": "Gras",

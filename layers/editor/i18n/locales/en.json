@@ -339,8 +339,6 @@
     "toolbar": {
       "undo": "Undo",
       "redo": "Redo",
-      "blockFormat": "Paragraph format",
-      "paragraph": "Paragraph",
       "heading": "Heading",
       "subheading": "Subheading",
       "bold": "Bold",

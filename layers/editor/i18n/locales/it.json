@@ -325,8 +325,6 @@
     "toolbar": {
       "undo": "Annulla",
       "redo": "Ripeti",
-      "blockFormat": "Formato del paragrafo",
-      "paragraph": "Paragrafo",
       "heading": "Titolo",
       "subheading": "Sottotitolo",
       "bold": "Grassetto",

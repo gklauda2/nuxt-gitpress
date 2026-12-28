@@ -339,8 +339,6 @@
     "toolbar": {
       "undo": "Rückgängig",
       "redo": "Wiederholen",
-      "blockFormat": "Absatzformat",
-      "paragraph": "Absatz",
       "heading": "Überschrift",
       "subheading": "Unterüberschrift",
       "bold": "Fett",

@@ -325,8 +325,6 @@
     "toolbar": {
       "undo": "Cofnij",
       "redo": "Ponów",
-      "blockFormat": "Format akapitu",
-      "paragraph": "Akapit",
       "heading": "Nagłówek",
       "subheading": "Podtytuł sekcji",
       "bold": "Pogrubienie",

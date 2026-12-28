@@ -58,25 +58,18 @@ const toolbarItems = computed(() => [
     icon: 'i-lucide-redo',
     tooltip: { text: t('editor.toolbar.redo') }
   }],
+  // Buttons of their own instead of a menu, whose sign on plain text was a T
+  // that nobody looks behind for a heading. A second click makes it text again.
   [{
-    icon: 'i-lucide-heading',
-    tooltip: { text: t('editor.toolbar.blockFormat') },
-    content: { align: 'start' },
-    items: [{
-      kind: 'paragraph',
-      label: t('editor.toolbar.paragraph'),
-      icon: 'i-lucide-type'
-    }, {
-      kind: 'heading',
-      level: 2,
-      label: t('editor.toolbar.heading'),
-      icon: 'i-lucide-heading-2'
-    }, {
-      kind: 'heading',
-      level: 3,
-      label: t('editor.toolbar.subheading'),
-      icon: 'i-lucide-heading-3'
-    }]
+    kind: 'heading',
+    level: 2,
+    icon: 'i-lucide-heading-2',
+    tooltip: { text: t('editor.toolbar.heading') }
+  }, {
+    kind: 'heading',
+    level: 3,
+    icon: 'i-lucide-heading-3',
+    tooltip: { text: t('editor.toolbar.subheading') }
   }],
   [{
     kind: 'mark',
