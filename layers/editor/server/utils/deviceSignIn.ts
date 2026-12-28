@@ -59,14 +59,19 @@ export async function askGithub<T>(address: string, fields: Record<string, strin
 }
 
 /** Opens the session if the account may write; otherwise keeps the token until the App reaches the repository. */
-export async function finishDeviceSignIn(event: H3Event, tokens: StoredTokens): Promise<{ state: 'done' | 'account' | 'access', install?: string }> {
+export async function finishDeviceSignIn(event: H3Event, tokens: StoredTokens): Promise<{ state: 'done' | 'account' | 'access' | 'expired', install?: string }> {
   const config = useRuntimeConfig(event)
   let account: { login?: string, name?: string, avatar_url?: string }
   try {
     account = await $fetch(`${config.oauth.github.apiURL}/user`, {
       headers: { 'Accept': 'application/vnd.github+json', 'Authorization': `Bearer ${tokens.accessToken}`, 'User-Agent': 'blog-editor' }
     })
-  } catch {
+  } catch (error) {
+    // The token has run out or was taken back while it waited for access.
+    if ((error as { statusCode?: number }).statusCode === 401) {
+      await clearUserSession(event)
+      return { state: 'expired' }
+    }
     throw createError({ statusCode: 502, statusMessage: 'GitHub unreachable' })
   }
   const login = String(account.login ?? '')

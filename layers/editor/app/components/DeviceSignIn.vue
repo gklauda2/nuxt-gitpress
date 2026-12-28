@@ -66,8 +66,15 @@ async function begin() {
 // happen in the same moment.
 let asking: Promise<void> | undefined
 function check() {
-  asking ??= ask().finally(() => { asking = undefined })
+  asking ??= inTurn(ask).finally(() => { asking = undefined })
   return asking
+}
+
+// Two windows of a browser share the session. Asking at the same time, the
+// slower one would write over the sign-in the other has just received.
+async function inTurn(task: () => Promise<void>) {
+  if (!navigator.locks) return await task()
+  await navigator.locks.request('gitpress-sign-in', task)
 }
 
 async function ask() {
