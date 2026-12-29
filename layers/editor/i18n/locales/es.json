@@ -3,6 +3,7 @@
     "pageTitle": "{title} – Editor",
     "common": {
       "posts": "Entradas",
+      "allPosts": "Todas las entradas",
       "newPost": "Nueva entrada",
       "mediaLibrary": "Biblioteca de medios",
       "pages": "Páginas",

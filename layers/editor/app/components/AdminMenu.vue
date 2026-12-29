@@ -29,6 +29,15 @@ function entry(label: string, icon: string, to: string, active: boolean): Naviga
 interface Area { name: string, label: string, icon: string, screens: NavigationMenuItem[] }
 const groups = computed<Area[]>(() => [
   {
+    name: 'posts',
+    label: t('editor.common.posts'),
+    icon: 'i-lucide-file-text',
+    screens: [
+      entry(t('editor.common.allPosts'), 'i-lucide-list', '/', route.path.replace(/\/$/, '') === '' || isActive('/post')),
+      entry(t('editor.common.categories'), 'i-lucide-folder-tree', '/categories', isActive('/categories'))
+    ]
+  },
+  {
     name: 'design',
     label: t('editor.common.design'),
     icon: 'i-lucide-paintbrush',
@@ -66,16 +75,16 @@ const wide = useMediaQuery('(min-width: 1024px)')
 const opened = computed(() => groups.value.filter(({ screens }) => !wide.value || screens.some(({ active }) => active)).map(({ name }) => name))
 
 function areasFor(narrow: boolean): NavigationMenuItem[] {
+  const [posts, ...others] = groups.value.map(({ name, label, icon, screens }) => {
+    const area = { ...entry(label, icon, String(screens[0]!.to), false), value: name, class: screens.some(({ active }) => active) ? 'text-highlighted' : undefined }
+    // Collapsed to icons there is no room for a second level: the screens follow their area.
+    return narrow ? [area, ...(opened.value.includes(name) ? screens : [])] : [{ ...area, children: screens }]
+  })
   return [
-    entry(t('editor.common.posts'), 'i-lucide-file-text', '/', route.path.replace(/\/$/, '') === '/' || isActive('/post')),
-    entry(t('editor.common.categories'), 'i-lucide-folder-tree', '/categories', isActive('/categories')),
+    ...posts!,
     entry(t('editor.common.mediaLibrary'), 'i-lucide-images', '/media', isActive('/media')),
     entry(t('editor.common.pages'), 'i-lucide-files', '/pages', isActive('/pages', '/page')),
-    ...groups.value.flatMap(({ name, label, icon, screens }) => {
-      const area = { ...entry(label, icon, String(screens[0]!.to), false), value: name, class: screens.some(({ active }) => active) ? 'text-highlighted' : undefined }
-      // Collapsed to icons there is no room for a second level: the screens follow their area.
-      return narrow ? [area, ...(opened.value.includes(name) ? screens : [])] : [{ ...area, children: screens }]
-    })
+    ...others.flat()
   ]
 }
 
