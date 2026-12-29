@@ -1,5 +1,7 @@
 // Translates between the file of a sidebar box and the editor.
 
+import { addressPart } from '../../../../languages.mjs'
+
 export const SIDEBAR_DIR = 'sidebar'
 
 // The kinds of the `sidebar` collection (`layers/core/content/collections.ts`).
@@ -89,7 +91,7 @@ export function boxExcerpt(markdown: string, length = 60): string {
 export function freeBoxStem(draft: Pick<SidebarBoxDraft, 'kind' | 'heading'>, taken: readonly string[]): string {
   const numbers = taken.map(stem => Number(/^(\d+)-/.exec(stem)?.[1] ?? 0))
   const prefix = String(Math.max(0, ...numbers) + 1).padStart(2, '0')
-  const base = `${prefix}-${termSlug(draft.heading).slice(0, 40).replace(/-+$/, '') || draft.kind}`
+  const base = `${prefix}-${addressPart(draft.heading).slice(0, 40).replace(/-+$/, '') || draft.kind}`
   let stem = base
   for (let count = 2; taken.includes(stem); count++) stem = `${base}-${count}`
   return stem

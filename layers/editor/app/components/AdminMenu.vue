@@ -116,7 +116,7 @@ const links = computed<NavigationMenuItem[]>(() => {
   <UDashboardSidebar
     v-model:collapsed="collapsed"
     collapsible
-    :default-size="14"
+    :default-size="15"
     :collapsed-size="4"
     :menu="{ title: t('editor.menu.label'), description: t('editor.menu.description') }"
     :ui="{ footer: 'flex-col items-stretch border-t border-default' }"

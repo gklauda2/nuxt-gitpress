@@ -68,11 +68,20 @@ function asRows(value: unknown): Array<Record<string, unknown>> {
   return value.filter((row): row is Record<string, unknown> => typeof row === 'object' && row !== null)
 }
 
+/** A code as the software writes it: the file may say `DE`. */
+const languageCode = (value: unknown) => asText(value).trim().toLowerCase()
+
+/** The texts of the other languages as they are in the file, by language. */
+function storedTranslations(data: Record<string, unknown>): Record<string, unknown> {
+  const stored = typeof data.translations === 'object' && data.translations !== null ? data.translations : {}
+  return Object.fromEntries(Object.entries(stored).map(([code, texts]) => [languageCode(code), texts as unknown]))
+}
+
 /** The languages of the blog as the file names them: the main one first, nothing for a blog with one. */
 function languagesFromData(data: Record<string, unknown>): string[] {
-  const named = [...new Set(asList(data.languages).filter(code => CONTENT_LANGUAGES.includes(code)))]
+  const named = [...new Set(asList(data.languages).map(languageCode).filter(code => CONTENT_LANGUAGES.includes(code)))]
   if (named.length < 2) return []
-  const main = asText(data.language)
+  const main = languageCode(data.language)
   return named.includes(main) ? [main, ...named.filter(code => code !== main)] : named
 }
 
@@ -114,7 +123,7 @@ export function emptySettingsTranslation(menu: MenuEntry[]): SettingsTranslation
 export function settingsDraftFromData(data: Record<string, unknown>): SettingsDraft {
   const menu = asRows(data.menu).map(row => ({ label: asText(row.label), to: asText(row.to) }))
   const languages = languagesFromData(data)
-  const stored = (typeof data.translations === 'object' && data.translations !== null ? data.translations : {}) as Record<string, unknown>
+  const stored = storedTranslations(data)
   return {
     languages,
     translations: Object.fromEntries(languages.slice(1).map(code => [code, translationFromData(stored[code], menu)])),
@@ -186,7 +195,7 @@ export function serializeSettings(draft: SettingsDraft, existingRaw = ''): strin
   // languages of the blog. A blog back at one language keeps what was
   // written, in case the language comes back.
   if (languages.length) {
-    const before = (typeof current.translations === 'object' && current.translations !== null ? current.translations : {}) as Record<string, unknown>
+    const before = storedTranslations(current)
     const translations: Record<string, unknown> = { ...before }
     for (const code of languages.slice(1)) {
       const texts = draft.translations[code] ?? emptySettingsTranslation(draft.menu)

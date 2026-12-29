@@ -157,7 +157,7 @@ const items = (channel.item ?? []).map((item) => {
     content: text(item['content:encoded']),
     excerpt: text(item['excerpt:encoded']),
     attachmentUrl: text(item['wp:attachment_url']).trim(),
-    terms: (item.category ?? []).map(term => ({ kind: term['@domain'], slug: term['@nicename'], name: text(term).trim() })),
+    terms: (item.category ?? []).map(term => ({ kind: term['@domain'], slug: pathKey(term['@nicename'] ?? ''), name: text(term).trim() })),
     meta
   }
 })
@@ -193,7 +193,7 @@ const note = line => report.push(line)
 
 // --- Addresses ---------------------------------------------------------------
 
-/** Lower case, ASCII, hyphens: the form of file names and addresses (`termSlug`). */
+/** Lower case, ASCII, hyphens: the form of file names and of the addresses of posts and pages. */
 function cleanSlug(raw) {
   let slug = raw
   try {
@@ -203,6 +203,12 @@ function cleanSlug(raw) {
     // Not percent-encoded after all.
   }
   return addressPart(slug)
+}
+
+/** The address of a category or a tag, like `termSlug` of the site; empty for a name without a letter. */
+function termAddress(base, name) {
+  const slug = addressPart(name, true)
+  return slug && `/${base}/${slug}/`
 }
 
 const entries = items.filter(item => (item.type === 'post' || item.type === 'page') && (PUBLISHED.has(item.status) || DRAFT.has(item.status)))
@@ -344,18 +350,20 @@ for (const item of entries) {
   }
 }
 
+// By the name in the old address, which the export writes in percent signs
+// if it is not in Latin letters (`pathKey` takes them away).
 const categoryNames = new Map()
 const tagNames = new Map()
 const categoryTree = []
 for (const category of channel['wp:category'] ?? []) {
-  const slug = text(category['wp:category_nicename']).trim()
+  const slug = pathKey(text(category['wp:category_nicename']).trim())
   const name = decodeHTML(text(category['wp:cat_name'])).trim()
   if (!slug || !name) continue
   categoryNames.set(slug, name)
-  categoryTree.push({ slug, name, parent: text(category['wp:category_parent']).trim() })
+  categoryTree.push({ slug, name, parent: pathKey(text(category['wp:category_parent']).trim()) })
 }
 for (const tag of channel['wp:tag'] ?? []) {
-  const slug = text(tag['wp:tag_slug']).trim()
+  const slug = pathKey(text(tag['wp:tag_slug']).trim())
   const name = decodeHTML(text(tag['wp:tag_name'])).trim()
   if (slug && name) tagNames.set(slug, name)
 }
@@ -914,8 +922,8 @@ function internalUrl(address) {
   if (!key) return `/${url.hash}`
   if (pathOf.has(key)) return `${pathOf.get(key)}${url.hash}`
   const last = key.split('/').at(-1)
-  if (key.startsWith(`${tagBase}/`) && tagNames.has(last)) return `/${tagBase}/${cleanSlug(tagNames.get(last))}/`
-  if (key.startsWith(`${categoryBase}/`) && categoryNames.has(last)) return `/${categoryBase}/${cleanSlug(categoryNames.get(last))}/`
+  if (key.startsWith(`${tagBase}/`) && tagNames.has(last)) return termAddress(tagBase, tagNames.get(last)) || null
+  if (key.startsWith(`${categoryBase}/`) && categoryNames.has(last)) return termAddress(categoryBase, categoryNames.get(last)) || null
   return null
 }
 
@@ -1205,11 +1213,13 @@ function writeCategories() {
       return 0
     }
   }
-  const known = new Set(current.map(entry => cleanSlug(entry.name)))
+  const known = new Set(current.map(entry => addressPart(entry.name, true)))
   const added = []
   for (const category of categoryTree) {
-    if (category.slug === 'uncategorized' || known.has(cleanSlug(category.name))) continue
-    known.add(cleanSlug(category.name))
+    const slug = addressPart(category.name, true)
+    if (!slug) note(`category "${category.name}" has no letter that an address can carry and was left out of categories.yml`)
+    if (category.slug === 'uncategorized' || !slug || known.has(slug)) continue
+    known.add(slug)
     const parent = categoryNames.get(category.parent)
     added.push(parent ? { name: category.name, parent } : { name: category.name })
   }
@@ -1282,14 +1292,16 @@ function changedAddresses() {
   }
   for (const slug of usedCategories) {
     if (!categoryNames.has(slug)) continue
-    const to = `/${categoryBase}/${cleanSlug(categoryNames.get(slug))}/`
+    const to = termAddress(categoryBase, categoryNames.get(slug))
+    if (!to) continue
     const chain = [slug]
     for (let parent = parentOf.get(slug), depth = 0; parent && depth < 20; parent = parentOf.get(parent), depth++) chain.unshift(parent)
     add(`/${categoryBase}/${slug}/`, to)
     if (chain.length > 1) add(`/${categoryBase}/${chain.join('/')}/`, to)
   }
   for (const slug of usedTags) {
-    if (tagNames.has(slug)) add(`/${tagBase}/${slug}/`, `/${tagBase}/${cleanSlug(tagNames.get(slug))}/`)
+    const to = tagNames.has(slug) && termAddress(tagBase, tagNames.get(slug))
+    if (to) add(`/${tagBase}/${slug}/`, to)
   }
   return [...found.values()]
 }

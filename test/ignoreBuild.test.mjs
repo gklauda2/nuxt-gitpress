@@ -43,6 +43,8 @@ test('a draft in another language does not build the site', () => {
   const before = git('rev-parse', 'HEAD')
   commit('content/en/posts/a.md', draft)
   assert.equal(builds(before), false)
+  commit('content/pt-br/posts/a.md', draft)
+  assert.equal(builds(before), false)
 })
 
 test('a published post builds the site only', () => {

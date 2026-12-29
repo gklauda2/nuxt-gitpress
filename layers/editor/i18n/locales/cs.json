@@ -222,6 +222,7 @@
         "title": "Název",
         "date": "Datum",
         "slug": "Název v URL",
+        "slugByHand": "Název neobsahuje žádná písmena od a do z. Zadejte krátké jméno pro adresu ručně.",
         "description": "Krátký popis",
         "categories": "Rubriky",
         "tags": "Štítky",

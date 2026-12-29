@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { addTemplate, addTypeTemplate, createResolver, defineNuxtModule, useLogger } from 'nuxt/kit'
 import { parse } from 'yaml'
-import { permalinkRoute, resolvePermalinks, sharesPageRoute } from '../shared/utils/permalinks'
+import { permalinkRoute, redirectTarget, resolvePermalinks, sharesPageRoute } from '../shared/utils/permalinks'
 
 // The addresses of a blog are its own: `settings.yml` says how the address of
 // a post is built and under which words categories and tags are listed (see
@@ -101,7 +101,7 @@ export default defineNuxtModule({
     // On a server the rule answers with a real redirect; the static build
     // writes a small page for each address that sends the reader on.
     nuxt.options.routeRules ||= {}
-    for (const { from, to } of redirects) nuxt.options.routeRules[from] = { redirect: { to, statusCode: 301 } }
+    for (const { from, to } of redirects) nuxt.options.routeRules[from] = { redirect: { to: redirectTarget(to), statusCode: 301 } }
 
     nuxt.hook('prerender:routes', ({ routes }) => {
       if (!nuxt.options.nitro.static) return

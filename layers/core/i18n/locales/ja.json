@@ -1,0 +1,64 @@
+{
+  "embed": {
+    "playerTitle": "{provider} プレーヤー",
+    "load": "{provider} を読み込む",
+    "privacyNote": "読み込むまで、{provider} にデータは送信されません。",
+    "openAt": "{provider} で開く"
+  },
+  "error": {
+    "pageNotFound": "ページが見つかりません",
+    "postNotFound": "投稿が見つかりません"
+  },
+  "list": {
+    "separator": "、",
+    "empty": "投稿が見つかりません。",
+    "pageTitle": "{page} ページ目"
+  },
+  "nav": {
+    "label": "メインメニュー",
+    "menu": "メニュー",
+    "skipToContent": "コンテンツへスキップ"
+  },
+  "pager": {
+    "label": "前後の投稿"
+  },
+  "post": {
+    "readMore": "続きを読む »",
+    "categories": "カテゴリー:",
+    "tags": "タグ:"
+  },
+  "search": {
+    "title": "検索",
+    "label": "検索キーワード",
+    "placeholder": "検索",
+    "posts": "投稿",
+    "unavailable": "検索はビルド後のサイトでのみ利用できます。"
+  },
+  "sidebar": {
+    "label": "サイドバー",
+    "showMore": "さらに表示"
+  },
+  "slider": {
+    "label": "注目の投稿",
+    "pause": "スライドを一時停止",
+    "play": "スライドを再生"
+  },
+  "term": {
+    "category": "カテゴリー",
+    "tag": "タグ"
+  },
+  "media": {
+    "download": "{name} をダウンロード",
+    "enlarge": "画像を原寸で表示",
+    "viewer": "画像ビューアー",
+    "close": "閉じる"
+  },
+  "language": {
+    "label": "言語",
+    "offerPage": "このページは {language} でもご覧いただけます。",
+    "offerSite": "このサイトは {language} でもご覧いただけます。",
+    "change": "{language} で読む",
+    "stay": "このまま読む",
+    "also": "他の言語:"
+  }
+}

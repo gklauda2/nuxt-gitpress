@@ -170,6 +170,14 @@ export function permalinkRoute(pattern: string): string {
 }
 
 /**
+ * An address as the header of a redirect may carry it: letters beyond ASCII
+ * (`/category/日本/`) in percent signs. What is written that way stays.
+ */
+export function redirectTarget(path: string): string {
+  return path.replace(/[^\x00-\x7f]+/g, letters => encodeURIComponent(letters))
+}
+
+/**
  * True for a pattern whose addresses look like those of the static pages
  * (`/%postname%/`): one free part and nothing else. Posts and pages then
  * share one route, and a page wins where both have the name.

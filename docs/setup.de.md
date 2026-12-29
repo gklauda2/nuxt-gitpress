@@ -90,7 +90,7 @@ Schreiben mehrere Personen für den Blog, braucht jede ein eigenes Konto. Eingel
    | Datei | Was du änderst |
    |---|---|
    | `content/settings.yml` | Titel, Untertitel, Menü, Kanäle, Fußzeile. `url` bleibt leer, bis du die Adresse der Seite kennst (Teil 6). |
-   | `nuxt.config.ts` | `defaultLocale`: die Sprache des Blogs (`en`, `de`, `fr`, `it`, `es`, `nl`, `pl`, `pt`, `sv`, `cs`, `ar`) |
+   | `nuxt.config.ts` | `defaultLocale`: die Sprache des Blogs (`en`, `de`, `fr`, `it`, `es`, `nl`, `pl`, `pt`, `sv`, `cs`, `ar`, `tr`, `ro`, `he`, `ja`) |
    | `public/images/` | Kopfbild und Symbol; ihre Pfade stehen in `settings.yml` |
    | `content/posts/`, `content/pages/`, `content/sidebar/` | Beispiele löschen, die du nicht willst |
 

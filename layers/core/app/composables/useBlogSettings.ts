@@ -8,7 +8,8 @@ export async function useBlogSettings() {
   const language = useLanguageCode()
   const { data } = await useAsyncData('blog-settings', () => queryCollection('settings').first())
   return computed(() => {
-    const own = data.value?.translations?.[language.value]
+    // The file may write a code in capitals.
+    const own = Object.entries(data.value?.translations ?? {}).find(([code]) => code.toLowerCase() === language.value)?.[1]
     return {
       title: own?.title ?? data.value?.title ?? 'Blog',
       url: data.value?.url,

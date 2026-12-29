@@ -1,0 +1,64 @@
+{
+  "embed": {
+    "playerTitle": "נגן {provider}",
+    "load": "טעינת {provider}",
+    "privacyNote": "מידע נשלח אל {provider} רק לאחר הטעינה.",
+    "openAt": "פתיחה ב-{provider}"
+  },
+  "error": {
+    "pageNotFound": "העמוד לא נמצא",
+    "postNotFound": "הפוסט לא נמצא"
+  },
+  "list": {
+    "separator": ", ",
+    "empty": "לא נמצאו פוסטים.",
+    "pageTitle": "עמוד {page}"
+  },
+  "nav": {
+    "label": "תפריט ראשי",
+    "menu": "תפריט",
+    "skipToContent": "דילוג לתוכן"
+  },
+  "pager": {
+    "label": "הפוסטים הסמוכים"
+  },
+  "post": {
+    "readMore": "להמשך קריאה »",
+    "categories": "קטגוריות:",
+    "tags": "תגיות:"
+  },
+  "search": {
+    "title": "חיפוש",
+    "label": "מונח לחיפוש",
+    "placeholder": "חיפוש",
+    "posts": "פוסטים",
+    "unavailable": "החיפוש זמין רק באתר הבנוי."
+  },
+  "sidebar": {
+    "label": "סרגל צד",
+    "showMore": "הצגת עוד"
+  },
+  "slider": {
+    "label": "פוסטים מומלצים",
+    "pause": "השהיית הסליידר",
+    "play": "הפעלת הסליידר"
+  },
+  "term": {
+    "category": "קטגוריה",
+    "tag": "תגית"
+  },
+  "media": {
+    "download": "הורדת {name}",
+    "enlarge": "פתיחת התמונה בגודל מלא",
+    "viewer": "תצוגת תמונה",
+    "close": "סגירה"
+  },
+  "language": {
+    "label": "שפות",
+    "offerPage": "העמוד הזה זמין גם בשפה נוספת: {language}.",
+    "offerSite": "האתר הזה זמין גם בשפה נוספת: {language}.",
+    "change": "קריאה בשפה: {language}",
+    "stay": "להישאר כאן",
+    "also": "זמין גם בשפות:"
+  }
+}

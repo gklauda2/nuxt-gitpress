@@ -8,20 +8,21 @@
 // share it.
 
 /** The languages the whole interface is translated into, the administration included. */
-export const INTERFACE_LANGUAGES = ['en', 'de', 'fr', 'it', 'es', 'nl', 'pl', 'pt', 'sv', 'cs', 'ar']
+export const INTERFACE_LANGUAGES = ['en', 'de', 'fr', 'it', 'es', 'nl', 'pl', 'pt', 'sv', 'cs', 'ar', 'tr', 'ro', 'he', 'ja', 'pt-br']
 
 /**
  * The languages a blog can be written in: those the texts of the public pages
- * exist in ("Read more", "Search"). More than the administration speaks.
+ * exist in ("Read more", "Search"). One more than the administration speaks,
+ * and Portuguese only once: `pt` is for blogs from Brazil as well.
  */
-export const CONTENT_LANGUAGES = [...INTERFACE_LANGUAGES, 'ro', 'tr', 'vi']
+export const CONTENT_LANGUAGES = [...INTERFACE_LANGUAGES.filter(code => code !== 'pt-br'), 'vi']
 
 const RIGHT_TO_LEFT = new Set(['ar', 'ckb', 'dv', 'fa', 'he', 'ps', 'sd', 'ug', 'ur', 'yi'])
 
 /**
  * Which of the configured languages the administration can speak: all but
- * those that ship with the texts of the public pages only (`ro`, `tr`, `vi`),
- * even if a site brings the rest. Any other language a site has added counts,
+ * those that ship with the texts of the public pages only (`vi`), even if a
+ * site brings the rest. Any other language a site has added counts,
  * because its texts are the site's own.
  *
  * @template {string} Code
@@ -50,8 +51,11 @@ const LATIN = Object.fromEntries([
   '٠=0 ١=1 ٢=2 ٣=3 ٤=4 ٥=5 ٦=6 ٧=7 ٨=8 ٩=9 ۰=0 ۱=1 ۲=2 ۳=3 ۴=4 ۵=5 ۶=6 ۷=7 ۸=8 ۹=9'
 ].join(' ').split(' ').map(pair => pair.split('=')))
 
+// Hebrew letters, likewise without the vowels.
+const HEBREW = Object.fromEntries('א=a ב=b ג=g ד=d ה=h ו=v ז=z ח=h ט=t י=y כ=k ך=k ל=l מ=m ם=m נ=n ן=n ס=s ע=a פ=p ף=f צ=ts ץ=ts ק=k ר=r ש=sh ת=t'.split(' ').map(pair => pair.split('=')))
+
 /**
- * Arabic text in Latin letters: `أخبار المدينة` → `akhbar almdyna`. An
+ * Arabic and Hebrew text in Latin letters: `أخبار المدينة` → `akhbar almdyna`. An
  * address keeps to a–z, because browsers and messengers turn every other
  * letter into a row of percent signs. Other text stays as it is.
  */
@@ -59,22 +63,36 @@ export function latinLetters(text) {
   return String(text)
     // One form for every letter: text copied from a PDF brings the joined
     // shapes as characters of their own, other text letter and hamza apart.
-    .replace(/[\u0600-\u06ff\ufb50-\ufdff\ufe70-\ufefc]+/g, word => word.normalize('NFKC'))
+    .replace(/[\u0590-\u06ff\ufb1d-\ufdff\ufe70-\ufefc]+/g, word => word.normalize('NFKC'))
     // Vowel signs and the stroke that only stretches a word.
-    .replace(/[\u0610-\u061a\u0640\u064b-\u065f\u0670]/g, '')
+    .replace(/[\u0591-\u05bd\u05bf\u05c1\u05c2\u05c4\u05c5\u05c7\u0610-\u061a\u0640\u064b-\u065f\u0670]/g, '')
+    // The marks of Hebrew abbreviations stand inside a word.
+    .replace(/(?<=[\u05d0-\u05ea])[\u05f3\u05f4"'](?=[\u05d0-\u05ea])/g, '')
+    .replace(/[\u05d0-\u05ea]/g, char => HEBREW[char])
     .replace(/[\u0621-\u06f9]/g, char => LATIN[char] ?? char)
 }
 
-const UMLAUTS = { ä: 'ae', ö: 'oe', ü: 'ue', ß: 'ss' }
+// Letters that do not fall apart into a plain one and a mark.
+const LETTERS = { ä: 'ae', ö: 'oe', ü: 'ue', ß: 'ss', ı: 'i', ł: 'l', ø: 'o', æ: 'ae', œ: 'oe', đ: 'd', ð: 'd', þ: 'th', ħ: 'h', ŋ: 'n' }
 
-/** A name as part of an address: a–z, digits and hyphens. Empty if nothing of it can be written that way. */
-export function addressPart(text) {
+// Scripts whose signs have no fixed Latin letters: how a sign is read depends on the word.
+const BESIDE_SIGNS = /[^a-z0-9ー\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]+/gu
+
+/**
+ * A name as part of an address: a–z, digits and hyphens. Empty if nothing of
+ * it can be written that way. With `keepSigns`, Japanese, Chinese and Korean
+ * stay as they are.
+ */
+export function addressPart(text, keepSigns = false) {
   return latinLetters(text)
     .toLowerCase()
-    .replace(/[äöüß]/g, char => UMLAUTS[char])
+    .replace(/[äöüßıłøæœđðþħŋ]/g, char => LETTERS[char])
     .normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9]+/g, '-')
+    // `ǿ` is an `ø` only now that its accent is gone.
+    .replace(/[ıłøæœđðþħŋ]/g, char => LETTERS[char])
+    .normalize('NFC')
+    .replace(keepSigns ? BESIDE_SIGNS : /[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
 }
 
@@ -140,19 +158,28 @@ export function inLanguage(path, language, languages = []) {
 
 /** The language an address of the site is in, and the address without it. */
 export function splitLanguage(path, languages = []) {
-  const match = /^\/([a-z]{2})(\/.*|$)/.exec(String(path ?? ''))
+  const match = /^\/([a-z]{2}(?:-[a-z]{2})?)(\/.*|$)/.exec(String(path ?? ''))
   if (!match || !languages.includes(match[1])) return { language: undefined, path }
   return { language: match[1], path: match[2] || '/' }
 }
 
 /**
  * Which language of the blog a reader's browser asks for: the first of the
- * browser's languages (`navigator.languages`) the blog is written in.
+ * browser's languages (`navigator.languages`) the blog is written in. The
+ * country counts where the blog knows it (`pt-BR`); otherwise the language
+ * does, in whichever form there is.
+ *
+ * @template {string} Code
+ * @param {readonly string[] | undefined} wanted
+ * @param {readonly Code[]} languages
+ * @returns {Code | undefined}
  */
 export function preferredLanguage(wanted, languages) {
   for (const tag of wanted ?? []) {
-    const code = String(tag).toLowerCase().split('-')[0]
-    if (languages.includes(code)) return code
+    const code = String(tag).toLowerCase()
+    const base = code.split('-')[0]
+    const known = [code, base].find(form => languages.includes(form)) ?? languages.find(form => form.split('-')[0] === base)
+    if (known) return known
   }
   return undefined
 }

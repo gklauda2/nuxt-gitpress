@@ -58,6 +58,10 @@ test('the first language of the browser the blog is written in is the preferred 
   assert.equal(preferredLanguage(['DE-at'], ['de', 'en']), 'de')
   assert.equal(preferredLanguage(['ja'], ['de', 'en']), undefined)
   assert.equal(preferredLanguage(undefined, ['de', 'en']), undefined)
+  assert.equal(preferredLanguage(['pt-BR'], ['pt', 'pt-br']), 'pt-br')
+  assert.equal(preferredLanguage(['pt-PT'], ['pt-br', 'pt']), 'pt')
+  assert.equal(preferredLanguage(['pt-BR'], ['en', 'pt']), 'pt')
+  assert.equal(preferredLanguage(['pt'], ['en', 'pt-br']), 'pt-br')
 })
 
 test('Arabic is written from right to left, everything else from left to right', () => {
@@ -80,15 +84,33 @@ const keysOf = (value, path = '') => Object.entries(value).flatMap(([key, entry]
 const textsOf = (layer, code) => JSON.parse(readFileSync(new URL(`../layers/${layer}/i18n/locales/${code}.json`, import.meta.url), 'utf8'))
 
 test('every language of the public pages has the same texts', () => {
-  for (const code of CONTENT_LANGUAGES) assert.deepEqual(keysOf(textsOf('core', code)), keysOf(textsOf('core', 'en')), code)
+  for (const code of new Set([...CONTENT_LANGUAGES, ...INTERFACE_LANGUAGES])) assert.deepEqual(keysOf(textsOf('core', code)), keysOf(textsOf('core', 'en')), code)
 })
 
 test('every language of the administration has the same texts', () => {
   for (const code of INTERFACE_LANGUAGES) assert.deepEqual(keysOf(textsOf('editor', code)), keysOf(textsOf('editor', 'en')), code)
 })
 
+test('a blog has one Portuguese, the administration two', () => {
+  assert.deepEqual(languagesOfSettings('languages: [en, pt-br, pt]').languages, ['en', 'pt'])
+  assert.ok(INTERFACE_LANGUAGES.includes('pt-br'))
+})
+
 test('the administration speaks its own languages and those a site has added', () => {
-  assert.deepEqual(administrationLanguages(['en', 'ar', 'ro', 'tr', 'vi', 'hu']), ['en', 'ar', 'hu'])
+  assert.deepEqual(administrationLanguages(['en', 'ar', 'pt-br', 'vi', 'hu']), ['en', 'ar', 'pt-br', 'hu'])
+})
+
+test('an address with a country in its language', () => {
+  assert.deepEqual(splitLanguage('/pt-br/sobre/', ['en', 'pt-br']), { language: 'pt-br', path: '/sobre/' })
+  assert.deepEqual(splitLanguage('/my-page/', ['en', 'pt-br']), { language: undefined, path: '/my-page/' })
+})
+
+test('a name in signs keeps them where that is asked for', () => {
+  assert.equal(addressPart('日本のニュース', true), '日本のニュース')
+  assert.equal(addressPart('ガイド 2026', true), 'ガイド-2026')
+  assert.equal(addressPart('한국 소식', true), '한국-소식')
+  assert.equal(addressPart('Größe', true), 'groesse')
+  assert.equal(addressPart('Новости', true), '')
 })
 
 test('addresses of categories and tags', () => {
@@ -97,6 +119,15 @@ test('addresses of categories and tags', () => {
     'Čeština / Žižkov': 'cestina-zizkov',
     'C++ 2026': 'c-2026',
     '日本': '',
+    'Małe Łódź': 'male-lodz',
+    'Işık ve kadın': 'isik-ve-kadin',
+    'İstanbul': 'istanbul',
+    'Færøerne': 'faeroerne',
+    'Ǿre Ǽ': 'ore-ae',
+    'Đorđe': 'dorde',
+    'חדשות העיר': 'hdshvt-hayr',
+    'שָׁלוֹם': 'shlvm',
+    'צה"ל 2026': 'tshl-2026',
     'أخبار 2026': 'akhbar-2026',
     'ما الذي يقدّمه Nuxt': 'ma-aldhy-yqdmh-nuxt',
     // The shapes a PDF brings, and letters of Persian, Urdu and Kurdish.

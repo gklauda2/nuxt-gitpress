@@ -1,0 +1,738 @@
+{
+  "editor": {
+    "pageTitle": "{title} – Editor",
+    "common": {
+      "posts": "Articole",
+      "allPosts": "Toate articolele",
+      "newPost": "Articol nou",
+      "mediaLibrary": "Bibliotecă media",
+      "pages": "Pagini",
+      "sidebar": "Bară laterală",
+      "design": "Aspect",
+      "themes": "Teme",
+      "settings": "Setări",
+      "tools": "Unelte",
+      "actions": "Acțiuni",
+      "edit": "Editează",
+      "preview": "Previzualizare",
+      "save": "Salvează",
+      "delete": "Șterge",
+      "cancel": "Anulează",
+      "unknownError": "Eroare necunoscută",
+      "categories": "Categorii",
+      "loading": "Se încarcă…",
+      "retry": "Încearcă din nou"
+    },
+    "menu": {
+      "label": "Meniu de administrare",
+      "description": "Secțiunile administrării, blogul și contul.",
+      "linksLabel": "Blog",
+      "viewBlog": "Vezi blogul",
+      "viewBlogNewTab": "Vezi blogul (se deschide într-o filă nouă)"
+    },
+    "account": {
+      "readOnly": "Doar vizualizare",
+      "readOnlyHint": "Nu este configurat niciun repository (NUXT_EDITOR_REPOSITORY): modificările nu pot fi salvate.",
+      "signOut": "Dezautentificare",
+      "menu": "Cont",
+      "menuOf": "Meniul contului {name}",
+      "light": "Luminos",
+      "dark": "Întunecat",
+      "system": "Sistem"
+    },
+    "demo": {
+      "title": "Demo",
+      "hint": "Aceasta este o demonstrație: încearcă orice vrei. Nu se salvează nimic, iar la reîncărcarea paginii totul revine la forma inițială.",
+      "notSaved": "Nu s-a salvat nimic"
+    },
+    "login": {
+      "title": "Autentificare",
+      "intro": "Editorul salvează articolele și imaginile într-un repository GitHub. Cine poate scrie acolo se poate autentifica.",
+      "signIn": "Autentifică-te cu GitHub",
+      "note": "Autentificarea rămâne pe serverul acestui editor; browserul nu primește niciodată un token de acces.",
+      "errors": {
+        "account": "Acest cont GitHub nu are voie să folosească editorul.",
+        "permission": "Acest cont GitHub nu poate scrie în repository-ul blogului sau aplicația GitHub App nu este instalată pentru el.",
+        "setup": "Autentificarea nu este configurată încă: Client ID-ul aplicației GitHub App lipsește de pe server.",
+        "repository": "Administrarea nu știe în ce repository să salveze. Setează variabila NUXT_EDITOR_REPOSITORY la furnizorul de găzduire și reconstruiește.",
+        "login": "Autentificarea cu GitHub nu a reușit. Încearcă din nou.",
+        "app": "GitHub nu a raportat noul acces. Creează-l încă o dată.",
+        "permissionOf": "Pe GitHub ești autentificat cu contul „{account}”. Acest cont nu are acces la repository-ul blogului tău. Fie blogul nu a fost încă selectat pentru acces, fie aparține altui cont GitHub: în acest caz, schimbă contul pe GitHub și încearcă din nou.",
+        "owner": "Accesul a fost creat în contul GitHub „{account}”, dar blogul tău aparține altui cont, așa că nu avea cum să funcționeze. Schimbă contul pe GitHub și creează accesul din nou. Pe cel creat adineauri îl poți șterge acolo."
+      },
+      "device": {
+        "enter": "Introdu acest cod pe GitHub ca să te autentifici:",
+        "copy": "Copiază codul",
+        "copied": "Copiat",
+        "open": "Deschide GitHub",
+        "waiting": "Fereastra continuă singură imediat ce GitHub primește codul.",
+        "warning": "Introdu doar un cod pe care tocmai l-ai cerut tu aici.",
+        "place": "GitHub arată și un loc din care vine cererea. Este serverul blogului tău, nu locul în care te afli.",
+        "expired": "Codul nu mai este valabil. Cere unul nou.",
+        "denied": "Autentificarea a fost anulată pe GitHub.",
+        "access": "Te-ai autentificat. Acum permite accesul la blogul tău.",
+        "install": "Permite accesul pe GitHub",
+        "again": "Am permis accesul",
+        "stillNoAccess": "GitHub încă nu raportează drept de scriere în repository-ul blogului. Acolo ești autentificat cu contul „{account}”. Blogul aparține cumva altui cont?"
+      },
+      "setup": {
+        "title": "Configurează administrarea",
+        "intro": "O singură dată, și durează câteva minute. După aceea doar te autentifici.",
+        "steps": {
+          "app": "Acces",
+          "code": "Autentificare",
+          "access": "Blogul tău"
+        },
+        "which": "Pe care vrei să îl folosești?",
+        "shared": {
+          "title": "Accesul autorului pachetului",
+          "lead": "Alegând asta, îți pui încrederea în autorul nuxt-gitpress: îi dai unei persoane private acces la conținutul blogului tău. Fă asta doar dacă o cunoști personal.",
+          "easier": "Nu ai nimic de creat pe GitHub",
+          "support": "Autorul se poate uita la blogul tău și te poate ajuta",
+          "dependent": "Nu ești independent: tehnic, autorul poate citi și modifica repository-ul la care permiți accesul. Fără acest acces nu se poate autentifica nimeni, iar autorul îl poate retrage.",
+          "trust": "Îl cunosc personal pe autorul nuxt-gitpress și am încredere în el.",
+          "button": "Folosește accesul autorului"
+        },
+        "own": {
+          "title": "Un acces propriu",
+          "independent": "Independent: îți aparține doar ție",
+          "private": "Nimeni altcineva nu poate ajunge la blogul tău prin el",
+          "more": "Câteva clicuri în plus pe GitHub, explicate pe rând",
+          "button": "Creează accesul meu"
+        },
+        "later": "Poți schimba asta mai târziu.",
+        "create": "Pe GitHub, trebuie să fii autentificat în contul căruia îi aparține blogul. Acolo totul este deja completat: derulează în jos și apasă butonul verde „Create GitHub App for …”. Textul lui se termină cu numele contului tău, pentru că accesul este al tău. Apoi revii automat aici.",
+        "switch": "Mai trebuie bifată o opțiune ca să te poți autentifica prin cod, iar asta o poate face doar proprietarul accesului.",
+        "openSwitch": "Deschide pagina pe GitHub",
+        "switched": "Am bifat opțiunea",
+        "switchWaiting": "Când revii în această fereastră, continuă singură.",
+        "stillOff": "GitHub raportează că opțiunea nu este bifată încă. Ai apăsat „Save changes”?",
+        "startOver": "Reia de la început",
+        "unfinished": "Te-ai autentificat, dar accesul nu a putut fi salvat în blogul tău. Dezautentifică-te și autentifică-te din nou ca să reiei salvarea; altfel, data viitoare autentificarea pornește de la început.",
+        "brings": "Avantaj",
+        "costs": "Dezavantaj",
+        "why": "Administrarea îți salvează textele pe GitHub și are nevoie de un acces acolo, pe care GitHub îl numește „GitHub App”.",
+        "install": "Accesul tău a fost creat. Acum permite-i să ajungă la blogul tău.",
+        "openInstall": "Alege blogul pe GitHub",
+        "installed": "L-am ales deja, autentifică-mă",
+        "private": {
+          "title": "Ciornele tale ar putea fi citite de oricine",
+          "why": "Repository-ul blogului tău este public pe GitHub. Trebuie să fie privat înainte ca procesul de configurare să continue. Blogul în sine rămâne vizibil pentru toată lumea.",
+          "how": "Deschide setările repository-ului, mergi până jos la „Change repository visibility”, apasă „Change visibility”, alege „Change to private” și confirmă.",
+          "open": "Deschide setările pe GitHub",
+          "done": "Acum este privat",
+          "still": "GitHub încă raportează repository-ul ca fiind public."
+        },
+        "installOnly": "Alege „Only select repositories”, nu „All repositories”",
+        "installPick": "Alege repository-ul blogului din lista de dedesubt",
+        "installPress": "Apasă butonul verde „Install”",
+        "switchTick": "Bifează „Enable Device Flow”",
+        "switchSave": "Apasă mai jos butonul verde „Save changes”",
+        "clicks": "Ce ai de apăsat pe GitHub",
+        "installClicks": "Ce ai de apăsat pe GitHub, doar pentru acest blog",
+        "installSign": "Confirmă autentificarea cu „Authorize”",
+        "progress": "Pasul {step} din {total}"
+      },
+      "moved": {
+        "title": "Blogul tău are o adresă nouă",
+        "text": "GitHub nu o cunoaște încă. Adaugă acolo {address} ca „Callback URL”, salvează și autentifică-te aici."
+      },
+      "public": {
+        "title": "Cheia accesului tău este publică",
+        "text": "Repository-ul blogului tău poate fi citit de oricine, iar cheia se află în el. Fă repository-ul din nou privat pe GitHub. E posibil ca între timp cineva să fi copiat cheia: de aceea, șterge acolo și aplicația GitHub App a blogului, precum și fișierul github-app.json. Apoi administrarea te conduce prin crearea unui acces nou."
+      }
+    },
+    "errors": {
+      "sessionExpired": "Sesiunea a expirat. Autentifică-te din nou; până atunci, modificările rămân în această fereastră.",
+      "conflict": "Între timp, fișierul a fost modificat în altă parte. Reîncarcă pentru a vedea versiunea curentă.",
+      "forbidden": "Acest cont GitHub nu poate scrie în repository.",
+      "github": "GitHub raportează o eroare ({status}): {message}"
+    },
+    "rows": {
+      "edit": "Editează „{name}”",
+      "view": "Vezi „{name}” pe blog (se deschide într-o filă nouă)",
+      "viewHint": "Vezi pe blog (filă nouă)",
+      "delete": "Șterge „{name}”"
+    },
+    "flags": {
+      "featuredLabel": "Evidențiat: „{title}”",
+      "pinnedLabel": "Fixat: „{title}”",
+      "feature": "Evidențiază: arată articolul în caruselul din partea de sus a primei pagini",
+      "unfeature": "Evidențiat: articolul este în caruselul de pe prima pagină. Dă clic ca să îl scoți.",
+      "pin": "Fixează: păstrează articolul în capul listei",
+      "unpin": "Fixat: articolul rămâne în capul listei. Dă clic ca să anulezi fixarea.",
+      "featuredOn": "„{title}” este acum evidențiat",
+      "featuredOff": "„{title}” nu mai este evidențiat",
+      "pinnedOn": "„{title}” este acum fixat",
+      "pinnedOff": "„{title}” nu mai este fixat",
+      "noSliderImage": "Nicio imagine pentru carusel",
+      "noSliderImageHint": "Articolul este evidențiat, dar nu are imagine pentru carusel. Alege una la „Detalii articol”."
+    },
+    "posts": {
+      "caption": "Toate articolele, cele mai noi primele",
+      "search": "Caută articole",
+      "searchHint": "Caută în tot textul tuturor articolelor, inclusiv în ciorne.",
+      "searchPublished": "Publicate",
+      "searchDrafts": "Ciorne și articole noi",
+      "columns": {
+        "flags": "Evidențiate și fixate"
+      },
+      "loading": "Se încarcă articolele…",
+      "loadFailed": "Articolele nu au putut fi încărcate",
+      "empty": "Nu există încă niciun articol.",
+      "noMatch": "Niciun articol nu corespunde căutării.",
+      "noCategories": "Fără categorii",
+      "confirmDeleteTitle": "Ștergi articolul?",
+      "confirmDelete": "„{title}” va fi eliminat din repository și de pe blog. Acțiunea nu poate fi anulată de aici.",
+      "deleted": "Articolul „{title}” a fost șters",
+      "deleteFailed": "Articolul nu a putut fi șters"
+    },
+    "post": {
+      "notLoadable": "Articolul nu a putut fi încărcat",
+      "notFound": "Articolul nu a fost găsit",
+      "unsaved": "nesalvat",
+      "saved": "Salvat",
+      "savedDescription": "Site-ul se reconstruiește acum.",
+      "savedDraft": "Este o ciornă: site-ul rămâne așa cum este.",
+      "notSaved": "Nu s-a salvat",
+      "confirmLeave": "Există modificări nesalvate. Pleci totuși?",
+      "restore": {
+        "title": "Am găsit modificări nesalvate",
+        "description": "Din {date}, păstrate în acest browser.",
+        "outdated": "Din {date}, păstrate în acest browser. Versiunea salvată s-a schimbat de atunci: dacă restaurezi, acest text mai vechi îi ia locul.",
+        "restore": "Restaurează",
+        "discard": "Renunță la ele"
+      },
+      "saveHints": {
+        "noRepository": "Niciun repository configurat: editorul permite doar vizualizarea.",
+        "clean": "Nicio modificare nesalvată",
+        "commit": "Scrie în repository ca un commit"
+      },
+      "problems": {
+        "title": "Lipsește titlul.",
+        "date": "Lipsește data.",
+        "slug": "Descriptorul poate conține doar litere mici, cifre și cratime.",
+        "postId": "Lipsește numărul articolului."
+      },
+      "errors": {
+        "exists": "Există deja un articol cu această dată și acest descriptor."
+      },
+      "fields": {
+        "section": "Detalii articol",
+        "title": "Titlu",
+        "date": "Dată",
+        "slug": "Descriptor",
+        "slugByHand": "Titlul nu conține litere de la a la z. Introdu tu un nume scurt pentru adresă.",
+        "description": "Descriere scurtă",
+        "categories": "Categorii",
+        "tags": "Etichete",
+        "termsPlaceholder": "Caută sau adaugă",
+        "termCreate": "Adaugă „{name}”",
+        "termChosen": "„{name}” este deja aleasă",
+        "termsFailed": "Categoriile și etichetele existente nu au putut fi încărcate. Poți totuși să scrii un nume.",
+        "image": "Imagine de previzualizare",
+        "pickFromLibrary": "Alege din biblioteca media",
+        "featuredImage": "Imagine pentru carusel",
+        "featuredImageHelp": "Apare în caruselul de pe prima pagină cât timp articolul este evidențiat.",
+        "draft": "Ciornă",
+        "draftHelp": "O ciornă se salvează, dar nu apare pe site."
+      },
+      "text": {
+        "label": "Text",
+        "visual": "Vizual",
+        "source": "Sursă",
+        "sourceLabel": "Sursă Markdown",
+        "placeholder": "Scrie textul…"
+      },
+      "draftBadge": "Ciornă"
+    },
+    "pages": {
+      "new": "Pagină nouă",
+      "caption": "Toate paginile, după titlu",
+      "address": "Adresă",
+      "loadFailed": "Paginile nu au putut fi încărcate",
+      "empty": "Nu există încă nicio pagină.",
+      "confirmDeleteTitle": "Ștergi pagina?",
+      "confirmDelete": "„{title}” va fi eliminată din repository și de pe blog. Legăturile către ea, inclusiv din meniu, nu vor mai duce nicăieri. Acțiunea nu poate fi anulată de aici.",
+      "deleted": "Pagina „{title}” a fost ștearsă",
+      "deleteFailed": "Pagina nu a putut fi ștearsă"
+    },
+    "page": {
+      "section": "Detalii pagină",
+      "notLoadable": "Pagina nu a putut fi încărcată",
+      "notFound": "Pagina nu a fost găsită",
+      "slugHelp": "Dacă schimbi descriptorul, se schimbă adresa paginii. Legăturile către adresa veche, inclusiv din meniu, nu sunt ajustate.",
+      "problems": {
+        "slug": "Descriptorul poate conține doar litere mici, cifre și cratime.",
+        "reserved": "„{slug}” este o adresă folosită chiar de site. Alege alt descriptor.",
+        "taken": "Altă pagină are deja acest descriptor."
+      },
+      "errors": {
+        "exists": "Există deja o pagină cu acest descriptor."
+      }
+    },
+    "sidebar": {
+      "area": "Bară laterală",
+      "areaHelp": "Casetele, în ordinea în care apar pe blog. Trage o casetă de mâner sau folosește săgețile ca să o muți; noua ordine se aplică după salvare.",
+      "available": "Casete disponibile",
+      "availableHelp": "O casetă nouă se pune la sfârșitul barei laterale și se deschide pentru editare.",
+      "add": "Adaugă",
+      "addLabel": "Adaugă caseta „{name}”",
+      "addHint": "Adaugă la sfârșitul barei laterale",
+      "added": "Caseta „{name}” a fost adăugată pe poziția {position}. Încă nu este salvată.",
+      "empty": "Bara laterală nu are încă nicio casetă. Adaugă una dintre casetele disponibile.",
+      "loadFailed": "Casetele nu au putut fi încărcate",
+      "hidden": "Ascunsă",
+      "notSavedYet": "nesalvată încă",
+      "dragHint": "Trage pentru a muta",
+      "moveUp": "Mută mai sus",
+      "moveDown": "Mută mai jos",
+      "moveUpLabel": "Mută „{name}” mai sus",
+      "moveDownLabel": "Mută „{name}” mai jos",
+      "moved": "„{name}” a fost mutată pe poziția {position} din {total}. Ordinea nu este salvată încă.",
+      "orderUnsaved": "Ordine nesalvată",
+      "saveOrder": "Salvează ordinea",
+      "resetOrder": "Resetează ordinea",
+      "orderClean": "Ordinea nu s-a schimbat",
+      "orderCommit": "Scrie noua ordine în repository ca un singur commit",
+      "orderSaved": "Ordinea a fost salvată",
+      "orderNotSaved": "Ordinea nu a fost salvată",
+      "orderReset": "Ordinea este din nou cea salvată.",
+      "saved": "Caseta „{name}” a fost salvată",
+      "done": "Gata",
+      "discard": "Renunță",
+      "discardHint": "Elimină din nou această casetă; nu a fost salvată încă",
+      "discarded": "S-a renunțat la caseta „{name}”.",
+      "deleteHint": "Elimină caseta din bara laterală",
+      "confirmDeleteTitle": "Ștergi caseta?",
+      "confirmDelete": "„{name}” va fi eliminată din repository și din bara laterală a blogului. Acțiunea nu poate fi anulată de aici.",
+      "deleted": "Caseta „{name}” a fost ștearsă",
+      "deleteFailed": "Caseta nu a putut fi ștearsă",
+      "fields": {
+        "heading": "Titlu",
+        "headingHelp": "Bara de titlu a casetei. Gol: caseta nu are titlu.",
+        "url": "Adresa videoclipului sau a înregistrării",
+        "urlPlayer": "Apare ca player {provider}, care se încarcă după un clic.",
+        "urlLinkOnly": "{provider} nu poate fi încorporat; caseta va avea o legătură către adresă.",
+        "visible": "Vizibilă",
+        "visibleDescription": "Dezactivată, caseta rămâne în repository, dar nu apare pe blog."
+      },
+      "problems": {
+        "url": "Adresa trebuie să înceapă cu http:// sau https://."
+      },
+      "kinds": {
+        "content": {
+          "label": "Conținut liber",
+          "description": "Text, imagini și legături proprii."
+        },
+        "embed": {
+          "label": "Video sau audio",
+          "description": "Un player pentru un videoclip sau o înregistrare, cu text dedesubt."
+        },
+        "channels": {
+          "label": "Canale",
+          "description": "Iconurile canalelor din setări."
+        },
+        "search": {
+          "label": "Căutare",
+          "description": "Un câmp de căutare în articole."
+        },
+        "recent": {
+          "label": "Articole recente",
+          "description": "Legături către cele mai noi articole."
+        },
+        "categories": {
+          "label": "Categorii",
+          "description": "Toate categoriile, cu numărul de articole."
+        },
+        "languages": {
+          "label": "Limbi",
+          "description": "Legături către celelalte limbi ale blogului"
+        }
+      }
+    },
+    "settings": {
+      "notLoadable": "Setările nu au putut fi încărcate",
+      "general": "Generale",
+      "fields": {
+        "title": "Titlul blogului",
+        "url": "Adresa site-ului",
+        "urlHelp": "Unde este publicat blogul, de exemplu https://example.org. Fiecare pagină își declară apoi adresa canonică.",
+        "tagline": "Slogan",
+        "taglineHelp": "Un rând scurt care însoțește titlul.",
+        "themeHelp": "Aspectul cu care este construit blogul. Schimbarea se vede după ce site-ul a fost reconstruit.",
+        "themeOwn": "Tema proprie a blogului",
+        "headerImage": "Imagine de antet",
+        "siteIcon": "Iconul site-ului",
+        "siteIconHelp": "Imaginea mică din fila browserului și din marcaje. Pătrată, ideal în format SVG. Pentru un PNG, activează la încărcare „Nu converti în AVIF imaginea la dimensiune completă”: altfel devine AVIF, pe care nu orice browser îl afișează ca icon.",
+        "shareImage": "Imagine pentru distribuire",
+        "shareImageHelp": "Apare acolo unde cineva distribuie o legătură către blog, într-o aplicație de mesagerie sau într-o rețea socială. Ideal 1200 × 630 pixeli. Dacă lipsește, se folosește imaginea de antet sau iconul. Un articol cu imagine proprie o folosește pe a lui.",
+        "postsPerPage": "Articole pe pagină",
+        "postsPerPageHelp": "Câte articole arată prima pagină și fiecare pagină următoare a listei.",
+        "footer": "Subsol",
+        "footerHelp": "Text în partea de jos a fiecărei pagini.",
+        "label": "Text afișat",
+        "icon": "Icon",
+        "target": "Destinație"
+      },
+      "menu": {
+        "title": "Meniu",
+        "help": "Elementele meniului principal, în ordinea lor. Destinația este o adresă de pe blog, cum ar fi /about, sau o adresă completă.",
+        "add": "Adaugă element de meniu",
+        "empty": "Meniul nu are elemente.",
+        "row": "Elementul de meniu {position}",
+        "rowNamed": "Elementul de meniu {position}: {label}"
+      },
+      "channels": {
+        "title": "Canale",
+        "help": "Unde mai poate fi găsit blogul. Caseta „Canale” din bara laterală le arată ca iconuri.",
+        "add": "Adaugă canal",
+        "empty": "Nu există încă niciun canal.",
+        "row": "Canalul {position}",
+        "rowNamed": "Canalul {position}: {label}",
+        "iconHelp": "Un icon este un nume Iconify, de exemplu i-simple-icons-mastodon sau i-lucide-rss. Câmpul arată iconul imediat ce numele este recunoscut."
+      },
+      "problems": {
+        "required": "Acest câmp este obligatoriu.",
+        "postsPerPage": "Introdu un număr întreg, cel puțin 1.",
+        "icon": "Un nume de icon arată așa: i-simple-icons-mastodon.",
+        "url": "Adresa arată așa: https://example.org, fără cale.",
+        "summary": "Un câmp mai trebuie corectat. | Câmpuri care mai trebuie corectate: {count}."
+      },
+      "languages": {
+        "title": "Limbi",
+        "help": "Un blog poate fi scris în mai multe limbi. Limba principală păstrează adresele și fișierele pe care blogul le are acum; fiecare altă limbă primește un prefix în adrese (/en/…) și un dosar propriu. Un articol se scrie în altă limbă cu ajutorul filelor de limbă din editorul lui.",
+        "languages": "Limbile blogului",
+        "none": "O singură limbă",
+        "needTwo": "Alege cel puțin două limbi sau niciuna.",
+        "main": "Limba principală",
+        "mainHelp": "Lista articolelor și căutarea din administrare folosesc această limbă. Dacă o schimbi mai târziu, niciun fișier nu se mută: textele vechii limbi principale ar trebui mutate manual.",
+        "afterBuild": "Noile limbi vor fi disponibile în administrare după următoarea reconstruire.",
+        "texts": "Texte în celelalte limbi",
+        "menuLabel": "Elementul de meniu „{label}”"
+      }
+    },
+    "rowList": {
+      "moveUp": "Mută mai sus",
+      "moveDown": "Mută mai jos",
+      "remove": "Elimină",
+      "moveUpLabel": "Mută {name} mai sus",
+      "moveDownLabel": "Mută {name} mai jos",
+      "removeLabel": "Elimină {name}",
+      "added": "Element adăugat pe poziția {position}.",
+      "removed": "{name}: eliminat.",
+      "moved": "{name}: mutat pe poziția {position} din {total}."
+    },
+    "toolbar": {
+      "undo": "Anulează",
+      "redo": "Refă",
+      "heading": "Titlu",
+      "subheading": "Subtitlu",
+      "bold": "Aldin",
+      "italic": "Cursiv",
+      "strike": "Tăiat",
+      "code": "Cod",
+      "codeBlock": "Bloc de cod",
+      "bulletList": "Listă cu puncte",
+      "orderedList": "Listă numerotată",
+      "blockquote": "Citat",
+      "horizontalRule": "Separator",
+      "image": "Imagine din biblioteca media",
+      "readMore": "Limita rezumatului: prima pagină arată articolul până aici",
+      "link": "Legătură",
+      "linkAddress": "Adresa legăturii",
+      "linkPlaceholder": "Lipește adresa…",
+      "setLink": "Inserează legătura",
+      "removeLink": "Elimină legătura"
+    },
+    "readMore": {
+      "marker": "Citește mai departe de aici"
+    },
+    "typography": {
+      "openDoubleQuote": "„",
+      "closeDoubleQuote": "”",
+      "openSingleQuote": "‘",
+      "closeSingleQuote": "’",
+      "emDash": "–"
+    },
+    "preview": {
+      "postPage": "Pagina articolului",
+      "inList": "În listă",
+      "noExcerptMarker": "Fără marcajul „Citește mai departe”, lista arată tot textul. Îl pui cu foarfeca din bara de unelte.",
+      "deviceWidth": "{label} ({width} px)",
+      "frameTitle": "Previzualizarea articolului",
+      "pageFrameTitle": "Previzualizarea paginii",
+      "untitled": "Fără titlu",
+      "waiting": "Previzualizarea așteaptă editorul.",
+      "devices": {
+        "phone": "Telefon",
+        "tablet": "Tabletă",
+        "desktop": "Calculator"
+      }
+    },
+    "media": {
+      "allMonths": "Toate lunile",
+      "search": "Caută…",
+      "searchLabel": "Caută imagini",
+      "month": "Luna",
+      "reload": "Reîncarcă",
+      "upload": "Încarcă",
+      "keepOriginal": "Nu converti în AVIF imaginea la dimensiune completă",
+      "keepOriginalHelp": "Păstrează fișierul așa cum este; versiunile mai mici pentru pagini se creează oricum. Doar pentru fișiere menite să fie descărcate în formatul lor, cum ar fi materialele pentru tipar.",
+      "kind": {
+        "label": "Tip",
+        "all": "Toate",
+        "images": "Imagini",
+        "files": "Fișiere"
+      },
+      "uploading": "Se încarcă ({current} din {total})",
+      "uploaded": "Imagine încărcată | Imagini încărcate: {count}",
+      "uploadFailed": "Încărcarea nu a reușit",
+      "dropHere": "Plasează aici pentru a încărca",
+      "needsRepository": "Biblioteca media are nevoie de un repository",
+      "needsRepositoryDescription": "Fără un repository configurat (NUXT_EDITOR_REPOSITORY) și fără autentificare, nu are de unde să citească și nici unde să scrie.",
+      "loadFailed": "Imaginile nu au putut fi încărcate",
+      "noMatch": "Nicio imagine nu corespunde căutării.",
+      "showMore": "Arată mai multe",
+      "shownCount": "Fișiere afișate: {shown} din {total}",
+      "empty": "Nu există încă nicio imagine. Trage fișiere aici pentru a le încărca.",
+      "details": "Detaliile imaginii",
+      "enlarge": "Mărește imaginea",
+      "previous": "Imaginea anterioară",
+      "next": "Imaginea următoare",
+      "pickHint": "Selectează un fișier ca să îi vezi detaliile. Dă dublu clic pe o imagine ca să o vezi mărită.",
+      "url": "Adresă",
+      "copyUrl": "Copiază adresa",
+      "urlCopied": "Adresa a fost copiată",
+      "select": "Folosește",
+      "whereUsed": "Unde este folosită?",
+      "usedIn": "Folosită în",
+      "unused": "Nu este folosită nicăieri",
+      "usageFailed": "Nu s-a putut afla unde este folosită",
+      "askDelete": "Șterge…",
+      "confirmDelete": "Ștergi definitiv imaginea?",
+      "confirmDeleteUsed": "Imaginea este încă folosită într-un loc. După ștergere va lipsi de acolo. | Locuri în care imaginea este încă folosită: {count}. După ștergere va lipsi din ele.",
+      "deleted": "Imaginea a fost ștearsă",
+      "deleteFailed": "Ștergerea nu a reușit",
+      "picker": {
+        "title": "Alege o imagine",
+        "description": "Dă clic pe o imagine și folosește-o sau încarcă una nouă."
+      },
+      "errors": {
+        "format": "{name}: biblioteca media nu acceptă acest format.",
+        "tooLarge": "{name}: fișierul are {size} și este prea mare (cel mult {max}).",
+        "convert": "Imaginea nu poate fi convertită în acest browser."
+      },
+      "cleanup": {
+        "start": "Caută fișiere nefolosite",
+        "title": "Un fișier nefolosit | Fișiere nefolosite: {count}",
+        "none": "Nu s-au găsit fișiere nefolosite.",
+        "help": "Niciun articol, nicio pagină, nicio casetă din bara laterală și nicio setare nu fac trimitere la aceste fișiere. Se verifică doar fișierele încărcate, cel mult {limit} o dată. Debifează ce vrei să păstrezi.",
+        "more": "Mai sunt și altele: următoarele apar după ce le rezolvi pe acestea.",
+        "pick": "Elimină {name}",
+        "remove": "Elimină fișierul | Elimină fișierele: {count}",
+        "confirm": "Elimini definitiv fișierul? | Elimini definitiv fișierele selectate ({count})?",
+        "removed": "Fișier eliminat | Fișiere eliminate: {count}",
+        "stillUsed": "Un fișier este acum folosit și a fost păstrat. | Fișiere folosite între timp și păstrate: {count}.",
+        "skip": "Păstrează-le pe toate, arată următoarele",
+        "close": "Încheie",
+        "failed": "Căutarea fișierelor nefolosite nu a reușit"
+      }
+    },
+    "imageAlt": {
+      "title": "Descrie imaginea",
+      "description": "Descrierea este citită cu voce tare de cititoarele de ecran și apare când imaginea nu se încarcă.",
+      "label": "Descriere",
+      "help": "Las-o goală doar dacă imaginea este pur decorativă.",
+      "insert": "Inserează imaginea"
+    },
+    "github": {
+      "unreachable": "GitHub nu poate fi contactat.",
+      "queryFailed": "Interogarea nu a reușit"
+    },
+    "commit": {
+      "postCreated": "Articol creat: „{title}”",
+      "postChanged": "Articol modificat: „{title}”",
+      "postDeleted": "Articol șters: „{title}”",
+      "postFeatured": "Articol evidențiat: „{title}”",
+      "postUnfeatured": "Articolul „{title}” nu mai este evidențiat",
+      "postPinned": "Articol fixat: „{title}”",
+      "postUnpinned": "Articolul „{title}” nu mai este fixat",
+      "pageCreated": "Pagină creată: „{title}”",
+      "pageChanged": "Pagină modificată: „{title}”",
+      "pageDeleted": "Pagină ștearsă: „{title}”",
+      "boxCreated": "Casetă creată în bara laterală: „{name}”",
+      "boxChanged": "Casetă modificată în bara laterală: „{name}”",
+      "boxDeleted": "Casetă ștearsă din bara laterală: „{name}”",
+      "sidebarReordered": "Ordinea casetelor din bara laterală a fost schimbată",
+      "settingsChanged": "Setări modificate",
+      "imageUploaded": "Imagine încărcată: {name}",
+      "imageDeleted": "Imagine ștearsă: {name}",
+      "fileUploaded": "Fișier încărcat: {name}",
+      "fileDeleted": "Fișier șters: {name}",
+      "categoriesChanged": "Arborele categoriilor a fost modificat",
+      "mediaCleaned": "Fișiere nefolosite eliminate: {count}",
+      "softwareUpdated": "Software-ul administrării a fost actualizat",
+      "importStarted": "Import pornit",
+      "imported": "Blog importat din WordPress"
+    },
+    "categories": {
+      "tree": "Arborele categoriilor",
+      "treeHelp": "Trage o categorie peste alta ca să o pui sub ea sau la marginea ei ca să o așezi alături; butoanele de pe un rând fac același lucru pas cu pas. Arborele se aplică după salvare. Pe blog, pagina unei categorii arată și articolele din categoriile de sub ea.",
+      "empty": "Nu există încă nicio categorie.",
+      "loadFailed": "Categoriile nu au putut fi încărcate",
+      "posts": "Articole: {count}",
+      "levelTop": "nivelul de sus",
+      "levelBelow": "nivelul {level}, sub „{parent}”",
+      "shift": {
+        "up": "Mai sus",
+        "down": "Mai jos",
+        "out": "Cu un nivel mai sus",
+        "in": "Sub categoria de deasupra"
+      },
+      "shiftLabel": {
+        "up": "Mută „{name}” mai sus",
+        "down": "Mută „{name}” mai jos",
+        "out": "Mută „{name}” cu un nivel mai sus",
+        "in": "Pune „{name}” sub categoria de deasupra"
+      },
+      "movedTop": "„{name}” este acum pe nivelul de sus, locul {position} din {total}. Arborele nu este salvat încă.",
+      "movedBelow": "„{name}” este acum sub „{parent}”, locul {position} din {total}. Arborele nu este salvat încă.",
+      "unsaved": "Arbore nesalvat",
+      "save": "Salvează arborele",
+      "reset": "Resetează",
+      "clean": "Arborele nu s-a schimbat",
+      "commitHint": "Scrie arborele în repository ca un singur commit",
+      "saved": "Categoriile au fost salvate",
+      "notSaved": "Categoriile nu au fost salvate",
+      "resetDone": "Arborele este din nou cel salvat.",
+      "new": "Categorie nouă",
+      "name": "Nume",
+      "newHelp": "Se pune la sfârșitul nivelului de sus. Un articol își primește categoriile în editorul de articole.",
+      "taken": "Există deja o categorie cu acest nume.",
+      "add": "Adaugă",
+      "added": "Categoria „{name}” a fost adăugată. Arborele nu este salvat încă.",
+      "remove": "Elimină din arbore",
+      "removeLabel": "Elimină „{name}” din arbore",
+      "removeBlocked": "Există articole în această categorie ({count}). Ea rămâne în arbore cât timp are articole.",
+      "removed": "„{name}” a fost eliminată. Arborele nu este salvat încă."
+    },
+    "update": {
+      "title": "Este disponibilă o versiune nouă a software-ului",
+      "description": "Administrarea rulează încă versiunea anterioară. Actualizarea se salvează ca un commit și reconstruiește administrarea; durează câteva minute, iar între timp poți lucra în continuare.",
+      "action": "Actualizează administrarea",
+      "failed": "Reconstruirea nu a putut fi pornită",
+      "failedHint": "Încearcă din nou sau publică din nou administrarea la furnizorul de găzduire."
+    },
+    "languages": {
+      "label": "Limbile blogului",
+      "write": "Scrie în {language}",
+      "saveFirst": "Salvează mai întâi articolul; apoi poate fi scris în celelalte limbi.",
+      "linkedHelp": "Data este cea din limba principală: același nume de fișier face din texte un singur articol în mai multe limbi. Un descriptor pus aici denumește textul doar în adresa acestei limbi; dacă e gol, se folosește cel din limba principală."
+    },
+    "backup": {
+      "title": "Copie de siguranță",
+      "help": "Descarcă toate articolele, paginile, imaginile și setările într-un fișier ZIP. Păstrează-l pe calculatorul tău: cu el nu îți pierzi blogul nici dacă pierzi accesul la GitHub.",
+      "button": "Descarcă o copie de siguranță",
+      "failed": "GitHub nu a trimis copia de siguranță. Încearcă din nou."
+    },
+    "import": {
+      "title": "Importă un blog",
+      "intro": "Adu-ți aici vechiul blog WordPress: cu articole, pagini, categorii, etichete și imagini, și, pe cât posibil, la aceleași adrese.",
+      "how": {
+        "title": "Cum obții fișierul",
+        "export": "În administrarea vechiului blog, deschide „Unelte” → „Exportă”, alege „Tot conținutul” și descarcă fișierul.",
+        "online": "Lasă vechiul blog online până se termină importul: fișierul conține doar textele, imaginile sunt preluate de acolo."
+      },
+      "choose": {
+        "label": "Fișier de export",
+        "drop": "Plasează fișierul aici sau alege-l",
+        "hint": "Un fișier cu extensia .xml sau mai multe, dacă WordPress a împărțit blogul. Este citit mai întâi pe calculatorul tău.",
+        "reading": "Se citește fișierul…"
+      },
+      "errors": {
+        "zip": "Acesta este un fișier ZIP. Dezarhivează-l mai întâi și alege fișierele .xml din el.",
+        "blogger": "Acesta este un export din Blogger. Deocamdată pot fi importate doar bloguri WordPress.",
+        "foreign": "Acesta nu este un fișier de export WordPress.",
+        "incomplete": "Lipsește sfârșitul fișierului. Exportă blogul încă o dată; dacă nu ajută, exportă separat articolele, paginile și fișierele media și alege aici toate fișierele.",
+        "mixed": "Aceste fișiere provin din bloguri diferite. Importă blogurile pe rând.",
+        "empty": "Fișierul nu conține nici articole, nici pagini.",
+        "public": "Oricine poate citi repository-ul acestui blog pe GitHub, deci și ciornele vechiului blog. Fă-l mai întâi privat.",
+        "rights": "GitHub nu permite administrării să pornească importul. Aplicația GitHub App a blogului are nevoie de drept de scriere pentru „Contents” și „Workflows”.",
+        "start": "Importul nu a putut fi pornit. Încearcă din nou."
+      },
+      "found": {
+        "title": "În fișier",
+        "blog": "Blogul vechi",
+        "posts": "Articole",
+        "pages": "Pagini",
+        "drafts": "Dintre acestea, ciorne",
+        "files": "Imagini și fișiere"
+      },
+      "notes": {
+        "title": "Bine de știut",
+        "addresses": "Acest blog preia forma adreselor vechi. Dacă ai deja articole publicate aici, adresele lor se schimbă odată cu ea.",
+        "existing": "Nimic din ce există deja aici nu este suprascris.",
+        "locked": "Articolele protejate cu parolă devin ciorne, pentru că acest blog nu poate cere parole: {count}",
+        "comments": "Comentariile, utilizatorii și meniurile nu sunt preluate.",
+        "images": "Imaginile sunt convertite în AVIF, ceea ce economisește mult spațiu."
+      },
+      "start": "Pornește importul",
+      "other": "Alege alt fișier",
+      "running": {
+        "title": "Importul este în desfășurare",
+        "waiting": "GitHub se pregătește…",
+        "late": "GitHub nu a pornit încă. Dacă nu se întâmplă nimic, verifică acolo dacă Actions este activat și dacă mai ai minute disponibile.",
+        "reading": "Se citește exportul…",
+        "files": "Imagini și fișiere: {done} din {of}",
+        "texts": "Se scriu articolele și paginile…",
+        "leave": "Poți închide această fereastră; importul continuă pe GitHub. Blogul tău rămâne cum este până când a ajuns totul aici.",
+        "cancel": "Anulează importul",
+        "log": "Urmărește pe GitHub"
+      },
+      "done": {
+        "title": "Vechiul tău blog este aici",
+        "counts": "Articole noi: {posts}, pagini noi: {pages}, imagini și fișiere: {files}",
+        "missing": "Fișiere care nu au putut fi preluate: {missing}. Le găsești în raport.",
+        "skipped": "Articole și pagini care existau deja aici și au rămas neschimbate: {skipped}. Le găsești în raport.",
+        "hint": "Blogul se reconstruiește acum. Aruncă o privire peste articole înainte de a închide vechiul blog.",
+        "report": "Deschide raportul",
+        "posts": "La articole"
+      },
+      "failed": {
+        "title": "Importul s-a oprit",
+        "offline": "Vechiul blog nu răspunde. Verifică dacă se deschide, apoi continuă.",
+        "time": "Timpul permis de GitHub pentru o rulare s-a încheiat. Continuă: ce a ajuns deja se păstrează.",
+        "size": "Imaginile și fișierele ocupă prea mult spațiu pentru un singur repository GitHub (peste 4,5 GB).",
+        "stuck": "Importul nu a mai avansat. Continuă ca să mai încerci o dată.",
+        "error": "Ceva nu a mers bine. Raportul de pe GitHub spune ce anume; ce a ajuns deja se păstrează.",
+        "unchanged": "Blogul tău a rămas neschimbat.",
+        "again": "Continuă",
+        "discard": "Renunță la import"
+      }
+    },
+    "publish": {
+      "building": "Blogul tău se reconstruiește",
+      "buildingHint": "De obicei durează între unu și trei minute. Între timp poți lucra în continuare.",
+      "ready": "Modificările tale sunt online",
+      "readyHint": "Acum toată lumea vede noua versiune.",
+      "reloadHint": "Reîncarcă pagina ca să lucrezi cu versiunea nouă. Salvează-ți mai întâi munca.",
+      "failed": "Reconstruirea nu a reușit",
+      "failedHint": "Modificarea ta este salvată, dar blogul arată încă versiunea anterioară. Jurnalul de la furnizorul de găzduire spune de ce.",
+      "saved": "Modificarea ta este salvată",
+      "silent": "Furnizorul de găzduire nu raportează cât a avansat. De obicei durează câteva minute până când toată lumea vede modificarea.",
+      "forbidden": "În câteva minute o va vedea toată lumea. Ca această fereastră să poată spune când, accesul tău de la GitHub are nevoie de permisiunea „Commit statuses: Read-only”.",
+      "steps": {
+        "saved": "Salvat",
+        "building": "Blogul se construiește",
+        "built": "Blogul este construit",
+        "online": "Online"
+      },
+      "view": "Vezi blogul",
+      "log": "Jurnalul de la găzduire",
+      "reload": "Reîncarcă",
+      "goOn": "Lucrează în continuare",
+      "close": "Închide"
+    }
+  }
+}

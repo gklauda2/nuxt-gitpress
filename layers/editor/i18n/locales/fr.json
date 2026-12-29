@@ -222,6 +222,7 @@
         "title": "Titre",
         "date": "Date",
         "slug": "Slug",
+        "slugByHand": "Le titre ne contient aucune lettre de a à z. Saisissez vous-même un nom court pour l’adresse.",
         "description": "Description courte",
         "categories": "Catégories",
         "tags": "Mots-clés",

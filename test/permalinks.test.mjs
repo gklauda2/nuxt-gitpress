@@ -10,6 +10,7 @@ import {
   patternOfSample,
   permalinkProblem,
   permalinkRoute,
+  redirectTarget,
   resolvePermalinks,
   sharesPageRoute
 } from '../layers/core/shared/utils/permalinks.ts'
@@ -18,6 +19,11 @@ const post = { postId: 374, stem: 'posts/2014-03-28-my-post', date: '2019-01-01'
 
 test('the default pattern is the address the software always had', () => {
   assert.equal(buildPermalink(DEFAULT_PERMALINKS.post, post), '/374/my-post/')
+})
+
+test('a redirect names its target in letters a header may carry', () => {
+  assert.equal(redirectTarget('/category/日本/#ä'), '/category/%E6%97%A5%E6%9C%AC/#%C3%A4')
+  for (const path of ['/a/b/', '/category/%E6%97%A5/', '/a%2Fb/', '/100%/']) assert.equal(redirectTarget(path), path)
 })
 
 test('date parts come from the file name, not from the date of the post', () => {

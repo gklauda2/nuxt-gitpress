@@ -1,5 +1,7 @@
 // Rules of the media library: which files it shows, what they are called and where they live.
 
+import { addressPart } from '../../../../languages.mjs'
+
 export const UPLOADS_DIR = 'uploads'
 
 const IMAGE_TYPES: Record<string, string> = {
@@ -89,7 +91,7 @@ export function extensionForType(type: string): string {
 
 /** `My Photo (1).JPG` → `my-photo-1`: file name without extension, fit for addresses. */
 export function mediaBaseName(original: string): string {
-  return termSlug(original.replace(/\.[a-z0-9]+$/i, '')).slice(0, 80) || 'file'
+  return addressPart(original.replace(/\.[a-z0-9]+$/i, '')).slice(0, 80) || 'file'
 }
 
 /** Storage as in WordPress: `uploads/2026/08` */

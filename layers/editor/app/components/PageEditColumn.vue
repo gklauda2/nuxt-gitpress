@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { addressPart } from '../../../../languages.mjs'
+
 // Left column of the page editor: the few details a static page has, and its text.
 const draft = defineModel<PageDraft>({ required: true })
 
@@ -28,14 +30,16 @@ const slugField = computed({
   }
 })
 watch(() => draft.value.title, (title) => {
-  if (!slugEdited.value) draft.value.slug = termSlug(title)
+  if (!slugEdited.value) draft.value.slug = addressPart(title)
 })
+// A Japanese title, for example, has no letters for an address.
+const slugByHand = computed(() => props.isNew && !props.linked && !draft.value.slug && !!draft.value.title.trim() && !addressPart(draft.value.title))
 watch(() => props.isNew, (isNew) => {
   if (!isNew) slugEdited.value = true
 })
 
 const slugError = computed(() => {
-  if (props.problem === 'slug') return t('editor.page.problems.slug')
+  if (props.problem === 'slug') return t(slugByHand.value ? 'editor.post.fields.slugByHand' : 'editor.page.problems.slug')
   if (props.problem === 'reserved') return t('editor.page.problems.reserved', { slug: draft.value.slug })
   if (props.problem === 'taken') return t('editor.page.problems.taken')
   return undefined
@@ -85,7 +89,7 @@ watch(() => props.problem, (problem) => {
             :label="t('editor.post.fields.slug')"
             :hint="`/${draft.addressSlug || draft.slug || '…'}`"
             :ui="{ hint: '[direction:ltr]' }"
-            :help="linked ? t('editor.languages.linkedHelp') : isNew ? undefined : t('editor.page.slugHelp')"
+            :help="linked ? t('editor.languages.linkedHelp') : slugByHand ? t('editor.post.fields.slugByHand') : isNew ? undefined : t('editor.page.slugHelp')"
             :error="slugError"
             :required="!linked"
           >

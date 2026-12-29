@@ -52,13 +52,13 @@
       "note": "O início de sessão fica no servidor deste editor; o navegador nunca recebe um token de acesso.",
       "errors": {
         "account": "Esta conta do GitHub não tem permissão para utilizar o editor.",
-        "permission": "Esta conta do GitHub não pode escrever no repositório do blogue, ou a GitHub App não está instalada nele.",
+        "permission": "Esta conta do GitHub não pode escrever no repositório do blog, ou a GitHub App não está instalada nele.",
         "setup": "O início de sessão ainda não está configurado: falta no servidor o ID de cliente da GitHub App.",
         "repository": "A administração não conhece nenhum repositório onde guardar. Defina a variável NUXT_EDITOR_REPOSITORY no seu alojamento e volte a compilar.",
         "login": "Não foi possível iniciar sessão com o GitHub. Tente novamente.",
         "app": "O GitHub não comunicou o novo acesso. Crie-o mais uma vez, por favor.",
-        "permissionOf": "Tem sessão iniciada no GitHub como «{account}». Esta conta não tem acesso ao repositório do seu blogue. Ou o acesso ainda não tem permissão para o seu blogue, ou o blogue pertence a outra conta do GitHub: nesse caso, mude de conta no GitHub e tente novamente.",
-        "owner": "O acesso foi criado na conta do GitHub «{account}», mas o seu blogue pertence a outra, por isso não poderia funcionar. Mude de conta no GitHub e crie o acesso novamente. Pode eliminar lá o que acabou de criar."
+        "permissionOf": "Tem sessão iniciada no GitHub como «{account}». Esta conta não tem acesso ao repositório do seu blog. Ou o acesso ainda não tem permissão para o seu blog, ou o blog pertence a outra conta do GitHub: nesse caso, mude de conta no GitHub e tente novamente.",
+        "owner": "O acesso foi criado na conta do GitHub «{account}», mas o seu blog pertence a outra, por isso não poderia funcionar. Mude de conta no GitHub e crie o acesso novamente. Pode eliminar lá o que acabou de criar."
       },
       "device": {
         "enter": "Introduza este código no GitHub para iniciar sessão:",
@@ -67,13 +67,13 @@
         "open": "Abrir o GitHub",
         "waiting": "Esta janela continua sozinha assim que o GitHub receber o código.",
         "warning": "Introduza apenas um código que tenha acabado de pedir aqui.",
-        "place": "O GitHub indica também um local de onde vem o pedido. É o do servidor do blogue, não o seu.",
+        "place": "O GitHub indica também um local de onde vem o pedido. É o do servidor do blog, não o seu.",
         "expired": "O código já não é válido. Peça um novo.",
         "denied": "O início de sessão foi cancelado no GitHub.",
-        "access": "Sessão iniciada. Agora só falta autorizar o acesso ao seu blogue.",
+        "access": "Sessão iniciada. Agora só falta autorizar o acesso ao seu blog.",
         "install": "Permitir o acesso no GitHub",
         "again": "Já permiti o acesso",
-        "stillNoAccess": "O GitHub continua a indicar que não há permissão de escrita no repositório do blogue. A sessão lá está iniciada como «{account}». O blogue pertence a outra conta?"
+        "stillNoAccess": "O GitHub continua a indicar que não há permissão de escrita no repositório do blog. A sessão lá está iniciada como «{account}». O blog pertence a outra conta?"
       },
       "setup": {
         "title": "Configurar a administração",
@@ -81,14 +81,14 @@
         "steps": {
           "app": "Acesso",
           "code": "Iniciar sessão",
-          "access": "O seu blogue"
+          "access": "O seu blog"
         },
         "which": "Qual quer utilizar?",
         "shared": {
           "title": "Acesso do autor do pacote",
-          "lead": "Com esta opção confia no autor do nuxt-gitpress: dá a um particular acesso aos conteúdos do seu blogue. Faça-o apenas se o conhecer pessoalmente.",
+          "lead": "Com esta opção confia no autor do nuxt-gitpress: dá a um particular acesso aos conteúdos do seu blog. Faça-o apenas se o conhecer pessoalmente.",
           "easier": "Não é preciso criar nada no GitHub",
-          "support": "O autor pode ver o seu blogue e ajudar",
+          "support": "O autor pode ver o seu blog e ajudar",
           "dependent": "Não fica independente: tecnicamente, o autor pode ler e alterar o repositório que autorizar. Sem este acesso ninguém consegue iniciar sessão, e o autor pode revogá-lo.",
           "trust": "Conheço pessoalmente o autor do nuxt-gitpress e confio nele.",
           "button": "Utilizar o acesso do autor"
@@ -96,50 +96,50 @@
         "own": {
           "title": "Um acesso próprio",
           "independent": "Independente: pertence só a si",
-          "private": "Mais ninguém consegue aceder ao seu blogue com ele",
+          "private": "Mais ninguém consegue aceder ao seu blog com ele",
           "more": "Mais alguns cliques no GitHub, explicados um a um",
           "button": "Criar o meu próprio acesso"
         },
         "later": "Pode mudar isto mais tarde.",
-        "create": "Inicie sessão no GitHub com a conta a que pertence o seu blogue. Lá já está tudo preenchido: deslize até ao fim e prima o botão verde «Create GitHub App for …». A seguir aparece o nome da sua conta, porque o acesso é seu. Depois regressa a esta página.",
+        "create": "Inicie sessão no GitHub com a conta a que pertence o seu blog. Lá já está tudo preenchido: deslize até ao fim e prima o botão verde «Create GitHub App for …». A seguir aparece o nome da sua conta, porque o acesso é seu. Depois regressa a esta página.",
         "switch": "Falta assinalar uma caixa para poder iniciar sessão com um código, e só o proprietário do acesso o pode fazer.",
         "openSwitch": "Abrir a página no GitHub",
         "switched": "A caixa está assinalada",
         "switchWaiting": "Quando voltar a esta janela, ela continua sozinha.",
         "stillOff": "O GitHub continua a indicar que a caixa não está assinalada. Premiu «Save changes»?",
         "startOver": "Recomeçar do início",
-        "unfinished": "Tem sessão iniciada, mas não foi possível guardar o acesso no seu blogue. Termine a sessão e inicie-a novamente para repetir; caso contrário, o próximo início de sessão começa do princípio.",
+        "unfinished": "Tem sessão iniciada, mas não foi possível guardar o acesso no seu blog. Termine a sessão e inicie-a novamente para repetir; caso contrário, o próximo início de sessão começa do princípio.",
         "brings": "Vantagem",
         "costs": "Desvantagem",
         "why": "A administração guarda os seus textos no GitHub e para isso precisa lá de um acesso, a que o GitHub chama «GitHub App».",
-        "install": "O seu acesso está criado. Agora dê-lhe permissão para o seu blogue.",
-        "openInstall": "Escolher o blogue no GitHub",
+        "install": "O seu acesso está criado. Agora dê-lhe permissão para o seu blog.",
+        "openInstall": "Escolher o blog no GitHub",
         "installed": "Já está escolhido, iniciar sessão",
         "private": {
           "title": "Qualquer pessoa poderia ler os seus rascunhos",
-          "why": "O repositório do seu blogue é público no GitHub. Tem de ser privado antes de a configuração continuar. O blogue em si continua visível para toda a gente.",
+          "why": "O repositório do seu blog é público no GitHub. Tem de ser privado antes de a configuração continuar. O blog em si continua visível para toda a gente.",
           "how": "Abra as definições do repositório, vá mesmo até ao fim, a «Change repository visibility», prima «Change visibility», escolha «Change to private» e confirme.",
           "open": "Abrir as definições no GitHub",
           "done": "Já é privado",
           "still": "O GitHub continua a indicar que o repositório é público."
         },
         "installOnly": "Assinale «Only select repositories», não «All repositories»",
-        "installPick": "Na lista por baixo, escolha o repositório do seu blogue",
+        "installPick": "Na lista por baixo, escolha o repositório do seu blog",
         "installPress": "Prima o botão verde «Install»",
         "switchTick": "Assinale «Enable Device Flow»",
         "switchSave": "Mais abaixo, prima o botão verde «Save changes»",
         "clicks": "Onde clicar no GitHub",
-        "installClicks": "Onde clicar no GitHub, apenas para este blogue",
+        "installClicks": "Onde clicar no GitHub, apenas para este blog",
         "installSign": "Confirme o início de sessão com «Authorize»",
         "progress": "Passo {step} de {total}"
       },
       "moved": {
-        "title": "O seu blogue tem um endereço novo",
+        "title": "O seu blog tem um endereço novo",
         "text": "O GitHub ainda não o conhece. Acrescente lá {address} como «Callback URL», guarde e inicie sessão aqui."
       },
       "public": {
         "title": "A chave do seu acesso está pública",
-        "text": "Qualquer pessoa pode ler o repositório do seu blogue, e a chave está lá dentro. Volte a tornar o repositório privado no GitHub. Entretanto, alguém pode ter copiado a chave: por isso, elimine lá também a GitHub App do seu blogue e o ficheiro github-app.json. Depois a administração guia-o na criação de um novo acesso."
+        "text": "Qualquer pessoa pode ler o repositório do seu blog, e a chave está lá dentro. Volte a tornar o repositório privado no GitHub. Entretanto, alguém pode ter copiado a chave: por isso, elimine lá também a GitHub App do seu blog e o ficheiro github-app.json. Depois a administração guia-o na criação de um novo acesso."
       }
     },
     "errors": {
@@ -177,7 +177,7 @@
       "columns": {
         "flags": "Em destaque e fixo"
       },
-      "loading": "A carregar artigos …",
+      "loading": "A carregar artigos…",
       "loadFailed": "Não foi possível carregar os artigos",
       "empty": "Ainda não há artigos.",
       "noMatch": "Nenhum artigo corresponde à pesquisa.",
@@ -201,7 +201,7 @@
         "description": "Versão de {date}, guardada neste navegador.",
         "outdated": "Versão de {date}, guardada neste navegador. A versão guardada foi alterada entretanto: restaurar substitui-a por este texto mais antigo.",
         "restore": "Restaurar",
-        "discard": "Rejeitar"
+        "discard": "Descartar"
       },
       "saveHints": {
         "noRepository": "Nenhum repositório configurado: o editor é apenas de leitura.",
@@ -222,6 +222,7 @@
         "title": "Título",
         "date": "Data",
         "slug": "Slug",
+        "slugByHand": "O título não contém letras de A a Z. Introduza um nome curto para o endereço.",
         "description": "Descrição breve",
         "categories": "Categorias",
         "tags": "Etiquetas",
@@ -346,7 +347,7 @@
         },
         "languages": {
           "label": "Línguas",
-          "description": "Ligações para as outras línguas do blogue"
+          "description": "Ligações para as outras línguas do blog"
         }
       }
     },
@@ -356,7 +357,7 @@
       "fields": {
         "title": "Título do blog",
         "url": "Endereço do site",
-        "urlHelp": "O endereço em que o blogue está publicado, por exemplo https://example.org. Cada página indica então o seu endereço canónico.",
+        "urlHelp": "O endereço em que o blog está publicado, por exemplo https://example.org. Cada página indica então o seu endereço canónico.",
         "tagline": "Subtítulo",
         "taglineHelp": "Uma linha curta que acompanha o título.",
         "themeHelp": "O aspeto com que o blog é construído. A alteração fica visível depois de o site ser construído de novo.",
@@ -365,7 +366,7 @@
         "siteIcon": "Ícone do site",
         "siteIconHelp": "A pequena imagem no separador do navegador e nos favoritos. Quadrada, de preferência em SVG. Para um PNG, ligue «Não converter a imagem em tamanho real para AVIF» ao carregar: caso contrário torna-se um AVIF, que nem todos os navegadores mostram como ícone.",
         "shareImage": "Imagem para partilha",
-        "shareImageHelp": "Aparece onde uma ligação para o blogue é partilhada, numa aplicação de mensagens ou numa rede social. O ideal é 1200 × 630 píxeis. Sem ela, é usada a imagem de cabeçalho ou o ícone. Um artigo com imagem própria mostra a sua.",
+        "shareImageHelp": "Aparece onde uma ligação para o blog é partilhada, numa aplicação de mensagens ou numa rede social. O ideal é 1200 × 630 píxeis. Sem ela, é usada a imagem de cabeçalho ou o ícone. Um artigo com imagem própria mostra a sua.",
         "postsPerPage": "Artigos por página",
         "postsPerPageHelp": "Quantos artigos mostram a página inicial e cada uma das páginas seguintes da lista.",
         "footer": "Rodapé",
@@ -400,15 +401,15 @@
       },
       "languages": {
         "title": "Línguas",
-        "help": "Um blogue pode ser escrito em várias línguas. A língua principal mantém os endereços e os ficheiros que o blogue tem agora; cada outra língua recebe um prefixo nos seus endereços (/en/…) e uma pasta própria. Um artigo escreve-se noutra língua com os separadores de língua do editor.",
-        "languages": "Línguas do blogue",
+        "help": "Um blog pode ser escrito em várias línguas. A língua principal mantém os endereços e os ficheiros que o blog tem agora; cada outra língua recebe um prefixo nos seus endereços (/en/…) e uma pasta própria. Um artigo escreve-se noutra língua com os separadores de língua do editor.",
+        "languages": "Línguas do blog",
         "none": "Apenas uma língua",
         "needTwo": "Escolha pelo menos duas línguas, ou nenhuma.",
         "main": "Língua principal",
         "mainHelp": "A lista de artigos e a pesquisa da administração mostram esta língua. Mudá-la mais tarde não move ficheiros: os textos da antiga língua principal teriam de ser movidos à mão.",
         "afterBuild": "As novas línguas ficam disponíveis na administração após a próxima compilação.",
         "texts": "Textos nas outras línguas",
-        "menuLabel": "Entrada de menu «{label}»"
+        "menuLabel": "Item de menu «{label}»"
       }
     },
     "rowList": {
@@ -499,7 +500,7 @@
       "enlarge": "Mostrar a imagem em grande",
       "previous": "Imagem anterior",
       "next": "Imagem seguinte",
-      "pickHint": "Seleciona um ficheiro para ver os seus detalhes. Um duplo clique mostra uma imagem em grande.",
+      "pickHint": "Selecione um ficheiro para ver os seus detalhes. Um duplo clique mostra uma imagem em grande.",
       "url": "Endereço",
       "copyUrl": "Copiar endereço",
       "urlCopied": "Endereço copiado",
@@ -526,7 +527,7 @@
         "start": "Procurar não usados",
         "title": "Um ficheiro não usado | {count} ficheiros não usados",
         "none": "Nenhum ficheiro não usado encontrado.",
-        "help": "Nenhum artigo, página, caixa da barra lateral ou definição remete para estes ficheiros. Só os carregamentos são verificados, no máximo {limit} de cada vez. Desmarque o que deve ficar.",
+        "help": "Nenhum artigo, página, widget da barra lateral ou opção remete para estes ficheiros. Só os carregamentos são verificados, no máximo {limit} de cada vez. Desmarque o que deve ficar.",
         "more": "Há mais: os seguintes aparecem quando estes estiverem tratados.",
         "pick": "Remover {name}",
         "remove": "Remover o ficheiro | Remover {count} ficheiros",
@@ -573,11 +574,11 @@
       "mediaCleaned": "Ficheiros não usados removidos: {count}",
       "softwareUpdated": "Software da administração atualizado",
       "importStarted": "Importação iniciada",
-      "imported": "Blogue importado do WordPress"
+      "imported": "Blog importado do WordPress"
     },
     "categories": {
       "tree": "Árvore de categorias",
-      "treeHelp": "Arraste uma categoria para cima de outra para a colocar por baixo dela, ou para a sua margem para a pôr ao lado; os botões de uma linha fazem o mesmo passo a passo. A árvore aplica-se depois de guardada. No blogue, a página de uma categoria mostra também os artigos das categorias abaixo dela.",
+      "treeHelp": "Arraste uma categoria para cima de outra para a colocar por baixo dela, ou para a sua margem para a pôr ao lado; os botões de uma linha fazem o mesmo passo a passo. A árvore aplica-se depois de guardada. No blog, a página de uma categoria mostra também os artigos das categorias abaixo dela.",
       "empty": "Ainda não há categorias.",
       "loadFailed": "Não foi possível carregar as categorias",
       "posts": "Artigos: {count}",
@@ -624,45 +625,45 @@
       "failedHint": "Tente novamente ou volte a implementar a administração no seu alojamento."
     },
     "languages": {
-      "label": "Línguas do blogue",
+      "label": "Línguas do blog",
       "write": "Escrever em {language}",
       "saveFirst": "Guarde primeiro; depois o texto pode ser escrito nas outras línguas.",
       "linkedHelp": "A data é a da língua principal: é o mesmo nome de ficheiro que faz dele um só texto em várias línguas. Um slug aqui dá nome ao texto apenas no endereço desta língua; vazio, vale o da língua principal."
     },
     "backup": {
       "title": "Cópia de segurança",
-      "help": "Descarrega todos os artigos, páginas, imagens e opções num ficheiro ZIP. Guarde-o no seu próprio computador: assim não perde o blogue, mesmo que perca o acesso ao GitHub.",
+      "help": "Descarrega todos os artigos, páginas, imagens e opções num ficheiro ZIP. Guarde-o no seu próprio computador: assim não perde o blog, mesmo que perca o acesso ao GitHub.",
       "button": "Descarregar uma cópia de segurança",
       "failed": "O GitHub não entregou a cópia de segurança. Tente novamente."
     },
     "import": {
-      "title": "Importar um blogue",
-      "intro": "Traga para aqui o seu antigo blogue WordPress: com os artigos, páginas, categorias, etiquetas e imagens, e, tanto quanto possível, nos mesmos endereços.",
+      "title": "Importar um blog",
+      "intro": "Traga para aqui o seu antigo blog WordPress: com os artigos, páginas, categorias, etiquetas e imagens, e, tanto quanto possível, nos mesmos endereços.",
       "how": {
         "title": "Como obter o ficheiro",
-        "export": "Na administração do blogue antigo, abra «Ferramentas» → «Exportar», escolha «Todo o conteúdo» e descarregue o ficheiro.",
-        "online": "Deixe o blogue antigo online até a importação terminar: o ficheiro contém apenas os textos, as imagens são obtidas a partir de lá."
+        "export": "Na administração do blog antigo, abra «Ferramentas» → «Exportar», escolha «Todo o conteúdo» e descarregue o ficheiro.",
+        "online": "Deixe o blog antigo online até a importação terminar: o ficheiro contém apenas os textos, as imagens são obtidas a partir de lá."
       },
       "choose": {
         "label": "Ficheiro de exportação",
         "drop": "Largue o ficheiro aqui ou escolha-o",
-        "hint": "Um ficheiro terminado em .xml, ou vários, se o WordPress tiver dividido o blogue. Primeiro é lido no seu computador.",
-        "reading": "A ler o ficheiro …"
+        "hint": "Um ficheiro terminado em .xml, ou vários, se o WordPress tiver dividido o blog. Primeiro é lido no seu computador.",
+        "reading": "A ler o ficheiro…"
       },
       "errors": {
         "zip": "Este é um ficheiro ZIP. Descompacte-o primeiro e escolha os ficheiros .xml que contém.",
-        "blogger": "Esta é uma exportação do Blogger. Por enquanto, só é possível importar blogues WordPress.",
+        "blogger": "Esta é uma exportação do Blogger. Por enquanto, só é possível importar blogs WordPress.",
         "foreign": "Este não é um ficheiro de exportação do WordPress.",
-        "incomplete": "Falta o fim do ficheiro. Exporte o blogue mais uma vez; se não resolver, exporte os artigos, as páginas e os ficheiros multimédia em separado e escolha aqui todos os ficheiros.",
-        "mixed": "Estes ficheiros vêm de blogues diferentes. Importe um blogue de cada vez.",
+        "incomplete": "Falta o fim do ficheiro. Exporte o blog mais uma vez; se não resolver, exporte os artigos, as páginas e os ficheiros multimédia em separado e escolha aqui todos os ficheiros.",
+        "mixed": "Estes ficheiros vêm de blogs diferentes. Importe um blog de cada vez.",
         "empty": "O ficheiro não contém artigos nem páginas.",
-        "public": "Qualquer pessoa pode ler o repositório deste blogue no GitHub e, portanto, também os rascunhos do blogue antigo. Torne-o privado primeiro.",
-        "rights": "O GitHub não permite que a administração inicie a importação. A GitHub App do blogue precisa de permissão de escrita para «Contents» e «Workflows».",
+        "public": "Qualquer pessoa pode ler o repositório deste blog no GitHub e, portanto, também os rascunhos do blog antigo. Torne-o privado primeiro.",
+        "rights": "O GitHub não permite que a administração inicie a importação. A GitHub App do blog precisa de permissão de escrita para «Contents» e «Workflows».",
         "start": "Não foi possível iniciar a importação. Tente novamente."
       },
       "found": {
         "title": "No ficheiro",
-        "blog": "Blogue antigo",
+        "blog": "Blog antigo",
         "posts": "Artigos",
         "pages": "Páginas",
         "drafts": "Dos quais rascunhos",
@@ -670,9 +671,9 @@
       },
       "notes": {
         "title": "Convém saber",
-        "addresses": "Este blogue adota a forma dos endereços antigos. Se já publicou artigos aqui, os endereços deles também mudam.",
+        "addresses": "Este blog adota a forma dos endereços antigos. Se já publicou artigos aqui, os endereços deles também mudam.",
         "existing": "Nada do que já existe aqui é substituído.",
-        "locked": "Os artigos com palavra-passe passam a rascunhos, porque este blogue não consegue pedir palavras-passe: {count}",
+        "locked": "Os artigos com palavra-passe passam a rascunhos, porque este blog não consegue pedir palavras-passe: {count}",
         "comments": "Os comentários, utilizadores e menus não são importados.",
         "images": "As imagens são convertidas para AVIF, o que poupa muito espaço."
       },
@@ -680,54 +681,54 @@
       "other": "Escolher outro ficheiro",
       "running": {
         "title": "A importação está em curso",
-        "waiting": "O GitHub está a preparar-se …",
+        "waiting": "O GitHub está a preparar-se…",
         "late": "O GitHub ainda não começou. Se nada acontecer, veja lá se as Actions estão ligadas e se ainda há minutos disponíveis.",
-        "reading": "A ler a exportação …",
+        "reading": "A ler a exportação…",
         "files": "Imagens e ficheiros: {done} de {of}",
-        "texts": "A escrever os artigos e as páginas …",
-        "leave": "Pode fechar esta janela; a importação continua no GitHub. O seu blogue fica como está até tudo ter chegado.",
+        "texts": "A escrever os artigos e as páginas…",
+        "leave": "Pode fechar esta janela; a importação continua no GitHub. O seu blog fica como está até tudo ter chegado.",
         "cancel": "Cancelar a importação",
         "log": "Acompanhar no GitHub"
       },
       "done": {
-        "title": "O seu antigo blogue já está aqui",
+        "title": "O seu antigo blog já está aqui",
         "counts": "Novos artigos: {posts}, novas páginas: {pages}, imagens e ficheiros: {files}",
         "missing": "Ficheiros que não foi possível trazer: {missing}. O relatório indica os nomes.",
         "skipped": "Artigos e páginas que já existiam aqui e ficaram como estavam: {skipped}. O relatório indica os nomes.",
-        "hint": "O blogue está agora a ser reconstruído. Veja os artigos antes de desligar o blogue antigo.",
+        "hint": "O blog está agora a ser reconstruído. Veja os artigos antes de desligar o blog antigo.",
         "report": "Abrir o relatório",
         "posts": "Ir para os artigos"
       },
       "failed": {
         "title": "A importação parou",
-        "offline": "O blogue antigo não responde. Verifique se é possível abri-lo e depois continue.",
+        "offline": "O blog antigo não responde. Verifique se é possível abri-lo e depois continue.",
         "time": "Esgotou-se o tempo que o GitHub permite para uma execução. Continue: o que já cá está mantém-se.",
         "size": "As imagens e os ficheiros são demasiados para um só repositório no GitHub (mais de 4,5 GB).",
         "stuck": "A importação deixou de avançar. Continue para tentar mais uma vez.",
         "error": "Algo correu mal. O relatório no GitHub diz o quê; o que já cá está mantém-se.",
-        "unchanged": "O seu blogue não foi alterado.",
+        "unchanged": "O seu blog não foi alterado.",
         "again": "Continuar",
         "discard": "Descartar a importação"
       }
     },
     "publish": {
-      "building": "O seu blogue está a ser reconstruído",
+      "building": "O seu blog está a ser reconstruído",
       "buildingHint": "Normalmente demora um a três minutos. Entretanto pode continuar a trabalhar.",
-      "ready": "As suas alterações já estão em linha",
+      "ready": "As suas alterações já estão online",
       "readyHint": "Toda a gente vê agora a nova versão.",
       "reloadHint": "Recarregue esta página para trabalhar com a nova versão. Guarde antes o seu trabalho.",
       "failed": "A reconstrução não resultou",
-      "failedHint": "A sua alteração está guardada, mas o blogue ainda mostra a versão anterior. O registo no alojamento diz porquê.",
+      "failedHint": "A sua alteração está guardada, mas o blog ainda mostra a versão anterior. O registo no alojamento diz porquê.",
       "saved": "A sua alteração está guardada",
       "silent": "O alojamento não informa em que ponto está. Normalmente passam alguns minutos até toda a gente ver a alteração.",
       "forbidden": "Dentro de alguns minutos toda a gente verá a alteração. Para esta janela poder dizer quando, o seu acesso no GitHub precisa da permissão «Commit statuses: Read-only».",
       "steps": {
         "saved": "Guardado",
-        "building": "O blogue está a ser construído",
-        "built": "O blogue está construído",
-        "online": "Em linha"
+        "building": "O blog está a ser construído",
+        "built": "O blog está construído",
+        "online": "Online"
       },
-      "view": "Ver o blogue",
+      "view": "Ver o blog",
       "log": "Registo no alojamento",
       "reload": "Recarregar",
       "goOn": "Continuar a trabalhar",

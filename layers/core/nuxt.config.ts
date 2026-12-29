@@ -23,17 +23,21 @@ const LOCALES = [
   { code: 'pl', language: 'pl-PL', name: 'Polski', file: 'pl.json' },
   { code: 'pt', language: 'pt-PT', name: 'Português', file: 'pt.json' },
   { code: 'sv', language: 'sv-SE', name: 'Svenska', file: 'sv.json' },
-  { code: 'cs', language: 'cs-CZ', name: 'Čeština', file: 'cs.json' }
+  { code: 'cs', language: 'cs-CZ', name: 'Čeština', file: 'cs.json' },
+  // Without a country: with one, dates come in other digits or another calendar.
+  { code: 'ar', language: 'ar', name: 'العربية', file: 'ar.json' },
+  { code: 'tr', language: 'tr-TR', name: 'Türkçe', file: 'tr.json' },
+  { code: 'ro', language: 'ro-RO', name: 'Română', file: 'ro.json' },
+  { code: 'he', language: 'he-IL', name: 'עברית', file: 'he.json' },
+  { code: 'ja', language: 'ja-JP', name: '日本語', file: 'ja.json' },
+  // For the administration only: a blog is written in `pt`.
+  { code: 'pt-br', language: 'pt-BR', name: 'Português (Brasil)', file: 'pt-br.json' }
 ] as const
 
 // Languages a blog can be written in beyond those: the public pages have
 // their texts, the administration does not.
 const CONTENT_LOCALES = [
-  { code: 'ro', language: 'ro-RO', name: 'Română', file: 'ro.json' },
-  { code: 'tr', language: 'tr-TR', name: 'Türkçe', file: 'tr.json' },
-  { code: 'vi', language: 'vi-VN', name: 'Tiếng Việt', file: 'vi.json' },
-  // Without a country: with one, dates come in other digits or another calendar.
-  { code: 'ar', language: 'ar', name: 'العربية', file: 'ar.json' }
+  { code: 'vi', language: 'vi-VN', name: 'Tiếng Việt', file: 'vi.json' }
 ] as const
 
 export default defineNuxtConfig({

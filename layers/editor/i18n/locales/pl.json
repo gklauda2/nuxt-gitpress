@@ -222,6 +222,7 @@
         "title": "Tytuł",
         "date": "Data",
         "slug": "Uproszczona nazwa",
+        "slugByHand": "Tytuł nie zawiera liter od a do z. Wpisz samodzielnie krótką nazwę do adresu.",
         "description": "Krótki opis",
         "categories": "Kategorie",
         "tags": "Tagi",

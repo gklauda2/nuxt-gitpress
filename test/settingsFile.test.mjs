@@ -36,6 +36,19 @@ test('a translated menu keeps the addresses of its own', () => {
   assert.deepEqual(draft.translations.de.menuTo, ['', '/ueber-uns/', ''])
 })
 
+test('a language may be written in capitals', () => {
+  const raw = RAW.replace('[en, de]', '[en, PT]').replace('  de:', '  PT:')
+  const draft = settingsDraftFromYaml(raw)
+  assert.deepEqual(draft.languages, ['en', 'pt'])
+  assert.equal(draft.translations.pt.title, 'Ein Blog')
+  assert.equal(serializeSettings(draft, raw), raw)
+  draft.translations.pt.title = 'Um blog'
+  const saved = serializeSettings(draft, raw)
+  assert.match(saved, /title: Um blog/)
+  assert.doesNotMatch(saved, /Ein Blog/)
+  assert.equal(settingsDraftFromYaml(saved).translations.pt.title, 'Um blog')
+})
+
 test('saving without a change leaves the file as it is', () => {
   assert.equal(serializeSettings(settingsDraftFromYaml(RAW), RAW), RAW)
 })

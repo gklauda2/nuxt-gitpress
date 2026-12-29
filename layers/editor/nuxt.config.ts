@@ -75,7 +75,12 @@ export default defineNuxtConfig({
       { code: 'pt', file: 'pt.json' },
       { code: 'sv', file: 'sv.json' },
       { code: 'cs', file: 'cs.json' },
-      { code: 'ar', file: 'ar.json' }
+      { code: 'ar', file: 'ar.json' },
+      { code: 'tr', file: 'tr.json' },
+      { code: 'ro', file: 'ro.json' },
+      { code: 'he', file: 'he.json' },
+      { code: 'ja', file: 'ja.json' },
+      { code: 'pt-br', file: 'pt-br.json' }
     ]
   },
 

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { addressPart } from '../../../../languages.mjs'
+
 // Left column of the post editor: details of the post and the text, visual or
 // as source. "Featured" and "pinned" are not here but in the header of the
 // screen, next to Save.
@@ -30,8 +32,10 @@ const slugField = computed({
   }
 })
 watch(() => draft.value.title, (title) => {
-  if (!slugEdited.value) draft.value.slug = termSlug(title)
+  if (!slugEdited.value) draft.value.slug = addressPart(title)
 })
+// A Japanese title, for example, has no letters for an address.
+const slugByHand = computed(() => props.isNew && !props.linked && !draft.value.slug && !!draft.value.title.trim() && !addressPart(draft.value.title))
 watch(() => props.isNew, (isNew) => {
   if (!isNew) slugEdited.value = true
 })
@@ -97,8 +101,8 @@ const { categories, tags, loading, failed, load } = useTermOptions(detailsOpen)
             :label="t('editor.post.fields.slug')"
             :hint="postPath({ postId: draft.postId, slug: draft.addressSlug, stem: postFileStem({ date: draft.date, slug: draft.slug || '…' }) })"
             :ui="{ hint: '[direction:ltr]' }"
-            :error="problem === 'slug' ? t('editor.post.problems.slug') : undefined"
-            :help="linked ? t('editor.languages.linkedHelp') : undefined"
+            :error="problem === 'slug' ? t(slugByHand ? 'editor.post.fields.slugByHand' : 'editor.post.problems.slug') : undefined"
+            :help="linked ? t('editor.languages.linkedHelp') : slugByHand ? t('editor.post.fields.slugByHand') : undefined"
             :required="!linked"
           >
             <UInput

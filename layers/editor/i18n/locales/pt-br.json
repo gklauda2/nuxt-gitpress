@@ -1,0 +1,738 @@
+{
+  "editor": {
+    "pageTitle": "{title} – Editor",
+    "common": {
+      "posts": "Posts",
+      "allPosts": "Todos os posts",
+      "newPost": "Novo post",
+      "mediaLibrary": "Biblioteca de mídia",
+      "pages": "Páginas",
+      "sidebar": "Barra lateral",
+      "design": "Aparência",
+      "themes": "Temas",
+      "settings": "Configurações",
+      "tools": "Ferramentas",
+      "actions": "Ações",
+      "edit": "Editar",
+      "preview": "Visualizar",
+      "save": "Salvar",
+      "delete": "Excluir",
+      "cancel": "Cancelar",
+      "unknownError": "Erro desconhecido",
+      "categories": "Categorias",
+      "loading": "Carregando…",
+      "retry": "Tentar novamente"
+    },
+    "menu": {
+      "label": "Menu de administração",
+      "description": "As áreas da administração, o blog e a conta.",
+      "linksLabel": "Blog",
+      "viewBlog": "Ver o blog",
+      "viewBlogNewTab": "Ver o blog (abre em uma nova aba)"
+    },
+    "account": {
+      "readOnly": "Somente leitura",
+      "readOnlyHint": "Nenhum repositório configurado (NUXT_EDITOR_REPOSITORY): não é possível salvar as alterações.",
+      "signOut": "Sair",
+      "menu": "Conta",
+      "menuOf": "Menu da conta de {name}",
+      "light": "Claro",
+      "dark": "Escuro",
+      "system": "Sistema"
+    },
+    "demo": {
+      "title": "Demonstração",
+      "hint": "Esta é uma demonstração: experimente à vontade. Nada é salvo e, ao recarregar a página, tudo volta ao original.",
+      "notSaved": "Nada foi salvo"
+    },
+    "login": {
+      "title": "Fazer login",
+      "intro": "O editor salva posts e imagens em um repositório do GitHub. Quem tem permissão de escrita nele pode entrar.",
+      "signIn": "Fazer login com o GitHub",
+      "note": "O login fica no servidor deste editor; o navegador nunca recebe um token de acesso.",
+      "errors": {
+        "account": "Esta conta do GitHub não tem permissão para usar o editor.",
+        "permission": "Esta conta do GitHub não pode gravar no repositório do blog, ou o GitHub App não está instalado nele.",
+        "setup": "O login ainda não está configurado: falta no servidor o Client ID do GitHub App.",
+        "repository": "A administração não conhece nenhum repositório onde salvar. Defina a variável NUXT_EDITOR_REPOSITORY na sua hospedagem e gere o site novamente.",
+        "login": "Não foi possível fazer login com o GitHub. Tente novamente.",
+        "app": "O GitHub não informou o novo acesso. Crie-o mais uma vez.",
+        "permissionOf": "Você fez login no GitHub como “{account}”. Esta conta não consegue acessar o repositório do seu blog. Ou o seu blog ainda não foi selecionado para o acesso, ou ele pertence a outra conta do GitHub: nesse caso, troque de conta no GitHub e tente novamente.",
+        "owner": "O acesso foi criado na conta do GitHub “{account}”, mas o seu blog pertence a outra, então não teria como funcionar. Troque de conta no GitHub e crie o acesso novamente. Você pode excluir por lá o que acabou de ser criado."
+      },
+      "device": {
+        "enter": "Digite este código no GitHub para fazer login:",
+        "copy": "Copiar o código",
+        "copied": "Copiado",
+        "open": "Abrir o GitHub",
+        "waiting": "Esta janela continua sozinha assim que o GitHub receber o código.",
+        "warning": "Digite somente um código que você acabou de solicitar aqui.",
+        "place": "O GitHub também mostra um local de onde vem a solicitação. É o do servidor do seu blog, não o seu.",
+        "expired": "O código não é mais válido. Solicite um novo.",
+        "denied": "O login foi cancelado no GitHub.",
+        "access": "Login feito. Agora falta liberar o seu blog para o acesso.",
+        "install": "Permitir o acesso no GitHub",
+        "again": "Já permiti o acesso",
+        "stillNoAccess": "O GitHub continua informando que não há permissão de escrita no repositório do blog. Você fez login lá como “{account}”. O blog pertence a outra conta?"
+      },
+      "setup": {
+        "title": "Configurar a administração",
+        "intro": "É uma vez só e leva alguns minutos. Depois disso, basta fazer login.",
+        "steps": {
+          "app": "Acesso",
+          "code": "Login",
+          "access": "Seu blog"
+        },
+        "which": "Qual você quer usar?",
+        "shared": {
+          "title": "Acesso do autor do pacote",
+          "lead": "Com esta opção, você deposita sua confiança no autor do nuxt-gitpress: você dá a uma pessoa física acesso ao conteúdo do seu blog. Só faça isso se você o conhecer pessoalmente.",
+          "easier": "Não é preciso criar nada no GitHub",
+          "support": "O autor pode ver o seu blog e ajudar você",
+          "dependent": "Você não fica independente: tecnicamente, o autor pode ler e alterar o repositório que você liberar. Sem este acesso ninguém consegue fazer login, e o autor pode encerrá-lo.",
+          "trust": "Conheço pessoalmente o autor do nuxt-gitpress e confio nele.",
+          "button": "Usar o acesso do autor"
+        },
+        "own": {
+          "title": "Um acesso próprio",
+          "independent": "Independente: ele pertence só a você",
+          "private": "Ninguém mais consegue acessar o seu blog com ele",
+          "more": "Alguns cliques a mais no GitHub, explicados um a um",
+          "button": "Criar meu próprio acesso"
+        },
+        "later": "Você pode mudar isso depois.",
+        "create": "No GitHub, entre com a conta à qual o seu blog pertence. Lá já está tudo preenchido: role até o fim e clique no botão verde “Create GitHub App for …”. Ele termina com o nome da sua conta, porque o acesso é seu. Em seguida, você volta para cá.",
+        "switch": "Ainda falta marcar uma caixa de seleção para você poder fazer login com um código, e só o proprietário do acesso pode marcá-la.",
+        "openSwitch": "Abrir a página no GitHub",
+        "switched": "A caixa está marcada",
+        "switchWaiting": "Quando você voltar a esta janela, ela continua sozinha.",
+        "stillOff": "O GitHub informa que a caixa ainda não está marcada. Você clicou em “Save changes”?",
+        "startOver": "Recomeçar do início",
+        "unfinished": "Você fez login, mas não foi possível salvar o acesso no seu blog. Saia e faça login novamente para repetir; caso contrário, o próximo login começa do início.",
+        "brings": "Vantagem",
+        "costs": "Desvantagem",
+        "why": "A administração salva os seus textos no GitHub e, para isso, precisa de um acesso lá, que o GitHub chama de “GitHub App”.",
+        "install": "O seu acesso está criado. Agora libere o seu blog para ele.",
+        "openInstall": "Escolher o blog no GitHub",
+        "installed": "Já escolhi, fazer login",
+        "private": {
+          "title": "Qualquer pessoa poderia ler os seus rascunhos",
+          "why": "O repositório do seu blog é público no GitHub. Ele precisa ser privado para a configuração continuar. O blog em si continua visível para todos.",
+          "how": "Abra as configurações do repositório, vá até “Change repository visibility”, bem no final, clique em “Change visibility”, escolha “Change to private” e confirme.",
+          "open": "Abrir as configurações no GitHub",
+          "done": "Agora está privado",
+          "still": "O GitHub continua informando que o repositório é público."
+        },
+        "installOnly": "Selecione “Only select repositories”, não “All repositories”",
+        "installPick": "Na lista logo abaixo, escolha o repositório do seu blog",
+        "installPress": "Clique no botão verde “Install”",
+        "switchTick": "Marque “Enable Device Flow”",
+        "switchSave": "Mais abaixo, clique no botão verde “Save changes”",
+        "clicks": "Onde clicar no GitHub",
+        "installClicks": "Onde clicar no GitHub, somente para este blog",
+        "installSign": "Confirme o login com “Authorize”",
+        "progress": "Etapa {step} de {total}"
+      },
+      "moved": {
+        "title": "O seu blog tem um novo endereço",
+        "text": "O GitHub ainda não o conhece. Adicione {address} como “Callback URL” por lá, salve e faça login aqui."
+      },
+      "public": {
+        "title": "A chave do seu acesso está pública",
+        "text": "Qualquer pessoa pode ler o repositório do seu blog, e a chave está dentro dele. Torne o repositório privado novamente no GitHub. Alguém pode ter copiado a chave nesse meio-tempo: por isso, exclua também o GitHub App do seu blog e o arquivo github-app.json por lá. Depois, a administração orienta você na criação de um novo acesso."
+      }
+    },
+    "errors": {
+      "sessionExpired": "A sessão expirou. Faça login novamente; até lá, suas alterações continuam nesta janela.",
+      "conflict": "O arquivo foi alterado em outro lugar nesse meio-tempo. Recarregue para ver a versão atual.",
+      "forbidden": "Esta conta do GitHub não pode gravar no repositório.",
+      "github": "O GitHub informou um erro ({status}): {message}"
+    },
+    "rows": {
+      "edit": "Editar “{name}”",
+      "view": "Ver “{name}” no blog (abre em uma nova aba)",
+      "viewHint": "Ver no blog (nova aba)",
+      "delete": "Excluir “{name}”"
+    },
+    "flags": {
+      "featuredLabel": "Em destaque: “{title}”",
+      "pinnedLabel": "Fixo: “{title}”",
+      "feature": "Destacar: mostrar o post no carrossel no topo da página inicial",
+      "unfeature": "Em destaque: o post está no carrossel da página inicial. Clique para retirá-lo.",
+      "pin": "Fixar: manter o post no topo da lista",
+      "unpin": "Fixo: o post fica no topo da lista. Clique para desafixá-lo.",
+      "featuredOn": "“{title}” agora está em destaque",
+      "featuredOff": "“{title}” não está mais em destaque",
+      "pinnedOn": "“{title}” agora está fixo",
+      "pinnedOff": "“{title}” não está mais fixo",
+      "noSliderImage": "Sem imagem para o carrossel",
+      "noSliderImageHint": "O post está em destaque, mas não tem imagem para o carrossel. Defina uma em “Detalhes do post”."
+    },
+    "posts": {
+      "caption": "Todos os posts, dos mais recentes aos mais antigos",
+      "search": "Pesquisar posts",
+      "searchHint": "Pesquisa no texto completo de todos os posts, incluindo rascunhos.",
+      "searchPublished": "Publicados",
+      "searchDrafts": "Rascunhos e novos posts",
+      "columns": {
+        "flags": "Em destaque e fixo"
+      },
+      "loading": "Carregando posts…",
+      "loadFailed": "Não foi possível carregar os posts",
+      "empty": "Ainda não há posts.",
+      "noMatch": "Nenhum post corresponde à pesquisa.",
+      "noCategories": "Sem categorias",
+      "confirmDeleteTitle": "Excluir o post?",
+      "confirmDelete": "“{title}” será removido do repositório e do blog. Não é possível desfazer esta ação aqui.",
+      "deleted": "Post “{title}” excluído",
+      "deleteFailed": "Não foi possível excluir o post"
+    },
+    "post": {
+      "notLoadable": "Não foi possível carregar o post",
+      "notFound": "Post não encontrado",
+      "unsaved": "não salvo",
+      "saved": "Salvo",
+      "savedDescription": "O site está sendo gerado novamente.",
+      "savedDraft": "É um rascunho: o site fica como está.",
+      "notSaved": "Não foi salvo",
+      "confirmLeave": "Há alterações não salvas. Sair mesmo assim?",
+      "restore": {
+        "title": "Alterações não salvas encontradas",
+        "description": "De {date}, mantidas neste navegador.",
+        "outdated": "De {date}, mantidas neste navegador. A versão salva mudou desde então: ao restaurar, este texto mais antigo entra no lugar dela.",
+        "restore": "Restaurar",
+        "discard": "Descartar"
+      },
+      "saveHints": {
+        "noRepository": "Nenhum repositório configurado: o editor é somente leitura.",
+        "clean": "Nenhuma alteração a salvar",
+        "commit": "Gravar no repositório como um commit"
+      },
+      "problems": {
+        "title": "Falta o título.",
+        "date": "Falta a data.",
+        "slug": "O slug só pode conter letras minúsculas, números e hifens.",
+        "postId": "Falta o número do post."
+      },
+      "errors": {
+        "exists": "Já existe um post com esta data e este slug."
+      },
+      "fields": {
+        "section": "Detalhes do post",
+        "title": "Título",
+        "date": "Data",
+        "slug": "Slug",
+        "slugByHand": "O título não contém letras de A a Z. Digite um nome curto para o endereço.",
+        "description": "Descrição curta",
+        "categories": "Categorias",
+        "tags": "Tags",
+        "termsPlaceholder": "Pesquisar ou adicionar",
+        "termCreate": "Adicionar “{name}”",
+        "termChosen": "“{name}” já está na seleção",
+        "termsFailed": "Não foi possível carregar o que o blog já tem. Você ainda pode digitar um nome.",
+        "image": "Imagem de prévia",
+        "pickFromLibrary": "Escolher na biblioteca de mídia",
+        "featuredImage": "Imagem para o carrossel",
+        "featuredImageHelp": "Aparece no carrossel da página inicial enquanto o post estiver em destaque.",
+        "draft": "Rascunho",
+        "draftHelp": "Um rascunho é salvo, mas não aparece no site."
+      },
+      "text": {
+        "label": "Texto",
+        "visual": "Visual",
+        "source": "Código",
+        "sourceLabel": "Código-fonte em Markdown",
+        "placeholder": "Escreva o texto…"
+      },
+      "draftBadge": "Rascunho"
+    },
+    "pages": {
+      "new": "Nova página",
+      "caption": "Todas as páginas, por título",
+      "address": "Endereço",
+      "loadFailed": "Não foi possível carregar as páginas",
+      "empty": "Ainda não há páginas.",
+      "confirmDeleteTitle": "Excluir a página?",
+      "confirmDelete": "“{title}” será removida do repositório e do blog. Os links para ela, inclusive os do menu, deixarão de funcionar. Não é possível desfazer esta ação aqui.",
+      "deleted": "Página “{title}” excluída",
+      "deleteFailed": "Não foi possível excluir a página"
+    },
+    "page": {
+      "section": "Detalhes da página",
+      "notLoadable": "Não foi possível carregar a página",
+      "notFound": "Página não encontrada",
+      "slugHelp": "Alterar o slug muda o endereço da página. Os links para o endereço antigo, inclusive os do menu, não são atualizados.",
+      "problems": {
+        "slug": "O slug só pode conter letras minúsculas, números e hifens.",
+        "reserved": "“{slug}” é um endereço usado pelo próprio site. Escolha outro slug.",
+        "taken": "Outra página já tem este slug."
+      },
+      "errors": {
+        "exists": "Já existe uma página com este slug."
+      }
+    },
+    "sidebar": {
+      "area": "Barra lateral",
+      "areaHelp": "Os widgets na ordem em que aparecem no blog. Para mover um widget, arraste-o pela alça ou use as setas; a nova ordem só vale depois de salva.",
+      "available": "Widgets disponíveis",
+      "availableHelp": "Um novo widget é colocado no final da barra lateral e aberto para edição.",
+      "add": "Adicionar",
+      "addLabel": "Adicionar o widget “{name}”",
+      "addHint": "Adicionar no final da barra lateral",
+      "added": "Widget “{name}” adicionado na posição {position}. Ele ainda não foi salvo.",
+      "empty": "A barra lateral ainda não tem widgets. Adicione um dos widgets disponíveis.",
+      "loadFailed": "Não foi possível carregar os widgets",
+      "hidden": "Oculto",
+      "notSavedYet": "ainda não salvo",
+      "dragHint": "Arraste para mover",
+      "moveUp": "Mover para cima",
+      "moveDown": "Mover para baixo",
+      "moveUpLabel": "Mover “{name}” para cima",
+      "moveDownLabel": "Mover “{name}” para baixo",
+      "moved": "“{name}” movido para a posição {position} de {total}. A ordem ainda não foi salva.",
+      "orderUnsaved": "Ordem não salva",
+      "saveOrder": "Salvar ordem",
+      "resetOrder": "Redefinir ordem",
+      "orderClean": "A ordem não mudou",
+      "orderCommit": "Gravar a nova ordem no repositório como um único commit",
+      "orderSaved": "Ordem salva",
+      "orderNotSaved": "A ordem não foi salva",
+      "orderReset": "A ordem voltou a ser a que estava salva.",
+      "saved": "Widget “{name}” salvo",
+      "done": "Concluir",
+      "discard": "Descartar",
+      "discardHint": "Remover este widget; ele ainda não foi salvo",
+      "discarded": "Widget “{name}” descartado.",
+      "deleteHint": "Remover o widget da barra lateral",
+      "confirmDeleteTitle": "Excluir o widget?",
+      "confirmDelete": "“{name}” será removido do repositório e da barra lateral do blog. Não é possível desfazer esta ação aqui.",
+      "deleted": "Widget “{name}” excluído",
+      "deleteFailed": "Não foi possível excluir o widget",
+      "fields": {
+        "heading": "Título",
+        "headingHelp": "Barra de título do widget. Se ficar vazio, o widget não tem título.",
+        "url": "Endereço do vídeo ou da gravação",
+        "urlPlayer": "Aparece como um player do {provider}, que só carrega depois de um clique.",
+        "urlLinkOnly": "Não é possível incorporar conteúdo de {provider}; o widget terá um link para o endereço.",
+        "visible": "Visível",
+        "visibleDescription": "Desativado, o widget continua no repositório, mas não aparece no blog."
+      },
+      "problems": {
+        "url": "O endereço precisa começar com http:// ou https://."
+      },
+      "kinds": {
+        "content": {
+          "label": "Conteúdo livre",
+          "description": "Texto, imagens e links à sua escolha."
+        },
+        "embed": {
+          "label": "Vídeo ou áudio",
+          "description": "Um player para um vídeo ou uma gravação, com texto abaixo."
+        },
+        "channels": {
+          "label": "Canais",
+          "description": "Os ícones dos canais definidos nas configurações."
+        },
+        "search": {
+          "label": "Pesquisa",
+          "description": "Um campo de pesquisa para os posts."
+        },
+        "recent": {
+          "label": "Posts recentes",
+          "description": "Links para os posts mais recentes."
+        },
+        "categories": {
+          "label": "Categorias",
+          "description": "Todas as categorias com o número de posts de cada uma."
+        },
+        "languages": {
+          "label": "Idiomas",
+          "description": "Links para os outros idiomas do blog"
+        }
+      }
+    },
+    "settings": {
+      "notLoadable": "Não foi possível carregar as configurações",
+      "general": "Geral",
+      "fields": {
+        "title": "Título do blog",
+        "url": "Endereço do site",
+        "urlHelp": "Onde o blog está publicado, por exemplo https://example.org. Com isso, cada página informa o seu endereço canônico.",
+        "tagline": "Descrição",
+        "taglineHelp": "Uma linha curta que acompanha o título.",
+        "themeHelp": "O visual com que o blog é gerado. A mudança aparece depois que o site for gerado novamente.",
+        "themeOwn": "O tema próprio do blog",
+        "headerImage": "Imagem do cabeçalho",
+        "siteIcon": "Ícone do site",
+        "siteIconHelp": "A pequena imagem na aba do navegador e nos favoritos. Quadrada, de preferência em SVG. Para um PNG, ative “Não converter a imagem em tamanho original para AVIF” ao enviar: caso contrário, ele vira um AVIF, que nem todo navegador mostra como ícone.",
+        "shareImage": "Imagem de compartilhamento",
+        "shareImageHelp": "Aparece onde um link para o blog é compartilhado, em um aplicativo de mensagens ou em uma rede social. O ideal é 1200 × 630 pixels. Sem ela, é usada a imagem do cabeçalho ou o ícone. Um post com imagem própria mostra a dele.",
+        "postsPerPage": "Posts por página",
+        "postsPerPageHelp": "Quantos posts aparecem na página inicial e em cada uma das páginas seguintes da lista.",
+        "footer": "Rodapé",
+        "footerHelp": "Texto no final de todas as páginas.",
+        "label": "Rótulo",
+        "icon": "Ícone",
+        "target": "Destino"
+      },
+      "menu": {
+        "title": "Menu",
+        "help": "Os itens do menu principal, na ordem em que aparecem. Um destino é um endereço no blog, como /about, ou um endereço completo.",
+        "add": "Adicionar item ao menu",
+        "empty": "O menu não tem itens.",
+        "row": "Item de menu {position}",
+        "rowNamed": "Item de menu {position}: {label}"
+      },
+      "channels": {
+        "title": "Canais",
+        "help": "Outros lugares onde o blog pode ser encontrado. O widget “Canais” da barra lateral os mostra como ícones.",
+        "add": "Adicionar canal",
+        "empty": "Ainda não há canais.",
+        "row": "Canal {position}",
+        "rowNamed": "Canal {position}: {label}",
+        "iconHelp": "Um ícone é um nome do Iconify, como i-simple-icons-mastodon ou i-lucide-rss. O campo mostra o ícone assim que o nome é reconhecido."
+      },
+      "problems": {
+        "required": "Este campo é obrigatório.",
+        "postsPerPage": "Digite um número inteiro a partir de 1.",
+        "icon": "Um nome de ícone tem o formato i-simple-icons-mastodon.",
+        "url": "O endereço tem o formato https://example.org, sem caminho.",
+        "summary": "Um campo ainda precisa de atenção. | {count} campos ainda precisam de atenção."
+      },
+      "languages": {
+        "title": "Idiomas",
+        "help": "Um blog pode ser escrito em vários idiomas. O idioma principal mantém os endereços e os arquivos que o blog tem hoje; cada um dos outros idiomas recebe um prefixo nos endereços (/en/…) e uma pasta própria. Para escrever um post em outro idioma, use as abas de idioma do editor.",
+        "languages": "Idiomas do blog",
+        "none": "Apenas um idioma",
+        "needTwo": "Escolha pelo menos dois idiomas, ou nenhum.",
+        "main": "Idioma principal",
+        "mainHelp": "A lista de posts e a pesquisa da administração mostram este idioma. Mudá-lo depois não move nenhum arquivo: os textos do antigo idioma principal teriam de ser movidos manualmente.",
+        "afterBuild": "Os novos idiomas ficam disponíveis na administração depois que o site for gerado novamente.",
+        "texts": "Textos nos outros idiomas",
+        "menuLabel": "Item de menu “{label}”"
+      }
+    },
+    "rowList": {
+      "moveUp": "Mover para cima",
+      "moveDown": "Mover para baixo",
+      "remove": "Remover",
+      "moveUpLabel": "Mover {name} para cima",
+      "moveDownLabel": "Mover {name} para baixo",
+      "removeLabel": "Remover {name}",
+      "added": "Item adicionado na posição {position}.",
+      "removed": "{name} removido.",
+      "moved": "{name} movido para a posição {position} de {total}."
+    },
+    "toolbar": {
+      "undo": "Desfazer",
+      "redo": "Refazer",
+      "heading": "Título",
+      "subheading": "Subtítulo",
+      "bold": "Negrito",
+      "italic": "Itálico",
+      "strike": "Riscado",
+      "code": "Código",
+      "codeBlock": "Bloco de código",
+      "bulletList": "Lista com marcadores",
+      "orderedList": "Lista numerada",
+      "blockquote": "Citação",
+      "horizontalRule": "Separador",
+      "image": "Imagem da biblioteca de mídia",
+      "readMore": "Limite do resumo: a página inicial mostra o post até aqui",
+      "link": "Link",
+      "linkAddress": "Endereço do link",
+      "linkPlaceholder": "Cole o endereço…",
+      "setLink": "Inserir link",
+      "removeLink": "Remover link"
+    },
+    "readMore": {
+      "marker": "Leia mais a partir daqui"
+    },
+    "typography": {
+      "openDoubleQuote": "“",
+      "closeDoubleQuote": "”",
+      "openSingleQuote": "‘",
+      "closeSingleQuote": "’",
+      "emDash": "—"
+    },
+    "preview": {
+      "postPage": "Página do post",
+      "inList": "Na lista",
+      "noExcerptMarker": "Sem o marcador “Leia mais”, a lista mostra o texto inteiro. A tesoura na barra de ferramentas o insere.",
+      "deviceWidth": "{label} ({width} px)",
+      "frameTitle": "Visualização do post",
+      "pageFrameTitle": "Visualização da página",
+      "untitled": "Sem título",
+      "waiting": "A visualização está aguardando o editor.",
+      "devices": {
+        "phone": "Celular",
+        "tablet": "Tablet",
+        "desktop": "Computador"
+      }
+    },
+    "media": {
+      "allMonths": "Todos os meses",
+      "search": "Pesquisar…",
+      "searchLabel": "Pesquisar imagens",
+      "month": "Mês",
+      "reload": "Recarregar",
+      "upload": "Enviar",
+      "keepOriginal": "Não converter a imagem em tamanho original para AVIF",
+      "keepOriginalHelp": "Armazena o arquivo como ele é; as versões menores para as páginas são criadas do mesmo jeito. Somente para arquivos que serão baixados no próprio formato, como modelos para impressão.",
+      "kind": {
+        "label": "Tipo",
+        "all": "Todos",
+        "images": "Imagens",
+        "files": "Arquivos"
+      },
+      "uploading": "Enviando ({current} de {total})",
+      "uploaded": "Imagem enviada | {count} imagens enviadas",
+      "uploadFailed": "Falha no envio",
+      "dropHere": "Solte aqui para enviar",
+      "needsRepository": "A biblioteca de mídia precisa de um repositório",
+      "needsRepositoryDescription": "Sem um repositório configurado (NUXT_EDITOR_REPOSITORY) e sem login, não há de onde ler nem onde gravar.",
+      "loadFailed": "Não foi possível carregar as imagens",
+      "noMatch": "Nenhuma imagem corresponde à pesquisa.",
+      "showMore": "Mostrar mais",
+      "shownCount": "Mostrando {shown} de {total} arquivos",
+      "empty": "Ainda não há imagens. Arraste arquivos para cá para enviá-los.",
+      "details": "Detalhes da imagem",
+      "enlarge": "Ampliar a imagem",
+      "previous": "Imagem anterior",
+      "next": "Próxima imagem",
+      "pickHint": "Selecione um arquivo para ver os detalhes. Clique duas vezes em uma imagem para ampliá-la.",
+      "url": "Endereço",
+      "copyUrl": "Copiar endereço",
+      "urlCopied": "Endereço copiado",
+      "select": "Usar",
+      "whereUsed": "Onde ela é usada?",
+      "usedIn": "Usada em",
+      "unused": "Não é usada em nenhum lugar",
+      "usageFailed": "Não foi possível verificar onde ela é usada",
+      "askDelete": "Excluir…",
+      "confirmDelete": "Excluir a imagem permanentemente?",
+      "confirmDeleteUsed": "A imagem ainda é usada em um lugar. Depois da exclusão, ela vai faltar ali. | A imagem ainda é usada em {count} lugares. Depois da exclusão, ela vai faltar neles.",
+      "deleted": "Imagem excluída",
+      "deleteFailed": "Falha ao excluir",
+      "picker": {
+        "title": "Escolher uma imagem",
+        "description": "Clique em uma imagem para usá-la ou envie uma nova."
+      },
+      "errors": {
+        "format": "{name}: a biblioteca de mídia não aceita este formato.",
+        "tooLarge": "{name}: com {size}, o arquivo é grande demais (máximo de {max}).",
+        "convert": "Não é possível converter a imagem neste navegador."
+      },
+      "cleanup": {
+        "start": "Buscar não usados",
+        "title": "Um arquivo não usado | {count} arquivos não usados",
+        "none": "Nenhum arquivo não usado encontrado.",
+        "help": "Nenhum post, página, widget da barra lateral ou configuração faz referência a estes arquivos. Só os arquivos enviados são verificados, no máximo {limit} por vez. Desmarque o que deve ficar.",
+        "more": "Há mais: os próximos aparecem quando estes estiverem resolvidos.",
+        "pick": "Remover {name}",
+        "remove": "Remover o arquivo | Remover {count} arquivos",
+        "confirm": "Remover o arquivo permanentemente? | Remover {count} arquivos permanentemente?",
+        "removed": "Arquivo removido | {count} arquivos removidos",
+        "stillUsed": "Um arquivo já está em uso e foi mantido. | {count} arquivos já estão em uso e foram mantidos.",
+        "skip": "Manter todos e mostrar os próximos",
+        "close": "Concluir",
+        "failed": "A busca por arquivos não usados falhou"
+      }
+    },
+    "imageAlt": {
+      "title": "Descrever a imagem",
+      "description": "A descrição é lida em voz alta por leitores de tela e aparece quando a imagem não carrega.",
+      "label": "Descrição",
+      "help": "Deixe em branco somente se a imagem for puramente decorativa.",
+      "insert": "Inserir imagem"
+    },
+    "github": {
+      "unreachable": "Não é possível acessar o GitHub.",
+      "queryFailed": "A consulta falhou"
+    },
+    "commit": {
+      "postCreated": "Post “{title}” criado",
+      "postChanged": "Post “{title}” alterado",
+      "postDeleted": "Post “{title}” excluído",
+      "postFeatured": "Post “{title}” colocado em destaque",
+      "postUnfeatured": "Post “{title}” retirado do destaque",
+      "postPinned": "Post “{title}” fixado",
+      "postUnpinned": "Post “{title}” desafixado",
+      "pageCreated": "Página “{title}” criada",
+      "pageChanged": "Página “{title}” alterada",
+      "pageDeleted": "Página “{title}” excluída",
+      "boxCreated": "Widget “{name}” da barra lateral criado",
+      "boxChanged": "Widget “{name}” da barra lateral alterado",
+      "boxDeleted": "Widget “{name}” da barra lateral excluído",
+      "sidebarReordered": "Ordem dos widgets da barra lateral alterada",
+      "settingsChanged": "Configurações alteradas",
+      "imageUploaded": "Imagem {name} enviada",
+      "imageDeleted": "Imagem {name} excluída",
+      "fileUploaded": "Arquivo {name} enviado",
+      "fileDeleted": "Arquivo {name} excluído",
+      "categoriesChanged": "Árvore de categorias alterada",
+      "mediaCleaned": "Arquivos não usados removidos: {count}",
+      "softwareUpdated": "Software da administração atualizado",
+      "importStarted": "Importação iniciada",
+      "imported": "Blog importado do WordPress"
+    },
+    "categories": {
+      "tree": "Árvore de categorias",
+      "treeHelp": "Arraste uma categoria sobre outra para colocá-la dentro dela, ou até a borda da outra para colocá-la ao lado; os botões de cada linha fazem o mesmo, passo a passo. A árvore só vale depois de salva. No blog, a página de uma categoria também mostra os posts das categorias dentro dela.",
+      "empty": "Ainda não há categorias.",
+      "loadFailed": "Não foi possível carregar as categorias",
+      "posts": "Posts: {count}",
+      "levelTop": "nível superior",
+      "levelBelow": "nível {level}, dentro de “{parent}”",
+      "shift": {
+        "up": "Para cima",
+        "down": "Para baixo",
+        "out": "Um nível acima",
+        "in": "Para dentro da categoria acima"
+      },
+      "shiftLabel": {
+        "up": "Mover “{name}” para cima",
+        "down": "Mover “{name}” para baixo",
+        "out": "Mover “{name}” um nível acima",
+        "in": "Colocar “{name}” dentro da categoria acima"
+      },
+      "movedTop": "“{name}” agora está no nível superior, posição {position} de {total}. A árvore ainda não foi salva.",
+      "movedBelow": "“{name}” agora está dentro de “{parent}”, posição {position} de {total}. A árvore ainda não foi salva.",
+      "unsaved": "Árvore não salva",
+      "save": "Salvar árvore",
+      "reset": "Redefinir",
+      "clean": "A árvore não mudou",
+      "commitHint": "Gravar a árvore no repositório como um único commit",
+      "saved": "Categorias salvas",
+      "notSaved": "As categorias não foram salvas",
+      "resetDone": "A árvore voltou a ser a que estava salva.",
+      "new": "Nova categoria",
+      "name": "Nome",
+      "newHelp": "Ela entra no final do nível superior. As categorias de um post são definidas no editor de posts.",
+      "taken": "Já existe uma categoria com este nome.",
+      "add": "Adicionar",
+      "added": "Categoria “{name}” adicionada. A árvore ainda não foi salva.",
+      "remove": "Remover da árvore",
+      "removeLabel": "Remover “{name}” da árvore",
+      "removeBlocked": "Há posts com esta categoria ({count}). Enquanto houver, ela fica na árvore.",
+      "removed": "“{name}” removida. A árvore ainda não foi salva."
+    },
+    "update": {
+      "title": "Há uma nova versão do software disponível",
+      "description": "A administração ainda usa a anterior. A atualização é salva como um commit e gera a administração novamente; isso leva alguns minutos e, até lá, você pode continuar trabalhando.",
+      "action": "Atualizar a administração",
+      "failed": "Não foi possível iniciar a atualização",
+      "failedHint": "Tente novamente ou refaça o deploy da administração na sua hospedagem."
+    },
+    "languages": {
+      "label": "Idiomas do blog",
+      "write": "Escrever em {language}",
+      "saveFirst": "Salve o post primeiro; depois você poderá escrevê-lo nos outros idiomas.",
+      "linkedHelp": "A data é a do idioma principal: é o mesmo nome de arquivo que faz dele um só texto em vários idiomas. Um slug definido aqui vale apenas para o endereço neste idioma; em branco, vale o do idioma principal."
+    },
+    "backup": {
+      "title": "Backup",
+      "help": "Baixa todos os posts, páginas, imagens e configurações em um arquivo ZIP. Guarde-o no seu próprio computador: assim você não perde o blog, mesmo que perca o acesso ao GitHub.",
+      "button": "Baixar um backup",
+      "failed": "O GitHub não entregou o backup. Tente novamente."
+    },
+    "import": {
+      "title": "Importar um blog",
+      "intro": "Traga para cá o seu antigo blog do WordPress: com posts, páginas, categorias, tags e imagens e, sempre que possível, nos mesmos endereços.",
+      "how": {
+        "title": "Como obter o arquivo",
+        "export": "Na administração do blog antigo, abra “Ferramentas” → “Exportar”, escolha “Todo conteúdo” e baixe o arquivo.",
+        "online": "Deixe o blog antigo no ar até a importação terminar: o arquivo contém apenas os textos, e as imagens são buscadas lá."
+      },
+      "choose": {
+        "label": "Arquivo de exportação",
+        "drop": "Solte o arquivo aqui ou escolha-o",
+        "hint": "Um arquivo com a extensão .xml, ou vários, se o WordPress tiver dividido o blog. Primeiro ele é lido no seu computador.",
+        "reading": "Lendo o arquivo…"
+      },
+      "errors": {
+        "zip": "Este é um arquivo ZIP. Descompacte-o primeiro e escolha os arquivos .xml que estão dentro dele.",
+        "blogger": "Esta é uma exportação do Blogger. Por enquanto, só é possível importar blogs do WordPress.",
+        "foreign": "Este não é um arquivo de exportação do WordPress.",
+        "incomplete": "Falta o final do arquivo. Exporte o blog mais uma vez; se não resolver, exporte posts, páginas e mídia separadamente e escolha todos os arquivos aqui.",
+        "mixed": "Estes arquivos vêm de blogs diferentes. Importe um blog por vez.",
+        "empty": "O arquivo não contém posts nem páginas.",
+        "public": "Qualquer pessoa pode ler o repositório deste blog no GitHub e, portanto, também os rascunhos do blog antigo. Torne-o privado primeiro.",
+        "rights": "O GitHub não permite que a administração inicie a importação. O GitHub App do blog precisa de permissão de escrita em “Contents” e “Workflows”.",
+        "start": "Não foi possível iniciar a importação. Tente novamente."
+      },
+      "found": {
+        "title": "No arquivo",
+        "blog": "Blog antigo",
+        "posts": "Posts",
+        "pages": "Páginas",
+        "drafts": "Destes, rascunhos",
+        "files": "Imagens e arquivos"
+      },
+      "notes": {
+        "title": "É bom saber",
+        "addresses": "Este blog adota o formato dos endereços antigos. Se você já publicou posts aqui, os endereços deles também mudam.",
+        "existing": "Nada do que já existe aqui é sobrescrito.",
+        "locked": "Os posts com senha viram rascunhos, porque este blog não tem como pedir senhas: {count}",
+        "comments": "Comentários, usuários e menus não são importados.",
+        "images": "As imagens são convertidas para AVIF, o que economiza muito espaço."
+      },
+      "start": "Iniciar a importação",
+      "other": "Escolher outro arquivo",
+      "running": {
+        "title": "A importação está em andamento",
+        "waiting": "O GitHub está se preparando…",
+        "late": "O GitHub ainda não começou. Se nada acontecer, verifique por lá se o Actions está ativado e se ainda há minutos disponíveis.",
+        "reading": "Lendo a exportação…",
+        "files": "Imagens e arquivos: {done} de {of}",
+        "texts": "Gravando posts e páginas…",
+        "leave": "Você pode fechar esta janela; a importação continua no GitHub. O seu blog fica como está até que tudo esteja aqui.",
+        "cancel": "Cancelar a importação",
+        "log": "Acompanhar no GitHub"
+      },
+      "done": {
+        "title": "O seu blog antigo já está aqui",
+        "counts": "Novos posts: {posts}, novas páginas: {pages}, imagens e arquivos: {files}",
+        "missing": "Arquivos que não puderam ser importados: {missing}. O relatório traz os nomes.",
+        "skipped": "Posts e páginas que já existiam aqui e ficaram como estavam: {skipped}. O relatório traz os nomes.",
+        "hint": "O blog está sendo gerado novamente. Dê uma olhada nos posts antes de desativar o blog antigo.",
+        "report": "Abrir o relatório",
+        "posts": "Ir para os posts"
+      },
+      "failed": {
+        "title": "A importação parou",
+        "offline": "O blog antigo não responde. Verifique se é possível abri-lo e depois continue.",
+        "time": "O tempo que o GitHub permite para uma execução acabou. Continue: o que já está aqui é mantido.",
+        "size": "As imagens e os arquivos são grandes demais para um único repositório no GitHub (mais de 4,5 GB).",
+        "stuck": "A importação parou de avançar. Continue para tentar mais uma vez.",
+        "error": "Algo deu errado. O relatório no GitHub explica o quê; o que já está aqui é mantido.",
+        "unchanged": "O seu blog não foi alterado.",
+        "again": "Continuar",
+        "discard": "Descartar a importação"
+      }
+    },
+    "publish": {
+      "building": "O seu blog está sendo gerado novamente",
+      "buildingHint": "Normalmente isso leva de um a três minutos. Enquanto isso, você pode continuar trabalhando.",
+      "ready": "Suas alterações estão no ar",
+      "readyHint": "Agora todos veem a nova versão.",
+      "reloadHint": "Recarregue esta página para trabalhar com a nova versão. Salve o seu trabalho antes.",
+      "failed": "Não foi possível gerar o blog",
+      "failedHint": "Sua alteração está salva, mas o blog ainda mostra a versão anterior. O log da hospedagem mostra o motivo.",
+      "saved": "Sua alteração está salva",
+      "silent": "A hospedagem não informa em que ponto está. Normalmente leva alguns minutos até que todos vejam a alteração.",
+      "forbidden": "Em alguns minutos, todos verão a alteração. Para esta janela poder avisar quando, o seu acesso no GitHub precisa da permissão “Commit statuses: Read-only”.",
+      "steps": {
+        "saved": "Salvo",
+        "building": "O blog está sendo gerado",
+        "built": "O blog foi gerado",
+        "online": "No ar"
+      },
+      "view": "Ver o blog",
+      "log": "Log da hospedagem",
+      "reload": "Recarregar",
+      "goOn": "Continuar trabalhando",
+      "close": "Fechar"
+    }
+  }
+}

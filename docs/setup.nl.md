@@ -90,7 +90,7 @@ Schrijven meerdere mensen voor het blog, dan heeft ieder een eigen account nodig
    | Bestand | Wat je wijzigt |
    |---|---|
    | `content/settings.yml` | titel, ondertitel, menu, kanalen, voettekst. Laat `url` leeg tot je het adres van de site kent (deel 6). |
-   | `nuxt.config.ts` | `defaultLocale`: de taal van het blog (`en`, `de`, `fr`, `it`, `es`, `nl`, `pl`, `pt`, `sv`, `cs`, `ar`) |
+   | `nuxt.config.ts` | `defaultLocale`: de taal van het blog (`en`, `de`, `fr`, `it`, `es`, `nl`, `pl`, `pt`, `sv`, `cs`, `ar`, `tr`, `ro`, `he`, `ja`) |
    | `public/images/` | kopafbeelding en pictogram; hun paden staan in `settings.yml` |
    | `content/posts/`, `content/pages/`, `content/sidebar/` | verwijder de voorbeelden die je niet wilt |
 

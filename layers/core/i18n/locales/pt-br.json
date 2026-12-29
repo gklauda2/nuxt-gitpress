@@ -1,0 +1,64 @@
+{
+  "embed": {
+    "playerTitle": "Player do {provider}",
+    "load": "Carregar {provider}",
+    "privacyNote": "Só então os dados são enviados para o {provider}.",
+    "openAt": "Abrir em {provider}"
+  },
+  "error": {
+    "pageNotFound": "Página não encontrada",
+    "postNotFound": "Post não encontrado"
+  },
+  "list": {
+    "separator": ", ",
+    "empty": "Nenhum post encontrado.",
+    "pageTitle": "Página {page}"
+  },
+  "nav": {
+    "label": "Menu principal",
+    "menu": "Menu",
+    "skipToContent": "Pular para o conteúdo"
+  },
+  "pager": {
+    "label": "Posts anterior e seguinte"
+  },
+  "post": {
+    "readMore": "Leia mais »",
+    "categories": "Categorias:",
+    "tags": "Tags:"
+  },
+  "search": {
+    "title": "Pesquisa",
+    "label": "Termo de pesquisa",
+    "placeholder": "Pesquisar",
+    "posts": "Posts",
+    "unavailable": "A pesquisa só está disponível no site gerado."
+  },
+  "sidebar": {
+    "label": "Barra lateral",
+    "showMore": "Mostrar mais"
+  },
+  "slider": {
+    "label": "Posts em destaque",
+    "pause": "Pausar o carrossel",
+    "play": "Retomar o carrossel"
+  },
+  "term": {
+    "category": "Categoria",
+    "tag": "Tag"
+  },
+  "media": {
+    "download": "Baixar {name}",
+    "enlarge": "Abrir a imagem em tamanho original",
+    "viewer": "Visualização da imagem",
+    "close": "Fechar"
+  },
+  "language": {
+    "label": "Idiomas",
+    "offerPage": "Esta página também está disponível em {language}.",
+    "offerSite": "Este site também está disponível em {language}.",
+    "change": "Ler em {language}",
+    "stay": "Ficar aqui",
+    "also": "Também disponível em:"
+  }
+}

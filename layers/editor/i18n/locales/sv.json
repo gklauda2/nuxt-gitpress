@@ -222,6 +222,7 @@
         "title": "Rubrik",
         "date": "Datum",
         "slug": "Slug",
+        "slugByHand": "Titeln innehåller inga bokstäver från a till z. Ange själv ett kort namn för adressen.",
         "description": "Kort beskrivning",
         "categories": "Kategorier",
         "tags": "Etiketter",

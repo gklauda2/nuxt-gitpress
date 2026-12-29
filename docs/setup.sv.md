@@ -90,7 +90,7 @@ Om flera personer skriver för bloggen behöver var och en ett eget konto. De bj
    | Fil | Vad du ändrar |
    |---|---|
    | `content/settings.yml` | titel, underrubrik, meny, kanaler, sidfot. Lämna `url` tom tills du vet webbplatsens adress (del 6). |
-   | `nuxt.config.ts` | `defaultLocale`: bloggens språk (`en`, `de`, `fr`, `it`, `es`, `nl`, `pl`, `pt`, `sv`, `cs`, `ar`) |
+   | `nuxt.config.ts` | `defaultLocale`: bloggens språk (`en`, `de`, `fr`, `it`, `es`, `nl`, `pl`, `pt`, `sv`, `cs`, `ar`, `tr`, `ro`, `he`, `ja`) |
    | `public/images/` | sidhuvudsbild och ikon; deras sökvägar står i `settings.yml` |
    | `content/posts/`, `content/pages/`, `content/sidebar/` | ta bort de exempel du inte vill ha |
 

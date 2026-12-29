@@ -65,9 +65,13 @@ export function shareImageUrl(siteUrl: string | undefined, name: string | number
   return `${base}/share/${name}.jpg`
 }
 
-/** Address part for categories and tags. */
+/**
+ * Address part for categories and tags. Nobody types it by hand as for a post,
+ * so names in Japanese, Chinese or Korean keep their signs instead of being
+ * left without an address.
+ */
 export function termSlug(name: string): string {
-  return addressPart(name)
+  return addressPart(name, true)
 }
 
 export function termPath(kind: 'category' | 'tag', name: string): string {

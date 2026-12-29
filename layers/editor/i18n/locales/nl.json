@@ -222,6 +222,7 @@
         "title": "Titel",
         "date": "Datum",
         "slug": "Slug",
+        "slugByHand": "De titel bevat geen letters van a tot z. Vul zelf een korte naam voor het adres in.",
         "description": "Korte beschrijving",
         "categories": "Categorieën",
         "tags": "Tags",

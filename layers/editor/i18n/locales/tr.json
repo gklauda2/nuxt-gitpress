@@ -1,0 +1,738 @@
+{
+  "editor": {
+    "pageTitle": "{title} – Düzenleyici",
+    "common": {
+      "posts": "Yazılar",
+      "allPosts": "Tüm yazılar",
+      "newPost": "Yeni yazı",
+      "mediaLibrary": "Ortam kütüphanesi",
+      "pages": "Sayfalar",
+      "sidebar": "Kenar çubuğu",
+      "design": "Görünüm",
+      "themes": "Temalar",
+      "settings": "Ayarlar",
+      "tools": "Araçlar",
+      "actions": "Eylemler",
+      "edit": "Düzenle",
+      "preview": "Önizleme",
+      "save": "Kaydet",
+      "delete": "Sil",
+      "cancel": "Vazgeç",
+      "unknownError": "Bilinmeyen hata",
+      "categories": "Kategoriler",
+      "loading": "Yükleniyor …",
+      "retry": "Yeniden dene"
+    },
+    "menu": {
+      "label": "Yönetim menüsü",
+      "description": "Yönetim panelinin bölümleri, blog ve hesap.",
+      "linksLabel": "Blog",
+      "viewBlog": "Blogu görüntüle",
+      "viewBlogNewTab": "Blogu görüntüle (yeni sekmede açılır)"
+    },
+    "account": {
+      "readOnly": "Salt okunur",
+      "readOnlyHint": "Yapılandırılmış bir depo yok (NUXT_EDITOR_REPOSITORY): değişiklikler kaydedilemez.",
+      "signOut": "Çıkış yap",
+      "menu": "Hesap",
+      "menuOf": "Hesap menüsü: {name}",
+      "light": "Açık",
+      "dark": "Koyu",
+      "system": "Sistem"
+    },
+    "demo": {
+      "title": "Demo",
+      "hint": "Bu bir demo: dilediğiniz her şeyi deneyin. Hiçbir şey kaydedilmez, sayfayı yeniden yüklediğinizde her şey eski haline döner.",
+      "notSaved": "Hiçbir şey kaydedilmedi"
+    },
+    "login": {
+      "title": "Giriş yap",
+      "intro": "Düzenleyici, yazıları ve görselleri bir GitHub deposuna kaydeder. O depoya yazma izni olan herkes giriş yapabilir.",
+      "signIn": "GitHub ile giriş yap",
+      "note": "Oturum bilgisi bu düzenleyicinin sunucusunda kalır; tarayıcıya hiçbir erişim belirteci gönderilmez.",
+      "errors": {
+        "account": "Bu GitHub hesabının düzenleyiciyi kullanma izni yok.",
+        "permission": "Bu GitHub hesabının blog deposuna yazma izni yok ya da GitHub App bu depo için kurulu değil.",
+        "setup": "Giriş henüz ayarlanmamış: GitHub App’in istemci kimliği (client ID) sunucuda eksik.",
+        "repository": "Yönetim panelinin kayıt yapacağı depo tanımlı değil. Barındırma sağlayıcınızda NUXT_EDITOR_REPOSITORY değişkenini tanımlayıp yeniden derleyin.",
+        "login": "GitHub ile giriş başarısız oldu. Lütfen yeniden deneyin.",
+        "app": "GitHub yeni erişimi bildirmedi. Lütfen erişimi yeniden oluşturun.",
+        "permissionOf": "GitHub’da “{account}” olarak oturum açmışsınız. Bu hesap blogunuzun deposuna ulaşamıyor. Ya blogunuz erişim için henüz seçilmedi ya da blog başka bir GitHub hesabına ait. İkinci durumda GitHub’da hesap değiştirip yeniden deneyin.",
+        "owner": "Erişim “{account}” GitHub hesabında oluşturuldu, ancak blogunuz başka bir hesaba ait; bu yüzden çalışması mümkün değildi. GitHub’da hesap değiştirip erişimi yeniden oluşturun. Az önce oluşturduğunuzu oradan silebilirsiniz."
+      },
+      "device": {
+        "enter": "Giriş yapmak için bu kodu GitHub’da girin:",
+        "copy": "Kodu kopyala",
+        "copied": "Kopyalandı",
+        "open": "GitHub’ı aç",
+        "waiting": "GitHub kodu alır almaz bu pencere kendiliğinden devam eder.",
+        "warning": "Yalnızca az önce burada kendiniz istediğiniz bir kodu girin.",
+        "place": "GitHub, isteğin geldiği yeri de gösterir. Bu sizin konumunuz değil, blogunuzun sunucusunun konumudur.",
+        "expired": "Kodun süresi doldu. Lütfen yeni bir kod isteyin.",
+        "denied": "Giriş GitHub’da iptal edildi.",
+        "access": "Giriş yaptınız. Şimdi bu erişime blogunuzu açın.",
+        "install": "GitHub’da erişime izin ver",
+        "again": "Erişime izin verdim",
+        "stillNoAccess": "GitHub hâlâ blog deposuna yazma izninizin olmadığını bildiriyor. Orada “{account}” olarak oturum açmışsınız. Blog başka bir hesaba mı ait?"
+      },
+      "setup": {
+        "title": "Yönetim panelini kurun",
+        "intro": "Bunu yalnızca bir kez yaparsınız, birkaç dakika sürer. Sonrasında sadece giriş yaparsınız.",
+        "steps": {
+          "app": "Erişim",
+          "code": "Giriş",
+          "access": "Blogunuz"
+        },
+        "which": "Hangisini kullanmak istiyorsunuz?",
+        "shared": {
+          "title": "Paket geliştiricisinin erişimi",
+          "lead": "Bununla nuxt-gitpress geliştiricisine güvenmiş olursunuz: blogunuzun içeriğine erişimi bir kuruluşa değil, bir şahsa verirsiniz. Bunu yalnızca kendisini şahsen tanıyorsanız yapın.",
+          "easier": "GitHub’da bir şey oluşturmanız gerekmez",
+          "support": "Geliştirici blogunuza bakıp size yardım edebilir",
+          "dependent": "Bağımsız olmazsınız: geliştirici, izin verdiğiniz depoyu teknik olarak okuyabilir ve değiştirebilir. Bu erişim olmadan kimse giriş yapamaz ve geliştirici erişimi sonlandırabilir.",
+          "trust": "nuxt-gitpress geliştiricisini şahsen tanıyorum ve ona güveniyorum.",
+          "button": "Geliştiricinin erişimini kullan"
+        },
+        "own": {
+          "title": "Kendi erişiminiz",
+          "independent": "Bağımsız: yalnızca size aittir",
+          "private": "Bu erişimle blogunuza başka kimse ulaşamaz",
+          "more": "GitHub’da birkaç tıklama daha gerekir, hepsi tek tek anlatılır",
+          "button": "Kendi erişimimi oluştur"
+        },
+        "later": "Bunu daha sonra değiştirebilirsiniz.",
+        "create": "GitHub’da blogunuzun ait olduğu hesapla oturum açmış olun. Orada her şey doldurulmuş olarak gelir: aşağı kaydırıp yeşil “Create GitHub App for …” düğmesine basın. Düğme metninin sonunda hesabınızın adı yazar, çünkü erişim sizindir. Ardından yeniden buraya yönlendirilirsiniz.",
+        "switch": "Kodla giriş yapabilmeniz için bir onay kutusu eksik; onu yalnızca erişimin sahibi işaretleyebilir.",
+        "openSwitch": "GitHub’daki sayfayı aç",
+        "switched": "Kutu işaretlendi",
+        "switchWaiting": "Bu pencereye döndüğünüzde işlem kendiliğinden devam eder.",
+        "stillOff": "GitHub, kutunun henüz işaretlenmediğini bildiriyor. “Save changes” düğmesine bastınız mı?",
+        "startOver": "En baştan başla",
+        "unfinished": "Giriş yaptınız, ancak erişim blogunuza kaydedilemedi. İşlemi tekrarlamak için çıkış yapıp yeniden girin; aksi halde bir sonraki girişte her şey baştan başlar.",
+        "brings": "Artısı",
+        "costs": "Eksisi",
+        "why": "Yönetim paneli metinlerinizi GitHub’a kaydeder ve bunun için orada bir erişime ihtiyaç duyar. GitHub buna “GitHub App” der.",
+        "install": "Erişiminiz oluşturuldu. Şimdi blogunuza erişmesine izin verin.",
+        "openInstall": "GitHub’da blogu seç",
+        "installed": "Zaten seçtim, giriş yap",
+        "private": {
+          "title": "Taslaklarınızı herkes okuyabilir",
+          "why": "Blogunuzun deposu GitHub’da herkese açık. Kurulumun devam edebilmesi için deponun özel olması gerekir. Blogunuz ise herkese görünür kalır.",
+          "how": "Deponun ayarlarını açın, en alttaki “Change repository visibility” bölümüne gidin, “Change visibility” düğmesine basın, “Change to private” seçeneğini seçip onaylayın.",
+          "open": "GitHub’da ayarları aç",
+          "done": "Artık özel",
+          "still": "GitHub, deponun hâlâ herkese açık olduğunu bildiriyor."
+        },
+        "installOnly": "“All repositories” değil, “Only select repositories” seçeneğini seçin",
+        "installPick": "Alttaki listeden blogunuzun deposunu seçin",
+        "installPress": "Yeşil “Install” düğmesine basın",
+        "switchTick": "“Enable Device Flow” kutusunu işaretleyin",
+        "switchSave": "Daha aşağıdaki yeşil “Save changes” düğmesine basın",
+        "clicks": "GitHub’da nelere tıklayacaksınız",
+        "installClicks": "GitHub’da nelere tıklayacaksınız (yalnızca bu blog için)",
+        "installSign": "Girişi “Authorize” ile onaylayın",
+        "progress": "Adım {step} / {total}"
+      },
+      "moved": {
+        "title": "Blogunuzun yeni bir adresi var",
+        "text": "GitHub bu adresi henüz bilmiyor. {address} adresini orada “Callback URL” olarak ekleyin, kaydedin ve burada giriş yapın."
+      },
+      "public": {
+        "title": "Erişiminizin anahtarı herkese açık",
+        "text": "Blogunuzun deposunu herkes okuyabiliyor ve anahtar da bu deponun içinde. GitHub’da depoyu yeniden özel yapın. Bu arada biri anahtarı kopyalamış olabilir: bu yüzden blogunuzun GitHub App’ini ve depodaki github-app.json dosyasını da silin. Ardından yönetim paneli yeni bir erişim oluşturmanızda size yol gösterir."
+      }
+    },
+    "errors": {
+      "sessionExpired": "Oturumun süresi doldu. Lütfen yeniden giriş yapın; o zamana kadar değişiklikleriniz bu pencerede kalır.",
+      "conflict": "Dosya bu arada başka bir yerde değiştirildi. Güncel sürümü görmek için yeniden yükleyin.",
+      "forbidden": "Bu GitHub hesabının depoya yazma izni yok.",
+      "github": "GitHub bir hata bildiriyor ({status}): {message}"
+    },
+    "rows": {
+      "edit": "Düzenle: “{name}”",
+      "view": "Blogda görüntüle: “{name}” (yeni sekmede açılır)",
+      "viewHint": "Blogda görüntüle (yeni sekme)",
+      "delete": "Sil: “{name}”"
+    },
+    "flags": {
+      "featuredLabel": "Öne çıkan: “{title}”",
+      "pinnedLabel": "Sabitlenmiş: “{title}”",
+      "feature": "Öne çıkar: yazı, ana sayfanın üstündeki kaydırıcıda gösterilir",
+      "unfeature": "Öne çıkan: yazı ana sayfadaki kaydırıcıda. Çıkarmak için tıklayın.",
+      "pin": "Sabitle: yazı listenin en üstünde kalır",
+      "unpin": "Sabitlenmiş: yazı listenin en üstünde kalıyor. Kaldırmak için tıklayın.",
+      "featuredOn": "“{title}” artık öne çıkarılıyor",
+      "featuredOff": "“{title}” artık öne çıkarılmıyor",
+      "pinnedOn": "“{title}” sabitlendi",
+      "pinnedOff": "“{title}” artık sabit değil",
+      "noSliderImage": "Kaydırıcı görseli yok",
+      "noSliderImageHint": "Yazı öne çıkarılmış ama kaydırıcı için bir görseli yok. “Yazı ayrıntıları” bölümünden bir görsel belirleyin."
+    },
+    "posts": {
+      "caption": "Tüm yazılar, en yeniden eskiye",
+      "search": "Yazılarda ara",
+      "searchHint": "Taslaklar dahil tüm yazıların bütün metninde arar.",
+      "searchPublished": "Yayımlanmış",
+      "searchDrafts": "Taslaklar ve yeni yazılar",
+      "columns": {
+        "flags": "Öne çıkan ve sabitlenmiş"
+      },
+      "loading": "Yazılar yükleniyor …",
+      "loadFailed": "Yazılar yüklenemedi",
+      "empty": "Henüz yazı yok.",
+      "noMatch": "Aramayla eşleşen yazı yok.",
+      "noCategories": "Kategori yok",
+      "confirmDeleteTitle": "Yazı silinsin mi?",
+      "confirmDelete": "“{title}” depodan ve blogdan kaldırılır. Bu işlem buradan geri alınamaz.",
+      "deleted": "“{title}” yazısı silindi",
+      "deleteFailed": "Yazı silinemedi"
+    },
+    "post": {
+      "notLoadable": "Yazı yüklenemedi",
+      "notFound": "Yazı bulunamadı",
+      "unsaved": "kaydedilmedi",
+      "saved": "Kaydedildi",
+      "savedDescription": "Site şimdi yeniden derleniyor.",
+      "savedDraft": "Bu bir taslak: site olduğu gibi kalır.",
+      "notSaved": "Kaydedilmedi",
+      "confirmLeave": "Kaydedilmemiş değişiklikler var. Yine de ayrılmak istiyor musunuz?",
+      "restore": {
+        "title": "Kaydedilmemiş değişiklikler bulundu",
+        "description": "Tarih: {date}. Bu tarayıcıda saklanıyor.",
+        "outdated": "Tarih: {date}. Bu tarayıcıda saklanıyor. Kayıtlı sürüm o zamandan beri değişti: geri yüklerseniz onun yerini bu eski metin alır.",
+        "restore": "Geri yükle",
+        "discard": "Değişiklikleri sil"
+      },
+      "saveHints": {
+        "noRepository": "Yapılandırılmış bir depo yok: düzenleyici salt okunur.",
+        "clean": "Kaydedilmemiş değişiklik yok",
+        "commit": "Depoya bir commit olarak yaz"
+      },
+      "problems": {
+        "title": "Başlık eksik.",
+        "date": "Tarih eksik.",
+        "slug": "Kısa isim yalnızca küçük harf, rakam ve tire içerebilir.",
+        "postId": "Yazı numarası eksik."
+      },
+      "errors": {
+        "exists": "Bu tarih ve kısa isimle bir yazı zaten var."
+      },
+      "fields": {
+        "section": "Yazı ayrıntıları",
+        "title": "Başlık",
+        "date": "Tarih",
+        "slug": "Kısa isim",
+        "slugByHand": "Başlıkta a’dan z’ye harf yok. Lütfen adres için kısa bir ad girin.",
+        "description": "Kısa açıklama",
+        "categories": "Kategoriler",
+        "tags": "Etiketler",
+        "termsPlaceholder": "Arayın veya ekleyin",
+        "termCreate": "“{name}” ekle",
+        "termChosen": "“{name}” zaten seçili",
+        "termsFailed": "Blogdaki mevcut liste yüklenemedi. Yine de bir ad yazabilirsiniz.",
+        "image": "Önizleme görseli",
+        "pickFromLibrary": "Ortam kütüphanesinden seç",
+        "featuredImage": "Kaydırıcı görseli",
+        "featuredImageHelp": "Yazı öne çıkarıldığı sürece ana sayfadaki kaydırıcıda gösterilir.",
+        "draft": "Taslak",
+        "draftHelp": "Taslak kaydedilir ama web sitesinde görünmez."
+      },
+      "text": {
+        "label": "Metin",
+        "visual": "Görsel",
+        "source": "Kaynak",
+        "sourceLabel": "Markdown kaynağı",
+        "placeholder": "Metninizi yazın …"
+      },
+      "draftBadge": "Taslak"
+    },
+    "pages": {
+      "new": "Yeni sayfa",
+      "caption": "Tüm sayfalar, başlığa göre",
+      "address": "Adres",
+      "loadFailed": "Sayfalar yüklenemedi",
+      "empty": "Henüz sayfa yok.",
+      "confirmDeleteTitle": "Sayfa silinsin mi?",
+      "confirmDelete": "“{title}” depodan ve blogdan kaldırılır. Menüdekiler dahil, bu sayfaya verilen bağlantılar boşa çıkar. Bu işlem buradan geri alınamaz.",
+      "deleted": "“{title}” sayfası silindi",
+      "deleteFailed": "Sayfa silinemedi"
+    },
+    "page": {
+      "section": "Sayfa ayrıntıları",
+      "notLoadable": "Sayfa yüklenemedi",
+      "notFound": "Sayfa bulunamadı",
+      "slugHelp": "Kısa ismi değiştirmek sayfanın adresini değiştirir. Menüdekiler dahil, eski adrese verilen bağlantılar güncellenmez.",
+      "problems": {
+        "slug": "Kısa isim yalnızca küçük harf, rakam ve tire içerebilir.",
+        "reserved": "“{slug}” sitenin kendisinin kullandığı bir adres. Başka bir kısa isim seçin.",
+        "taken": "Bu kısa isim başka bir sayfada kullanılıyor."
+      },
+      "errors": {
+        "exists": "Bu kısa isimle bir sayfa zaten var."
+      }
+    },
+    "sidebar": {
+      "area": "Kenar çubuğu",
+      "areaHelp": "Kutular blogda göründükleri sırayla listelenir. Bir kutuyu taşımak için tutamacından sürükleyin veya okları kullanın; yeni sıra kaydedildiğinde geçerli olur.",
+      "available": "Kullanılabilir kutular",
+      "availableHelp": "Yeni kutu kenar çubuğunun sonuna yerleştirilir ve düzenlenmek üzere açılır.",
+      "add": "Ekle",
+      "addLabel": "“{name}” kutusunu ekle",
+      "addHint": "Kenar çubuğunun sonuna ekle",
+      "added": "“{name}” kutusu {position}. sıraya eklendi. Henüz kaydedilmedi.",
+      "empty": "Kenar çubuğunda henüz kutu yok. Kullanılabilir kutulardan bir tane ekleyin.",
+      "loadFailed": "Kutular yüklenemedi",
+      "hidden": "Gizli",
+      "notSavedYet": "henüz kaydedilmedi",
+      "dragHint": "Taşımak için sürükleyin",
+      "moveUp": "Yukarı taşı",
+      "moveDown": "Aşağı taşı",
+      "moveUpLabel": "“{name}” kutusunu yukarı taşı",
+      "moveDownLabel": "“{name}” kutusunu aşağı taşı",
+      "moved": "“{name}” taşındı: {total} kutu içinde {position}. sırada. Sıralama henüz kaydedilmedi.",
+      "orderUnsaved": "Sıralama kaydedilmedi",
+      "saveOrder": "Sıralamayı kaydet",
+      "resetOrder": "Sıralamayı sıfırla",
+      "orderClean": "Sıralama değişmedi",
+      "orderCommit": "Yeni sıralamayı depoya tek bir commit olarak yaz",
+      "orderSaved": "Sıralama kaydedildi",
+      "orderNotSaved": "Sıralama kaydedilmedi",
+      "orderReset": "Sıralama yeniden kayıtlı haline döndü.",
+      "saved": "“{name}” kutusu kaydedildi",
+      "done": "Tamam",
+      "discard": "Kaldır",
+      "discardHint": "Bu yeni kutuyu kaldır; henüz kaydedilmedi",
+      "discarded": "“{name}” kutusu kaldırıldı.",
+      "deleteHint": "Kutuyu kenar çubuğundan kaldır",
+      "confirmDeleteTitle": "Kutu silinsin mi?",
+      "confirmDelete": "“{name}” depodan ve blogun kenar çubuğundan kaldırılır. Bu işlem buradan geri alınamaz.",
+      "deleted": "“{name}” kutusu silindi",
+      "deleteFailed": "Kutu silinemedi",
+      "fields": {
+        "heading": "Başlık",
+        "headingHelp": "Kutunun başlık çubuğu. Boş bırakılırsa kutunun başlığı olmaz.",
+        "url": "Video veya ses kaydının adresi",
+        "urlPlayer": "Tıklandıktan sonra yüklenen bir {provider} oynatıcısı olarak gösterilir.",
+        "urlLinkOnly": "{provider} içeriği gömülemiyor; kutuda adrese bağlantı verilir.",
+        "visible": "Görünür",
+        "visibleDescription": "Kapatıldığında kutu depoda kalır ama blogda gösterilmez."
+      },
+      "problems": {
+        "url": "Adres http:// veya https:// ile başlamalıdır."
+      },
+      "kinds": {
+        "content": {
+          "label": "Serbest içerik",
+          "description": "Kendi metniniz, görselleriniz ve bağlantılarınız."
+        },
+        "embed": {
+          "label": "Video veya ses",
+          "description": "Bir video veya ses kaydı için oynatıcı, altında metin."
+        },
+        "channels": {
+          "label": "Kanallar",
+          "description": "Ayarlardaki kanalların simgeleri."
+        },
+        "search": {
+          "label": "Arama",
+          "description": "Yazılar için bir arama alanı."
+        },
+        "recent": {
+          "label": "Son yazılar",
+          "description": "En yeni yazılara bağlantılar."
+        },
+        "categories": {
+          "label": "Kategoriler",
+          "description": "Tüm kategoriler ve yazı sayıları."
+        },
+        "languages": {
+          "label": "Diller",
+          "description": "Blogun diğer dillerine bağlantılar"
+        }
+      }
+    },
+    "settings": {
+      "notLoadable": "Ayarlar yüklenemedi",
+      "general": "Genel",
+      "fields": {
+        "title": "Blog başlığı",
+        "url": "Site adresi",
+        "urlHelp": "Blogun yayımlandığı adres, örneğin https://example.org. Böylece her sayfa kendi kurallı (canonical) adresini belirtir.",
+        "tagline": "Slogan",
+        "taglineHelp": "Başlığa eşlik eden kısa bir satır.",
+        "themeHelp": "Blogun derleneceği görünüm. Değişiklik, site yeniden derlendikten sonra görünür.",
+        "themeOwn": "Blogun kendi teması",
+        "headerImage": "Üst görsel",
+        "siteIcon": "Site simgesi",
+        "siteIconHelp": "Tarayıcı sekmesinde ve yer imlerinde görünen küçük resim. Kare olmalı, en iyisi SVG. PNG kullanacaksanız yüklerken “Tam boyutlu görsel AVIF’e dönüştürülmesin” seçeneğini açın: yoksa dosya AVIF olur ve her tarayıcı bunu simge olarak göstermez.",
+        "shareImage": "Paylaşım görseli",
+        "shareImageHelp": "Blogun bağlantısı bir mesajlaşma uygulamasında veya sosyal ağda paylaşıldığında gösterilir. En uygun boyut 1200 × 630 pikseldir. Belirtilmezse üst görsel veya site simgesi kullanılır. Kendi görseli olan yazılarda o görsel gösterilir.",
+        "postsPerPage": "Sayfa başına yazı",
+        "postsPerPageHelp": "Ana sayfada ve sonraki her liste sayfasında kaç yazı gösterileceği.",
+        "footer": "Alt bilgi",
+        "footerHelp": "Her sayfanın en altındaki metin.",
+        "label": "Görünen ad",
+        "icon": "Simge",
+        "target": "Hedef"
+      },
+      "menu": {
+        "title": "Menü",
+        "help": "Ana menünün öğeleri, sırasıyla. Hedef, blogdaki bir adres (örneğin /about) veya tam bir adrestir.",
+        "add": "Menü öğesi ekle",
+        "empty": "Menüde öğe yok.",
+        "row": "Menü öğesi {position}",
+        "rowNamed": "Menü öğesi {position}: {label}"
+      },
+      "channels": {
+        "title": "Kanallar",
+        "help": "Bloga başka nerelerden ulaşılabileceği. Kenar çubuğundaki “Kanallar” kutusu bunları simge olarak gösterir.",
+        "add": "Kanal ekle",
+        "empty": "Henüz kanal yok.",
+        "row": "Kanal {position}",
+        "rowNamed": "Kanal {position}: {label}",
+        "iconHelp": "Simge, i-simple-icons-mastodon veya i-lucide-rss gibi bir Iconify adıdır. Ad tanınır tanınmaz alanda simge görünür."
+      },
+      "problems": {
+        "required": "Bu alan zorunludur.",
+        "postsPerPage": "1 veya daha büyük bir tam sayı girin.",
+        "icon": "Simge adı i-simple-icons-mastodon biçimindedir.",
+        "url": "Adres https://example.org biçimindedir, yol içermez.",
+        "summary": "Bir alanın hâlâ düzeltilmesi gerekiyor. | {count} alanın hâlâ düzeltilmesi gerekiyor."
+      },
+      "languages": {
+        "title": "Diller",
+        "help": "Bir blog birkaç dilde yazılabilir. Ana dil, blogun şu anki adreslerini ve dosyalarını korur; diğer her dil adreslerinde bir ön ek (/en/…) ve kendine ait bir klasör alır. Bir yazıyı başka bir dilde yazmak için yazı düzenleyicisindeki dil sekmelerini kullanın.",
+        "languages": "Blogun dilleri",
+        "none": "Yalnızca tek dil",
+        "needTwo": "En az iki dil seçin veya hiç seçmeyin.",
+        "main": "Ana dil",
+        "mainHelp": "Yönetim panelindeki yazı listesi ve arama bu dili gösterir. Ana dili sonradan değiştirmek hiçbir dosyayı taşımaz: eski ana dildeki metinlerin elle taşınması gerekir.",
+        "afterBuild": "Yeni diller, bir sonraki derlemeden sonra yönetim panelinde kullanılabilir.",
+        "texts": "Diğer dillerdeki metinler",
+        "menuLabel": "“{label}” menü öğesi"
+      }
+    },
+    "rowList": {
+      "moveUp": "Yukarı taşı",
+      "moveDown": "Aşağı taşı",
+      "remove": "Kaldır",
+      "moveUpLabel": "Yukarı taşı: {name}",
+      "moveDownLabel": "Aşağı taşı: {name}",
+      "removeLabel": "Kaldır: {name}",
+      "added": "{position}. sıraya bir öğe eklendi.",
+      "removed": "{name} kaldırıldı.",
+      "moved": "{name} taşındı: {total} öğe içinde {position}. sırada."
+    },
+    "toolbar": {
+      "undo": "Geri al",
+      "redo": "Yinele",
+      "heading": "Başlık",
+      "subheading": "Alt başlık",
+      "bold": "Kalın",
+      "italic": "İtalik",
+      "strike": "Üstü çizili",
+      "code": "Kod",
+      "codeBlock": "Kod bloğu",
+      "bulletList": "Madde işaretli liste",
+      "orderedList": "Numaralı liste",
+      "blockquote": "Alıntı",
+      "horizontalRule": "Ayraç",
+      "image": "Ortam kütüphanesinden görsel",
+      "readMore": "Özet sınırı: ana sayfa yazıyı buraya kadar gösterir",
+      "link": "Bağlantı",
+      "linkAddress": "Bağlantının adresi",
+      "linkPlaceholder": "Adresi yapıştırın …",
+      "setLink": "Bağlantı ekle",
+      "removeLink": "Bağlantıyı kaldır"
+    },
+    "readMore": {
+      "marker": "Devamı buradan sonra"
+    },
+    "typography": {
+      "openDoubleQuote": "“",
+      "closeDoubleQuote": "”",
+      "openSingleQuote": "‘",
+      "closeSingleQuote": "’",
+      "emDash": "—"
+    },
+    "preview": {
+      "postPage": "Yazı sayfası",
+      "inList": "Listede",
+      "noExcerptMarker": "“Devamını oku” işareti yoksa liste metnin tamamını gösterir. Bu işareti araç çubuğundaki makas ekler.",
+      "deviceWidth": "{label} ({width} px)",
+      "frameTitle": "Yazının önizlemesi",
+      "pageFrameTitle": "Sayfanın önizlemesi",
+      "untitled": "Başlıksız",
+      "waiting": "Önizleme düzenleyiciyi bekliyor.",
+      "devices": {
+        "phone": "Telefon",
+        "tablet": "Tablet",
+        "desktop": "Masaüstü"
+      }
+    },
+    "media": {
+      "allMonths": "Tüm aylar",
+      "search": "Ara …",
+      "searchLabel": "Görsellerde ara",
+      "month": "Ay",
+      "reload": "Yeniden yükle",
+      "upload": "Yükle",
+      "keepOriginal": "Tam boyutlu görsel AVIF’e dönüştürülmesin",
+      "keepOriginalHelp": "Dosyayı olduğu gibi saklar; sayfalar için küçük sürümler yine de oluşturulur. Yalnızca kendi biçiminde indirilmesi gereken dosyalar için, örneğin baskı şablonları.",
+      "kind": {
+        "label": "Tür",
+        "all": "Tümü",
+        "images": "Görseller",
+        "files": "Dosyalar"
+      },
+      "uploading": "Yükleniyor ({current} / {total})",
+      "uploaded": "Görsel yüklendi | {count} görsel yüklendi",
+      "uploadFailed": "Yükleme başarısız oldu",
+      "dropHere": "Yüklemek için buraya bırakın",
+      "needsRepository": "Ortam kütüphanesi için bir depo gerekiyor",
+      "needsRepositoryDescription": "Yapılandırılmış bir depo (NUXT_EDITOR_REPOSITORY) ve giriş olmadan kütüphanenin okuyabileceği ya da yazabileceği bir yer yoktur.",
+      "loadFailed": "Görseller yüklenemedi",
+      "noMatch": "Aramayla eşleşen görsel yok.",
+      "showMore": "Daha fazla göster",
+      "shownCount": "Toplam {total} dosyadan {shown} tanesi gösteriliyor",
+      "empty": "Henüz görsel yok. Yüklemek için dosyaları buraya sürükleyin.",
+      "details": "Görsel ayrıntıları",
+      "enlarge": "Görseli büyük göster",
+      "previous": "Önceki görsel",
+      "next": "Sonraki görsel",
+      "pickHint": "Ayrıntılarını görmek için bir dosya seçin. Çift tıklama görseli büyük gösterir.",
+      "url": "Adres",
+      "copyUrl": "Adresi kopyala",
+      "urlCopied": "Adres kopyalandı",
+      "select": "Kullan",
+      "whereUsed": "Nerede kullanılıyor?",
+      "usedIn": "Kullanıldığı yerler",
+      "unused": "Hiçbir yerde kullanılmıyor",
+      "usageFailed": "Kullanım yerleri belirlenemedi",
+      "askDelete": "Sil …",
+      "confirmDelete": "Görsel kalıcı olarak silinsin mi?",
+      "confirmDeleteUsed": "Görsel hâlâ bir yerde kullanılıyor. Silinirse orada görünmeyecek. | Görsel hâlâ {count} yerde kullanılıyor. Silinirse oralarda görünmeyecek.",
+      "deleted": "Görsel silindi",
+      "deleteFailed": "Silme başarısız oldu",
+      "picker": {
+        "title": "Görsel seçin",
+        "description": "Bir görsele tıklayıp kullanın veya yeni bir görsel yükleyin."
+      },
+      "errors": {
+        "format": "{name}: Ortam kütüphanesi bu biçimi kabul etmiyor.",
+        "tooLarge": "{name}: Dosya çok büyük: {size} (en fazla {max}).",
+        "convert": "Görsel bu tarayıcıda dönüştürülemiyor."
+      },
+      "cleanup": {
+        "start": "Kullanılmayanları bul",
+        "title": "Kullanılmayan bir dosya | Kullanılmayan {count} dosya",
+        "none": "Kullanılmayan dosya bulunamadı.",
+        "help": "Hiçbir yazı, sayfa, kenar çubuğu kutusu veya ayar bu dosyalara başvurmuyor. Yalnızca yüklenen dosyalar denetlenir, bir seferde en fazla {limit} tane. Kalması gerekenlerin işaretini kaldırın.",
+        "more": "Daha fazlası var: bunlar tamamlanınca sıradakiler gelir.",
+        "pick": "{name} dosyasını kaldır",
+        "remove": "Dosyayı kaldır | {count} dosyayı kaldır",
+        "confirm": "Dosya kalıcı olarak kaldırılsın mı? | {count} dosya kalıcı olarak kaldırılsın mı?",
+        "removed": "Dosya kaldırıldı | {count} dosya kaldırıldı",
+        "stillUsed": "Bir dosya artık kullanımda olduğu için yerinde bırakıldı. | {count} dosya artık kullanımda olduğu için yerinde bırakıldı.",
+        "skip": "Tümünü tut, sıradakileri göster",
+        "close": "Bitir",
+        "failed": "Kullanılmayan dosyalar aranamadı"
+      }
+    },
+    "imageAlt": {
+      "title": "Görseli tanımlayın",
+      "description": "Açıklama, ekran okuyucular tarafından sesli okunur ve görsel yüklenmediğinde gösterilir.",
+      "label": "Açıklama",
+      "help": "Yalnızca görsel tamamen süs amaçlıysa boş bırakın.",
+      "insert": "Görseli ekle"
+    },
+    "github": {
+      "unreachable": "GitHub’a ulaşılamıyor.",
+      "queryFailed": "Sorgu başarısız oldu"
+    },
+    "commit": {
+      "postCreated": "“{title}” yazısı oluşturuldu",
+      "postChanged": "“{title}” yazısı değiştirildi",
+      "postDeleted": "“{title}” yazısı silindi",
+      "postFeatured": "“{title}” yazısı öne çıkarıldı",
+      "postUnfeatured": "“{title}” yazısı artık öne çıkarılmıyor",
+      "postPinned": "“{title}” yazısı sabitlendi",
+      "postUnpinned": "“{title}” yazısı artık sabit değil",
+      "pageCreated": "“{title}” sayfası oluşturuldu",
+      "pageChanged": "“{title}” sayfası değiştirildi",
+      "pageDeleted": "“{title}” sayfası silindi",
+      "boxCreated": "“{name}” kenar çubuğu kutusu oluşturuldu",
+      "boxChanged": "“{name}” kenar çubuğu kutusu değiştirildi",
+      "boxDeleted": "“{name}” kenar çubuğu kutusu silindi",
+      "sidebarReordered": "Kenar çubuğu kutularının sırası değiştirildi",
+      "settingsChanged": "Ayarlar değiştirildi",
+      "imageUploaded": "{name} görseli yüklendi",
+      "imageDeleted": "{name} görseli silindi",
+      "fileUploaded": "{name} dosyası yüklendi",
+      "fileDeleted": "{name} dosyası silindi",
+      "categoriesChanged": "Kategori ağacı değiştirildi",
+      "mediaCleaned": "Kaldırılan kullanılmayan dosya sayısı: {count}",
+      "softwareUpdated": "Yönetim panelinin yazılımı güncellendi",
+      "importStarted": "İçe aktarma başlatıldı",
+      "imported": "Blog WordPress’ten içe aktarıldı"
+    },
+    "categories": {
+      "tree": "Kategori ağacı",
+      "treeHelp": "Bir kategoriyi başka bir kategorinin altına almak için üzerine, yanına yerleştirmek için kenarına sürükleyin; satırdaki düğmeler aynı işi adım adım yapar. Ağaç kaydedildiğinde geçerli olur. Blogda bir kategorinin sayfası, alt kategorilerindeki yazıları da gösterir.",
+      "empty": "Henüz kategori yok.",
+      "loadFailed": "Kategoriler yüklenemedi",
+      "posts": "Yazı: {count}",
+      "levelTop": "en üst düzey",
+      "levelBelow": "düzey {level}, üst kategori: “{parent}”",
+      "shift": {
+        "up": "Yukarı",
+        "down": "Aşağı",
+        "out": "Bir düzey yukarı",
+        "in": "Üstteki kategorinin altına"
+      },
+      "shiftLabel": {
+        "up": "“{name}” kategorisini yukarı taşı",
+        "down": "“{name}” kategorisini aşağı taşı",
+        "out": "“{name}” kategorisini bir düzey yukarı al",
+        "in": "“{name}” kategorisini üstündeki kategorinin altına yerleştir"
+      },
+      "movedTop": "“{name}” artık en üst düzeyde, {total} kategori içinde {position}. sırada. Ağaç henüz kaydedilmedi.",
+      "movedBelow": "“{name}” artık “{parent}” altında, {total} kategori içinde {position}. sırada. Ağaç henüz kaydedilmedi.",
+      "unsaved": "Ağaç kaydedilmedi",
+      "save": "Ağacı kaydet",
+      "reset": "Sıfırla",
+      "clean": "Ağaç değişmedi",
+      "commitHint": "Ağacı depoya tek bir commit olarak yaz",
+      "saved": "Kategoriler kaydedildi",
+      "notSaved": "Kategoriler kaydedilmedi",
+      "resetDone": "Ağaç yeniden kayıtlı haline döndü.",
+      "new": "Yeni kategori",
+      "name": "İsim",
+      "newHelp": "En üst düzeyin sonuna yerleştirilir. Bir yazının kategorileri yazı düzenleyicisinde belirlenir.",
+      "taken": "Bu adda bir kategori zaten var.",
+      "add": "Ekle",
+      "added": "“{name}” kategorisi eklendi. Ağaç henüz kaydedilmedi.",
+      "remove": "Ağaçtan kaldır",
+      "removeLabel": "“{name}” kategorisini ağaçtan kaldır",
+      "removeBlocked": "Bu kategoriyi kullanan yazılar var ({count}). Onlar kullandığı sürece ağaçta kalır.",
+      "removed": "“{name}” kaldırıldı. Ağaç henüz kaydedilmedi."
+    },
+    "update": {
+      "title": "Yazılımın yeni bir sürümü mevcut",
+      "description": "Yönetim paneli hâlâ önceki sürümle çalışıyor. Güncelleme bir commit olarak kaydedilir ve paneli yeniden derler; bu birkaç dakika sürer, bu sırada çalışmaya devam edebilirsiniz.",
+      "action": "Yönetim panelini güncelle",
+      "failed": "Yeniden derleme başlatılamadı",
+      "failedHint": "Yeniden deneyin ya da barındırma sağlayıcınızdan yönetim panelini yeniden dağıtın."
+    },
+    "languages": {
+      "label": "Blogun dilleri",
+      "write": "{language} dilinde yaz",
+      "saveFirst": "Önce yazıyı kaydedin; ardından diğer dillerde yazılabilir.",
+      "linkedHelp": "Tarih, ana dildeki tarihtir: farklı dillerdeki metinleri tek bir yazı olarak birbirine bağlayan, aynı dosya adıdır. Buradaki kısa isim yalnızca bu dildeki adreste kullanılır; boş bırakılırsa ana dildeki kısa isim geçerli olur."
+    },
+    "backup": {
+      "title": "Yedek",
+      "help": "Tüm yazıları, sayfaları, görselleri ve ayarları bir ZIP dosyası olarak indirir. Dosyayı kendi bilgisayarınızda saklayın: böylece GitHub’a erişiminizi kaybetseniz bile blogunuz kaybolmaz.",
+      "button": "Yedek indir",
+      "failed": "GitHub yedeği göndermedi. Lütfen yeniden deneyin."
+    },
+    "import": {
+      "title": "Blog içe aktar",
+      "intro": "Eski WordPress blogunuzu buraya taşıyın: yazıları, sayfaları, kategorileri, etiketleri ve görselleriyle, mümkün olduğunca da aynı adreslerle.",
+      "how": {
+        "title": "Dosya nasıl alınır",
+        "export": "Eski blogun yönetim panelinde “Araçlar” → “Dışa aktar” bölümünü açın, “Tüm içerik” seçeneğini seçip dosyayı indirin.",
+        "online": "İçe aktarma bitene kadar eski blogu yayında tutun: dosyada yalnızca metinler bulunur, görseller oradan alınır."
+      },
+      "choose": {
+        "label": "Dışa aktarma dosyası",
+        "drop": "Dosyayı buraya bırakın veya seçin",
+        "hint": "Uzantısı .xml olan bir dosya; WordPress blogu böldüyse birkaç dosya. Dosya önce bilgisayarınızda okunur.",
+        "reading": "Dosya okunuyor …"
+      },
+      "errors": {
+        "zip": "Bu bir ZIP dosyası. Önce arşivi açın ve içindeki .xml dosyalarını seçin.",
+        "blogger": "Bu, Blogger’dan alınmış bir dışa aktarma dosyası. Şimdilik yalnızca WordPress blogları içe aktarılabiliyor.",
+        "foreign": "Bu bir WordPress dışa aktarma dosyası değil.",
+        "incomplete": "Dosyanın sonu eksik. Blogu bir kez daha dışa aktarın; bu işe yaramazsa yazıları, sayfaları ve ortam dosyalarını ayrı ayrı dışa aktarıp tüm dosyaları burada seçin.",
+        "mixed": "Bu dosyalar farklı bloglardan. Blogları birer birer içe aktarın.",
+        "empty": "Dosyada ne yazı ne de sayfa var.",
+        "public": "Bu blogun GitHub’daki deposunu herkes okuyabiliyor; yani eski blogun taslaklarını da okuyabilir. Önce depoyu özel yapın.",
+        "rights": "GitHub, yönetim panelinin içe aktarmayı başlatmasına izin vermiyor. Blogun GitHub App’inin “Contents” ve “Workflows” için yazma iznine ihtiyacı var.",
+        "start": "İçe aktarma başlatılamadı. Lütfen yeniden deneyin."
+      },
+      "found": {
+        "title": "Dosyanın içeriği",
+        "blog": "Eski blog",
+        "posts": "Yazılar",
+        "pages": "Sayfalar",
+        "drafts": "Bunların taslak olanları",
+        "files": "Görseller ve dosyalar"
+      },
+      "notes": {
+        "title": "Bilmeniz iyi olur",
+        "addresses": "Bu blog eski adreslerin biçimini devralır. Burada daha önce yazı yayımladıysanız onların adresleri de buna göre değişir.",
+        "existing": "Burada zaten bulunan hiçbir şeyin üzerine yazılmaz.",
+        "locked": "Bu blog parola soramadığı için parolalı yazılar taslağa dönüşür: {count}",
+        "comments": "Yorumlar, kullanıcılar ve menüler aktarılmaz.",
+        "images": "Görseller AVIF’e dönüştürülür; bu çok yer kazandırır."
+      },
+      "start": "İçe aktarmayı başlat",
+      "other": "Başka bir dosya seç",
+      "running": {
+        "title": "İçe aktarma sürüyor",
+        "waiting": "GitHub hazırlanıyor …",
+        "late": "GitHub henüz başlamadı. Bir şey olmazsa orada Actions’ın açık olup olmadığına ve kullanım dakikanızın kalıp kalmadığına bakın.",
+        "reading": "Dışa aktarma dosyası okunuyor …",
+        "files": "Görseller ve dosyalar: {done} / {of}",
+        "texts": "Yazılar ve sayfalar yazılıyor …",
+        "leave": "Bu pencereyi kapatabilirsiniz; içe aktarma GitHub’da devam eder. Her şey hazır olana kadar blogunuz olduğu gibi kalır.",
+        "cancel": "İçe aktarmayı iptal et",
+        "log": "GitHub’da izle"
+      },
+      "done": {
+        "title": "Eski blogunuz artık burada",
+        "counts": "Yeni yazı: {posts}, yeni sayfa: {pages}, görsel ve dosya: {files}",
+        "missing": "Aktarılamayan dosya sayısı: {missing}. Adları raporda yazıyor.",
+        "skipped": "Burada zaten bulunan ve olduğu gibi bırakılan yazı ve sayfa sayısı: {skipped}. Adları raporda yazıyor.",
+        "hint": "Blog şimdi yeniden derleniyor. Eski blogu kapatmadan önce yazılara bir göz atın.",
+        "report": "Raporu aç",
+        "posts": "Yazılara git"
+      },
+      "failed": {
+        "title": "İçe aktarma durdu",
+        "offline": "Eski blog yanıt vermiyor. Açılıp açılmadığını kontrol edin, sonra devam edin.",
+        "time": "GitHub’ın tek bir çalıştırma için tanıdığı süre doldu. Devam edin: aktarılmış olanlar korunur.",
+        "size": "Görseller ve dosyalar GitHub’daki tek bir depo için fazla büyük (4,5 GB’tan fazla).",
+        "stuck": "İçe aktarma daha fazla ilerleyemedi. Bir kez daha denemek için devam edin.",
+        "error": "Bir şeyler ters gitti. Ne olduğu GitHub’daki raporda yazıyor; aktarılmış olanlar korunur.",
+        "unchanged": "Blogunuz değişmedi.",
+        "again": "Devam et",
+        "discard": "İçe aktarmadan vazgeç"
+      }
+    },
+    "publish": {
+      "building": "Blogunuz yeniden derleniyor",
+      "buildingHint": "Bu genellikle bir ila üç dakika sürer. Bu sırada çalışmaya devam edebilirsiniz.",
+      "ready": "Değişiklikleriniz yayında",
+      "readyHint": "Artık herkes yeni halini görüyor.",
+      "reloadHint": "Yeni sürümle çalışmak için bu sayfayı yeniden yükleyin. Önce çalışmanızı kaydedin.",
+      "failed": "Yeniden derleme başarısız oldu",
+      "failedHint": "Değişikliğiniz kaydedildi ama blog hâlâ önceki halini gösteriyor. Nedeni barındırma sağlayıcısındaki günlükte yazıyor.",
+      "saved": "Değişikliğiniz kaydedildi",
+      "silent": "Barındırma sağlayıcısı ne kadar ilerlediğini bildirmiyor. Herkesin değişikliği görmesi genellikle birkaç dakika sürer.",
+      "forbidden": "Birkaç dakika içinde herkes görecek. Bu pencerenin değişikliğin ne zaman yayına girdiğini bildirebilmesi için GitHub’daki erişiminize “Commit statuses: Read-only” izni gerekiyor.",
+      "steps": {
+        "saved": "Kaydedildi",
+        "building": "Blog derleniyor",
+        "built": "Blog derlendi",
+        "online": "Yayında"
+      },
+      "view": "Blogu görüntüle",
+      "log": "Barındırma günlüğü",
+      "reload": "Yeniden yükle",
+      "goOn": "Çalışmaya devam et",
+      "close": "Kapat"
+    }
+  }
+}

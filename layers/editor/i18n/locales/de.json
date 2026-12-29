@@ -222,6 +222,7 @@
         "title": "Titel",
         "date": "Datum",
         "slug": "Adress-Teil",
+        "slugByHand": "Der Titel enthält keine Buchstaben von a bis z. Bitte selbst einen kurzen Namen für die Adresse eintragen.",
         "description": "Kurzbeschreibung",
         "categories": "Kategorien",
         "tags": "Schlagwörter",

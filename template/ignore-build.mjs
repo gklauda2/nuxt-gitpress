@@ -18,7 +18,7 @@
 // change that does not appear.
 import { execFileSync } from 'node:child_process'
 
-const DRAFTABLE = /^content\/(?:[a-z]{2}\/)?(posts|pages)\/[^/]+\.md$/
+const DRAFTABLE = /^content\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?(posts|pages)\/[^/]+\.md$/
 const UPLOAD = /^public\/uploads\//
 // What the administration is not made of: texts and images, and files that
 // only accompany the blog.
