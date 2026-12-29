@@ -21,7 +21,7 @@ defineProps<{
           :to="inSite(termPath('category', name))"
           :class="blog.ui.terms.link"
           dir="auto"
-        >{{ name }}</NuxtLink><span v-if="index < categories.length - 1">{{ $t('list.separator') }}</span>
+        >{{ name }}</NuxtLink><span v-if="index < categories.length - 1">{{ $t('list.separator') }}<wbr></span>
       </template>
     </p>
     <p v-if="tags.length">
@@ -34,7 +34,7 @@ defineProps<{
           :to="inSite(termPath('tag', name))"
           :class="blog.ui.terms.link"
           dir="auto"
-        >{{ name }}</NuxtLink><span v-if="index < tags.length - 1">{{ $t('list.separator') }}</span>
+        >{{ name }}</NuxtLink><span v-if="index < tags.length - 1">{{ $t('list.separator') }}<wbr></span>
       </template>
     </p>
   </div>

@@ -17,7 +17,8 @@ const same = computed(() => links.value.filter(link => link.same))
       v-for="(link, at) in same"
       :key="link.code"
     >
-      <template v-if="at">{{ t('list.separator') }}</template>
+      <!-- The wbr is for the Japanese separator, which has no space: without it the line cannot break. -->
+      <template v-if="at">{{ t('list.separator') }}<wbr></template>
       <NuxtLink
         :to="link.to"
         :lang="link.code"
