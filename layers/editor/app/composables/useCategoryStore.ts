@@ -7,9 +7,6 @@ export interface StoredCategories {
 export interface LoadedCategories {
   // What the file says, not cleaned up yet.
   entries: CategoryEntry[]
-  // The categories of every post, drafts included: for the counts, and for
-  // the categories the file does not name yet.
-  posts: Array<{ categories: string[] }>
   stored: StoredCategories
 }
 
@@ -29,13 +26,20 @@ export function useCategoryStore() {
   const path = `${contentDir}/${stem}.yml`
 
   async function loadCategories(): Promise<LoadedCategories> {
-    // Both are started before the first wait: a query of the build needs the
-    // context it was called in.
-    const file = canSave.value
-      ? guard(() => client().getFile(target.value, path)).then(found => ({ entries: categoriesFromYaml(found?.text ?? ''), stored: { raw: found?.text ?? '', sha: found?.sha ?? '' } }))
-      : queryCollection('categories').where('stem', '=', stem).first().then(data => ({ entries: categoriesFromData(data), stored: { raw: '', sha: '' } }))
-    const [loaded, posts] = await Promise.all([file, postStore.listPosts()])
-    return { ...loaded, posts: posts.map(post => ({ categories: post.categories })) }
+    if (!canSave.value) {
+      return { entries: categoriesFromData(await queryCollection('categories').where('stem', '=', stem).first()), stored: { raw: '', sha: '' } }
+    }
+    const found = await guard(() => client().getFile(target.value, path))
+    return { entries: categoriesFromYaml(found?.text ?? ''), stored: { raw: found?.text ?? '', sha: found?.sha ?? '' } }
+  }
+
+  /**
+   * The categories of every post, drafts included: for the counts, and for
+   * the categories the file does not name yet. Reads all posts, which takes
+   * a while in a large blog.
+   */
+  async function loadPosts(): Promise<Array<{ categories: string[] }>> {
+    return (await postStore.listPosts()).map(({ categories }) => ({ categories }))
   }
 
   /** Writes the tree as one commit. No post changes with it. */
@@ -45,5 +49,5 @@ export function useCategoryStore() {
     return { raw, sha }
   }
 
-  return { canSave, loadCategories, saveCategories }
+  return { canSave, loadCategories, loadPosts, saveCategories }
 }

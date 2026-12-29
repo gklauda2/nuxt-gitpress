@@ -19,7 +19,9 @@
       "delete": "Smazat",
       "cancel": "Zrušit",
       "unknownError": "Neznámá chyba",
-      "categories": "Kategorie"
+      "categories": "Kategorie",
+      "loading": "Načítání…",
+      "retry": "Zkusit znovu"
     },
     "menu": {
       "label": "Nabídka administrace",

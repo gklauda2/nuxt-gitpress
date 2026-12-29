@@ -19,7 +19,9 @@
       "delete": "حذف",
       "cancel": "إلغاء",
       "unknownError": "خطأ غير معروف",
-      "categories": "التصنيفات"
+      "categories": "التصنيفات",
+      "loading": "جارٍ التحميل…",
+      "retry": "إعادة المحاولة"
     },
     "menu": {
       "label": "قائمة لوحة التحكم",

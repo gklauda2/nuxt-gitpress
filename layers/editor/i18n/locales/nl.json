@@ -19,7 +19,9 @@
       "delete": "Verwijderen",
       "cancel": "Annuleren",
       "unknownError": "Onbekende fout",
-      "categories": "Categorieën"
+      "categories": "Categorieën",
+      "loading": "Laden…",
+      "retry": "Opnieuw proberen"
     },
     "menu": {
       "label": "Beheermenu",

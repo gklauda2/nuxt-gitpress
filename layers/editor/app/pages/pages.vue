@@ -12,10 +12,14 @@ const language = useInterfaceLanguage()
 const toast = useToast()
 
 const store = usePageStore()
-const { data: loaded, error } = await useAsyncData('admin-pages', () => store.listPages())
+const { data: loaded, status, error } = useLazyAsyncData('admin-pages', () => store.listPages())
+const loading = computed(() => status.value === 'idle' || status.value === 'pending')
 
 // The list lives here after loading: deleting changes it in place.
-const pages = ref<PageSummary[]>(loaded.value ?? [])
+const pages = ref<PageSummary[]>([])
+watch(loaded, (found) => {
+  pages.value = found ?? []
+}, { immediate: true })
 
 const nameOf = (page: PageSummary) => page.title || page.stem
 const sorted = computed(() => [...pages.value].sort((a, b) => nameOf(a).localeCompare(nameOf(b), language.value)))
@@ -101,7 +105,8 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.pages'
         :data="sorted"
         :columns="columns"
         :caption="t('editor.pages.caption')"
-        :empty="t('editor.pages.empty')"
+        :loading="loading"
+        :empty="t(loading ? 'editor.common.loading' : 'editor.pages.empty')"
         class="rounded-md border border-default"
       >
         <template #title-cell="{ row }">

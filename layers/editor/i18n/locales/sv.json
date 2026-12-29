@@ -19,7 +19,9 @@
       "delete": "Ta bort",
       "cancel": "Avbryt",
       "unknownError": "Okänt fel",
-      "categories": "Kategorier"
+      "categories": "Kategorier",
+      "loading": "Laddar …",
+      "retry": "Försök igen"
     },
     "menu": {
       "label": "Administrationsmeny",

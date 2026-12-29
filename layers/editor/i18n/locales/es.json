@@ -19,7 +19,9 @@
       "delete": "Borrar",
       "cancel": "Cancelar",
       "unknownError": "Error desconocido",
-      "categories": "Categorías"
+      "categories": "Categorías",
+      "loading": "Cargando…",
+      "retry": "Reintentar"
     },
     "menu": {
       "label": "Menú de administración",

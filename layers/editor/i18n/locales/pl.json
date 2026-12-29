@@ -19,7 +19,9 @@
       "delete": "Usuń",
       "cancel": "Anuluj",
       "unknownError": "Nieznany błąd",
-      "categories": "Kategorie"
+      "categories": "Kategorie",
+      "loading": "Wczytywanie…",
+      "retry": "Spróbuj ponownie"
     },
     "menu": {
       "label": "Menu administracji",

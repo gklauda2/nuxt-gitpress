@@ -4,6 +4,11 @@ export interface StoredSettings {
   sha: string
 }
 
+export interface LoadedSettings {
+  draft: SettingsDraft
+  stored: StoredSettings
+}
+
 /**
  * Where the editor reads the settings of the blog from and where it writes
  * them to: `settings.yml` in the repository if one is configured, otherwise
@@ -15,7 +20,7 @@ export function useSettingsStore() {
 
   const path = `${contentDir}/${SETTINGS_FILE}`
 
-  async function loadSettings(): Promise<{ draft: SettingsDraft, stored: StoredSettings }> {
+  async function loadSettings(): Promise<LoadedSettings> {
     if (!canSave.value) {
       const settings = await queryCollection('settings').first()
       return { draft: settingsDraftFromData({ ...settings }), stored: { raw: '', sha: '' } }
