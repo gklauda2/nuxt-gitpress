@@ -128,7 +128,8 @@
         "switchSave": "اضغط الزر الأخضر «Save changes» في الأسفل",
         "clicks": "ما يجب النقر عليه في GitHub",
         "installClicks": "ما يجب النقر عليه في GitHub، لهذه المدونة فقط",
-        "installSign": "أكّد تسجيل الدخول بالضغط على «Authorize»"
+        "installSign": "أكّد تسجيل الدخول بالضغط على «Authorize»",
+        "progress": "الخطوة {step} من {total}"
       },
       "moved": {
         "title": "لمدونتك رابط جديد",

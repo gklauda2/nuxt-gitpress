@@ -128,7 +128,8 @@
         "switchSave": "Weiter unten auf den grünen Knopf „Save changes“ klicken",
         "clicks": "Das klickst du bei GitHub an",
         "installClicks": "Das klickst du bei GitHub an, nur für diesen einen Blog",
-        "installSign": "Die Anmeldung mit „Authorize“ bestätigen"
+        "installSign": "Die Anmeldung mit „Authorize“ bestätigen",
+        "progress": "Schritt {step} von {total}"
       },
       "moved": {
         "title": "Dein Blog hat eine neue Adresse",

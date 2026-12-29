@@ -128,7 +128,8 @@
         "switchSave": "Klik verder naar beneden op de groene knop “Save changes”",
         "clicks": "Hierop klik je bij GitHub",
         "installClicks": "Hierop klik je bij GitHub, alleen voor dit ene blog",
-        "installSign": "Bevestig het inloggen met “Authorize”"
+        "installSign": "Bevestig het inloggen met “Authorize”",
+        "progress": "Stap {step} van {total}"
       },
       "moved": {
         "title": "Je blog heeft een nieuw adres",

@@ -128,7 +128,8 @@
         "switchSave": "Klicka på den gröna knappen ”Save changes” längre ner",
         "clicks": "Det här klickar du på hos GitHub",
         "installClicks": "Det här klickar du på hos GitHub, bara för den här bloggen",
-        "installSign": "Bekräfta inloggningen med ”Authorize”"
+        "installSign": "Bekräfta inloggningen med ”Authorize”",
+        "progress": "Steg {step} av {total}"
       },
       "moved": {
         "title": "Din blogg har fått en ny adress",

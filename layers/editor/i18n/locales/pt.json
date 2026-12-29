@@ -128,7 +128,8 @@
         "switchSave": "Mais abaixo, prima o botão verde «Save changes»",
         "clicks": "Onde clicar no GitHub",
         "installClicks": "Onde clicar no GitHub, apenas para este blogue",
-        "installSign": "Confirme o início de sessão com «Authorize»"
+        "installSign": "Confirme o início de sessão com «Authorize»",
+        "progress": "Passo {step} de {total}"
       },
       "moved": {
         "title": "O seu blogue tem um endereço novo",
