@@ -1,3 +1,6 @@
+import type { PostDraft } from '../../../core/shared/utils/previewMessage'
+import { asList, asText, readContentFile, SLUG_PATTERN, writeContentFile } from './contentFile'
+
 // Translates between a post file and the editor. What all content files
 // share (front matter, keeping foreign fields) is in `contentFile.ts`.
 

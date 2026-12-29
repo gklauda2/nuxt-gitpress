@@ -13,8 +13,8 @@ const toast = useToast()
 
 const store = usePostStore()
 // The names of all posts come in one request and without waiting for it:
-// the page is there at once. The content is read for the page shown only;
-// a blog with a thousand posts would otherwise load for a minute.
+// the page is there at once. The content is only asked for by the page shown,
+// and comes from the build where a post has not changed since.
 const PAGE_SIZE = 25
 const { data: entries, error: listError, status } = useLazyAsyncData('admin-post-entries', () => store.listEntries(), { default: () => [] as PostEntry[] })
 
@@ -179,9 +179,14 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.posts'
           :columns="columns"
           :caption="t('editor.posts.caption')"
           :loading="loading"
-          :empty="loading ? t('editor.posts.loading') : t('editor.posts.empty')"
+          :empty="t('editor.posts.empty')"
           class="rounded-md border border-default"
+          :ui="{ loading: 'p-0' }"
         >
+          <template #loading>
+            <TableSkeleton :label="t('editor.posts.loading')" />
+          </template>
+
           <template #flags-cell="{ row }">
             <div class="flex gap-0.5">
               <PostFlagToggle

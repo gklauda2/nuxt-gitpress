@@ -106,9 +106,17 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.pages'
         :columns="columns"
         :caption="t('editor.pages.caption')"
         :loading="loading"
-        :empty="t(loading ? 'editor.common.loading' : 'editor.pages.empty')"
+        :empty="t('editor.pages.empty')"
         class="rounded-md border border-default"
+        :ui="{ loading: 'p-0' }"
       >
+        <template #loading>
+          <TableSkeleton
+            :label="t('editor.common.loading')"
+            :rows="5"
+          />
+        </template>
+
         <template #title-cell="{ row }">
           <NuxtLink
             :to="`/page/${row.original.stem}`"

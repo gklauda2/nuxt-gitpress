@@ -35,11 +35,10 @@ export function useCategoryStore() {
 
   /**
    * The categories of every post, drafts included: for the counts, and for
-   * the categories the file does not name yet. Reads all posts, which takes
-   * a while in a large blog.
+   * the categories the file does not name yet. Takes longer than the tree.
    */
   async function loadPosts(): Promise<Array<{ categories: string[] }>> {
-    return (await postStore.listPosts()).map(({ categories }) => ({ categories }))
+    return (await postStore.listCategories()).map(categories => ({ categories }))
   }
 
   /** Writes the tree as one commit. No post changes with it. */

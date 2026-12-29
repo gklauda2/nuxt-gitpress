@@ -11,8 +11,8 @@ export interface PostSummary {
   pinned: boolean
   featured: boolean
   isDraft: boolean
-  // The file behind the entry, so that the list can switch a flag or delete
-  // the post without loading it again.
+  // The file behind the entry, for switching a flag or deleting the post.
+  // Without its text (`raw`) where the list knows the post from the build.
   stored: StoredFile
 }
 
@@ -31,6 +31,18 @@ export interface PostSearchSection {
 
 /** A loaded post together with what saving needs to know about the file. */
 export type StoredPost = StoredFile
+
+// Asked for once: it only changes with a new build of the administration.
+let postIndex: Promise<PostIndex> | undefined
+
+function loadPostIndex(): Promise<PostIndex> {
+  // Without it every post is read from GitHub: slower, but all the same.
+  postIndex ??= $fetch<PostIndex>('/api/post-index').catch(() => {
+    postIndex = undefined
+    return {}
+  })
+  return postIndex
+}
 
 /** The two switches of a post that the list changes directly. */
 export type PostFlag = 'featured' | 'pinned'
@@ -68,26 +80,10 @@ export function usePostStore() {
     }
   }
 
-  async function listPosts(): Promise<PostSummary[]> {
-    if (!files.canSave.value) {
-      const posts = await builtPosts().select('stem', 'postId', 'title', 'date', 'categories', 'pinned', 'featured', 'draft').all()
-      return posts.map((post) => {
-        const stem = stemOf(post.stem)
-        return {
-          stem,
-          postId: post.postId,
-          title: post.title ?? '',
-          date: post.date,
-          categories: [...post.categories],
-          pinned: post.pinned,
-          featured: post.featured,
-          isDraft: post.draft,
-          stored: { stem, raw: '', sha: '' }
-        }
-      })
-    }
-
-    return (await files.list()).map(stored => summary(stored, draftFromFile(stored.stem, stored.raw)))
+  /** The categories of every post, drafts included. */
+  async function listCategories(): Promise<string[][]> {
+    if (!files.canSave.value) return (await builtPosts().select('categories').all()).map(post => asList(post.categories))
+    return (await loadSummaries(await files.names())).map(post => post.categories)
   }
 
   const stemOf = (collectionStem: string) => collectionStem.slice(collectionStem.lastIndexOf('/') + 1)
@@ -104,11 +100,23 @@ export function usePostStore() {
     return entries.sort((a, b) => b.stem.localeCompare(a.stem))
   }
 
-  /** The posts behind some entries of `listEntries`. */
+  /**
+   * The posts behind some entries of `listEntries`. The build knows most of
+   * them; only those added or changed since are read. In a blog with a
+   * thousand posts, reading all of them takes many seconds.
+   */
   async function loadSummaries(entries: PostEntry[]): Promise<PostSummary[]> {
     if (!entries.length) return []
     if (files.canSave.value) {
-      return (await files.read(entries)).map(stored => summary(stored, draftFromFile(stored.stem, stored.raw)))
+      const index = await loadPostIndex()
+      const known = (entry: PostEntry) => index[postIndexKey(entry.stem, entry.sha)]
+      const read = new Map((await files.read(entries.filter(entry => !known(entry)))).map(file => [file.stem, file]))
+      return entries.flatMap((entry) => {
+        const post = known(entry)
+        if (post) return [{ ...post, stem: entry.stem, stored: { ...entry, raw: '' } }]
+        const stored = read.get(entry.stem)
+        return stored ? [summary(stored, draftFromFile(stored.stem, stored.raw))] : []
+      })
     }
     const posts = await queryCollection('posts')
       .where('stem', 'IN', entries.map(entry => `${dir}/${entry.stem}`))
@@ -234,7 +242,10 @@ export function usePostStore() {
    * anything else in the file. Returns the entry as it is afterwards.
    */
   async function setFlag(post: PostSummary, flag: PostFlag, value: boolean): Promise<PostSummary> {
-    const draft = { ...draftFromFile(post.stem, post.stored.raw), [flag]: value }
+    // A post the list knows from the build comes without its text.
+    const file = post.stored.raw ? post.stored : (await files.read([post.stored]))[0]
+    if (!file) throw new Error(t('editor.errors.conflict'))
+    const draft = { ...draftFromFile(post.stem, file.raw), [flag]: value }
     const messages: Record<PostFlag, string> = {
       featured: value
         ? blogText('editor.commit.postFeatured', { title: draft.title })
@@ -243,7 +254,7 @@ export function usePostStore() {
         ? blogText('editor.commit.postPinned', { title: draft.title })
         : blogText('editor.commit.postUnpinned', { title: draft.title })
     }
-    const stored = await files.update(post.stored, serializePostFile(draft, post.stored.raw), messages[flag])
+    const stored = await files.update(file, serializePostFile(draft, file.raw), messages[flag])
     return summary(stored, draft)
   }
 
@@ -298,5 +309,5 @@ export function usePostStore() {
     }
   }
 
-  return { canSave: files.canSave, listPosts, listEntries, loadSummaries, searchSections, nextPostId, loadPost, loadOriginal, translationsOf, savePost, setFlag, deletePost }
+  return { canSave: files.canSave, listCategories, listEntries, loadSummaries, searchSections, nextPostId, loadPost, loadOriginal, translationsOf, savePost, setFlag, deletePost }
 }
