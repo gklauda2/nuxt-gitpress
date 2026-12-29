@@ -1,6 +1,6 @@
 {
   "name": "nuxt-gitpress",
-  "version": "0.10.1",
+  "version": "0.11.0",
   "description": "A blog on Nuxt whose content lives in a Git repository: static public site, administration with an editor, no database.",
   "license": "GPL-3.0-or-later",
   "repository": {
