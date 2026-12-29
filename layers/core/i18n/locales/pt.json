@@ -10,6 +10,7 @@
     "postNotFound": "Artigo não encontrado"
   },
   "list": {
+    "separator": ", ",
     "empty": "Nenhum artigo encontrado.",
     "pageTitle": "Página {page}"
   },

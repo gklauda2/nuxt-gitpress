@@ -10,6 +10,7 @@
     "postNotFound": "Beitrag nicht gefunden"
   },
   "list": {
+    "separator": ", ",
     "empty": "Keine Beiträge gefunden.",
     "pageTitle": "Seite {page}"
   },

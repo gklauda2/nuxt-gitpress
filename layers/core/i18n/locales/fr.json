@@ -10,6 +10,7 @@
     "postNotFound": "Article introuvable"
   },
   "list": {
+    "separator": ", ",
     "empty": "Aucun article trouvé.",
     "pageTitle": "Page {page}"
   },

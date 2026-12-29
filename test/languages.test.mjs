@@ -1,6 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { inLanguage, languageFolder, languagesOfSettings, preferredLanguage, splitLanguage } from '../languages.mjs'
+import { readFileSync } from 'node:fs'
+import { CONTENT_LANGUAGES, inLanguage, languageFolder, languagesOfSettings, latinLetters, preferredLanguage, splitLanguage, textDirection } from '../languages.mjs'
 
 test('a blog names its languages in one line or one per line', () => {
   assert.deepEqual(languagesOfSettings('title: A\nlanguages: [de, en]\n'), { languages: ['de', 'en'], main: 'de' })
@@ -57,4 +58,27 @@ test('the first language of the browser the blog is written in is the preferred 
   assert.equal(preferredLanguage(['DE-at'], ['de', 'en']), 'de')
   assert.equal(preferredLanguage(['ja'], ['de', 'en']), undefined)
   assert.equal(preferredLanguage(undefined, ['de', 'en']), undefined)
+})
+
+test('Arabic is written from right to left, everything else from left to right', () => {
+  assert.equal(textDirection('ar'), 'rtl')
+  assert.equal(textDirection('ar-EG'), 'rtl')
+  for (const code of ['en', 'tr', 'de-DE', '', undefined]) assert.equal(textDirection(code), 'ltr')
+})
+
+test('a blog can be written in Arabic beside other languages', () => {
+  assert.deepEqual(languagesOfSettings('languages: [en, ar]\n'), { languages: ['en', 'ar'], main: 'en' })
+})
+
+test('Arabic letters and digits become Latin ones, vowel signs go, other text stays', () => {
+  assert.equal(latinLetters('أخبار المدينة'), 'akhbar almdyna')
+  assert.equal(latinLetters('مَدْرَسَة ٢٠٢٦'), 'mdrsa 2026')
+  assert.equal(latinLetters('Über Nuxt – Žižkov'), 'Über Nuxt – Žižkov')
+})
+
+test('every language of the public pages has the same texts', () => {
+  const folder = new URL('../layers/core/i18n/locales/', import.meta.url)
+  const keysOf = (value, path = '') => Object.entries(value).flatMap(([key, entry]) => typeof entry === 'object' ? keysOf(entry, `${path}${key}.`) : `${path}${key}`).sort()
+  const read = code => keysOf(JSON.parse(readFileSync(new URL(`${code}.json`, folder), 'utf8')))
+  for (const code of CONTENT_LANGUAGES) assert.deepEqual(read(code), read('en'), code)
 })

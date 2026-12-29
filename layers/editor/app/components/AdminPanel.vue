@@ -20,7 +20,10 @@ defineProps<{
           <UDashboardSidebarCollapse />
         </template>
         <template #title>
-          <span class="truncate">{{ title }}</span>
+          <span
+            dir="auto"
+            class="truncate"
+          >{{ title }}</span>
           <slot name="title-trailing" />
         </template>
         <template #right>

@@ -10,6 +10,7 @@
     "postNotFound": "Post not found"
   },
   "list": {
+    "separator": ", ",
     "empty": "No posts found.",
     "pageTitle": "Page {page}"
   },

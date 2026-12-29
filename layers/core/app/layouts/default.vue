@@ -45,7 +45,7 @@ provide(IMAGE_VIEWER, (image) => {
     <!-- First stop for the keyboard: past header and menu straight to the text. -->
     <a
       href="#content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-bar focus:px-3 focus:py-2 focus:text-bar-ink"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:start-2 focus:z-50 focus:bg-bar focus:px-3 focus:py-2 focus:text-bar-ink"
     >{{ t('nav.skipToContent') }}</a>
 
     <div :class="blog.ui.layout.frame">

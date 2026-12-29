@@ -70,6 +70,7 @@ watch(() => props.problem, (problem) => {
           >
             <UInput
               v-model="draft.title"
+              dir="auto"
               class="w-full"
             />
           </UFormField>
@@ -108,6 +109,7 @@ watch(() => props.problem, (problem) => {
           >
             <UTextarea
               v-model="draft.description"
+              dir="auto"
               :rows="2"
               autoresize
               class="w-full"
@@ -125,6 +127,7 @@ watch(() => props.problem, (problem) => {
           <UFormField :label="t('editor.post.fields.categories')">
             <UInputTags
               v-model="draft.categories"
+              dir="auto"
               :placeholder="t('editor.post.fields.termsPlaceholder')"
               class="w-full"
             />
@@ -133,6 +136,7 @@ watch(() => props.problem, (problem) => {
           <UFormField :label="t('editor.post.fields.tags')">
             <UInputTags
               v-model="draft.tags"
+              dir="auto"
               :placeholder="t('editor.post.fields.termsPlaceholder')"
               class="w-full"
             />

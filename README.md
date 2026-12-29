@@ -2,7 +2,7 @@
 
 Blog software for statically served blogs, with an administration to write in. The blog itself is plain files; only the administration under `/admin/` has a server. Content is Markdown files in a Git repository; the software and the content of a blog live in separate repositories.
 
-**Demo:** [nuxt-gitpress.vercel.app](https://nuxt-gitpress.vercel.app) is a blog built with this software, in ten languages; its content is the repository [gitpress-demo](https://github.com/gklauda2/gitpress-demo).
+**Demo:** [nuxt-gitpress.vercel.app](https://nuxt-gitpress.vercel.app) is a blog built with this software, in eleven languages; its content is the repository [gitpress-demo](https://github.com/gklauda2/gitpress-demo).
 
 **Try the administration:** [nuxt-gitpress.vercel.app/admin/](https://nuxt-gitpress.vercel.app/admin/) is open to everyone, without an account. Everything can be changed there, and nothing is saved.
 
@@ -90,7 +90,10 @@ The interface texts (labels, "Read more", search, date format and so on) come fr
 - A blog has one language unless its settings name several (see [A blog in several languages](#a-blog-in-several-languages)). Set the one language with `i18n: { defaultLocale: 'de' }` in the `nuxt.config.ts` of the site. English is the default.
 - Shipped languages: English (`en`), German (`de`), French (`fr`), Italian (`it`), Spanish (`es`), Dutch (`nl`), Polish (`pl`), Portuguese (`pt`), Swedish (`sv`) and Czech (`cs`). English and German are maintained by the author. The others are machine translations that no native speaker has reviewed yet; corrections are welcome. A text missing in a language falls back to English.
 - The public pages are built in that language, regardless of the language of the browser. Addresses carry no language prefix.
-- The public pages also have their texts in Romanian (`ro`), Turkish (`tr`) and Vietnamese (`vi`), so that a blog can be written in them; the editor does not speak these three. They are machine translations as well.
+- The public pages also have their texts in Romanian (`ro`), Turkish (`tr`), Vietnamese (`vi`) and Arabic (`ar`), so that a blog can be written in them; the editor does not speak these four. They are machine translations as well.
+- **Right to left:** Arabic pages carry `dir="rtl"` and are mirrored: sidebar, menu, pictures beside the text and the arrows of the pagination change sides. A blog can mix both directions, each language has its own. Code stays left to right. The themes bring no Arabic font; the one of the reader's system is used. In the editor the text runs in the direction of its language, while the administration itself stays as it is.
+- **Arabic in addresses:** file names, addresses of posts, categories and tags keep to a–z. The editor and the importer write Arabic titles in Latin letters (`أخبار المدينة` becomes `akhbar-almdyna`); the slug can be changed by hand. Some Arabic letters share a Latin one, so two category names can rarely end up at the same address.
+- **A theme of your own** works in both directions if it names sides by the course of the text: `ms-4`, `ps-4`, `start-2`, `float-start`, `text-end` instead of `ml-4`, `pl-4`, `left-2`, `float-left`, `text-right`, and `padding-inline-start` instead of `padding-left` in CSS.
 - The app fetches the texts when it starts, from an address that changes whenever a text changes. A page opened before such a build went online would not find them any more and show keys (`embed.load`) instead of labels. `app/plugins/locale-guard.client.ts` therefore reloads the page once when the texts are missing; if they still are, a page that came complete from the server is left as it is, with its texts and plain links, and the app does not start.
 - The editor follows the language of the browser.
 - Each layer keeps its texts in `i18n/locales/<code>.json`. A site or a theme can add a language or override single texts by shipping its own files there.

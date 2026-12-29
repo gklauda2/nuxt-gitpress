@@ -13,4 +13,24 @@
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }
+
+  /* Code is written from left to right in every language. */
+  :where([dir='rtl']) :where(pre, code, kbd, samp) {
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: left;
+  }
+
+  /* Arabic letters join: space between them tears a word apart, and the
+     script has no slanted form. A theme written for Latin letters need not
+     know this, so it applies whatever the theme says. Emphasis is shown by
+     weight instead. */
+  :lang(ar) {
+    letter-spacing: normal !important;
+    font-style: normal !important;
+  }
+
+  :where(:lang(ar)) :where(em, i) {
+    font-weight: 600;
+  }
 }

@@ -9,6 +9,7 @@ defineProps<{
 }>()
 
 const { t } = useI18n()
+const { direction } = useEditingLanguage()
 
 const mode = ref<'visual' | 'source'>('visual')
 </script>
@@ -58,6 +59,7 @@ const mode = ref<'visual' | 'source'>('visual')
       :rows="20"
       variant="none"
       spellcheck="false"
+      :dir="direction"
       :aria-label="t('editor.post.text.sourceLabel')"
       class="w-full"
       :ui="{ base: 'px-4 py-3 font-mono text-[13px] leading-relaxed' }"

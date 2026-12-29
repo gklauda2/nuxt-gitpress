@@ -17,11 +17,12 @@ const same = computed(() => links.value.filter(link => link.same))
       v-for="(link, at) in same"
       :key="link.code"
     >
-      <template v-if="at">, </template>
+      <template v-if="at">{{ t('list.separator') }}</template>
       <NuxtLink
         :to="link.to"
         :lang="link.code"
         :hreflang="link.code"
+        dir="auto"
         :class="blog.ui.language.alsoLink"
         @click="remember(link.code)"
       >{{ link.name }}</NuxtLink>

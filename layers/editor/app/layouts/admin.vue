@@ -3,6 +3,7 @@ import type { Locale, Messages } from '@nuxt/ui'
 import { localeContextInjectionKey } from '@nuxt/ui/composables'
 import { cs, de, en, es, fr, it, nl, pl, pt, sv } from '@nuxt/ui/locale'
 import { useLocalStorage } from '@vueuse/core'
+import { INTERFACE_LANGUAGES } from '../../../../languages.mjs'
 
 // Images that the site does not serve yet come from the repository in the editor.
 useMediaFallback()
@@ -66,7 +67,9 @@ const collapsed = computed({
 // document of its own with the blog's layout and never gets here. Nothing is
 // stored; every load of the editor decides anew.
 if (import.meta.client) {
-  const wanted = matchBrowserLocale(navigator.languages, localeCodes.value)
+  // The language of the blog may be one the administration does not speak.
+  const spoken = localeCodes.value.filter(code => INTERFACE_LANGUAGES.includes(code))
+  const wanted = matchBrowserLocale(navigator.languages, spoken) ?? (spoken.includes(locale.value) ? undefined : 'en')
   if (wanted && wanted !== locale.value) await setLocale(wanted)
 }
 </script>

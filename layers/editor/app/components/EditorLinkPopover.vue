@@ -86,7 +86,7 @@ function onKeydown(event: KeyboardEvent) {
         :aria-label="t('editor.toolbar.linkAddress')"
         @keydown="onKeydown"
       >
-        <div class="mr-0.5 flex items-center">
+        <div class="me-0.5 flex items-center">
           <UButton
             icon="i-lucide-corner-down-left"
             variant="ghost"

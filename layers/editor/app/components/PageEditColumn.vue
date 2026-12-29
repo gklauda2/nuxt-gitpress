@@ -74,6 +74,7 @@ watch(() => props.problem, (problem) => {
           >
             <UInput
               v-model="draft.title"
+              dir="auto"
               class="w-full"
             />
           </UFormField>
@@ -99,6 +100,7 @@ watch(() => props.problem, (problem) => {
           >
             <UTextarea
               v-model="draft.description"
+              dir="auto"
               :rows="2"
               autoresize
               class="w-full"

@@ -106,6 +106,7 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.pages'
           <NuxtLink
             :to="`/page/${row.original.stem}`"
             data-row-link
+            dir="auto"
             class="font-medium text-highlighted hover:underline"
           >{{ nameOf(row.original) }}</NuxtLink>
           <UBadge

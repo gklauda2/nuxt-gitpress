@@ -60,7 +60,7 @@ export default defineAppConfig({
         meta: 'mt-3 mb-0 block',
         date: 'text-meta text-muted',
         description: 'prose-body mt-5 flow-root text-body text-wrap text-ink',
-        image: 'mx-auto mb-4 block h-auto w-thumb rounded-lg sm:float-left sm:mt-1.5 sm:mr-7 sm:mb-3',
+        image: 'mx-auto mb-4 block h-auto w-thumb rounded-lg sm:float-start sm:mt-1.5 sm:me-7 sm:mb-3',
         footer: 'mt-5',
         more: 'inline-block rounded-full bg-ink px-5 py-2.5 text-meta font-medium text-page hover:bg-ink/80'
       },
@@ -91,14 +91,14 @@ export default defineAppConfig({
         content: 'divide-y-0 bg-transparent ring-0 shadow-none',
         stage: 'flex size-full cursor-zoom-out items-center justify-center p-2 sm:p-6',
         image: 'max-h-full max-w-full object-contain',
-        close: 'absolute top-2 right-2 z-10'
+        close: 'absolute top-2 end-2 z-10'
       },
 
       // The links to the older and the newer post above a single post.
       pager: {
         root: 'mb-8 flex flex-wrap justify-between gap-x-6 gap-y-1 text-meta text-muted',
         older: 'underline-offset-4 hover:text-ink hover:underline',
-        newer: 'ml-auto text-right underline-offset-4 hover:text-ink hover:underline'
+        newer: 'ms-auto text-end underline-offset-4 hover:text-ink hover:underline'
       },
 
       // Categories and tags under a single post.
@@ -110,7 +110,7 @@ export default defineAppConfig({
       // The slider of the featured posts on the home page (UCarousel).
       slider: {
         root: 'relative mb-14',
-        toggle: 'absolute top-3 right-3 z-10',
+        toggle: 'absolute top-3 end-3 z-10',
         slide: 'relative block aspect-[16/8] overflow-hidden rounded-2xl bg-sand bg-cover bg-center',
         caption: 'absolute inset-x-0 bottom-0 block bg-linear-to-t from-black/80 to-transparent px-5 pt-12 pb-4 text-white',
         title: 'block font-heading text-2xl leading-snug font-normal',

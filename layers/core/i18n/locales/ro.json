@@ -10,6 +10,7 @@
     "postNotFound": "Articolul nu a fost găsit"
   },
   "list": {
+    "separator": ", ",
     "empty": "Nu s-au găsit articole.",
     "pageTitle": "Pagina {page}"
   },

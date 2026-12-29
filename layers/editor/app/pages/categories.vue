@@ -319,7 +319,10 @@ const SHIFTS: Array<{ step: CategoryShift, icon: string }> = [
               aria-hidden="true"
             />
             <span class="min-w-0 flex-1">
-              <span class="font-medium text-highlighted">{{ row.name }}</span>
+              <span
+                dir="auto"
+                class="font-medium text-highlighted"
+              >{{ row.name }}</span>
               <!-- The indentation is only visible: the same in words. -->
               <span class="sr-only">, {{ row.parent ? t('editor.categories.levelBelow', { level: row.depth + 1, parent: row.parent }) : t('editor.categories.levelTop') }}</span>
             </span>
@@ -386,6 +389,7 @@ const SHIFTS: Array<{ step: CategoryShift, icon: string }> = [
           >
             <UInput
               v-model="newName"
+              dir="auto"
               data-category-name
               class="w-full"
             />

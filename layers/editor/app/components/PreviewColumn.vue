@@ -66,7 +66,7 @@ const deviceWidth = computed(() => DEVICES.find(entry => entry.key === device.va
 
       <UFieldGroup
         size="xs"
-        class="ml-auto"
+        class="ms-auto"
       >
         <UTooltip
           v-for="entry in DEVICES"

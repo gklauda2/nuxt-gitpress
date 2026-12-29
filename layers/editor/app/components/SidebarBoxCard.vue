@@ -174,6 +174,7 @@ const bodyId = useId()
         >
           <UInput
             v-model="draft.heading"
+            dir="auto"
             data-box-first-field
             class="w-full"
           />

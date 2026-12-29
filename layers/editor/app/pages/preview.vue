@@ -4,8 +4,8 @@
 // state as a message; nothing is saved or published here.
 //
 // It deliberately does not use the `admin` layout: the preview shows the blog
-// as visitors see it, so it keeps the language of the blog (the default
-// locale) and does not follow the browser like the editor around it.
+// as visitors see it, so it has the language of the text and does not follow
+// the browser like the editor around it.
 import type { PagesCollectionItem, PostsCollectionItem } from '@nuxt/content'
 import { parseMarkdown } from '@nuxtjs/mdc/runtime'
 
@@ -16,10 +16,11 @@ definePageMeta({ colorMode: 'light' })
 // Its colours are those of the theme, see editor.css.
 useHead({ htmlAttrs: { 'data-blog-preview': '' } })
 
-const { t } = useI18n()
+const { t, locale, setLocale } = useI18n()
 
 // The language of the blog the preview shows, as the editor around it names it.
-useEditingLanguage()
+const editing = useEditingLanguage()
+if (editing.code && editing.code !== locale.value) await setLocale(editing.code as typeof locale.value)
 
 // The site does not serve freshly uploaded images yet: the preview fetches
 // them from the repository like the editor.

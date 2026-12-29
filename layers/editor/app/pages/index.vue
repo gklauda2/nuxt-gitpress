@@ -205,6 +205,7 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.posts'
             <NuxtLink
               :to="`/post/${row.original.stem}`"
               data-row-link
+              dir="auto"
               class="font-medium text-highlighted hover:underline"
             >{{ nameOf(row.original) }}</NuxtLink>
             <UBadge
@@ -219,7 +220,10 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.posts'
           </template>
 
           <template #categories-cell="{ row }">
-            <span v-if="row.original.categories.length">{{ row.original.categories.join(', ') }}</span>
+            <span
+              v-if="row.original.categories.length"
+              dir="auto"
+            >{{ row.original.categories.join(', ') }}</span>
             <template v-else>
               <span aria-hidden="true">–</span>
               <span class="sr-only">{{ t('editor.posts.noCategories') }}</span>

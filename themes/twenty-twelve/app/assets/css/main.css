@@ -108,12 +108,12 @@
 
 .prose-body ul {
   list-style: disc outside;
-  padding-left: 2.25rem;
+  padding-inline-start: 2.25rem;
 }
 
 .prose-body ol {
   list-style: decimal outside;
-  padding-left: 2.25rem;
+  padding-inline-start: 2.25rem;
 }
 
 .prose-body blockquote {

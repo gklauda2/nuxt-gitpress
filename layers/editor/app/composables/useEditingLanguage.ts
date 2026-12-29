@@ -1,5 +1,5 @@
 import type { LocationQueryRaw } from 'vue-router'
-import { languageFolder } from '../../../../languages.mjs'
+import { languageFolder, textDirection } from '../../../../languages.mjs'
 
 /**
  * Which language of the blog a screen of the administration works on. The
@@ -26,6 +26,8 @@ export function useEditingLanguage() {
   const queryOf = (language: string): LocationQueryRaw => (language && language !== main ? { lang: language } : {})
 
   return {
+    /** The direction the texts are written in. */
+    direction: textDirection(code || useNuxtApp().$i18n.defaultLocale),
     multilingual: isMultilingual,
     languages: blogLanguages,
     main,

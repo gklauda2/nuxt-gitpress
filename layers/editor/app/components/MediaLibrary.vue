@@ -596,7 +596,7 @@ async function copyUrl() {
                 v-if="cleanup"
                 :model-value="cleanup.picked.has(item.path)"
                 :aria-label="t('editor.media.cleanup.pick', { name: item.name })"
-                class="absolute top-1 left-1 rounded bg-default/90 p-1"
+                class="absolute top-1 start-1 rounded bg-default/90 p-1"
                 data-cleanup-pick
                 @update:model-value="togglePick(item, $event === true)"
               />
@@ -633,14 +633,14 @@ async function copyUrl() {
 
     <aside
       v-if="!selected"
-      class="hidden w-72 shrink-0 border-l border-default p-3 text-muted lg:block"
+      class="hidden w-72 shrink-0 border-s border-default p-3 text-muted lg:block"
       :aria-label="t('editor.media.details')"
     >
       {{ t('editor.media.pickHint') }}
     </aside>
     <aside
       v-else
-      class="flex max-h-[50%] shrink-0 flex-col gap-3 overflow-y-auto border-t border-default p-3 lg:max-h-none lg:w-72 lg:border-t-0 lg:border-l"
+      class="flex max-h-[50%] shrink-0 flex-col gap-3 overflow-y-auto border-t border-default p-3 lg:max-h-none lg:w-72 lg:border-t-0 lg:border-s"
       :class="{ 'max-lg:hidden': !detailsShown }"
       :aria-label="t('editor.media.details')"
     >
@@ -726,13 +726,13 @@ async function copyUrl() {
           <p class="font-medium">
             {{ usage.length ? t('editor.media.usedIn') : t('editor.media.unused') }}
           </p>
-          <ul class="list-disc pl-5 text-muted">
+          <ul class="list-disc ps-5 text-muted">
             <li
               v-for="entry in usage"
               :key="entry.file"
               :title="entry.file"
             >
-              {{ entry.title }}
+              <bdi>{{ entry.title }}</bdi>
             </li>
           </ul>
         </template>

@@ -1,0 +1,64 @@
+{
+  "embed": {
+    "playerTitle": "مشغّل {provider}",
+    "load": "تحميل {provider}",
+    "privacyNote": "لا تُرسَل أي بيانات إلى {provider} إلا بعد التحميل.",
+    "openAt": "فتح على {provider}"
+  },
+  "error": {
+    "pageNotFound": "الصفحة غير موجودة",
+    "postNotFound": "المقالة غير موجودة"
+  },
+  "list": {
+    "separator": "، ",
+    "empty": "لا توجد مقالات.",
+    "pageTitle": "الصفحة {page}"
+  },
+  "nav": {
+    "label": "القائمة الرئيسية",
+    "menu": "القائمة",
+    "skipToContent": "انتقل إلى المحتوى"
+  },
+  "pager": {
+    "label": "المقالة السابقة والتالية"
+  },
+  "post": {
+    "readMore": "تابع القراءة »",
+    "categories": "التصنيفات:",
+    "tags": "الوسوم:"
+  },
+  "search": {
+    "title": "البحث",
+    "label": "كلمة البحث",
+    "placeholder": "ابحث",
+    "posts": "المقالات",
+    "unavailable": "البحث متاح فقط في الموقع المنشور."
+  },
+  "sidebar": {
+    "label": "الشريط الجانبي",
+    "showMore": "عرض المزيد"
+  },
+  "slider": {
+    "label": "مقالات مميزة",
+    "pause": "إيقاف عرض الشرائح مؤقتًا",
+    "play": "تشغيل عرض الشرائح"
+  },
+  "term": {
+    "category": "التصنيف",
+    "tag": "الوسم"
+  },
+  "media": {
+    "download": "تنزيل {name}",
+    "enlarge": "فتح الصورة بالحجم الكامل",
+    "viewer": "عارض الصور",
+    "close": "إغلاق"
+  },
+  "language": {
+    "label": "اللغات",
+    "offerPage": "هذه الصفحة متاحة أيضًا باللغة {language}.",
+    "offerSite": "هذا الموقع متاح أيضًا باللغة {language}.",
+    "change": "القراءة باللغة {language}",
+    "stay": "البقاء هنا",
+    "also": "متاح أيضًا بلغات أخرى:"
+  }
+}

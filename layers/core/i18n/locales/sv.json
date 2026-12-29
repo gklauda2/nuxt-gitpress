@@ -10,6 +10,7 @@
     "postNotFound": "Inlägget hittades inte"
   },
   "list": {
+    "separator": ", ",
     "empty": "Inga inlägg hittades.",
     "pageTitle": "Sida {page}"
   },

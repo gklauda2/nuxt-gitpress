@@ -160,6 +160,7 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.settin
         >
           <UInput
             v-model="draft.title"
+            dir="auto"
             class="w-full"
           />
         </UFormField>
@@ -171,6 +172,7 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.settin
         >
           <UInput
             v-model="draft.tagline"
+            dir="auto"
             class="w-full"
           />
         </UFormField>
@@ -233,6 +235,7 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.settin
         >
           <UInput
             v-model="draft.footer"
+            dir="auto"
             class="w-full"
           />
         </UFormField>
@@ -267,6 +270,7 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.settin
             >
               <UInput
                 v-model="row.label"
+                dir="auto"
                 class="w-full"
               />
             </UFormField>
@@ -359,6 +363,7 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.settin
                 <UFormField :label="t('editor.settings.fields.title')">
                   <UInput
                     v-model="draft.translations[item.value]!.title"
+                    dir="auto"
                     :placeholder="draft.title"
                     :lang="item.value"
                     class="w-full"
@@ -367,6 +372,7 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.settin
                 <UFormField :label="t('editor.settings.fields.tagline')">
                   <UInput
                     v-model="draft.translations[item.value]!.tagline"
+                    dir="auto"
                     :placeholder="draft.tagline"
                     :lang="item.value"
                     class="w-full"
@@ -375,6 +381,7 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.settin
                 <UFormField :label="t('editor.settings.fields.footer')">
                   <UInput
                     v-model="draft.translations[item.value]!.footer"
+                    dir="auto"
                     :placeholder="draft.footer"
                     :lang="item.value"
                     class="w-full"
@@ -387,6 +394,7 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.settin
                 >
                   <UInput
                     v-model="draft.translations[item.value]!.menu[index]"
+                    dir="auto"
                     :placeholder="entry.label"
                     :lang="item.value"
                     class="w-full"
@@ -427,6 +435,7 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.settin
             >
               <UInput
                 v-model="row.label"
+                dir="auto"
                 class="w-full"
               />
             </UFormField>

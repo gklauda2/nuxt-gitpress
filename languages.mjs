@@ -14,7 +14,34 @@ export const INTERFACE_LANGUAGES = ['en', 'de', 'fr', 'it', 'es', 'nl', 'pl', 'p
  * The languages a blog can be written in: those the texts of the public pages
  * exist in ("Read more", "Search"). More than the administration speaks.
  */
-export const CONTENT_LANGUAGES = [...INTERFACE_LANGUAGES, 'ro', 'tr', 'vi']
+export const CONTENT_LANGUAGES = [...INTERFACE_LANGUAGES, 'ro', 'tr', 'vi', 'ar']
+
+const RIGHT_TO_LEFT = new Set(['ar'])
+
+/** The direction a language is written in. The code may carry a country (`ar-EG`). */
+export function textDirection(language) {
+  return RIGHT_TO_LEFT.has(String(language ?? '').toLowerCase().split('-')[0]) ? 'rtl' : 'ltr'
+}
+
+// Arabic letters and digits in Latin ones, for addresses and file names. The
+// short vowels are not written in Arabic, so they are missing here as well.
+const LATIN = Object.fromEntries([
+  'ا=a أ=a إ=i آ=a ٱ=a ب=b ت=t ث=th ج=j ح=h خ=kh د=d ذ=dh ر=r ز=z س=s ش=sh ص=s ض=d ط=t ظ=z ع=a غ=gh',
+  'ف=f ق=q ك=k ل=l م=m ن=n ه=h ة=a و=w ي=y ى=a ئ=y ؤ=w ء= پ=p چ=ch ژ=zh ک=k گ=g ی=y',
+  '٠=0 ١=1 ٢=2 ٣=3 ٤=4 ٥=5 ٦=6 ٧=7 ٨=8 ٩=9 ۰=0 ۱=1 ۲=2 ۳=3 ۴=4 ۵=5 ۶=6 ۷=7 ۸=8 ۹=9'
+].join(' ').split(' ').map(pair => pair.split('=')))
+
+/**
+ * Arabic text in Latin letters: `أخبار المدينة` → `akhbar almdyna`. An
+ * address keeps to a–z, because browsers and messengers turn every other
+ * letter into a row of percent signs. Other text stays as it is.
+ */
+export function latinLetters(text) {
+  return String(text)
+    // Vowel signs and the stroke that only stretches a word.
+    .replace(/[\u0610-\u061a\u0640\u064b-\u065f\u0670]/g, '')
+    .replace(/[\u0621-\u06f9]/g, char => LATIN[char] ?? char)
+}
 
 const KNOWN = new Set(CONTENT_LANGUAGES)
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { preferredLanguage } from '../../../../languages.mjs'
+import { preferredLanguage, textDirection } from '../../../../languages.mjs'
 
 // A reader whose browser asks for another language of the blog is offered
 // it, once and on the page they arrive on: the answer is kept in the browser,
@@ -45,6 +45,7 @@ function leave() {
   <aside
     v-if="offered && link"
     :lang="offered"
+    :dir="textDirection(offered)"
     :aria-label="t('language.label', {}, { locale: offered })"
     :class="blog.ui.language.offer"
   >

@@ -10,6 +10,7 @@
     "postNotFound": "Không tìm thấy bài viết"
   },
   "list": {
+    "separator": ", ",
     "empty": "Không tìm thấy bài viết nào.",
     "pageTitle": "Trang {page}"
   },

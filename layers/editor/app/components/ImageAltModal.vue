@@ -52,6 +52,7 @@ function insert() {
         >
           <UInput
             v-model="alt"
+            dir="auto"
             autofocus
             class="w-full"
           />

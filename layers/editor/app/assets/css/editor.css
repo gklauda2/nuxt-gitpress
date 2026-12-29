@@ -67,3 +67,12 @@ html:root.dark:not([data-blog-preview]) {
 .read-more-marker.ProseMirror-selectednode::after {
   border-color: var(--ui-primary);
 }
+
+/* Arabic has no slanted letters: emphasis shows by weight, as in the blog. */
+.ProseMirror[dir='rtl'] :where(blockquote, em, i) {
+  font-style: normal;
+}
+
+.ProseMirror[dir='rtl'] :where(em, i) {
+  font-weight: 600;
+}

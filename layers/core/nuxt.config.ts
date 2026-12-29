@@ -31,7 +31,9 @@ const LOCALES = [
 const CONTENT_LOCALES = [
   { code: 'ro', language: 'ro-RO', name: 'Română', file: 'ro.json' },
   { code: 'tr', language: 'tr-TR', name: 'Türkçe', file: 'tr.json' },
-  { code: 'vi', language: 'vi-VN', name: 'Tiếng Việt', file: 'vi.json' }
+  { code: 'vi', language: 'vi-VN', name: 'Tiếng Việt', file: 'vi.json' },
+  // Without a country: with one, dates come in other digits or another calendar.
+  { code: 'ar', language: 'ar', name: 'العربية', file: 'ar.json' }
 ] as const
 
 export default defineNuxtConfig({
@@ -67,7 +69,9 @@ export default defineNuxtConfig({
     strategy: prefixed ? 'prefix_except_default' : 'no_prefix',
     defaultLocale: blog.main ?? 'en',
     detectBrowserLanguage: false,
-    locales: prefixed ? [...LOCALES, ...CONTENT_LOCALES].filter(locale => blog.languages.includes(locale.code)) : [...LOCALES]
+    // Without prefixes all of them are there: the one language of a blog is
+    // set by its site, which is not known here.
+    locales: [...LOCALES, ...CONTENT_LOCALES].filter(locale => !prefixed || blog.languages.includes(locale.code))
   },
 
   // The blog has one fixed look per theme, no light/dark switch.
