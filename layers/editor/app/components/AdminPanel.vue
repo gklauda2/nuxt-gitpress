@@ -18,9 +18,6 @@ defineProps<{
   >
     <template #header>
       <UDashboardNavbar :ui="{ title: 'min-w-0', right: 'min-w-0' }">
-        <template #leading>
-          <UDashboardSidebarCollapse />
-        </template>
         <template #title>
           <span
             :dir="titleDirection"

@@ -122,16 +122,14 @@ const links = computed<NavigationMenuItem[]>(() => {
     :ui="{ footer: 'flex-col items-stretch border-t border-default' }"
   >
     <template #header="{ collapsed: narrow }">
-      <GitpressLogo
-        class="size-6 shrink-0"
-        :class="{ 'mx-auto': narrow }"
-      />
       <!-- The name of the software; the menu itself is named for screen
-           readers by its label. -->
-      <span
-        v-if="!narrow"
-        class="truncate font-semibold text-highlighted"
-      ><span class="font-normal text-muted">nuxt-</span>gitpress</span>
+           readers by its label. Collapsed, there is only room for the button
+           that brings it all back. -->
+      <template v-if="!narrow">
+        <GitpressLogo class="size-6 shrink-0" />
+        <span class="truncate font-semibold text-highlighted"><span class="font-normal text-muted">nuxt-</span>gitpress</span>
+      </template>
+      <UDashboardSidebarCollapse :class="narrow ? 'mx-auto' : 'ms-auto'" />
     </template>
 
     <template #default="{ collapsed: narrow }">
