@@ -489,5 +489,6 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.settin
     </UForm>
 
     <BackupSection />
+    <ImportSection />
   </AdminPanel>
 </template>

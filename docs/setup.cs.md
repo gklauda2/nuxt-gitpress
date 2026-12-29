@@ -98,8 +98,17 @@ Pokud pro blog píše víc lidí, každý z nich potřebuje vlastní účet. Poz
 
 ## Část 3 (volitelně): Převezmi blog z WordPressu
 
-1. Ve WordPressu: „Nástroje“ → „Export“ → „Veškerý obsah“ → „Stáhnout soubor s exportem“. Dostaneš jeden soubor XML.
-2. Zkopíruj složku `wp-content/uploads` ze serveru starého blogu na svůj počítač (přes SFTP nebo přes správce souborů svého hostingu). Bez ní se texty naimportují, ale obrázky budou dál odkazovat na starý blog.
+1. Ve WordPressu: „Nástroje“ → „Export“ → „Kompletní obsah“ → „Stáhnout soubor s exportem“. Dostaneš jeden soubor XML.
+2. V administraci svého nového blogu otevři „Nastavení“ → „Importovat blog z WordPressu“ a vyber soubor. Uvidíš, co v něm je; potom spusť import.
+
+Zbytek udělá GitHub: stáhne obrázky ze starého blogu, převede je a všechno najednou vloží do tvého nového blogu. U malého blogu to trvá minuty, u blogu s tisíci obrázků hodiny; okno můžeš mezitím zavřít. Nech starý blog online, dokud import neskončí. Pokud se zastaví v polovině, „Pokračovat“ naváže tam, kde skončil.
+
+### Příkazem
+
+Importovat můžeš i na svém počítači, například když už je starý blog offline a máš kopii jeho souborů.
+
+1. Získej soubor s exportem, jak je popsáno výše.
+2. Zkopíruj složku `wp-content/uploads` ze serveru starého blogu na svůj počítač (přes SFTP nebo přes správce souborů svého hostingu). Pokud je starý blog ještě online, můžeš tento krok vynechat a níže místo `--uploads cesta/k/uploads` napsat `--fetch`.
 3. Odstraň ukázkové příspěvky a stránky (`content/posts/*`, `content/pages/*`), pokud si je nechceš nechat.
 4. Ve složce svého blogu se nejdřív podívej, co by se stalo, a pak importuj:
 
@@ -108,16 +117,16 @@ Pokud pro blog píše víc lidí, každý z nich potřebuje vlastní účet. Poz
    npm run import -- cesta/k/export.xml --uploads cesta/k/uploads
    ```
 
-Co import dělá:
+### Co import dělá
 
-- Z příspěvků a stránek se stanou soubory Markdown. Příspěvek si ponechá své číslo; jeho adresa zůstane, jaká byla: import z exportu vyčte, jak starý blog skládal adresy, a zapíše to do `content/settings.yml` (`permalinks`). Adresu, kterou zachovat nelze, uvede v `content/redirects.yml` a přesměruje na novou. Pokud starý blog vedl rubriky nebo štítky pod jinými slovy než `/category/` a `/tag/`, přidej k příkazu `--category-base <slovo>` nebo `--tag-base <slovo>`. Odkazy mezi tvými příspěvky, na stránky, rubriky a štítky se přepíšou na nové adresy.
-- Koncepty, soukromé a naplánované položky se stanou koncepty. Z přilepených příspěvků se stanou připnuté příspěvky.
+- Z příspěvků a stránek se stanou soubory Markdown. Příspěvek si ponechá své číslo, ledaže ho tu už má jiný příspěvek; jeho adresa zůstane, jaká byla: import z exportu vyčte, jak starý blog skládal adresy, a zapíše to do `content/settings.yml` (`permalinks`). Adresu, kterou zachovat nelze, uvede v `content/redirects.yml` a přesměruje na novou. Pokud starý blog vedl rubriky nebo štítky pod jinými slovy než `/category/` a `/tag/`, přidej k příkazu `--category-base <slovo>` nebo `--tag-base <slovo>`. Odkazy mezi tvými příspěvky, na stránky, rubriky a štítky se přepíšou na nové adresy.
+- Koncepty, soukromé a naplánované položky se stanou koncepty, stejně jako příspěvky s heslem. Z přilepených příspěvků se stanou připnuté příspěvky.
 - Rubriky si ponechají svůj strom (`content/categories.yml`); štítky se převezmou tak, jak jsou.
 - Každý soubor z knihovny médií se zkopíruje do `public/uploads/<rok>/<měsíc>/`. Soubory JPEG, PNG a WebP se převedou do AVIF a dostanou užší verze pro malé obrazovky, přesně jako při nahrání v administraci. S volbou `--keep-originals` zůstanou soubory ve svém formátu a dostanou jen užší verze.
 - Náhledy, které vytvořil WordPress (`fotka-300x200.jpg`), se nepřebírají; odkazy na ně vedou na originál. Pokud originál chybí, zastoupí ho nejširší náhled.
 - Nic existujícího se nepřepisuje. Pokud se běh přeruší, spusť ho znovu: pokračuje tam, kde skončil. U tisíců obrázků převod chvíli trvá.
 
-Co nedělá:
+### Co nedělá
 
 - Komentáře, uživatelé, nabídky, widgety a nastavení šablony se neimportují. Nabídku sestav v `content/settings.yml` a postranní panel v `content/sidebar/`.
 - Zkrácené zápisy pluginů (formuláře, slidery a podobně) zůstanou v textu tak, jak jsou. `[caption]` a `[gallery]` se převedou.

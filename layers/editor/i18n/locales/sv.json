@@ -562,7 +562,9 @@
       "fileDeleted": "Tog bort filen {name}",
       "categoriesChanged": "Ändrade kategoriträdet",
       "mediaCleaned": "Oanvända filer borttagna: {count}",
-      "softwareUpdated": "Administrationens programvara uppdaterad"
+      "softwareUpdated": "Administrationens programvara uppdaterad",
+      "importStarted": "Importen startad",
+      "imported": "Blogg importerad från WordPress"
     },
     "categories": {
       "tree": "Kategoriträd",
@@ -623,6 +625,83 @@
       "help": "Laddar ner alla inlägg, sidor, bilder och inställningar som en ZIP-fil. Spara den på din egen dator: då går din blogg inte förlorad, även om du mister åtkomsten till GitHub.",
       "button": "Ladda ner säkerhetskopia",
       "failed": "GitHub lämnade inte ut någon säkerhetskopia. Försök igen."
+    },
+    "import": {
+      "title": "Importera en blogg",
+      "help": "Tar över inlägg, sidor och bilder från en WordPress-blogg.",
+      "button": "Importera en WordPress-blogg",
+      "intro": "Flytta hit din gamla WordPress-blogg: med inlägg, sidor, kategorier, etiketter och bilder, och så långt det går på samma adresser.",
+      "how": {
+        "title": "Så får du tag i filen",
+        "export": "Öppna ”Verktyg” → ”Exportera” i den gamla bloggens administration, välj ”Allt innehåll” och ladda ner filen.",
+        "online": "Låt den gamla bloggen vara online tills importen är klar: filen innehåller bara texterna, bilderna hämtas därifrån."
+      },
+      "choose": {
+        "label": "Exportfil",
+        "drop": "Släpp filen här eller välj den",
+        "hint": "En fil som slutar på .xml, eller flera om WordPress har delat upp bloggen. Den läses först på din dator.",
+        "reading": "Filen läses in …"
+      },
+      "errors": {
+        "zip": "Det här är en ZIP-fil. Packa upp den först och välj .xml-filerna i den.",
+        "blogger": "Det här är en export från Blogger. Än så länge går det bara att importera WordPress-bloggar.",
+        "foreign": "Det här är ingen exportfil från WordPress.",
+        "incomplete": "Slutet av filen saknas. Exportera bloggen en gång till. Hjälper inte det, exportera inlägg, sidor och media var för sig och välj alla filerna här.",
+        "mixed": "Filerna kommer från olika bloggar. Importera en blogg i taget.",
+        "empty": "Filen innehåller varken inlägg eller sidor.",
+        "public": "Vem som helst kan läsa den här bloggens repo hos GitHub, och därmed även utkasten från den gamla bloggen. Gör det privat först.",
+        "rights": "GitHub tillåter inte att administrationen startar importen. Bloggens GitHub App behöver skrivbehörighet för ”Contents” och ”Workflows”.",
+        "start": "Importen kunde inte startas. Försök igen."
+      },
+      "found": {
+        "title": "I filen",
+        "blog": "Gammal blogg",
+        "posts": "Inlägg",
+        "pages": "Sidor",
+        "drafts": "Varav utkast",
+        "files": "Bilder och filer"
+      },
+      "notes": {
+        "title": "Bra att veta",
+        "addresses": "Den här bloggen tar över formen på de gamla adresserna. Har du redan publicerat inlägg här ändras deras adresser också.",
+        "existing": "Inget som redan finns här skrivs över.",
+        "locked": "Inlägg med lösenord blir utkast, eftersom den här bloggen inte kan fråga efter lösenord: {count}",
+        "comments": "Kommentarer, användare och menyer tas inte med.",
+        "images": "Bilderna konverteras till AVIF, vilket sparar mycket utrymme."
+      },
+      "start": "Starta importen",
+      "other": "Välj en annan fil",
+      "running": {
+        "title": "Importen pågår",
+        "waiting": "GitHub förbereder sig …",
+        "late": "GitHub har inte börjat än. Händer ingenting, kontrollera där att Actions är påslaget och att det finns minuter kvar.",
+        "reading": "Exporten läses in …",
+        "files": "Bilder och filer: {done} av {of}",
+        "texts": "Inlägg och sidor skrivs …",
+        "leave": "Du kan stänga det här fönstret, importen fortsätter hos GitHub. Din blogg förblir som den är tills allt är på plats.",
+        "cancel": "Avbryt importen",
+        "log": "Följ med hos GitHub"
+      },
+      "done": {
+        "title": "Din gamla blogg är här",
+        "counts": "Nya inlägg: {posts}, nya sidor: {pages}, bilder och filer: {files}",
+        "missing": "Filer som inte kunde tas över: {missing}. Rapporten anger deras namn.",
+        "skipped": "Inlägg och sidor som redan fanns här och lämnades som de var: {skipped}. Rapporten anger deras namn.",
+        "hint": "Bloggen byggs nu om. Titta igenom inläggen innan du stänger ner den gamla bloggen.",
+        "report": "Öppna rapporten",
+        "posts": "Till inläggen"
+      },
+      "failed": {
+        "title": "Importen har stannat",
+        "offline": "Den gamla bloggen svarar inte. Kontrollera att den går att öppna och fortsätt sedan.",
+        "time": "Tiden som GitHub tillåter för en körning är slut. Fortsätt: det som redan finns här behålls.",
+        "size": "Bilderna och filerna är för mycket för ett enda repo hos GitHub (mer än 4,5 GB).",
+        "stuck": "Importen kom inte längre. Fortsätt för att försöka en gång till.",
+        "error": "Något gick fel. Vad står i rapporten hos GitHub. Det som redan finns här behålls.",
+        "unchanged": "Din blogg är oförändrad.",
+        "again": "Fortsätt",
+        "discard": "Släng importen"
+      }
     },
     "publish": {
       "building": "Din blogg byggs om",

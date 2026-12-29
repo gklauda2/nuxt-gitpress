@@ -99,7 +99,16 @@ Si plusieurs personnes écrivent pour le blog, chacune a besoin de son propre co
 ## Partie 3 (facultative) : Reprendre un blog WordPress
 
 1. Dans WordPress : « Outils » → « Exporter » → « Tout le contenu » → « Télécharger le fichier d’export ». Vous obtenez un fichier XML.
-2. Copiez le dossier `wp-content/uploads` du serveur de l’ancien blog sur votre ordinateur (par SFTP, ou avec le gestionnaire de fichiers de votre hébergeur). Sans lui, les textes sont importés, mais les images continuent de pointer vers l’ancien blog.
+2. Dans l’administration de votre nouveau blog, ouvrez « Réglages » → « Importer un blog WordPress » et choisissez le fichier. Vous voyez ce qu’il contient ; lancez ensuite l’importation.
+
+GitHub fait le reste : il récupère les images de l’ancien blog, les convertit et place le tout d’un seul coup dans votre nouveau blog. Cela prend quelques minutes pour un petit blog et des heures pour un blog contenant des milliers d’images ; vous pouvez fermer la fenêtre entre-temps. Laissez l’ancien blog en ligne jusqu’à la fin de l’importation. Si elle s’arrête à mi-chemin, « Continuer » la reprend là où elle s’est arrêtée.
+
+### Par commande
+
+Vous pouvez aussi importer sur votre propre ordinateur, par exemple si l’ancien blog est déjà hors ligne et que vous avez une copie de ses fichiers.
+
+1. Procurez-vous le fichier d’export comme ci-dessus.
+2. Copiez le dossier `wp-content/uploads` du serveur de l’ancien blog sur votre ordinateur (par SFTP, ou avec le gestionnaire de fichiers de votre hébergeur). Si l’ancien blog est encore en ligne, vous pouvez vous en passer et écrire ci-dessous `--fetch` à la place de `--uploads chemin/vers/uploads`.
 3. Supprimez les articles et les pages d’exemple (`content/posts/*`, `content/pages/*`), sauf si vous voulez les garder.
 4. Dans le dossier de votre blog, regardez d’abord ce qui se passerait, puis importez :
 
@@ -108,16 +117,16 @@ Si plusieurs personnes écrivent pour le blog, chacune a besoin de son propre co
    npm run import -- chemin/vers/export.xml --uploads chemin/vers/uploads
    ```
 
-Ce que fait l’import :
+### Ce que fait l’import
 
-- Les articles et les pages deviennent des fichiers Markdown. Un article garde son numéro ; son adresse reste ce qu’elle était : l’import lit dans l’export comment l’ancien blog construisait ses adresses et l’écrit dans `content/settings.yml` (`permalinks`). Une adresse qu’il ne peut pas conserver est inscrite dans `content/redirects.yml` et redirigée vers la nouvelle. Si l’ancien blog rangeait les catégories ou les étiquettes sous d’autres mots que `/category/` et `/tag/`, ajoutez `--category-base <mot>` ou `--tag-base <mot>` à la commande. Les liens entre vos articles, vers les pages, les catégories et les étiquettes sont réécrits vers les nouvelles adresses.
-- Les brouillons, les entrées privées et les entrées planifiées deviennent des brouillons. Les articles mis en avant deviennent des articles épinglés.
+- Les articles et les pages deviennent des fichiers Markdown. Un article garde son numéro, sauf si un autre article d’ici le porte déjà ; son adresse reste ce qu’elle était : l’import lit dans l’export comment l’ancien blog construisait ses adresses et l’écrit dans `content/settings.yml` (`permalinks`). Une adresse qu’il ne peut pas conserver est inscrite dans `content/redirects.yml` et redirigée vers la nouvelle. Si l’ancien blog rangeait les catégories ou les étiquettes sous d’autres mots que `/category/` et `/tag/`, ajoutez `--category-base <mot>` ou `--tag-base <mot>` à la commande. Les liens entre vos articles, vers les pages, les catégories et les étiquettes sont réécrits vers les nouvelles adresses.
+- Les brouillons, les entrées privées et les entrées planifiées deviennent des brouillons, de même que les articles protégés par un mot de passe. Les articles mis en avant deviennent des articles épinglés.
 - Les catégories gardent leur arborescence (`content/categories.yml`) ; les étiquettes sont reprises telles quelles.
 - Chaque fichier de la médiathèque est copié dans `public/uploads/<année>/<mois>/`. Les fichiers JPEG, PNG et WebP sont convertis en AVIF et reçoivent des versions plus étroites pour les petits écrans, exactement comme lors d’un téléversement dans l’administration. Avec `--keep-originals`, les fichiers restent dans leur format et reçoivent seulement les versions plus étroites.
 - Les miniatures créées par WordPress (`photo-300x200.jpg`) ne sont pas reprises ; les références à ces fichiers mènent à l’original. Si un original a disparu, la miniature la plus large le remplace.
 - Rien de ce qui existe n’est écrasé. Si l’exécution est interrompue, relancez-la : elle reprend là où elle s’est arrêtée. Avec des milliers d’images, la conversion prend un certain temps.
 
-Ce qu’il ne fait pas :
+### Ce qu’il ne fait pas
 
 - Les commentaires, les utilisateurs, les menus, les widgets et les réglages du thème ne sont pas importés. Construisez le menu dans `content/settings.yml` et la barre latérale sous `content/sidebar/`.
 - Les codes courts des extensions (formulaires, diaporamas et autres) restent tels quels dans le texte. `[caption]` et `[gallery]` sont convertis.

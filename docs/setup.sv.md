@@ -99,7 +99,16 @@ Om flera personer skriver för bloggen behöver var och en ett eget konto. De bj
 ## Del 3 (valfritt): Ta över en WordPress-blogg
 
 1. I WordPress: ”Verktyg” → ”Exportera” → ”Allt innehåll” → ”Ladda ned exportfil”. Du får en XML-fil.
-2. Kopiera mappen `wp-content/uploads` från den gamla bloggens server till din dator (via SFTP eller genom webbhotellets filhanterare). Utan den importeras texterna, men bilderna fortsätter att peka på den gamla bloggen.
+2. Öppna ”Inställningar” → ”Importera en WordPress-blogg” i din nya bloggs administration och välj filen. Du ser vad den innehåller; starta sedan importen.
+
+GitHub gör resten: hämtar bilderna från den gamla bloggen, konverterar dem och lägger in allt i din nya blogg på en gång. Det tar några minuter för en liten blogg och flera timmar för en med tusentals bilder; under tiden kan du stänga fönstret. Låt den gamla bloggen vara online tills importen är klar. Om den stannar halvvägs fortsätter ”Fortsätt” där den slutade.
+
+### Med kommando
+
+Du kan också importera på din egen dator, till exempel om den gamla bloggen redan är offline och du har en kopia av dess filer.
+
+1. Hämta exportfilen enligt beskrivningen ovan.
+2. Kopiera mappen `wp-content/uploads` från den gamla bloggens server till din dator (via SFTP eller genom webbhotellets filhanterare). Om den gamla bloggen fortfarande är online kan du hoppa över detta och nedan skriva `--fetch` i stället för `--uploads sökväg/till/uploads`.
 3. Ta bort exempelinläggen och exempelsidorna (`content/posts/*`, `content/pages/*`), om du inte vill behålla dem.
 4. I din bloggs mapp tittar du först på vad som skulle hända och importerar sedan:
 
@@ -108,16 +117,16 @@ Om flera personer skriver för bloggen behöver var och en ett eget konto. De bj
    npm run import -- sökväg/till/export.xml --uploads sökväg/till/uploads
    ```
 
-Det här gör importen:
+### Det här gör importen
 
-- Inlägg och sidor blir Markdown-filer. Ett inlägg behåller sitt nummer; dess adress förblir som den var: importen läser i exporten hur den gamla bloggen byggde sina adresser och skriver det i `content/settings.yml` (`permalinks`). En adress som inte kan behållas hamnar i `content/redirects.yml` och skickas vidare till den nya. Om den gamla bloggen visade kategorier eller etiketter under andra ord än `/category/` och `/tag/`, lägg till `--category-base <ord>` eller `--tag-base <ord>` i kommandot. Länkar mellan dina inlägg, till sidor, kategorier och etiketter skrivs om till de nya adresserna.
-- Utkast, privata och schemalagda poster blir utkast. Klistrade inlägg blir fästa inlägg.
+- Inlägg och sidor blir Markdown-filer. Ett inlägg behåller sitt nummer, om inte ett annat inlägg här redan har det; dess adress förblir som den var: importen läser i exporten hur den gamla bloggen byggde sina adresser och skriver det i `content/settings.yml` (`permalinks`). En adress som inte kan behållas hamnar i `content/redirects.yml` och skickas vidare till den nya. Om den gamla bloggen visade kategorier eller etiketter under andra ord än `/category/` och `/tag/`, lägg till `--category-base <ord>` eller `--tag-base <ord>` i kommandot. Länkar mellan dina inlägg, till sidor, kategorier och etiketter skrivs om till de nya adresserna.
+- Utkast, privata och schemalagda poster blir utkast, liksom inlägg med lösenord. Klistrade inlägg blir fästa inlägg.
 - Kategorierna behåller sitt träd (`content/categories.yml`); etiketterna tas över som de är.
 - Varje fil i mediabiblioteket kopieras till `public/uploads/<år>/<månad>/`. JPEG, PNG och WebP konverteras till AVIF och får smalare versioner för små skärmar, precis som vid en uppladdning i administrationen. Med `--keep-originals` behåller filerna sitt eget format och får bara de smalare versionerna.
 - Miniatyrerna som WordPress har skapat (`foto-300x200.jpg`) tas inte över; hänvisningar till dem leder till originalet. Om ett original är borta träder den bredaste miniatyren in i dess ställe.
 - Inget som redan finns skrivs över. Om körningen avbryts startar du den igen: den fortsätter där den slutade. Med tusentals bilder tar konverteringen en stund.
 
-Det här gör den inte:
+### Det här gör den inte
 
 - Kommentarer, användare, menyer, widgetar och temainställningar importeras inte. Menyn bygger du i `content/settings.yml` och sidopanelen under `content/sidebar/`.
 - Kortkoder från tillägg (formulär, bildspel och liknande) står kvar i texten som de är. `[caption]` och `[gallery]` konverteras.

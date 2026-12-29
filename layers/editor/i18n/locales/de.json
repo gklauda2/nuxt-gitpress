@@ -562,7 +562,9 @@
       "fileDeleted": "Datei {name} gelöscht",
       "categoriesChanged": "Kategorienbaum geändert",
       "mediaCleaned": "Unverwendete Dateien entfernt: {count}",
-      "softwareUpdated": "Software der Verwaltung aktualisiert"
+      "softwareUpdated": "Software der Verwaltung aktualisiert",
+      "importStarted": "Import gestartet",
+      "imported": "Blog aus WordPress importiert"
     },
     "categories": {
       "tree": "Kategorienbaum",
@@ -623,6 +625,83 @@
       "help": "Lädt alle Beiträge, Seiten, Bilder und Einstellungen als ZIP-Datei herunter. Bewahre sie auf deinem eigenen Rechner auf: Damit ist dein Blog auch dann nicht verloren, wenn du den Zugang zu GitHub verlierst.",
       "button": "Sicherung herunterladen",
       "failed": "GitHub hat keine Sicherung geliefert. Bitte versuch es noch einmal."
+    },
+    "import": {
+      "title": "Blog importieren",
+      "help": "Übernimmt Beiträge, Seiten und Bilder eines WordPress-Blogs.",
+      "button": "WordPress-Blog importieren",
+      "intro": "Hol deinen alten WordPress-Blog hierher: mit Beiträgen, Seiten, Kategorien, Schlagwörtern und Bildern, und möglichst unter denselben Adressen.",
+      "how": {
+        "title": "So kommst du an die Datei",
+        "export": "Öffne in der Verwaltung des alten Blogs „Werkzeuge“ → „Daten exportieren“, wähle „Alle Inhalte“ und lade die Datei herunter.",
+        "online": "Lass den alten Blog online, bis der Import fertig ist: In der Datei stehen nur die Texte, die Bilder werden von dort geholt."
+      },
+      "choose": {
+        "label": "Exportdatei",
+        "drop": "Datei hierher ziehen oder auswählen",
+        "hint": "Eine Datei mit der Endung .xml, oder mehrere, wenn WordPress den Blog aufgeteilt hat. Sie wird zuerst auf deinem Computer gelesen.",
+        "reading": "Die Datei wird gelesen …"
+      },
+      "errors": {
+        "zip": "Das ist eine ZIP-Datei. Entpacke sie zuerst und wähle die .xml-Dateien darin aus.",
+        "blogger": "Das ist ein Export von Blogger. Bisher lassen sich nur WordPress-Blogs importieren.",
+        "foreign": "Das ist keine Exportdatei von WordPress.",
+        "incomplete": "Das Ende der Datei fehlt. Exportiere den Blog noch einmal. Hilft das nicht, exportiere Beiträge, Seiten und Medien einzeln und wähle hier alle Dateien aus.",
+        "mixed": "Diese Dateien stammen aus verschiedenen Blogs. Importiere einen Blog nach dem anderen.",
+        "empty": "Die Datei enthält weder Beiträge noch Seiten.",
+        "public": "Das Repository dieses Blogs ist bei GitHub für alle lesbar, und damit wären es auch die Entwürfe des alten Blogs. Stelle es zuerst auf privat.",
+        "rights": "GitHub erlaubt der Verwaltung nicht, den Import zu starten. Die GitHub App des Blogs braucht Schreibrechte für „Contents“ und „Workflows“.",
+        "start": "Der Import ließ sich nicht starten. Bitte versuche es noch einmal."
+      },
+      "found": {
+        "title": "In der Datei",
+        "blog": "Alter Blog",
+        "posts": "Beiträge",
+        "pages": "Seiten",
+        "drafts": "Davon Entwürfe",
+        "files": "Bilder und Dateien"
+      },
+      "notes": {
+        "title": "Gut zu wissen",
+        "addresses": "Dieser Blog übernimmt die Form der alten Adressen. Hast du hier schon Beiträge veröffentlicht, ändern sich deren Adressen mit.",
+        "existing": "Was es hier schon gibt, wird nicht überschrieben.",
+        "locked": "Beiträge mit Passwort werden zu Entwürfen, weil dieser Blog keine Passwörter abfragen kann: {count}",
+        "comments": "Kommentare, Benutzer und Menüs werden nicht übernommen.",
+        "images": "Bilder werden in AVIF umgewandelt, das spart viel Platz."
+      },
+      "start": "Import starten",
+      "other": "Andere Datei wählen",
+      "running": {
+        "title": "Der Import läuft",
+        "waiting": "GitHub bereitet sich vor …",
+        "late": "GitHub hat noch nicht begonnen. Tut sich nichts, sieh dort nach, ob Actions eingeschaltet und noch Minuten übrig sind.",
+        "reading": "Der Export wird gelesen …",
+        "files": "Bilder und Dateien: {done} von {of}",
+        "texts": "Beiträge und Seiten werden geschrieben …",
+        "leave": "Du kannst dieses Fenster schließen, der Import läuft bei GitHub weiter. Dein Blog bleibt, wie er ist, bis alles da ist.",
+        "cancel": "Import abbrechen",
+        "log": "Bei GitHub zusehen"
+      },
+      "done": {
+        "title": "Dein alter Blog ist da",
+        "counts": "Neue Beiträge: {posts}, neue Seiten: {pages}, Bilder und Dateien: {files}",
+        "missing": "Dateien, die sich nicht übernehmen ließen: {missing}. Im Bericht stehen ihre Namen.",
+        "skipped": "Beiträge und Seiten, die es hier schon gab und die geblieben sind, wie sie waren: {skipped}. Im Bericht stehen ihre Namen.",
+        "hint": "Der Blog wird jetzt neu gebaut. Sieh dir die Beiträge an, bevor du den alten Blog abschaltest.",
+        "report": "Bericht öffnen",
+        "posts": "Zu den Beiträgen"
+      },
+      "failed": {
+        "title": "Der Import ist stehen geblieben",
+        "offline": "Der alte Blog antwortet nicht. Prüfe, ob er sich öffnen lässt, und mach dann weiter.",
+        "time": "Die Zeit, die GitHub für einen Lauf erlaubt, ist um. Mach weiter: Was schon da ist, bleibt erhalten.",
+        "size": "Die Bilder und Dateien sind zu viel für ein Repository bei GitHub (mehr als 4,5 GB).",
+        "stuck": "Der Import kam nicht mehr voran. Mach weiter, um es noch einmal zu versuchen.",
+        "error": "Etwas ist schiefgegangen. Was, steht im Bericht bei GitHub. Was schon da ist, bleibt erhalten.",
+        "unchanged": "Dein Blog ist unverändert.",
+        "again": "Weitermachen",
+        "discard": "Import verwerfen"
+      }
     },
     "publish": {
       "building": "Dein Blog wird neu gebaut",

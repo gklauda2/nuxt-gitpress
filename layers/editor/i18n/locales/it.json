@@ -562,7 +562,9 @@
       "fileDeleted": "Eliminato il file {name}",
       "categoriesChanged": "Albero delle categorie modificato",
       "mediaCleaned": "File inutilizzati rimossi: {count}",
-      "softwareUpdated": "Software dell’amministrazione aggiornato"
+      "softwareUpdated": "Software dell’amministrazione aggiornato",
+      "importStarted": "Importazione avviata",
+      "imported": "Blog importato da WordPress"
     },
     "categories": {
       "tree": "Albero delle categorie",
@@ -623,6 +625,83 @@
       "help": "Scarica tutti gli articoli, le pagine, le immagini e le impostazioni in un file ZIP. Conservalo sul tuo computer: così il tuo blog non va perso, anche se perdi l’accesso a GitHub.",
       "button": "Scarica un backup",
       "failed": "GitHub non ha fornito il backup. Riprova."
+    },
+    "import": {
+      "title": "Importa un blog",
+      "help": "Riprende gli articoli, le pagine e le immagini di un blog WordPress.",
+      "button": "Importa un blog WordPress",
+      "intro": "Porta qui il tuo vecchio blog WordPress: con articoli, pagine, categorie, tag e immagini, e per quanto possibile agli stessi indirizzi.",
+      "how": {
+        "title": "Come ottenere il file",
+        "export": "Nell’amministrazione del vecchio blog apri «Strumenti» → «Esporta», scegli «Tutti i contenuti» e scarica il file.",
+        "online": "Lascia online il vecchio blog finché l’importazione non è terminata: il file contiene solo i testi, le immagini vengono prese da lì."
+      },
+      "choose": {
+        "label": "File di esportazione",
+        "drop": "Rilascia qui il file o sceglilo",
+        "hint": "Un file che termina in .xml, o più di uno se WordPress ha diviso il blog. Viene letto prima sul tuo computer.",
+        "reading": "Lettura del file …"
+      },
+      "errors": {
+        "zip": "Questo è un file ZIP. Prima estrailo e poi scegli i file .xml che contiene.",
+        "blogger": "Questa è un’esportazione di Blogger. Per ora si possono importare solo blog WordPress.",
+        "foreign": "Questo non è un file di esportazione di WordPress.",
+        "incomplete": "Manca la fine del file. Esporta di nuovo il blog; se non basta, esporta articoli, pagine e media uno alla volta e scegli qui tutti i file.",
+        "mixed": "Questi file provengono da blog diversi. Importa un blog dopo l’altro.",
+        "empty": "Il file non contiene né articoli né pagine.",
+        "public": "Il repository di questo blog su GitHub può essere letto da tutti, e quindi anche le bozze del vecchio blog. Prima rendilo privato.",
+        "rights": "GitHub non consente all’amministrazione di avviare l’importazione. La GitHub App del blog ha bisogno del permesso di scrittura per «Contents» e «Workflows».",
+        "start": "Non è stato possibile avviare l’importazione. Riprova."
+      },
+      "found": {
+        "title": "Nel file",
+        "blog": "Vecchio blog",
+        "posts": "Articoli",
+        "pages": "Pagine",
+        "drafts": "Di cui bozze",
+        "files": "Immagini e file"
+      },
+      "notes": {
+        "title": "Da sapere",
+        "addresses": "Questo blog riprende la forma dei vecchi indirizzi. Se qui hai già pubblicato articoli, cambiano anche i loro indirizzi.",
+        "existing": "Niente di ciò che è già qui viene sovrascritto.",
+        "locked": "Gli articoli con password diventano bozze, perché questo blog non può chiedere password: {count}",
+        "comments": "Commenti, utenti e menu non vengono ripresi.",
+        "images": "Le immagini vengono convertite in AVIF, il che fa risparmiare molto spazio."
+      },
+      "start": "Avvia l’importazione",
+      "other": "Scegli un altro file",
+      "running": {
+        "title": "L’importazione è in corso",
+        "waiting": "GitHub si sta preparando …",
+        "late": "GitHub non ha ancora iniziato. Se non succede nulla, controlla lì che le Actions siano attivate e che restino minuti.",
+        "reading": "Lettura dell’esportazione …",
+        "files": "Immagini e file: {done} di {of}",
+        "texts": "Scrittura di articoli e pagine …",
+        "leave": "Puoi chiudere questa finestra: l’importazione continua su GitHub. Il tuo blog resta com’è finché non è arrivato tutto.",
+        "cancel": "Annulla l’importazione",
+        "log": "Segui su GitHub"
+      },
+      "done": {
+        "title": "Il tuo vecchio blog è qui",
+        "counts": "Nuovi articoli: {posts}, nuove pagine: {pages}, immagini e file: {files}",
+        "missing": "File che non è stato possibile riprendere: {missing}. Il rapporto ne riporta i nomi.",
+        "skipped": "Articoli e pagine già presenti qui e rimasti come erano: {skipped}. Il rapporto ne riporta i nomi.",
+        "hint": "Il blog viene ora rigenerato. Dai un’occhiata agli articoli prima di spegnere il vecchio blog.",
+        "report": "Apri il rapporto",
+        "posts": "Vai agli articoli"
+      },
+      "failed": {
+        "title": "L’importazione si è fermata",
+        "offline": "Il vecchio blog non risponde. Controlla che si possa aprire, poi continua.",
+        "time": "Il tempo che GitHub concede a un’esecuzione è scaduto. Continua: ciò che è già arrivato resta.",
+        "size": "Le immagini e i file sono troppi per un solo repository su GitHub (più di 4,5 GB).",
+        "stuck": "L’importazione non andava più avanti. Continua per riprovare.",
+        "error": "Qualcosa è andato storto. Il rapporto su GitHub dice cosa; ciò che è già arrivato resta.",
+        "unchanged": "Il tuo blog è invariato.",
+        "again": "Continua",
+        "discard": "Scarta l’importazione"
+      }
     },
     "publish": {
       "building": "Il tuo blog viene ricostruito",

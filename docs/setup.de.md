@@ -99,7 +99,16 @@ Schreiben mehrere Personen für den Blog, braucht jede ein eigenes Konto. Eingel
 ## Teil 3 (freiwillig): Einen WordPress-Blog übernehmen
 
 1. In WordPress: „Werkzeuge“ → „Daten exportieren“ → „Alle Inhalte“ → „Export-Datei herunterladen“. Du bekommst eine XML-Datei.
-2. Kopiere den Ordner `wp-content/uploads` vom Server des alten Blogs auf deinen Rechner (per SFTP oder über die Dateiverwaltung deines Hosters). Ohne ihn werden die Texte übernommen, die Bilder zeigen aber weiter auf den alten Blog.
+2. Öffne in der Verwaltung deines neuen Blogs „Einstellungen“ → „WordPress-Blog importieren“ und wähle die Datei aus. Du siehst, was darin steht; starte dann den Import.
+
+Den Rest erledigt GitHub: Es holt die Bilder vom alten Blog, wandelt sie um und legt alles auf einmal in deinen neuen Blog. Bei einem kleinen Blog dauert das Minuten, bei tausenden Bildern Stunden; das Fenster kannst du solange schließen. Lass den alten Blog online, bis der Import fertig ist. Bleibt er unterwegs stehen, macht „Weitermachen“ dort weiter, wo er aufgehört hat.
+
+### Per Befehl
+
+Du kannst auch auf deinem eigenen Rechner importieren, zum Beispiel wenn der alte Blog schon offline ist und du eine Kopie seiner Dateien hast.
+
+1. Hol dir die Exportdatei wie oben beschrieben.
+2. Kopiere den Ordner `wp-content/uploads` vom Server des alten Blogs auf deinen Rechner (per SFTP oder über die Dateiverwaltung deines Hosters). Ist der alte Blog noch online, kannst du das weglassen und unten `--fetch` statt `--uploads pfad/zu/uploads` schreiben.
 3. Entferne die Beispielbeiträge und -seiten (`content/posts/*`, `content/pages/*`), wenn du sie nicht behalten willst.
 4. Sieh dir im Ordner deines Blogs zuerst an, was geschehen würde, und importiere dann:
 
@@ -108,16 +117,16 @@ Schreiben mehrere Personen für den Blog, braucht jede ein eigenes Konto. Eingel
    npm run import -- pfad/zur/export.xml --uploads pfad/zu/uploads
    ```
 
-Was der Import tut:
+### Was der Import tut
 
-- Beiträge und Seiten werden Markdown-Dateien. Ein Beitrag behält seine Nummer; seine Adresse bleibt, wie sie war: Der Import liest aus dem Export, wie das alte Blog seine Adressen gebildet hat, und schreibt das in `content/settings.yml` (`permalinks`). Eine Adresse, die er nicht halten kann, steht in `content/redirects.yml` und wird auf die neue weitergeleitet. Standen Kategorien oder Schlagwörter im alten Blog unter anderen Wörtern als `/category/` und `/tag/`, ergänze den Befehl um `--category-base <Wort>` oder `--tag-base <Wort>`. Verweise zwischen deinen Beiträgen, auf Seiten, Kategorien und Schlagwörter werden auf die neuen Adressen umgeschrieben.
-- Entwürfe, private und geplante Einträge werden Entwürfe. Oben gehaltene Beiträge werden angeheftet.
+- Beiträge und Seiten werden Markdown-Dateien. Ein Beitrag behält seine Nummer, außer ein anderer Beitrag hat sie hier schon; seine Adresse bleibt, wie sie war: Der Import liest aus dem Export, wie das alte Blog seine Adressen gebildet hat, und schreibt das in `content/settings.yml` (`permalinks`). Eine Adresse, die er nicht halten kann, steht in `content/redirects.yml` und wird auf die neue weitergeleitet. Standen Kategorien oder Schlagwörter im alten Blog unter anderen Wörtern als `/category/` und `/tag/`, ergänze den Befehl um `--category-base <Wort>` oder `--tag-base <Wort>`. Verweise zwischen deinen Beiträgen, auf Seiten, Kategorien und Schlagwörter werden auf die neuen Adressen umgeschrieben.
+- Entwürfe, private und geplante Einträge werden Entwürfe, ebenso Beiträge mit Passwort. Oben gehaltene Beiträge werden angeheftet.
 - Kategorien behalten ihren Baum (`content/categories.yml`); Schlagwörter werden übernommen, wie sie sind.
 - Jede Datei der Mediathek wird nach `public/uploads/<Jahr>/<Monat>/` kopiert. JPEG, PNG und WebP werden nach AVIF umgewandelt und bekommen schmalere Fassungen für kleine Bildschirme, genau wie beim Hochladen in der Verwaltung. Mit `--keep-originals` bleiben die Dateien in ihrem Format und bekommen nur die schmaleren Fassungen.
 - Die Miniaturen, die WordPress erzeugt hat (`foto-300x200.jpg`), werden nicht übernommen; Verweise darauf führen zum Original. Ist ein Original verschwunden, tritt die breiteste Miniatur an seine Stelle.
 - Nichts Vorhandenes wird überschrieben. Bricht der Lauf ab, starte ihn erneut: Er macht dort weiter, wo er aufgehört hat. Bei tausenden Bildern dauert die Umwandlung eine Weile.
 
-Was er nicht tut:
+### Was er nicht tut
 
 - Kommentare, Benutzer, Menüs, Widgets und Theme-Einstellungen werden nicht übernommen. Das Menü baust du in `content/settings.yml`, die Seitenleiste unter `content/sidebar/`.
 - Kurzbefehle von Plugins (Formulare, Slider und Ähnliches) bleiben im Text stehen. `[caption]` und `[gallery]` werden umgewandelt.

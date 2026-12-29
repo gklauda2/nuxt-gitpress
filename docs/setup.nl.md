@@ -98,8 +98,17 @@ Schrijven meerdere mensen voor het blog, dan heeft ieder een eigen account nodig
 
 ## Deel 3 (optioneel): Een WordPress-blog overnemen
 
-1. In WordPress: “Gereedschap” → “Exporteren” → “Alle inhoud” → “Exportbestand downloaden”. Je krijgt één XML-bestand.
-2. Kopieer de map `wp-content/uploads` van de server van het oude blog naar je computer (via SFTP of via het bestandsbeheer van je host). Zonder die map worden de teksten geïmporteerd, maar blijven de afbeeldingen naar het oude blog verwijzen.
+1. In WordPress: “Gereedschap” → “Exporteren” → “Gehele content” → “Exportbestand downloaden”. Je krijgt één XML-bestand.
+2. Open in de beheeromgeving van je nieuwe blog “Instellingen” → “Een WordPress-blog importeren” en kies het bestand. Je ziet wat erin staat; start daarna de import.
+
+De rest doet GitHub: het haalt de afbeeldingen van het oude blog, zet ze om en plaatst alles in één keer in je nieuwe blog. Bij een klein blog duurt dat minuten, bij een blog met duizenden afbeeldingen uren; het venster kun je intussen sluiten. Laat het oude blog online tot de import klaar is. Blijft de import halverwege steken, dan gaat “Verdergaan” verder waar hij gestopt is.
+
+### Met een commando
+
+Je kunt ook op je eigen computer importeren, bijvoorbeeld als het oude blog al offline is en je een kopie van de bestanden hebt.
+
+1. Haal het exportbestand op zoals hierboven beschreven.
+2. Kopieer de map `wp-content/uploads` van de server van het oude blog naar je computer (via SFTP of via het bestandsbeheer van je host). Staat het oude blog nog online, dan kun je dit overslaan en hieronder `--fetch` schrijven in plaats van `--uploads pad/naar/uploads`.
 3. Verwijder de voorbeeldberichten en -pagina's (`content/posts/*`, `content/pages/*`), tenzij je ze wilt houden.
 4. Kijk in de map van je blog eerst wat er zou gebeuren en importeer daarna:
 
@@ -108,16 +117,16 @@ Schrijven meerdere mensen voor het blog, dan heeft ieder een eigen account nodig
    npm run import -- pad/naar/export.xml --uploads pad/naar/uploads
    ```
 
-Wat de import doet:
+### Wat de import doet
 
-- Berichten en pagina's worden Markdown-bestanden. Een bericht houdt zijn nummer; het adres blijft zoals het was: de import leest uit de export hoe het oude blog zijn adressen opbouwde en schrijft dat in `content/settings.yml` (`permalinks`). Een adres dat niet behouden kan worden, komt in `content/redirects.yml` en wordt doorgestuurd naar het nieuwe. Stonden categorieën of tags in het oude blog onder andere woorden dan `/category/` en `/tag/`, voeg dan `--category-base <woord>` of `--tag-base <woord>` aan het commando toe. Links tussen je berichten, naar pagina's, categorieën en tags worden herschreven naar de nieuwe adressen.
-- Concepten, privéberichten en ingeplande berichten worden concepten. Sticky berichten worden vastgezette berichten.
+- Berichten en pagina's worden Markdown-bestanden. Een bericht houdt zijn nummer, tenzij een ander bericht hier dat al heeft; het adres blijft zoals het was: de import leest uit de export hoe het oude blog zijn adressen opbouwde en schrijft dat in `content/settings.yml` (`permalinks`). Een adres dat niet behouden kan worden, komt in `content/redirects.yml` en wordt doorgestuurd naar het nieuwe. Stonden categorieën of tags in het oude blog onder andere woorden dan `/category/` en `/tag/`, voeg dan `--category-base <woord>` of `--tag-base <woord>` aan het commando toe. Links tussen je berichten, naar pagina's, categorieën en tags worden herschreven naar de nieuwe adressen.
+- Concepten, privéberichten en ingeplande berichten worden concepten, net als berichten met een wachtwoord. Sticky berichten worden vastgezette berichten.
 - Categorieën houden hun boomstructuur (`content/categories.yml`); tags worden overgenomen zoals ze zijn.
 - Elk bestand van de mediabibliotheek wordt gekopieerd naar `public/uploads/<jaar>/<maand>/`. JPEG, PNG en WebP worden omgezet naar AVIF en krijgen smallere versies voor kleine schermen, precies zoals bij een upload in de beheeromgeving. Met `--keep-originals` blijven de bestanden in hun eigen formaat en krijgen ze alleen de smallere versies.
 - De miniaturen die WordPress heeft gemaakt (`foto-300x200.jpg`) worden niet overgenomen; verwijzingen ernaar leiden naar het origineel. Is een origineel verdwenen, dan neemt de breedste miniatuur de plaats ervan in.
 - Niets wat al bestaat wordt overschreven. Wordt de uitvoering onderbroken, start ze dan opnieuw: ze gaat verder waar ze gestopt is. Bij duizenden afbeeldingen duurt de omzetting een tijdje.
 
-Wat de import niet doet:
+### Wat de import niet doet
 
 - Reacties, gebruikers, menu's, widgets en thema-instellingen worden niet geïmporteerd. Het menu bouw je in `content/settings.yml`, de zijbalk onder `content/sidebar/`.
 - Shortcodes van plugins (formulieren, sliders en dergelijke) blijven in de tekst staan zoals ze zijn. `[caption]` en `[gallery]` worden omgezet.

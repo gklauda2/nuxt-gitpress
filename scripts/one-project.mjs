@@ -29,7 +29,7 @@ const SETTINGS = 'content/settings.yml'
  * screens (`layers/editor/app/pages`) and its server. A folder of the same
  * name among the public files of a blog must not take their place.
  */
-export const ADMIN_NAMES = ['api', 'auth', 'admin', 'categories', 'login', 'media', 'page', 'pages', 'post', 'preview', 'settings', 'sidebar', 'themes', '_nuxt', '__nuxt_content']
+export const ADMIN_NAMES = ['api', 'auth', 'admin', 'categories', 'import', 'login', 'media', 'page', 'pages', 'post', 'preview', 'settings', 'sidebar', 'themes', '_nuxt', '__nuxt_content']
 
 /**
  * Without a repository to read from, the administration shows the posts and

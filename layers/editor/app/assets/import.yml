@@ -1,0 +1,45 @@
+name: Import
+
+# Brings an old blog into this one. The administration puts this file on a
+# branch of its own together with the export (Settings, Import); the branch is
+# gone once the import is through. See scripts/import-github.mjs of the software.
+
+on:
+  push:
+    branches: [gitpress-import]
+
+permissions: {}
+
+concurrency:
+  group: gitpress-import
+  cancel-in-progress: true
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    permissions:
+      # The images and texts are committed, the progress is shown as a status.
+      contents: write
+      statuses: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: __DIR__
+      - name: Import
+        id: import
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node "__DIR__/node_modules/nuxt-gitpress/scripts/import-github.mjs"
+      - name: Say that it did not even begin
+        if: ${{ !success() && steps.import.outputs.reported != 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: gh api "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" -f state=failure -f context=gitpress-import -f description='failed reason=error' -f target_url="$RUN"

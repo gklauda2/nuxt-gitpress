@@ -99,7 +99,16 @@ If several people write for the blog, each of them needs an account of their own
 ## Part 3 (optional): Take over a WordPress blog
 
 1. In WordPress: "Tools" → "Export" → "All content" → "Download Export File". You get one XML file.
-2. Copy the folder `wp-content/uploads` from the server of the old blog to your computer (by SFTP, or through the file manager of your host). Without it the texts are imported, but the images keep pointing at the old blog.
+2. In the administration of your new blog, open "Settings" → "Import a WordPress blog" and choose the file. You see what is in it; then start the import.
+
+GitHub does the rest: it fetches the images from the old blog, converts them and puts everything into your new blog at once. That takes minutes for a small blog and hours for one with thousands of images; you can close the window meanwhile. Leave the old blog online until the import is through. If it stops halfway, "Go on" continues where it stopped.
+
+### By command
+
+You can also import on your own computer, for example if the old blog is offline already and you have a copy of its files.
+
+1. Get the export file as above.
+2. Copy the folder `wp-content/uploads` from the server of the old blog to your computer (by SFTP, or through the file manager of your host). If the old blog is still online, you can leave this out and write `--fetch` in place of `--uploads path/to/uploads` below.
 3. Remove the example posts and pages (`content/posts/*`, `content/pages/*`), unless you want to keep them.
 4. In the folder of your blog, look first at what would happen, then import:
 
@@ -108,16 +117,16 @@ If several people write for the blog, each of them needs an account of their own
    npm run import -- path/to/export.xml --uploads path/to/uploads
    ```
 
-What the import does:
+### What the import does
 
-- Posts and pages become Markdown files. A post keeps its number; its address stays what it was: the import reads from the export how the old blog built its addresses and writes that into `content/settings.yml` (`permalinks`). An address it cannot keep is listed in `content/redirects.yml` and sent on to the new one. If the old blog listed categories or tags under other words than `/category/` and `/tag/`, add `--category-base <word>` or `--tag-base <word>` to the command. Links between your posts, to pages, categories and tags are rewritten to the new addresses.
-- Drafts, private and scheduled entries become drafts. Sticky posts become pinned posts.
+- Posts and pages become Markdown files. A post keeps its number, unless another post here has it already; its address stays what it was: the import reads from the export how the old blog built its addresses and writes that into `content/settings.yml` (`permalinks`). An address it cannot keep is listed in `content/redirects.yml` and sent on to the new one. If the old blog listed categories or tags under other words than `/category/` and `/tag/`, add `--category-base <word>` or `--tag-base <word>` to the command. Links between your posts, to pages, categories and tags are rewritten to the new addresses.
+- Drafts, private and scheduled entries become drafts, and so do posts with a password. Sticky posts become pinned posts.
 - Categories keep their tree (`content/categories.yml`); tags are taken over as they are.
 - Every file of the media library is copied to `public/uploads/<year>/<month>/`. JPEG, PNG and WebP are converted to AVIF and get narrower versions for small screens, exactly as an upload in the administration does. With `--keep-originals` the files stay in their own format and only get the narrower versions.
 - The thumbnails WordPress made (`photo-300x200.jpg`) are not taken over; references to them lead to the original. If an original is gone, the widest thumbnail stands in.
 - Nothing that exists is overwritten. If the run is interrupted, start it again: it continues where it stopped. With thousands of images the conversion takes a while.
 
-What it does not do:
+### What it does not do
 
 - Comments, users, menus, widgets and theme settings are not imported. Build the menu in `content/settings.yml` and the sidebar under `content/sidebar/`.
 - Shortcodes of plugins (forms, sliders and the like) stay in the text as they are. `[caption]` and `[gallery]` are converted.

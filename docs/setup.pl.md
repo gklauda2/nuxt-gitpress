@@ -98,8 +98,17 @@ Jeśli na blogu pisze kilka osób, każda z nich potrzebuje własnego konta. Zap
 
 ## Część 3 (opcjonalnie): Przenieś bloga z WordPressa
 
-1. W WordPressie: „Narzędzia” → „Eksport” → „Cała zawartość” → „Pobierz plik eksportu”. Dostajesz jeden plik XML.
-2. Skopiuj folder `wp-content/uploads` z serwera starego bloga na swój komputer (przez SFTP albo przez menedżer plików twojego hostingu). Bez niego teksty zostaną zaimportowane, ale obrazy dalej będą wskazywać na starego bloga.
+1. W WordPressie: „Narzędzia” → „Eksport” → „Wszystkie treści” → „Pobierz plik eksportu”. Dostajesz jeden plik XML.
+2. W panelu administracyjnym nowego bloga otwórz „Ustawienia” → „Importuj blog z WordPressa” i wybierz plik. Widzisz, co w nim jest; potem rozpocznij import.
+
+Resztę robi GitHub: pobiera obrazy ze starego bloga, konwertuje je i umieszcza wszystko naraz w twoim nowym blogu. Przy małym blogu trwa to minuty, przy blogu z tysiącami obrazów godziny; w tym czasie możesz zamknąć okno. Zostaw starego bloga w sieci do końca importu. Jeśli import zatrzyma się w połowie, „Kontynuuj” wznowi go od miejsca, w którym się zatrzymał.
+
+### Poleceniem
+
+Możesz też importować na własnym komputerze, na przykład gdy starego bloga nie ma już w sieci, a masz kopię jego plików.
+
+1. Pobierz plik eksportu tak jak opisano wyżej.
+2. Skopiuj folder `wp-content/uploads` z serwera starego bloga na swój komputer (przez SFTP albo przez menedżer plików twojego hostingu). Jeśli stary blog jest jeszcze w sieci, możesz to pominąć i napisać poniżej `--fetch` zamiast `--uploads ścieżka/do/uploads`.
 3. Usuń przykładowe wpisy i strony (`content/posts/*`, `content/pages/*`), chyba że chcesz je zachować.
 4. W folderze swojego bloga najpierw zobacz, co by się stało, a potem importuj:
 
@@ -108,16 +117,16 @@ Jeśli na blogu pisze kilka osób, każda z nich potrzebuje własnego konta. Zap
    npm run import -- ścieżka/do/export.xml --uploads ścieżka/do/uploads
    ```
 
-Co robi import:
+### Co robi import
 
-- Wpisy i strony stają się plikami Markdown. Wpis zachowuje swój numer; jego adres pozostaje taki, jaki był: import odczytuje z eksportu, jak stary blog budował adresy, i zapisuje to w `content/settings.yml` (`permalinks`). Adres, którego nie da się zachować, trafia do `content/redirects.yml` i jest przekierowywany na nowy. Jeśli stary blog pokazywał kategorie lub tagi pod innymi słowami niż `/category/` i `/tag/`, dodaj do polecenia `--category-base <słowo>` lub `--tag-base <słowo>`. Odnośniki między twoimi wpisami, do stron, kategorii i tagów są przepisywane na nowe adresy.
-- Szkice, wpisy prywatne i zaplanowane stają się szkicami. Wpisy przyklejone stają się wpisami przypiętymi.
+- Wpisy i strony stają się plikami Markdown. Wpis zachowuje swój numer, chyba że ma go tu już inny wpis; jego adres pozostaje taki, jaki był: import odczytuje z eksportu, jak stary blog budował adresy, i zapisuje to w `content/settings.yml` (`permalinks`). Adres, którego nie da się zachować, trafia do `content/redirects.yml` i jest przekierowywany na nowy. Jeśli stary blog pokazywał kategorie lub tagi pod innymi słowami niż `/category/` i `/tag/`, dodaj do polecenia `--category-base <słowo>` lub `--tag-base <słowo>`. Odnośniki między twoimi wpisami, do stron, kategorii i tagów są przepisywane na nowe adresy.
+- Szkice, wpisy prywatne i zaplanowane stają się szkicami, tak samo wpisy z hasłem. Wpisy przyklejone stają się wpisami przypiętymi.
 - Kategorie zachowują swoje drzewo (`content/categories.yml`); tagi są przejmowane bez zmian.
 - Każdy plik z biblioteki mediów jest kopiowany do `public/uploads/<rok>/<miesiąc>/`. Pliki JPEG, PNG i WebP są konwertowane do AVIF i dostają węższe wersje dla małych ekranów, dokładnie tak jak przy przesyłaniu w panelu administracyjnym. Z opcją `--keep-originals` pliki zostają w swoim formacie i dostają tylko węższe wersje.
 - Miniatury utworzone przez WordPressa (`zdjecie-300x200.jpg`) nie są przejmowane; odwołania do nich prowadzą do oryginału. Jeśli oryginału już nie ma, zastępuje go najszersza miniatura.
 - Nic, co już istnieje, nie jest nadpisywane. Jeśli przebieg zostanie przerwany, uruchom go ponownie: będzie kontynuowany od miejsca, w którym się zatrzymał. Przy tysiącach obrazów konwersja trochę trwa.
 
-Czego nie robi:
+### Czego nie robi
 
 - Komentarze, użytkownicy, menu, widżety i ustawienia motywu nie są importowane. Menu zbuduj w `content/settings.yml`, a panel boczny w `content/sidebar/`.
 - Shortcode'y wtyczek (formularze, slidery i tym podobne) zostają w tekście bez zmian. `[caption]` i `[gallery]` są konwertowane.

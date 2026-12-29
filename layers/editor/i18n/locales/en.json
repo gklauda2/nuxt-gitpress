@@ -562,7 +562,9 @@
       "fileDeleted": "Deleted file {name}",
       "categoriesChanged": "Changed the tree of the categories",
       "mediaCleaned": "Removed unused files: {count}",
-      "softwareUpdated": "Updated the software of the administration"
+      "softwareUpdated": "Updated the software of the administration",
+      "importStarted": "Import started",
+      "imported": "Blog imported from WordPress"
     },
     "categories": {
       "tree": "Tree of the categories",
@@ -623,6 +625,83 @@
       "help": "Downloads all posts, pages, images and settings as a ZIP file. Keep it on your own computer: with it your blog is not lost, even if you lose your access to GitHub.",
       "button": "Download a backup",
       "failed": "GitHub did not deliver a backup. Please try again."
+    },
+    "import": {
+      "title": "Import a blog",
+      "help": "Takes over the posts, pages and images of a WordPress blog.",
+      "button": "Import a WordPress blog",
+      "intro": "Bring your old WordPress blog here: with its posts, pages, categories, tags and images, and at the same addresses as far as possible.",
+      "how": {
+        "title": "How to get the file",
+        "export": "In the administration of the old blog, open “Tools” → “Export”, choose “All content” and download the file.",
+        "online": "Leave the old blog online until the import is through: the file holds only the texts, the images are fetched from there."
+      },
+      "choose": {
+        "label": "Export file",
+        "drop": "Drop the file here or choose it",
+        "hint": "A file ending in .xml, or several if WordPress split the blog. It is read on your computer first.",
+        "reading": "Reading the file …"
+      },
+      "errors": {
+        "zip": "This is a ZIP file. Unpack it first and choose the .xml files in it.",
+        "blogger": "This is an export from Blogger. So far only WordPress blogs can be imported.",
+        "foreign": "This is not an export file of WordPress.",
+        "incomplete": "The end of the file is missing. Export the blog once more; if that does not help, export posts, pages and media one by one and choose all the files here.",
+        "mixed": "These files come from different blogs. Import one blog after the other.",
+        "empty": "The file contains neither posts nor pages.",
+        "public": "Everyone can read the repository of this blog at GitHub, and so the drafts of the old blog too. Make it private first.",
+        "rights": "GitHub does not allow the administration to start the import. The GitHub App of the blog needs write permission for “Contents” and “Workflows”.",
+        "start": "The import could not be started. Please try again."
+      },
+      "found": {
+        "title": "In the file",
+        "blog": "Old blog",
+        "posts": "Posts",
+        "pages": "Pages",
+        "drafts": "Of these drafts",
+        "files": "Images and files"
+      },
+      "notes": {
+        "title": "Good to know",
+        "addresses": "This blog takes over the form of the old addresses. If you have published posts here already, their addresses change with it.",
+        "existing": "Nothing that is here already is overwritten.",
+        "locked": "Posts with a password become drafts, because this blog cannot ask for passwords: {count}",
+        "comments": "Comments, users and menus are not taken over.",
+        "images": "Images are converted to AVIF, which saves a lot of space."
+      },
+      "start": "Start the import",
+      "other": "Choose another file",
+      "running": {
+        "title": "The import is running",
+        "waiting": "GitHub is getting ready …",
+        "late": "GitHub has not started yet. If nothing happens, look there whether Actions are switched on and minutes are left.",
+        "reading": "Reading the export …",
+        "files": "Images and files: {done} of {of}",
+        "texts": "Writing posts and pages …",
+        "leave": "You can close this window; the import goes on at GitHub. Your blog stays as it is until everything is there.",
+        "cancel": "Cancel the import",
+        "log": "Watch at GitHub"
+      },
+      "done": {
+        "title": "Your old blog is here",
+        "counts": "New posts: {posts}, new pages: {pages}, images and files: {files}",
+        "missing": "Files that could not be taken over: {missing}. The report names them.",
+        "skipped": "Posts and pages that were here already and stayed as they are: {skipped}. The report names them.",
+        "hint": "The blog is being rebuilt now. Have a look at the posts before you switch off the old blog.",
+        "report": "Open the report",
+        "posts": "To the posts"
+      },
+      "failed": {
+        "title": "The import has stopped",
+        "offline": "The old blog does not answer. Check whether it can be opened, then go on.",
+        "time": "The time GitHub allows for one run is up. Go on: what is there already is kept.",
+        "size": "The images and files are too much for one repository at GitHub (more than 4.5 GB).",
+        "stuck": "The import made no more progress. Go on to try it once more.",
+        "error": "Something went wrong. The report at GitHub says what; what is there already is kept.",
+        "unchanged": "Your blog is unchanged.",
+        "again": "Go on",
+        "discard": "Discard the import"
+      }
     },
     "publish": {
       "building": "Your blog is being rebuilt",

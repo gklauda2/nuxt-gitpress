@@ -8,7 +8,7 @@
 //   gitpress build … --demo        administration to try out: it saves nothing
 //   gitpress typecheck [--admin]
 //   gitpress new <folder>          start a new blog
-//   gitpress import <export.xml> [--uploads <folder>] [--keep-originals] [--dry-run]
+//   gitpress import <export.xml> [--uploads <folder>] [--fetch] [--keep-originals] [--dry-run]
 //   gitpress deploy [--project <name>] [--domain <name>] [--dry-run]
 //
 // All but `new` act on the blog in the current folder; `--dir <folder>`
@@ -29,7 +29,7 @@ const USAGE = `Usage:
   gitpress build --one-project [--demo]
   gitpress typecheck [--admin]
   gitpress new <folder>
-  gitpress import <export.xml> [--uploads <folder>] [--keep-originals] [--dry-run]
+  gitpress import <export.xml> [--uploads <folder>] [--fetch] [--keep-originals] [--dry-run]
   gitpress deploy [--project <name>] [--domain <name>] [--dry-run]
 
 All but "new" act on the blog in the current folder (--dir <folder> for another).`

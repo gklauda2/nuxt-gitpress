@@ -99,7 +99,16 @@ Se várias pessoas escreverem para o blogue, cada uma precisa de uma conta próp
 ## Parte 3 (opcional): Trazer um blogue WordPress
 
 1. No WordPress: «Ferramentas» → «Exportar» → «Todo o conteúdo» → «Descarregar ficheiro de exportação». Recebes um ficheiro XML.
-2. Copia a pasta `wp-content/uploads` do servidor do blogue antigo para o teu computador (por SFTP ou através do gestor de ficheiros do teu serviço de alojamento). Sem ela os textos são importados, mas as imagens continuam a apontar para o blogue antigo.
+2. Na administração do teu novo blogue, abre «Opções» → «Importar um blogue WordPress» e escolhe o ficheiro. Vês o que ele contém; depois inicia a importação.
+
+O GitHub faz o resto: vai buscar as imagens ao blogue antigo, converte-as e põe tudo no teu novo blogue de uma só vez. Isso demora minutos num blogue pequeno e horas num com milhares de imagens; entretanto, podes fechar a janela. Deixa o blogue antigo online até a importação terminar. Se parar a meio, «Continuar» retoma onde parou.
+
+### Por comando
+
+Também podes importar no teu próprio computador, por exemplo se o blogue antigo já estiver offline e tiveres uma cópia dos seus ficheiros.
+
+1. Obtém o ficheiro de exportação como descrito acima.
+2. Copia a pasta `wp-content/uploads` do servidor do blogue antigo para o teu computador (por SFTP ou através do gestor de ficheiros do teu serviço de alojamento). Se o blogue antigo ainda estiver online, podes saltar este passo e escrever abaixo `--fetch` em vez de `--uploads caminho/para/uploads`.
 3. Remove os artigos e as páginas de exemplo (`content/posts/*`, `content/pages/*`), a não ser que os queiras manter.
 4. Na pasta do teu blogue, vê primeiro o que aconteceria e depois importa:
 
@@ -108,16 +117,16 @@ Se várias pessoas escreverem para o blogue, cada uma precisa de uma conta próp
    npm run import -- caminho/para/export.xml --uploads caminho/para/uploads
    ```
 
-O que a importação faz:
+### O que a importação faz
 
-- Os artigos e as páginas passam a ser ficheiros Markdown. Um artigo mantém o seu número; o seu endereço fica como era: a importação lê na exportação como o blogue antigo construía os endereços e escreve-o em `content/settings.yml` (`permalinks`). Um endereço que não pode manter fica em `content/redirects.yml` e é reencaminhado para o novo. Se o blogue antigo listava as categorias ou as etiquetas sob outras palavras que não `/category/` e `/tag/`, acrescenta `--category-base <palavra>` ou `--tag-base <palavra>` ao comando. As ligações entre os teus artigos, para páginas, categorias e etiquetas são reescritas com os novos endereços.
-- Os rascunhos e as entradas privadas e agendadas passam a ser rascunhos. Os artigos fixos passam a ser artigos afixados.
+- Os artigos e as páginas passam a ser ficheiros Markdown. Um artigo mantém o seu número, a não ser que outro artigo aqui já o tenha; o seu endereço fica como era: a importação lê na exportação como o blogue antigo construía os endereços e escreve-o em `content/settings.yml` (`permalinks`). Um endereço que não pode manter fica em `content/redirects.yml` e é reencaminhado para o novo. Se o blogue antigo listava as categorias ou as etiquetas sob outras palavras que não `/category/` e `/tag/`, acrescenta `--category-base <palavra>` ou `--tag-base <palavra>` ao comando. As ligações entre os teus artigos, para páginas, categorias e etiquetas são reescritas com os novos endereços.
+- Os rascunhos e as entradas privadas e agendadas passam a ser rascunhos, tal como os artigos com palavra-passe. Os artigos fixos passam a ser artigos afixados.
 - As categorias mantêm a sua árvore (`content/categories.yml`); as etiquetas são trazidas tal como estão.
 - Cada ficheiro da biblioteca multimédia é copiado para `public/uploads/<ano>/<mês>/`. JPEG, PNG e WebP são convertidos para AVIF e recebem versões mais estreitas para ecrãs pequenos, exatamente como acontece num carregamento na administração. Com `--keep-originals` os ficheiros ficam no seu formato e só recebem as versões mais estreitas.
 - As miniaturas que o WordPress gerou (`foto-300x200.jpg`) não são trazidas; as referências a elas levam ao original. Se um original tiver desaparecido, a miniatura mais larga ocupa o seu lugar.
 - Nada do que já existe é substituído. Se a execução for interrompida, volta a iniciá-la: continua onde parou. Com milhares de imagens a conversão demora algum tempo.
 
-O que não faz:
+### O que não faz
 
 - Comentários, utilizadores, menus, widgets e definições do tema não são importados. Constrói o menu em `content/settings.yml` e a barra lateral em `content/sidebar/`.
 - Os shortcodes de plugins (formulários, sliders e semelhantes) ficam no texto tal como estão. `[caption]` e `[gallery]` são convertidos.

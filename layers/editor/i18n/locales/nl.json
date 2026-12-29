@@ -562,7 +562,9 @@
       "fileDeleted": "Bestand {name} verwijderd",
       "categoriesChanged": "Categorieboom gewijzigd",
       "mediaCleaned": "Ongebruikte bestanden verwijderd: {count}",
-      "softwareUpdated": "Software van het beheer bijgewerkt"
+      "softwareUpdated": "Software van het beheer bijgewerkt",
+      "importStarted": "Import gestart",
+      "imported": "Blog uit WordPress geïmporteerd"
     },
     "categories": {
       "tree": "Categorieboom",
@@ -623,6 +625,83 @@
       "help": "Downloadt alle berichten, pagina's, afbeeldingen en instellingen als ZIP-bestand. Bewaar het op je eigen computer: zo raak je je blog niet kwijt, ook niet als je de toegang tot GitHub verliest.",
       "button": "Back-up downloaden",
       "failed": "GitHub heeft geen back-up geleverd. Probeer het opnieuw."
+    },
+    "import": {
+      "title": "Een blog importeren",
+      "help": "Neemt de berichten, pagina's en afbeeldingen van een WordPress-blog over.",
+      "button": "Een WordPress-blog importeren",
+      "intro": "Haal je oude WordPress-blog hierheen: met berichten, pagina's, categorieën, tags en afbeeldingen, en zo veel mogelijk op dezelfde adressen.",
+      "how": {
+        "title": "Zo kom je aan het bestand",
+        "export": "Open in het beheer van het oude blog “Gereedschap” → “Exporteren”, kies “Gehele content” en download het bestand.",
+        "online": "Laat het oude blog online tot de import klaar is: in het bestand staan alleen de teksten, de afbeeldingen worden daar opgehaald."
+      },
+      "choose": {
+        "label": "Exportbestand",
+        "drop": "Sleep het bestand hierheen of kies het",
+        "hint": "Een bestand dat eindigt op .xml, of meerdere als WordPress het blog heeft opgesplitst. Het wordt eerst op je computer gelezen.",
+        "reading": "Het bestand wordt gelezen …"
+      },
+      "errors": {
+        "zip": "Dit is een ZIP-bestand. Pak het eerst uit en kies de .xml-bestanden die erin zitten.",
+        "blogger": "Dit is een export van Blogger. Tot nu toe kunnen alleen WordPress-blogs worden geïmporteerd.",
+        "foreign": "Dit is geen exportbestand van WordPress.",
+        "incomplete": "Het einde van het bestand ontbreekt. Exporteer het blog nog een keer. Helpt dat niet, exporteer dan berichten, pagina's en media apart en kies hier alle bestanden.",
+        "mixed": "Deze bestanden komen van verschillende blogs. Importeer de blogs een voor een.",
+        "empty": "Het bestand bevat geen berichten en geen pagina's.",
+        "public": "Iedereen kan de repository van dit blog bij GitHub lezen, en daarmee ook de concepten van het oude blog. Maak haar eerst privé.",
+        "rights": "GitHub staat niet toe dat het beheer de import start. De GitHub App van het blog heeft schrijfrechten nodig voor “Contents” en “Workflows”.",
+        "start": "De import kon niet worden gestart. Probeer het opnieuw."
+      },
+      "found": {
+        "title": "In het bestand",
+        "blog": "Oud blog",
+        "posts": "Berichten",
+        "pages": "Pagina's",
+        "drafts": "Waarvan concepten",
+        "files": "Afbeeldingen en bestanden"
+      },
+      "notes": {
+        "title": "Goed om te weten",
+        "addresses": "Dit blog neemt de vorm van de oude adressen over. Heb je hier al berichten gepubliceerd, dan veranderen hun adressen mee.",
+        "existing": "Wat hier al bestaat, wordt niet overschreven.",
+        "locked": "Berichten met een wachtwoord worden concepten, omdat dit blog niet om wachtwoorden kan vragen: {count}",
+        "comments": "Reacties, gebruikers en menu's worden niet overgenomen.",
+        "images": "Afbeeldingen worden omgezet naar AVIF, dat bespaart veel ruimte."
+      },
+      "start": "Import starten",
+      "other": "Een ander bestand kiezen",
+      "running": {
+        "title": "De import loopt",
+        "waiting": "GitHub maakt zich klaar …",
+        "late": "GitHub is nog niet begonnen. Gebeurt er niets, kijk daar dan of Actions zijn ingeschakeld en of er nog minuten over zijn.",
+        "reading": "De export wordt gelezen …",
+        "files": "Afbeeldingen en bestanden: {done} van {of}",
+        "texts": "Berichten en pagina's worden geschreven …",
+        "leave": "Je kunt dit venster sluiten, de import gaat bij GitHub door. Je blog blijft zoals het is tot alles er is.",
+        "cancel": "Import annuleren",
+        "log": "Meekijken bij GitHub"
+      },
+      "done": {
+        "title": "Je oude blog is er",
+        "counts": "Nieuwe berichten: {posts}, nieuwe pagina's: {pages}, afbeeldingen en bestanden: {files}",
+        "missing": "Bestanden die niet konden worden overgenomen: {missing}. Het rapport noemt ze.",
+        "skipped": "Berichten en pagina’s die hier al stonden en zo zijn gebleven: {skipped}. Het rapport noemt ze.",
+        "hint": "Het blog wordt nu opnieuw gebouwd. Bekijk de berichten voordat je het oude blog uitschakelt.",
+        "report": "Het rapport openen",
+        "posts": "Naar de berichten"
+      },
+      "failed": {
+        "title": "De import is blijven steken",
+        "offline": "Het oude blog antwoordt niet. Controleer of het te openen is en ga dan verder.",
+        "time": "De tijd die GitHub voor één run toestaat, is om. Ga verder: wat er al is, blijft behouden.",
+        "size": "De afbeeldingen en bestanden zijn te veel voor één repository bij GitHub (meer dan 4,5 GB).",
+        "stuck": "De import kwam niet meer vooruit. Ga verder om het nog een keer te proberen.",
+        "error": "Er is iets misgegaan. Het rapport bij GitHub zegt wat; wat er al is, blijft behouden.",
+        "unchanged": "Je blog is niet gewijzigd.",
+        "again": "Verdergaan",
+        "discard": "Import verwerpen"
+      }
     },
     "publish": {
       "building": "Je blog wordt opnieuw gebouwd",

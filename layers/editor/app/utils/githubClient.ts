@@ -340,6 +340,63 @@ export function createGithubClient(apiUrl: string, messages: GithubClientMessage
       })
     },
 
+    /**
+     * Puts files on a branch that begins at the present state of the blog's
+     * own, which is not touched. The branch must not exist yet; with `keep` it
+     * has to, is begun anew and takes the folder of that name along. Returns
+     * the commit the branch points to.
+     */
+    async startBranch(target: GithubTarget, branch: string, files: Array<{ path: string, content: string }>, message: string, keep?: string): Promise<string> {
+      const repo = `/repos/${target.repository}`
+      const treeOf = async (name: string) => {
+        const head = await request<{ object: { sha: string } }>('GET', `${repo}/git/ref/heads/${encodePath(name)}`)
+        const commit = await request<{ tree: { sha: string } }>('GET', `${repo}/git/commits/${head.object.sha}`)
+        return { commit: head.object.sha, tree: commit.tree.sha }
+      }
+      const base = await treeOf(target.branch)
+      const entries: Array<{ path: string, mode: string, type: string, sha: string }> = []
+      if (keep) {
+        const { tree } = await request<{ tree: Array<{ path: string, mode: string, type: string, sha: string }> }>('GET', `${repo}/git/trees/${(await treeOf(branch)).tree}`)
+        const folder = tree.find(entry => entry.path === keep)
+        if (!folder) throw new GithubError(404, 'The folder is missing on the branch')
+        entries.push({ path: folder.path, mode: folder.mode, type: folder.type, sha: folder.sha })
+      }
+      for (const file of files) {
+        // Lies in the folder that is taken along.
+        if (keep && file.path.startsWith(`${keep}/`)) continue
+        const blob = await request<{ sha: string }>('POST', `${repo}/git/blobs`, { content: file.content, encoding: 'base64' })
+        entries.push({ path: file.path, mode: '100644', type: 'blob', sha: blob.sha })
+      }
+      const tree = await request<{ sha: string }>('POST', `${repo}/git/trees`, { base_tree: base.tree, tree: entries })
+      const commit = await request<{ sha: string }>('POST', `${repo}/git/commits`, { message, tree: tree.sha, parents: [base.commit] })
+      if (keep) await request('PATCH', `${repo}/git/refs/heads/${encodePath(branch)}`, { sha: commit.sha, force: true })
+      else await request('POST', `${repo}/git/refs`, { ref: `refs/heads/${branch}`, sha: commit.sha })
+      return commit.sha
+    },
+
+    /** The commit a branch points to; nothing if there is no such branch. */
+    async branchHead(target: GithubTarget, branch: string): Promise<string | undefined> {
+      try {
+        const head = await request<{ object: { sha: string } }>('GET', `/repos/${target.repository}/git/ref/heads/${encodePath(branch)}`)
+        return head.object.sha
+      } catch (error) {
+        if (error instanceof GithubError && error.status === 404) return undefined
+        throw error
+      }
+    },
+
+    /** Takes a branch away; one that is gone already is fine. */
+    async deleteBranch(target: GithubTarget, branch: string): Promise<void> {
+      if (await this.branchHead(target, branch) === undefined) return
+      await request('DELETE', `/repos/${target.repository}/git/refs/heads/${encodePath(branch)}`)
+    },
+
+    /** Whether the repository is hidden from others, and its page at GitHub. */
+    async repositoryInfo(target: GithubTarget): Promise<{ hidden: boolean, address: string }> {
+      const found = await request<{ private?: boolean, html_url?: string }>('GET', `/repos/${target.repository}`)
+      return { hidden: found.private === true, address: found.html_url ?? '' }
+    },
+
     async deleteFile(target: GithubTarget, path: string, message: string, sha: string): Promise<void> {
       const result = await request<{ commit?: { sha: string } }>('DELETE', `/repos/${target.repository}/contents/${encodePath(path)}`, {
         message, sha, branch: target.branch

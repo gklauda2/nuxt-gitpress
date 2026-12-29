@@ -562,7 +562,9 @@
       "fileDeleted": "Smazán soubor {name}",
       "categoriesChanged": "Strom kategorií změněn",
       "mediaCleaned": "Odstraněny nepoužité soubory: {count}",
-      "softwareUpdated": "Software administrace aktualizován"
+      "softwareUpdated": "Software administrace aktualizován",
+      "importStarted": "Import spuštěn",
+      "imported": "Blog importován z WordPressu"
     },
     "categories": {
       "tree": "Strom kategorií",
@@ -623,6 +625,83 @@
       "help": "Stáhne všechny příspěvky, stránky, obrázky a nastavení jako soubor ZIP. Uchovejte ho ve vlastním počítači: díky němu o blog nepřijdete, ani když ztratíte přístup ke GitHubu.",
       "button": "Stáhnout zálohu",
       "failed": "GitHub zálohu neposkytl. Zkuste to prosím znovu."
+    },
+    "import": {
+      "title": "Import blogu",
+      "help": "Převezme příspěvky, stránky a obrázky z blogu na WordPressu.",
+      "button": "Importovat blog z WordPressu",
+      "intro": "Přeneste sem svůj starý blog z WordPressu: s příspěvky, stránkami, kategoriemi, štítky a obrázky, a pokud možno na stejných adresách.",
+      "how": {
+        "title": "Jak získat soubor",
+        "export": "V administraci starého blogu otevřete „Nástroje“ → „Export“, zvolte „Kompletní obsah“ a soubor stáhněte.",
+        "online": "Nechte starý blog online, dokud import neskončí: v souboru jsou jen texty, obrázky se stahují odtamtud."
+      },
+      "choose": {
+        "label": "Soubor s exportem",
+        "drop": "Přetáhněte soubor sem nebo ho vyberte",
+        "hint": "Soubor s příponou .xml, nebo několik, pokud WordPress blog rozdělil. Nejprve se načte ve vašem počítači.",
+        "reading": "Načítání souboru …"
+      },
+      "errors": {
+        "zip": "Toto je soubor ZIP. Nejprve ho rozbalte a vyberte soubory .xml, které jsou v něm.",
+        "blogger": "Toto je export z Bloggeru. Zatím lze importovat jen blogy z WordPressu.",
+        "foreign": "Toto není soubor s exportem z WordPressu.",
+        "incomplete": "Chybí konec souboru. Exportujte blog ještě jednou. Pokud to nepomůže, exportujte příspěvky, stránky a média jednotlivě a vyberte tady všechny soubory.",
+        "mixed": "Tyto soubory pocházejí z různých blogů. Importujte blogy jeden po druhém.",
+        "empty": "Soubor neobsahuje příspěvky ani stránky.",
+        "public": "Repozitář tohoto blogu si na GitHubu může přečíst kdokoli, a tím i koncepty ze starého blogu. Nejprve ho nastavte jako soukromý.",
+        "rights": "GitHub administraci nedovolí import spustit. GitHub App blogu potřebuje oprávnění k zápisu pro „Contents“ a „Workflows“.",
+        "start": "Import se nepodařilo spustit. Zkuste to prosím znovu."
+      },
+      "found": {
+        "title": "V souboru",
+        "blog": "Starý blog",
+        "posts": "Příspěvky",
+        "pages": "Stránky",
+        "drafts": "Z toho koncepty",
+        "files": "Obrázky a soubory"
+      },
+      "notes": {
+        "title": "Dobré vědět",
+        "addresses": "Tento blog převezme tvar starých adres. Pokud už tady máte zveřejněné příspěvky, jejich adresy se změní také.",
+        "existing": "Nic z toho, co tady už je, se nepřepíše.",
+        "locked": "Z příspěvků s heslem se stanou koncepty, protože tento blog neumí hesla vyžadovat: {count}",
+        "comments": "Komentáře, uživatelé a nabídky se nepřenášejí.",
+        "images": "Obrázky se převedou do AVIF, což ušetří hodně místa."
+      },
+      "start": "Spustit import",
+      "other": "Vybrat jiný soubor",
+      "running": {
+        "title": "Import běží",
+        "waiting": "GitHub se připravuje …",
+        "late": "GitHub ještě nezačal. Pokud se nic neděje, zkontrolujte tam, jestli jsou zapnuté Actions a zbývají minuty.",
+        "reading": "Načítání exportu …",
+        "files": "Obrázky a soubory: {done} z {of}",
+        "texts": "Zapisování příspěvků a stránek …",
+        "leave": "Toto okno můžete zavřít, import na GitHubu poběží dál. Váš blog zůstane beze změny, dokud nebude vše přeneseno.",
+        "cancel": "Přerušit import",
+        "log": "Sledovat na GitHubu"
+      },
+      "done": {
+        "title": "Váš starý blog je tady",
+        "counts": "Nové příspěvky: {posts}, nové stránky: {pages}, obrázky a soubory: {files}",
+        "missing": "Soubory, které se nepodařilo převzít: {missing}. Jejich názvy jsou v protokolu.",
+        "skipped": "Příspěvky a stránky, které zde už byly a zůstaly beze změny: {skipped}. Jejich názvy jsou v protokolu.",
+        "hint": "Blog se nyní znovu sestavuje. Než starý blog vypnete, prohlédněte si příspěvky.",
+        "report": "Otevřít protokol",
+        "posts": "K příspěvkům"
+      },
+      "failed": {
+        "title": "Import se zastavil",
+        "offline": "Starý blog neodpovídá. Zkontrolujte, jestli ho lze otevřít, a potom pokračujte.",
+        "time": "Vypršel čas, který GitHub povoluje pro jeden běh. Pokračujte: co už tady je, zůstane zachováno.",
+        "size": "Obrázků a souborů je na jeden repozitář na GitHubu příliš (více než 4,5 GB).",
+        "stuck": "Import se už nepohnul dál. Pokračujte a zkuste to ještě jednou.",
+        "error": "Něco se pokazilo. Co se stalo, uvádí protokol na GitHubu. Co už tady je, zůstane zachováno.",
+        "unchanged": "Váš blog se nezměnil.",
+        "again": "Pokračovat",
+        "discard": "Zahodit import"
+      }
     },
     "publish": {
       "building": "Váš blog se znovu sestavuje",

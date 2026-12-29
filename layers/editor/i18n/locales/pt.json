@@ -562,7 +562,9 @@
       "fileDeleted": "Ficheiro {name} eliminado",
       "categoriesChanged": "Árvore de categorias alterada",
       "mediaCleaned": "Ficheiros não usados removidos: {count}",
-      "softwareUpdated": "Software da administração atualizado"
+      "softwareUpdated": "Software da administração atualizado",
+      "importStarted": "Importação iniciada",
+      "imported": "Blogue importado do WordPress"
     },
     "categories": {
       "tree": "Árvore de categorias",
@@ -623,6 +625,83 @@
       "help": "Descarrega todos os artigos, páginas, imagens e opções num ficheiro ZIP. Guarde-o no seu próprio computador: assim não perde o blogue, mesmo que perca o acesso ao GitHub.",
       "button": "Descarregar uma cópia de segurança",
       "failed": "O GitHub não entregou a cópia de segurança. Tente novamente."
+    },
+    "import": {
+      "title": "Importar um blogue",
+      "help": "Traz os artigos, as páginas e as imagens de um blogue WordPress.",
+      "button": "Importar um blogue WordPress",
+      "intro": "Traga para aqui o seu antigo blogue WordPress: com os artigos, páginas, categorias, etiquetas e imagens, e, tanto quanto possível, nos mesmos endereços.",
+      "how": {
+        "title": "Como obter o ficheiro",
+        "export": "Na administração do blogue antigo, abra «Ferramentas» → «Exportar», escolha «Todo o conteúdo» e descarregue o ficheiro.",
+        "online": "Deixe o blogue antigo online até a importação terminar: o ficheiro contém apenas os textos, as imagens são obtidas a partir de lá."
+      },
+      "choose": {
+        "label": "Ficheiro de exportação",
+        "drop": "Largue o ficheiro aqui ou escolha-o",
+        "hint": "Um ficheiro terminado em .xml, ou vários, se o WordPress tiver dividido o blogue. Primeiro é lido no seu computador.",
+        "reading": "A ler o ficheiro …"
+      },
+      "errors": {
+        "zip": "Este é um ficheiro ZIP. Descompacte-o primeiro e escolha os ficheiros .xml que contém.",
+        "blogger": "Esta é uma exportação do Blogger. Por enquanto, só é possível importar blogues WordPress.",
+        "foreign": "Este não é um ficheiro de exportação do WordPress.",
+        "incomplete": "Falta o fim do ficheiro. Exporte o blogue mais uma vez; se não resolver, exporte os artigos, as páginas e os ficheiros multimédia em separado e escolha aqui todos os ficheiros.",
+        "mixed": "Estes ficheiros vêm de blogues diferentes. Importe um blogue de cada vez.",
+        "empty": "O ficheiro não contém artigos nem páginas.",
+        "public": "Qualquer pessoa pode ler o repositório deste blogue no GitHub e, portanto, também os rascunhos do blogue antigo. Torne-o privado primeiro.",
+        "rights": "O GitHub não permite que a administração inicie a importação. A GitHub App do blogue precisa de permissão de escrita para «Contents» e «Workflows».",
+        "start": "Não foi possível iniciar a importação. Tente novamente."
+      },
+      "found": {
+        "title": "No ficheiro",
+        "blog": "Blogue antigo",
+        "posts": "Artigos",
+        "pages": "Páginas",
+        "drafts": "Dos quais rascunhos",
+        "files": "Imagens e ficheiros"
+      },
+      "notes": {
+        "title": "Convém saber",
+        "addresses": "Este blogue adota a forma dos endereços antigos. Se já publicou artigos aqui, os endereços deles também mudam.",
+        "existing": "Nada do que já existe aqui é substituído.",
+        "locked": "Os artigos com palavra-passe passam a rascunhos, porque este blogue não consegue pedir palavras-passe: {count}",
+        "comments": "Os comentários, utilizadores e menus não são importados.",
+        "images": "As imagens são convertidas para AVIF, o que poupa muito espaço."
+      },
+      "start": "Iniciar a importação",
+      "other": "Escolher outro ficheiro",
+      "running": {
+        "title": "A importação está em curso",
+        "waiting": "O GitHub está a preparar-se …",
+        "late": "O GitHub ainda não começou. Se nada acontecer, veja lá se as Actions estão ligadas e se ainda há minutos disponíveis.",
+        "reading": "A ler a exportação …",
+        "files": "Imagens e ficheiros: {done} de {of}",
+        "texts": "A escrever os artigos e as páginas …",
+        "leave": "Pode fechar esta janela; a importação continua no GitHub. O seu blogue fica como está até tudo ter chegado.",
+        "cancel": "Cancelar a importação",
+        "log": "Acompanhar no GitHub"
+      },
+      "done": {
+        "title": "O seu antigo blogue já está aqui",
+        "counts": "Novos artigos: {posts}, novas páginas: {pages}, imagens e ficheiros: {files}",
+        "missing": "Ficheiros que não foi possível trazer: {missing}. O relatório indica os nomes.",
+        "skipped": "Artigos e páginas que já existiam aqui e ficaram como estavam: {skipped}. O relatório indica os nomes.",
+        "hint": "O blogue está agora a ser reconstruído. Veja os artigos antes de desligar o blogue antigo.",
+        "report": "Abrir o relatório",
+        "posts": "Ir para os artigos"
+      },
+      "failed": {
+        "title": "A importação parou",
+        "offline": "O blogue antigo não responde. Verifique se é possível abri-lo e depois continue.",
+        "time": "Esgotou-se o tempo que o GitHub permite para uma execução. Continue: o que já cá está mantém-se.",
+        "size": "As imagens e os ficheiros são demasiados para um só repositório no GitHub (mais de 4,5 GB).",
+        "stuck": "A importação deixou de avançar. Continue para tentar mais uma vez.",
+        "error": "Algo correu mal. O relatório no GitHub diz o quê; o que já cá está mantém-se.",
+        "unchanged": "O seu blogue não foi alterado.",
+        "again": "Continuar",
+        "discard": "Descartar a importação"
+      }
     },
     "publish": {
       "building": "O seu blogue está a ser reconstruído",

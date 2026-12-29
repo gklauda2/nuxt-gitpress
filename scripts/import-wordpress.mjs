@@ -1,12 +1,17 @@
 // Imports a WordPress blog into the blog of the current folder.
 //
-//   gitpress import <export.xml> [--uploads <folder>] [--keep-originals] [--dry-run]
+//   gitpress import <export.xml> [--uploads <folder>] [--fetch] [--keep-originals]
+//                   [--dry-run] [--media-only] [--minutes <number>]
+//                   [--megabytes <number>] [--result <file>] [--record <file>]
 //                   [--permalink <pattern>] [--category-base <word>] [--tag-base <word>]
 //
 // (`bin/gitpress.mjs` passes the folder of the blog as the first argument.)
 //
 // <export.xml> is the file WordPress writes under "Tools → Export → All
 // content" (WXR). <folder> is a copy of `wp-content/uploads` of the old blog.
+// `--fetch` gets the files that are not in such a folder from the old blog
+// itself, which has to be online for that: one after the other, each deleted
+// again once it is converted.
 //
 // What is written, all in the folder of the blog:
 //
@@ -34,12 +39,21 @@
 // and files of the first, so an interrupted run can simply be started again.
 // `--dry-run` writes nothing and only prints the summary.
 //
+// A large media library goes in portions: `--media-only` leaves out everything
+// but the files, `--minutes` begins no new file after that time and
+// `--megabytes` none after that much was written, and `--result` writes the
+// numbers of the run into a file, among them how many files are left
+// (`scripts/import-github.mjs` works that way). `--record` names the file such
+// a run goes on from; without it `.data/import-files.json` tells a later run
+// which files are here, but what was missing is looked for again.
+//
 // Not taken over: comments, users, menus, widgets and the settings of the
 // theme. Shortcodes of plugins stay in the text as they are, except
 // `[caption]` and `[gallery]`.
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { availableParallelism } from 'node:os'
-import { dirname, join } from 'node:path'
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { availableParallelism, tmpdir } from 'node:os'
+import { basename, dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { decodeHTML } from 'entities'
 import { XMLParser } from 'fast-xml-parser'
 import { fromParse5 } from 'hast-util-from-parse5'
@@ -51,12 +65,17 @@ import { toMarkdown } from 'mdast-util-to-markdown'
 import { parse as parseHtml } from 'parse5'
 import sharp from 'sharp'
 import { parse as parseYaml, parseDocument, stringify as stringifyYaml } from 'yaml'
+import { FetchError, answers, fetchFile } from './fetch-file.mjs'
+import { isActiveDrawing, isActiveName, isSameFile, openRecord } from './import-files.mjs'
 import { DEFAULT_PERMALINKS, buildPermalink, cleanBase, detectPermalink, permalinkProblem } from './permalinks.mjs'
 
 // The same values as the upload of the administration uses
 // (`layers/editor/shared/utils/mediaFile.ts`, `app/utils/imagePrepare.ts`).
 const MEDIA_STEPS = [480, 960, 1600]
 const AVIF_QUALITY = 60
+// Measured on photos of an old blog: 4 takes eight times as long for files of
+// the same size that hardly look better.
+const AVIF_EFFORT = 2
 const CONVERTIBLE = /\.(jpe?g|png|webp)$/i
 
 // --- Arguments ---------------------------------------------------------------
@@ -67,22 +86,34 @@ const valueOf = (flag) => {
   const index = argv.indexOf(flag)
   return index === -1 ? undefined : argv[index + 1]
 }
-const VALUE_FLAGS = new Set(['--uploads', '--permalink', '--category-base', '--tag-base'])
+const VALUE_FLAGS = new Set(['--uploads', '--permalink', '--category-base', '--tag-base', '--minutes', '--megabytes', '--result', '--record', '--patience'])
 const uploadsDir = valueOf('--uploads')
 const positional = argv.filter((arg, index) => !arg.startsWith('--') && !VALUE_FLAGS.has(argv[index - 1]))
 const [siteDir, exportFile] = positional
 const keepOriginals = flags.has('--keep-originals')
 const dryRun = flags.has('--dry-run')
+const fetching = flags.has('--fetch')
+const mediaOnly = flags.has('--media-only')
+const resultFile = valueOf('--result')
+const goingOn = flags.has('--record')
+const patience = Number(valueOf('--patience') ?? 60) * 1000
+const minutes = valueOf('--minutes') === undefined ? Infinity : Number(valueOf('--minutes'))
+const megabytes = valueOf('--megabytes') === undefined ? Infinity : Number(valueOf('--megabytes'))
+const started = Date.now()
+let written = 0
+const portionIsFull = () => Date.now() - started > minutes * 60_000 || written > megabytes * 1e6
 
 function fail(message) {
   console.error(message)
   process.exit(1)
 }
 
-if (!siteDir || !exportFile) fail('Usage: gitpress import <export.xml> [--uploads <folder>] [--keep-originals] [--dry-run] [--permalink <pattern>] [--category-base <word>] [--tag-base <word>]')
+if (!siteDir || !exportFile) fail('Usage: gitpress import <export.xml> [--uploads <folder>] [--fetch] [--keep-originals] [--dry-run] [--media-only] [--minutes <number>] [--megabytes <number>] [--result <file>] [--record <file>] [--permalink <pattern>] [--category-base <word>] [--tag-base <word>]')
 if (!existsSync(join(siteDir, 'nuxt.config.ts'))) fail(`No blog in ${siteDir}: nuxt.config.ts is missing.`)
 if (!existsSync(exportFile)) fail(`No export file at ${exportFile}.`)
 if (uploadsDir && !existsSync(uploadsDir)) fail(`No folder at ${uploadsDir}.`)
+if (!(minutes > 0)) fail('--minutes needs a number.')
+if (!(megabytes > 0)) fail('--megabytes needs a number.')
 
 // --- Reading the export ------------------------------------------------------
 
@@ -121,6 +152,8 @@ const items = (channel.item ?? []).map((item) => {
     parent: text(item['wp:post_parent']).trim(),
     order: Number(text(item['wp:menu_order'])) || 0,
     sticky: text(item['wp:is_sticky']).trim() === '1',
+    // WordPress shows such a post only to those who know the password.
+    locked: text(item['wp:post_password']).trim() !== '',
     content: text(item['content:encoded']),
     excerpt: text(item['excerpt:encoded']),
     attachmentUrl: text(item['wp:attachment_url']).trim(),
@@ -149,6 +182,11 @@ const oldBase = `https://${[...siteHosts][0] ?? 'localhost'}/`
 
 const PUBLISHED = new Set(['publish'])
 const DRAFT = new Set(['draft', 'private', 'pending', 'future'])
+// A static site cannot ask for a password: what had one becomes a draft
+// rather than readable for everyone.
+for (const item of items) {
+  if (item.locked && PUBLISHED.has(item.status)) item.status = 'private'
+}
 
 const report = []
 const note = line => report.push(line)
@@ -185,6 +223,40 @@ const stemOf = new Map()
     if (names.has(name)) name = `${name}-${item.id}`
     names.add(name)
     stemOf.set(item.id, name)
+  }
+}
+
+const postsDir = join(siteDir, 'content', 'posts')
+const pagesDir = join(siteDir, 'content', 'pages')
+
+// The number of every post on this blog: its old one, unless another post has
+// it already (the example a new blog begins with, for one).
+const numberOf = new Map()
+{
+  const present = new Map()
+  let names = []
+  try {
+    names = readdirSync(postsDir).filter(name => name.endsWith('.md'))
+  }
+  catch {
+    // No posts yet.
+  }
+  for (const name of names) {
+    const head = readFileSync(join(postsDir, name), 'utf8').split(/^---\s*$/m)[1] ?? ''
+    const id = /^postId:\s*(\d+)\s*$/m.exec(head)?.[1]
+    if (id) present.set(id, { name, date: /^date:\s*["']?(\d{4}-\d{2}-\d{2})/m.exec(head)?.[1] })
+  }
+  const posts = entries.filter(entry => entry.type === 'post')
+  let highest = Math.max(0, ...[...present.keys()].map(Number), ...posts.map(item => Number(item.id)))
+  const byName = new Map([...present].map(([id, { name }]) => [name, id]))
+  for (const item of posts) {
+    const name = `${stemOf.get(item.id)}.md`
+    const holder = present.get(item.id)
+    // An earlier run brought it: it keeps the number it got then.
+    if (byName.has(name)) numberOf.set(item.id, byName.get(name))
+    // Free, or the same post under a name it was given since.
+    else if (!holder || holder.date === stemOf.get(item.id).slice(0, 10)) numberOf.set(item.id, item.id)
+    else numberOf.set(item.id, String(++highest))
   }
 }
 
@@ -243,7 +315,7 @@ postPattern = postPattern.replace(/\/*$/, '/')
 
 const newPath = item => item.type === 'page'
   ? `/${slugOf.get(item.id)}/`
-  : buildPermalink(postPattern, { postId: Number(item.id), stem: stemOf.get(item.id) })
+  : buildPermalink(postPattern, { postId: Number(numberOf.get(item.id)), stem: stemOf.get(item.id) })
 
 /** `/2014/05/My-Post/` → `2014/05/my-post`: how an old address is looked up. */
 function pathKey(pathname) {
@@ -372,14 +444,43 @@ function uploadPath(raw) {
 }
 
 const attachments = items.filter(item => item.type === 'attachment')
+
+/** Host and path of a file, whatever stands around them; also of a copy handed out by the image service of WordPress. */
+function fileKey(address) {
+  try {
+    let url = new URL(address, oldBase)
+    if (/^i\d\.wp\.com$/.test(url.host)) url = new URL(`https:/${url.pathname}`)
+    return { key: `${url.host.replace(/^www\./, '')}${decodeURIComponent(url.pathname)}`, host: url.host, pathname: url.pathname, href: url.href }
+  }
+  catch {
+    return undefined
+  }
+}
+
+/** Path of an upload from its address; WordPress.com and many file hosts leave out `wp-content/uploads`. */
+function pathOfAttachment(address) {
+  const path = uploadPathOfUrl(address)
+  if (path) return path
+  try {
+    const { pathname } = new URL(address, oldBase)
+    return uploadPath(decodeURIComponent(/\/\d{4}\/\d{2}\/[^/]+$/.exec(pathname)?.[0] ?? pathname))
+  }
+  catch {
+    return undefined
+  }
+}
 // Stored path of every upload → its entry.
 const originals = new Map()
+const pathByAddress = new Map()
 for (const item of attachments) {
-  const path = uploadPath(item.meta.get('_wp_attached_file') || '') ?? (item.attachmentUrl ? uploadPathOfUrl(item.attachmentUrl) : undefined)
+  const path = uploadPath(item.meta.get('_wp_attached_file') || '') ?? (item.attachmentUrl ? pathOfAttachment(item.attachmentUrl) : undefined)
   if (path && !originals.has(path)) {
     originals.set(path, item)
     pathById.set(item.id, path)
+    const known = item.attachmentUrl && fileKey(item.attachmentUrl)
+    if (known) pathByAddress.set(known.key, path)
   }
+  else if (!path) note(`NO FILE NAMED for the entry ${item.id} of the media library`)
 }
 
 function uploadPathOfUrl(address) {
@@ -434,9 +535,39 @@ const jobs = new Map()
 const taken = new Set()
 const missingMedia = new Set()
 
-function plan(path, item) {
+/**
+ * What a name takes up: an image also the names of its narrower versions
+ * (`photo.480.avif`), whatever format it has itself.
+ */
+const namesOf = target => /\.(?:jpe?g|png|webp|avif)$/i.test(target) ? [target, target.replace(/\.[a-z0-9]+$/i, '')] : [target]
+const isTaken = target => namesOf(target).some(name => taken.has(name))
+function reserve(target) {
+  for (const name of namesOf(target)) taken.add(name)
+}
+
+const record = openRecord(valueOf('--record') ?? join(siteDir, '.data', 'import-files.json'), (text(channel.link).trim() || oldBase).replace(/^https?:\/\/(?:www\.)?/, '').replace(/\/+$/, ''))
+// Files handed out by the old blog just now; of an earlier import they may be gone by right.
+if (!goingOn) record.good = []
+if (goingOn) {
+  for (const [path, { missing }] of Object.entries(record.files)) if (missing) note(`NOT FETCHED ${path}: ${missing}`)
+}
+for (const { target } of Object.values(record.files)) if (target) reserve(target)
+
+/** Where the old blog has an upload; `address` is how a text calls it. */
+function onlineSource(path, item, address) {
+  if (!fetching) return undefined
+  const candidates = [item?.attachmentUrl, address, `${oldBase}wp-content/uploads/${path.split('/').map(encodeURIComponent).join('/')}`]
+  for (const candidate of candidates) {
+    if (candidate && URL.canParse(candidate) && /^https?:$/.test(new URL(candidate).protocol)) return { address: candidate, scaled: false }
+  }
+  return undefined
+}
+
+function plan(path, item, address) {
   if (jobs.has(path)) return jobs.get(path)
-  const source = sourceOf(path)
+  const local = sourceOf(path)
+  // The original online is worth more than a scaled copy in the folder.
+  const source = (local?.scaled ? onlineSource(path, item, address) : undefined) ?? local ?? onlineSource(path, item, address)
   if (!source) {
     missingMedia.add(path)
     jobs.set(path, undefined)
@@ -449,18 +580,42 @@ function plan(path, item) {
   const folder = dated ? `${parts[0]}/${parts[1]}` : date ? `${date[1]}/${date[2]}` : 'imported'
   const extension = /\.([a-z0-9]+)$/i.exec(fileName)?.[1].toLowerCase() ?? ''
   const convert = CONVERTIBLE.test(fileName)
-  const targetExtension = convert && !keepOriginals ? 'avif' : extension
   const base = cleanSlug(fileName.replace(/\.[a-z0-9]+$/i, '')).slice(0, 80) || 'file'
-  let name = targetExtension ? `${base}.${targetExtension}` : base
-  for (let count = 2; taken.has(`${folder}/${name}`); count++) name = targetExtension ? `${base}-${count}.${targetExtension}` : `${base}-${count}`
-  taken.add(`${folder}/${name}`)
-  const job = { path, source: source.file, scaled: source.scaled, target: `${folder}/${name}`, convert, fallback: `${folder}/${name.replace(/\.avif$/, `.${extension}`)}` }
+  const job = { path, source: source.file, address: source.address, scaled: source.scaled, standIn: source.address ? local?.file : undefined, folder, base, extension, convert }
   jobs.set(path, job)
+
+  const before = record.files[path]
+  if (before?.target && existsSync(fileOfTarget(before.target))) {
+    job.target = before.target
+    job.done = true
+    mediaCount.existing++
+  }
+  else if (isActiveName(fileName)) {
+    job.done = job.missing = true
+    missingMedia.add(path)
+    note(`NOT TAKEN OVER ${path}: a browser would run it as a page of this blog`)
+  }
+  else if (goingOn && before?.missing) {
+    job.done = job.missing = true
+    missingMedia.add(path)
+  }
+  else {
+    job.tries = before?.tries ?? 0
+    // Reserved in the order of the plan, so that a run without a record gives the same names.
+    job.count = 1
+    while (isTaken(nameOf(job))) job.count++
+    job.target = nameOf(job)
+    reserve(job.target)
+  }
+  if (!originals.has(path) && !record.texts.some(entry => entry.path === path)) record.texts.push({ path, address: source.address })
   return job
 }
 
-// Sorted, so that the same file gets the same name in every run.
-for (const path of [...originals.keys()].sort()) plan(path, originals.get(path))
+/** Where a file goes: a second one of the same name gets a number. */
+function nameOf(job, extension = job.convert && !keepOriginals ? 'avif' : job.extension) {
+  const name = job.count > 1 ? `${job.base}-${job.count}` : job.base
+  return `${job.folder}/${name}${extension ? `.${extension}` : ''}`
+}
 
 const publicUploads = join(siteDir, 'public', 'uploads')
 const fileOfTarget = target => join(publicUploads, ...target.split('/'))
@@ -468,59 +623,244 @@ const stepTarget = (target, width) => target.replace(/\.[a-z0-9]+$/i, `.${width}
 
 const mediaCount = { converted: 0, copied: 0, existing: 0, failed: 0, steps: 0 }
 
+// Sorted, so that the same file gets the same name in every run.
+for (const path of [...originals.keys()].sort()) plan(path, originals.get(path))
+if (goingOn) for (const { path, address } of [...record.texts]) plan(path, undefined, address)
+
+const WORKERS = Math.max(1, Math.min(4, availableParallelism()))
+let offline = false
+let downloads
+
+// Whether the old blog is there and hands out files. A server that refuses
+// after a thousand files, or is switched off meanwhile, must not make the
+// others count as gone: the texts would point at the old blog for good.
+const TROUBLE_LIMIT = 20
+let refusals = 0
+let fetched = 0
+// Counted as gone since a file was last handed out: not for sure, if the server turns out to be ill.
+let doubted = []
+let lastFetched = 0
+let inVain = 0
+let checking
+let fileNumber = 0
+
+const freshAddress = address => address.includes('?') ? address : `${address}?${Date.now()}`
+
+function oldBlogIsThere() {
+  checking ??= (async () => {
+    // A file that was handed out before has to be handed out still. Without one the blog itself has to answer.
+    const probe = async () => {
+      if (!record.good.length) return inVain < TROUBLE_LIMIT && answers(text(channel.link).trim() || oldBase, true)
+      for (const address of record.good) {
+        // A cache in front of the server would go on handing out what it knows.
+        if (await answers(record.plain ? address : freshAddress(address))) return true
+      }
+      return false
+    }
+    for (const factor of [0, 1, 3, 5]) {
+      if (factor) {
+        console.log(`The old blog does not hand out files. Waiting ${patience * factor / 1000} s …`)
+        await new Promise(resolve => setTimeout(resolve, patience * factor))
+      }
+      if (await probe()) return true
+    }
+    return false
+  })().finally(() => { checking = undefined })
+  return checking
+}
+
+/** Gets the file of a job from the old blog; `false` if it does not have it, or not now. */
+async function download(job) {
+  downloads ??= mkdtempSync(join(tmpdir(), 'gitpress-import-'))
+  const file = join(downloads, `${fileNumber++}`)
+  const begun = Date.now()
+  try {
+    await fetchFile(job.address, file)
+    record.good = [job.address, ...record.good].slice(0, 3)
+    // Some servers refuse an address with something behind it that they do not know.
+    if (!fetched++) record.plain = !await answers(freshAddress(job.address))
+    lastFetched = Date.now()
+    inVain = refusals = 0
+    // This file was asked for before the others failed: it does not speak for them.
+    doubted = doubted.filter(({ at }) => at > begun)
+    job.source = file
+    return true
+  }
+  catch (error) {
+    rmSync(file, { force: true })
+    if (!(error instanceof FetchError)) throw error
+    inVain++
+    // One that is not found is gone. Many in a row look like a server that knows nothing any more.
+    const doubtful = !error.gone || (record.good.length && inVain % TROUBLE_LIMIT === 0)
+    if (doubtful && lastFetched <= begun && !await oldBlogIsThere()) giveUp()
+    if (offline) return false
+    job.tries++
+    if (!error.gone && job.tries < 2) {
+      record.files[job.path] = { tries: job.tries }
+      // Refused one after the other, though the server is there: it has had
+      // enough. If a later run gets nothing but refusals from the start, it is the files.
+      const refused = [401, 403, 429].includes(error.status) || error.status >= 500
+      if (refused && ++refusals >= TROUBLE_LIMIT && (fetched || !record.paused)) {
+        record.paused = true
+        giveUp()
+      }
+      return false
+    }
+    if (job.standIn) {
+      job.source = job.standIn
+      job.address = undefined
+      job.scaled = true
+      return true
+    }
+    doubted.push({ job, at: Date.now() })
+    job.done = job.missing = true
+    missingMedia.add(job.path)
+    record.files[job.path] = { missing: error.message }
+    if (error.status !== 404) note(`NOT FETCHED ${job.path}: ${error.message}`)
+    return false
+  }
+}
+
+/** The old blog hands out nothing any more. What seemed to be gone meanwhile is looked for again next time. */
+function giveUp() {
+  offline = true
+  for (const { job } of doubted) {
+    job.done = job.missing = false
+    missingMedia.delete(job.path)
+    delete record.files[job.path]
+  }
+  doubted = []
+}
+
 async function writeMedia(job) {
   if (job.done) return
-  job.done = true
-  const target = fileOfTarget(job.target)
-  if (existsSync(target) || existsSync(fileOfTarget(job.fallback))) {
-    // Written by an earlier run; a file that could not be converted then lies there in its own format.
-    if (!existsSync(target)) job.target = job.fallback
-    mediaCount.existing++
-    return
+  if (job.address && !await download(job)) return
+  try {
+    if (job.extension === 'svg' && isActiveDrawing(job.source)) {
+      job.done = job.missing = true
+      missingMedia.add(job.path)
+      record.files[job.path] = { missing: 'a drawing with a script in it' }
+      note(`NOT TAKEN OVER ${job.path}: a drawing with a script in it`)
+      return
+    }
+    await place(job)
+    record.files[job.path] = { target: job.target }
+    job.done = true
   }
-  mkdirSync(dirname(target), { recursive: true })
+  finally {
+    if (job.address) rmSync(job.source, { force: true })
+  }
+}
+
+/**
+ * Finds the place of a file. What lies there already is either this very file
+ * (an earlier run without a record) or another one, which stays; then the
+ * next number is tried.
+ */
+async function place(job) {
+  for (;;) {
+    const converted = nameOf(job)
+    const plain = nameOf(job, job.extension)
+    const stem = converted.replace(/\.[a-z0-9]+$/i, '')
+    const others = job.convert ? ['avif', 'jpg', 'jpeg', 'png', 'webp'].map(extension => `${stem}.${extension}`) : []
+    const present = [...new Set([converted, plain, ...others])].filter(target => existsSync(fileOfTarget(target)))
+    if (!present.length) {
+      mkdirSync(dirname(fileOfTarget(converted)), { recursive: true })
+      job.target = converted
+      job.fallback = plain
+      return storeMedia(job, fileOfTarget(converted))
+    }
+    for (const target of present) {
+      if (await isSameFile(job.source, fileOfTarget(target), job.convert)) {
+        job.target = target
+        mediaCount.existing++
+        return
+      }
+    }
+    do job.count++
+    while (isTaken(nameOf(job)))
+    reserve(nameOf(job))
+  }
+}
+
+/** Written beside its place and moved there whole: a run that is cut off leaves no half file that a later one takes for done. */
+async function placeWhole(target, writeTo) {
+  await writeTo(`${target}.part`)
+  written += statSync(`${target}.part`).size
+  renameSync(`${target}.part`, target)
+}
+const placeCopy = (source, target) => placeWhole(target, part => copyFileSync(source, part))
+
+async function storeMedia(job, target) {
   if (!job.convert) {
-    copyFileSync(job.source, target)
+    await placeCopy(job.source, target)
     mediaCount.copied++
     return
   }
   try {
-    const meta = await sharp(job.source).metadata()
+    // From memory: Windows does not let go of a file sharp has opened itself.
+    const image = readFileSync(job.source)
+    const meta = await sharp(image).metadata()
     // An animation has several pages: it stays what it is.
     if ((meta.pages ?? 1) > 1) throw new Error('animated')
     // Photos are rotated the way their EXIF data demands; from 5 on that swaps the sides.
     const width = (meta.orientation ?? 1) >= 5 ? meta.height : meta.width
-    const encode = step => sharp(job.source).rotate().resize(step ? { width: step } : undefined).avif({ quality: AVIF_QUALITY, effort: 4 })
+    const encode = step => sharp(image).rotate().resize(step ? { width: step } : undefined).avif({ quality: AVIF_QUALITY, effort: AVIF_EFFORT })
     for (const step of MEDIA_STEPS) {
       if (step >= width) continue
-      await encode(step).toFile(fileOfTarget(stepTarget(job.target, step)))
+      await placeWhole(fileOfTarget(stepTarget(job.target, step)), part => encode(step).toFile(part))
       mediaCount.steps++
     }
-    if (keepOriginals) copyFileSync(job.source, target)
-    else await encode().toFile(target)
+    if (keepOriginals) await placeCopy(job.source, target)
+    else await placeWhole(target, part => encode().toFile(part))
     mediaCount.converted++
   }
   catch (error) {
     // What cannot be converted is kept in its own format rather than lost.
     job.target = job.fallback
-    copyFileSync(job.source, fileOfTarget(job.target))
+    await placeCopy(job.source, fileOfTarget(job.target))
     mediaCount.failed++
     if (error.message !== 'animated') note(`NOT CONVERTED ${job.path}: ${error.message}`)
   }
 }
 
+const unfinished = () => [...jobs.values()].filter(job => job && !job.done)
+
 async function writeAllMedia() {
-  const queue = [...jobs.values()].filter(Boolean)
+  // What failed before comes last: it must not use up every portion.
+  const queue = unfinished().sort((a, b) => a.tries - b.tries)
   if (!queue.length) return
   console.log(`Media library: ${queue.length} files …`)
-  let done = 0
+  let count = 0
   const worker = async () => {
-    for (let job = queue.shift(); job; job = queue.shift()) {
+    while (queue.length && !offline && !portionIsFull()) {
+      const job = queue.shift()
       await writeMedia(job)
-      if (++done % 100 === 0) console.log(`  ${done} files`)
+      if (!job.done && !offline) queue.push(job)
+      if (++count % 100 === 0) console.log(`  ${count} files`)
+      if (count % 10 === 0) writeResult()
     }
   }
-  await Promise.all(Array.from({ length: Math.max(1, Math.min(4, availableParallelism())) }, worker))
+  await Promise.all(Array.from({ length: WORKERS }, worker))
+  if (!offline && doubted.length && record.good.length && !await oldBlogIsThere()) giveUp()
+  doubted = []
+}
+
+/** The numbers of the run so far, for the one who started it. */
+function writeResult(more = {}) {
+  if (!dryRun) record.save()
+  if (!resultFile) return
+  const all = [...jobs.values()].filter(Boolean)
+  writeFileSync(resultFile, JSON.stringify({
+    files: all.length,
+    // One more as long as the texts were not looked through for files.
+    left: unfinished().length || (mediaOnly && !record.searched ? 1 : 0),
+    // Falls with every file and with every try, as long as the run advances.
+    open: unfinished().reduce((sum, job) => sum + 2 - job.tries, 0),
+    missing: missingMedia.size,
+    offline,
+    ...more
+  }))
 }
 
 const unknownMedia = new Set()
@@ -534,15 +874,23 @@ function mediaUrl(address) {
   catch {
     return null
   }
-  if (!isOwnHost(url.host)) return null
-  const path = uploadPathOfUrl(url.href)
-  if (!path) return null
-  // A scaled copy (`photo-300x200.jpg`, `photo-scaled.jpg`) leads back to its original.
-  const candidates = [path, path.replace(/-\d+x\d+(\.[a-z0-9]+)$/i, '$1'), path.replace(/-scaled(\.[a-z0-9]+)$/i, '$1')]
-  const known = candidates.find(candidate => originals.has(candidate))
+  const file = fileKey(url.href)
+  if (!file) return null
+  // A scaled copy (`photo-300x200.jpg`) leads back to its original, which WordPress may have scaled as well (`photo-scaled.jpg`).
+  const forms = (name) => {
+    const whole = name.replace(/-\d+x\d+(\.[a-z0-9]+)$/i, '$1')
+    return [name, whole, whole.replace(/(\.[a-z0-9]+)$/i, '-scaled$1'), whole.replace(/-scaled(\.[a-z0-9]+)$/i, '$1')]
+  }
+  const own = isOwnHost(file.host) ? uploadPathOfUrl(file.href) : undefined
+  // The media library may lie on another host; it names every address there.
+  const known = forms(file.key).map(form => pathByAddress.get(form)).find(Boolean) ?? (own && forms(own).find(form => originals.has(form)))
+  if (!known && !own) return null
+  const path = own ?? known
   // A file that lies in the folder without an entry in the media library is taken along.
-  const job = plan(known ?? path, originals.get(known ?? path))
-  if (!job) {
+  let job = plan(known ?? path, originals.get(known ?? path), file.href)
+  // The original is gone, but the old blog may still have the copy the text shows.
+  if (job?.missing && own && known !== own) job = plan(own, undefined, file.href)
+  if (!job || job.missing) {
     unknownMedia.add(path)
     return null
   }
@@ -733,9 +1081,6 @@ const termNames = (item, kind) => [...new Set(item.terms
   .filter(term => term.kind === kind && term.name && term.slug !== 'uncategorized')
   .map(term => decodeHTML(term.name)))]
 
-const postsDir = join(siteDir, 'content', 'posts')
-const pagesDir = join(siteDir, 'content', 'pages')
-
 /** Numbers of the posts the site already has, with their file. */
 function existingPostIds() {
   const ids = new Map()
@@ -754,6 +1099,17 @@ function write(file, content) {
 }
 
 const count = { posts: 0, pages: 0, drafts: 0, existing: 0, shortcodes: 0 }
+
+const EXAMPLES = fileURLToPath(new URL('../sites/demo/content/pages', import.meta.url))
+/** A page a new blog begins with, as nobody has touched it: it makes way for the one of the old blog. */
+function isExample(file) {
+  const plain = path => readFileSync(path, 'utf8').replace(/\r\n/g, '\n').trim()
+  const page = plain(file)
+  if (page.endsWith('\n---\n\nHere is room for a few words about you and your blog.')) return true
+  const example = join(EXAMPLES, basename(file))
+  return existsSync(example) && plain(example) === page
+}
+
 const SHORTCODE = /\[\/?[a-z][a-z0-9_-]*(?:\s[^\]\n]*)?\]/i
 
 function writeEntries() {
@@ -766,11 +1122,14 @@ function writeEntries() {
     const date = /^\d{4}-\d{2}-\d{2}/.test(item.date) && !item.date.startsWith('0000') ? item.date.slice(0, 10) : today
     const name = stemOf.get(item.id)
     const file = join(postsDir, `${name}.md`)
-    if (existsSync(file) || (postIds.has(item.id) && postIds.get(item.id) !== `${name}.md`)) {
+    const number = numberOf.get(item.id)
+    if (existsSync(file) || postIds.has(number)) {
       count.existing++
-      if (!existsSync(file)) note(`SKIPPED post ${item.id}: the number is taken by ${postIds.get(item.id)}`)
+      note(`SKIPPED post ${item.id}: it is there already as ${existsSync(file) ? `${name}.md` : postIds.get(number)}`)
       continue
     }
+    if (number !== item.id) note(`NEW NUMBER ${number} for post ${item.id} ${name}: another post has the old one`)
+    if (item.locked) note(`PASSWORD: post ${item.id} ${name} is a draft now`)
     let body
     try {
       body = toMarkdownText(item.content, item.id)
@@ -788,7 +1147,7 @@ function writeEntries() {
     const thumbnailPath = thumbnail ? pathById.get(thumbnail) : undefined
     const image = thumbnailPath ? mediaUrl(`${oldBase}wp-content/uploads/${thumbnailPath}`) : undefined
     write(file, frontMatter({
-      postId: Number(item.id),
+      postId: Number(number),
       title: decodeHTML(item.title).trim() || `(${item.id})`,
       description: describe(item),
       date,
@@ -808,8 +1167,10 @@ function writeEntries() {
     if (names.has(`page:${slug}`)) slug = `${slug}-${item.id}`
     names.add(`page:${slug}`)
     const file = join(pagesDir, `${slug}.md`)
-    if (existsSync(file)) {
+    if (item.locked) note(`PASSWORD: page ${item.id} ${slug} is a draft now`)
+    if (existsSync(file) && !isExample(file)) {
       count.existing++
+      note(`SKIPPED page ${item.id} "${decodeHTML(item.title).trim()}": there is a page ${slug} already`)
       continue
     }
     let body
@@ -878,7 +1239,8 @@ function writePermalinks() {
     return false
   }
   for (const key of changed) doc.setIn(['permalinks', key], wanted[key])
-  write(settingsFile, doc.toString())
+  // Written as the administration does, so that only what is new changes.
+  write(settingsFile, doc.toString({ lineWidth: 0, flowCollectionPadding: false }))
   return true
 }
 
@@ -956,13 +1318,48 @@ function writeRedirects() {
 
 // --- Run ---------------------------------------------------------------------
 
-if (!uploadsDir) console.log('No --uploads folder: images and files keep the addresses of the old blog.')
+if (!uploadsDir && !fetching) console.log('Neither --uploads nor --fetch: images and files keep the addresses of the old blog.')
 
-// The files first: whether an image could be converted decides its address.
-if (!dryRun) await writeAllMedia()
+/** Reads every text once, so that the files are planned that have no entry in the media library. */
+function planTexts() {
+  for (const item of entries) {
+    try {
+      toMarkdownText(item.content, item.id)
+    }
+    catch {
+      // Reported when the texts are written.
+    }
+  }
+}
+
+// The files first: whether an image could be fetched and converted decides its address.
+if (dryRun) planTexts()
+else {
+  await writeAllMedia()
+  // Files only the texts name; and once more, because where an original is
+  // missing the copy in the text comes into play only then. In a run by
+  // portions this waits for the last one.
+  while (!unfinished().length && !(goingOn && record.searched)) {
+    planTexts()
+    if (unfinished().length) await writeAllMedia()
+    else record.searched = true
+    if (!goingOn && record.searched) break
+  }
+  if (downloads) rmSync(downloads, { recursive: true, force: true })
+  // Node on Windows crashes if it is ended while connections are being closed.
+  if (fetching) await new Promise(resolve => setTimeout(resolve, 300))
+}
+writeResult()
+if (offline) fail('The old blog does not answer. Nothing but the files fetched so far was written.')
+if (mediaOnly) {
+  const left = unfinished().length
+  console.log(`media library: ${left} files left, ${missingMedia.size} missing.`)
+  process.exit(0)
+}
+// Addresses in the texts depend on every file: with some left they would be wrong for good.
+if (!dryRun && unfinished().length) fail('The time was up before all files were written. Run the import again to go on.')
+
 writeEntries()
-// Files the texts refer to that have no entry in the media library were planned while the texts were written.
-if (!dryRun) await writeAllMedia()
 const categoriesAdded = writeCategories()
 const permalinksWritten = writePermalinks()
 const redirectsAdded = writeRedirects()
@@ -988,7 +1385,7 @@ const summary = [
   dryRun
     ? `media library: ${[...jobs.values()].filter(Boolean).length} files would be written`
     : `media library: ${mediaCount.converted} images converted with ${mediaCount.steps} narrower versions, ${mediaCount.copied + mediaCount.failed} files copied, ${mediaCount.existing} already there`,
-  `files of the media library missing in the uploads folder: ${missingMedia.size}`,
+  `files that could not be found: ${missingMedia.size}`,
   `originals missing, widest scaled copy used instead: ${scaledOnly.length}`,
   `texts with shortcodes left in them: ${count.shortcodes}`,
   ...[...skippedTypes].map(([type, number]) => `not imported: ${number} × ${type}`)
@@ -1000,6 +1397,7 @@ const details = [
   ...[...unknownMedia].filter(path => !missingMedia.has(path)).sort().map(path => `MISSING ${path} (referred to in a text)`)
 ]
 console.log(summary.join('\n'))
+writeResult({ posts: count.posts, pages: count.pages, drafts: count.drafts, existing: count.existing })
 if (!dryRun) {
   const reportFile = join(siteDir, '.data', 'import-report.txt')
   write(reportFile, [...summary, '', ...details].join('\n') + '\n')

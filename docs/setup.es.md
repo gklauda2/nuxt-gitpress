@@ -99,7 +99,16 @@ Si varias personas escriben para el blog, cada una necesita una cuenta propia. S
 ## Parte 3 (opcional): Traerte un blog de WordPress
 
 1. En WordPress: «Herramientas» → «Exportar» → «Todo el contenido» → «Descargar el archivo de exportación». Obtienes un archivo XML.
-2. Copia la carpeta `wp-content/uploads` del servidor del blog antiguo a tu ordenador (por SFTP o con el gestor de archivos de tu proveedor). Sin ella los textos se importan, pero las imágenes siguen apuntando al blog antiguo.
+2. En la administración de tu blog nuevo, abre «Ajustes» → «Importar un blog de WordPress» y elige el archivo. Ves lo que contiene; después inicia la importación.
+
+Del resto se encarga GitHub: recoge las imágenes del blog antiguo, las convierte y lo pone todo de una vez en tu blog nuevo. En un blog pequeño tarda minutos, y en uno con miles de imágenes, horas; mientras tanto puedes cerrar la ventana. Deja el blog antiguo en línea hasta que termine la importación. Si se detiene a medias, «Continuar» sigue donde se quedó.
+
+### Con un comando
+
+También puedes importar en tu propio ordenador, por ejemplo si el blog antiguo ya no está en línea y tienes una copia de sus archivos.
+
+1. Consigue el archivo de exportación como se explica arriba.
+2. Copia la carpeta `wp-content/uploads` del servidor del blog antiguo a tu ordenador (por SFTP o con el gestor de archivos de tu proveedor). Si el blog antiguo sigue en línea, puedes prescindir de ella y escribir abajo `--fetch` en lugar de `--uploads ruta/a/uploads`.
 3. Elimina las entradas y páginas de ejemplo (`content/posts/*`, `content/pages/*`), salvo que quieras conservarlas.
 4. En la carpeta de tu blog, mira primero qué pasaría y después importa:
 
@@ -108,16 +117,16 @@ Si varias personas escriben para el blog, cada una necesita una cuenta propia. S
    npm run import -- ruta/al/export.xml --uploads ruta/a/uploads
    ```
 
-Qué hace la importación:
+### Qué hace la importación
 
-- Las entradas y las páginas se convierten en archivos Markdown. Una entrada conserva su número; su dirección sigue siendo la misma: la importación lee en la exportación cómo formaba sus direcciones el blog antiguo y lo escribe en `content/settings.yml` (`permalinks`). Una dirección que no puede mantener se anota en `content/redirects.yml` y se redirige a la nueva. Si el blog antiguo listaba las categorías o las etiquetas bajo otras palabras que `/category/` y `/tag/`, añade `--category-base <palabra>` o `--tag-base <palabra>` al comando. Los enlaces entre tus entradas, a páginas, categorías y etiquetas se reescriben con las nuevas direcciones.
-- Los borradores y las entradas privadas y programadas se convierten en borradores. Las entradas fijas se convierten en entradas ancladas.
+- Las entradas y las páginas se convierten en archivos Markdown. Una entrada conserva su número, salvo que aquí ya lo tenga otra entrada; su dirección sigue siendo la misma: la importación lee en la exportación cómo formaba sus direcciones el blog antiguo y lo escribe en `content/settings.yml` (`permalinks`). Una dirección que no puede mantener se anota en `content/redirects.yml` y se redirige a la nueva. Si el blog antiguo listaba las categorías o las etiquetas bajo otras palabras que `/category/` y `/tag/`, añade `--category-base <palabra>` o `--tag-base <palabra>` al comando. Los enlaces entre tus entradas, a páginas, categorías y etiquetas se reescriben con las nuevas direcciones.
+- Los borradores y las entradas privadas y programadas se convierten en borradores, al igual que las entradas con contraseña. Las entradas fijas se convierten en entradas ancladas.
 - Las categorías conservan su árbol (`content/categories.yml`); las etiquetas se toman tal cual.
 - Cada archivo de la biblioteca de medios se copia a `public/uploads/<año>/<mes>/`. JPEG, PNG y WebP se convierten a AVIF y reciben versiones más estrechas para pantallas pequeñas, exactamente igual que al subir un archivo en la administración. Con `--keep-originals` los archivos se quedan en su formato y solo reciben las versiones más estrechas.
 - Las miniaturas que generó WordPress (`foto-300x200.jpg`) no se importan; las referencias a ellas llevan al original. Si un original ha desaparecido, lo sustituye la miniatura más ancha.
 - No se sobrescribe nada de lo que ya existe. Si la ejecución se interrumpe, vuelve a lanzarla: continúa donde se detuvo. Con miles de imágenes la conversión tarda un rato.
 
-Qué no hace:
+### Qué no hace
 
 - Los comentarios, usuarios, menús, widgets y ajustes del tema no se importan. Construye el menú en `content/settings.yml` y la barra lateral en `content/sidebar/`.
 - Los shortcodes de plugins (formularios, sliders y similares) se quedan en el texto tal cual. `[caption]` y `[gallery]` se convierten.
