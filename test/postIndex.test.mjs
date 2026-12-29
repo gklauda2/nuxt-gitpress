@@ -21,13 +21,13 @@ test('the index holds the posts of every language, and nothing of their text', (
   const dir = mkdtempSync(join(tmpdir(), 'gitpress-index-'))
   try {
     for (const folder of ['posts', 'fr/posts', 'pages']) mkdirSync(join(dir, folder), { recursive: true })
-    const post = '---\npostId: 7\ntitle: "One"\ncategories: [News]\npinned: true\n---\n\nSecret text\n'
+    const post = '---\npostId: 7\ntitle: "One"\ncategories: [News]\ntags: [One, Two]\npinned: true\n---\n\nSecret text\n'
     writeFileSync(join(dir, 'posts/2026-01-02-one.md'), post)
     writeFileSync(join(dir, 'fr/posts/2026-01-02-one.md'), post.replace('One', 'Un'))
     writeFileSync(join(dir, 'pages/about.md'), post)
     const index = postIndexOf(dir)
     assert.deepEqual(Object.values(index).map(entry => entry.title).sort(), ['One', 'Un'])
-    assert.deepEqual(index[`2026-01-02-one:${gitChecksum(Buffer.from(post))}`], { postId: 7, title: 'One', date: '2026-01-02', categories: ['News'], pinned: true, featured: false, isDraft: false })
+    assert.deepEqual(index[`2026-01-02-one:${gitChecksum(Buffer.from(post))}`], { postId: 7, title: 'One', date: '2026-01-02', categories: ['News'], tags: ['One', 'Two'], pinned: true, featured: false, isDraft: false })
     assert.equal(JSON.stringify(index).includes('Secret'), false)
   }
   finally {

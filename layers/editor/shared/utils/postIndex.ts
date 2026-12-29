@@ -4,6 +4,7 @@ export interface IndexedPost {
   title: string
   date: string
   categories: string[]
+  tags: string[]
   pinned: boolean
   featured: boolean
   isDraft: boolean

@@ -20,7 +20,7 @@ const { code, direction } = useEditingLanguage()
 
 // The posts take longer than the tree, which does not wait for them: until
 // they are there only the counts are missing.
-const { data: posts, status: postsStatus, error: postsError, refresh: retryPosts } = useLazyAsyncData(`admin-categories-posts-${code}`, () => store.loadPosts(), { default: () => [] as Array<{ categories: string[] }> })
+const { data: posts, status: postsStatus, error: postsError, refresh: retryPosts } = useLazyAsyncData(`admin-categories-posts-${code}`, () => store.loadPosts(), { default: () => [] as PostTerms[] })
 const counted = computed(() => postsStatus.value === 'success')
 const counting = computed(() => !counted.value && postsStatus.value !== 'error')
 // The turning signs at the counts are only visible: the same in words.

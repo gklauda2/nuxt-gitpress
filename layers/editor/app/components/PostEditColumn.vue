@@ -41,6 +41,9 @@ const detailsOpen = ref(props.isNew)
 watch(() => props.problem, (problem) => {
   if (problem) detailsOpen.value = true
 })
+
+// What can be chosen is only asked for once the fields are on show.
+const { categories, tags, loading, failed, load } = useTermOptions(detailsOpen)
 </script>
 
 <template>
@@ -128,23 +131,23 @@ watch(() => props.problem, (problem) => {
             <USwitch v-model="draft.isDraft" />
           </UFormField>
 
-          <UFormField :label="t('editor.post.fields.categories')">
-            <UInputTags
-              v-model="draft.categories"
-              :dir="direction"
-              :placeholder="t('editor.post.fields.termsPlaceholder')"
-              class="w-full"
-            />
-          </UFormField>
+          <TermField
+            v-model="draft.categories"
+            :label="t('editor.post.fields.categories')"
+            :options="categories"
+            :loading="loading"
+            :failed="failed"
+            @retry="load"
+          />
 
-          <UFormField :label="t('editor.post.fields.tags')">
-            <UInputTags
-              v-model="draft.tags"
-              :dir="direction"
-              :placeholder="t('editor.post.fields.termsPlaceholder')"
-              class="w-full"
-            />
-          </UFormField>
+          <TermField
+            v-model="draft.tags"
+            :label="t('editor.post.fields.tags')"
+            :options="tags"
+            :loading="loading"
+            :failed="failed"
+            @retry="load"
+          />
 
           <UFormField
             :label="t('editor.post.fields.image')"

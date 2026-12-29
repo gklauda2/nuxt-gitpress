@@ -8,6 +8,7 @@ export interface PostSummary {
   title: string
   date: string
   categories: string[]
+  tags: string[]
   pinned: boolean
   featured: boolean
   isDraft: boolean
@@ -44,6 +45,10 @@ function loadPostIndex(): Promise<PostIndex> {
   return postIndex
 }
 
+// Posts the index does not know, once they were read: after a large import
+// that can be the whole blog.
+const readPosts: PostIndex = {}
+
 /** The two switches of a post that the list changes directly. */
 export type PostFlag = 'featured' | 'pinned'
 
@@ -73,6 +78,7 @@ export function usePostStore() {
       title: draft.title,
       date: draft.date,
       categories: draft.categories,
+      tags: draft.tags,
       pinned: draft.pinned,
       featured: draft.featured,
       isDraft: draft.isDraft,
@@ -80,10 +86,10 @@ export function usePostStore() {
     }
   }
 
-  /** The categories of every post, drafts included. */
-  async function listCategories(): Promise<string[][]> {
-    if (!files.canSave.value) return (await builtPosts().select('categories').all()).map(post => asList(post.categories))
-    return (await loadSummaries(await files.names())).map(post => post.categories)
+  /** The categories and tags of every post, drafts included. */
+  async function listTerms(): Promise<PostTerms[]> {
+    const posts = files.canSave.value ? await loadSummaries(await files.names()) : await builtPosts().select('categories', 'tags').all()
+    return posts.map(({ categories, tags }) => ({ categories: asList(categories), tags: asList(tags) }))
   }
 
   const stemOf = (collectionStem: string) => collectionStem.slice(collectionStem.lastIndexOf('/') + 1)
@@ -109,18 +115,22 @@ export function usePostStore() {
     if (!entries.length) return []
     if (files.canSave.value) {
       const index = await loadPostIndex()
-      const known = (entry: PostEntry) => index[postIndexKey(entry.stem, entry.sha)]
-      const read = new Map((await files.read(entries.filter(entry => !known(entry)))).map(file => [file.stem, file]))
+      const keyOf = (entry: PostEntry) => postIndexKey(entry.stem, entry.sha)
+      const known = (entry: PostEntry) => index[keyOf(entry)] ?? readPosts[keyOf(entry)]
+      const read = new Map((await files.read(entries.filter(entry => !known(entry)))).map(file => [keyOf(file), summary(file, draftFromFile(file.stem, file.raw))]))
       return entries.flatMap((entry) => {
         const post = known(entry)
         if (post) return [{ ...post, stem: entry.stem, stored: { ...entry, raw: '' } }]
-        const stored = read.get(entry.stem)
-        return stored ? [summary(stored, draftFromFile(stored.stem, stored.raw))] : []
+        const fresh = read.get(keyOf(entry))
+        if (!fresh) return []
+        const { stem: _stem, stored: _stored, ...kept } = fresh
+        readPosts[keyOf(entry)] = kept
+        return [fresh]
       })
     }
     const posts = await queryCollection('posts')
       .where('stem', 'IN', entries.map(entry => `${dir}/${entry.stem}`))
-      .select('stem', 'postId', 'title', 'date', 'categories', 'pinned', 'featured', 'draft')
+      .select('stem', 'postId', 'title', 'date', 'categories', 'tags', 'pinned', 'featured', 'draft')
       .all()
     return posts.map((post) => {
       const stem = stemOf(post.stem)
@@ -130,6 +140,7 @@ export function usePostStore() {
         title: post.title ?? '',
         date: post.date,
         categories: [...post.categories],
+        tags: [...post.tags],
         pinned: post.pinned,
         featured: post.featured,
         isDraft: post.draft,
@@ -177,19 +188,17 @@ export function usePostStore() {
     return result
   }
 
-  /**
-   * The next free number for a new post. The build knows the numbers of the
-   * posts it was built with; the ones added since are read.
-   */
+  /** The next free number for a new post, over all languages. */
   async function nextPostId(): Promise<number> {
-    const built = await queryCollection('posts').select('stem', 'postId').all()
-    const ids = built.map(post => post.postId)
+    let posts: Array<{ postId: number }>
     if (files.canSave.value) {
-      const known = new Set(built.map(post => stemOf(post.stem)))
-      const added = (await files.names()).filter(entry => !known.has(entry.stem))
-      ids.push(...(await loadSummaries(added)).map(post => post.postId))
+      const names = await Promise.all([files, ...otherFiles.map(other => other.files)].map(folder => folder.names()))
+      // The index as well: the number of a post deleted since stays taken.
+      posts = [...Object.values(await loadPostIndex()), ...await loadSummaries(names.flat())]
+    } else {
+      posts = await queryCollection('posts').select('postId').all()
     }
-    return Math.max(0, ...ids) + 1
+    return posts.reduce((highest, post) => Math.max(highest, post.postId), 0) + 1
   }
 
   /** `null` if the post does not exist. */
@@ -309,5 +318,5 @@ export function usePostStore() {
     }
   }
 
-  return { canSave: files.canSave, listCategories, listEntries, loadSummaries, searchSections, nextPostId, loadPost, loadOriginal, translationsOf, savePost, setFlag, deletePost }
+  return { canSave: files.canSave, listTerms, listEntries, loadSummaries, searchSections, nextPostId, loadPost, loadOriginal, translationsOf, savePost, setFlag, deletePost }
 }

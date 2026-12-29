@@ -23,8 +23,8 @@ export function postIndexOf(contentDir: string): PostIndex {
       const content = readFileSync(join(dir, name))
       const stem = name.slice(0, -'.md'.length)
       try {
-        const { postId, title, date, categories, pinned, featured, isDraft } = draftFromFile(stem, content.toString('utf8'))
-        index[postIndexKey(stem, gitChecksum(content))] = { postId, title, date, categories, pinned, featured, isDraft }
+        const { postId, title, date, categories, tags, pinned, featured, isDraft } = draftFromFile(stem, content.toString('utf8'))
+        index[postIndexKey(stem, gitChecksum(content))] = { postId, title, date, categories, tags, pinned, featured, isDraft }
       }
       catch {
         // A post that cannot be read here is read from GitHub like a changed one.
@@ -48,7 +48,7 @@ export default defineNuxtModule({
     })
     addTypeTemplate({
       filename: 'types/gitpress-post-index.d.ts',
-      getContents: () => `declare module '#gitpress/post-index' {\n  const index: Record<string, { postId: number, title: string, date: string, categories: string[], pinned: boolean, featured: boolean, isDraft: boolean }>\n  export default index\n}\n`
+      getContents: () => `declare module '#gitpress/post-index' {\n  const index: Record<string, { postId: number, title: string, date: string, categories: string[], tags: string[], pinned: boolean, featured: boolean, isDraft: boolean }>\n  export default index\n}\n`
     }, { nitro: true, nuxt: true })
   }
 })
