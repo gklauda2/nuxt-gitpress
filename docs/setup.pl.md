@@ -90,7 +90,7 @@ Jeśli na blogu pisze kilka osób, każda z nich potrzebuje własnego konta. Zap
    | Plik | Co zmienić |
    |---|---|
    | `content/settings.yml` | tytuł, podtytuł, menu, kanały, stopka. Pole `url` zostaw puste, dopóki nie znasz adresu witryny (część 6). |
-   | `nuxt.config.ts` | `defaultLocale`: język bloga (`en`, `de`, `fr`, `it`, `es`, `nl`, `pl`, `pt`, `sv`, `cs`) |
+   | `nuxt.config.ts` | `defaultLocale`: język bloga (`en`, `de`, `fr`, `it`, `es`, `nl`, `pl`, `pt`, `sv`, `cs`, `ar`) |
    | `public/images/` | obraz nagłówka i ikona; ich ścieżki są w `settings.yml` |
    | `content/posts/`, `content/pages/`, `content/sidebar/` | usuń przykłady, których nie chcesz |
 

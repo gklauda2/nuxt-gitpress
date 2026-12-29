@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { FormError } from '@nuxt/ui'
 import type { StoredSettings } from '../composables/useSettingsStore'
-import { CONTENT_LANGUAGES } from '../../../../languages.mjs'
+import { CONTENT_LANGUAGES, textDirection } from '../../../../languages.mjs'
 
 // The settings of the blog: a form for `content/settings.yml`. Saving writes
 // the whole file as one commit.
@@ -40,6 +40,9 @@ const mainLanguage = computed({
     draft.value.languages = [code, ...draft.value.languages.filter(other => other !== code)]
   }
 })
+// The texts below run in the direction of their language, not of the interface.
+const { defaultLocale } = useNuxtApp().$i18n
+const mainDirection = computed(() => textDirection(mainLanguage.value || defaultLocale))
 const otherLanguages = computed(() => draft.value.languages.length > 1 ? draft.value.languages.slice(1) : [])
 const translationTabs = computed(() => otherLanguages.value.map(code => ({ value: code, label: languageName(code) })))
 // The tab in front; if its language is taken out of the blog, the first one.
@@ -160,7 +163,7 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.settin
         >
           <UInput
             v-model="draft.title"
-            dir="auto"
+            :dir="mainDirection"
             class="w-full"
           />
         </UFormField>
@@ -172,7 +175,7 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.settin
         >
           <UInput
             v-model="draft.tagline"
-            dir="auto"
+            :dir="mainDirection"
             class="w-full"
           />
         </UFormField>
@@ -184,6 +187,7 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.settin
         >
           <UInput
             v-model="draft.url"
+            dir="ltr"
             type="url"
             placeholder="https://example.org"
             spellcheck="false"
@@ -235,7 +239,7 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.settin
         >
           <UInput
             v-model="draft.footer"
-            dir="auto"
+            :dir="mainDirection"
             class="w-full"
           />
         </UFormField>
@@ -270,7 +274,7 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.settin
             >
               <UInput
                 v-model="row.label"
-                dir="auto"
+                :dir="mainDirection"
                 class="w-full"
               />
             </UFormField>
@@ -281,6 +285,7 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.settin
             >
               <UInput
                 v-model="row.to"
+                dir="ltr"
                 placeholder="/about"
                 class="w-full"
               />
@@ -363,7 +368,7 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.settin
                 <UFormField :label="t('editor.settings.fields.title')">
                   <UInput
                     v-model="draft.translations[item.value]!.title"
-                    dir="auto"
+                    :dir="textDirection(item.value)"
                     :placeholder="draft.title"
                     :lang="item.value"
                     class="w-full"
@@ -372,7 +377,7 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.settin
                 <UFormField :label="t('editor.settings.fields.tagline')">
                   <UInput
                     v-model="draft.translations[item.value]!.tagline"
-                    dir="auto"
+                    :dir="textDirection(item.value)"
                     :placeholder="draft.tagline"
                     :lang="item.value"
                     class="w-full"
@@ -381,7 +386,7 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.settin
                 <UFormField :label="t('editor.settings.fields.footer')">
                   <UInput
                     v-model="draft.translations[item.value]!.footer"
-                    dir="auto"
+                    :dir="textDirection(item.value)"
                     :placeholder="draft.footer"
                     :lang="item.value"
                     class="w-full"
@@ -394,7 +399,7 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.settin
                 >
                   <UInput
                     v-model="draft.translations[item.value]!.menu[index]"
-                    dir="auto"
+                    :dir="textDirection(item.value)"
                     :placeholder="entry.label"
                     :lang="item.value"
                     class="w-full"
@@ -435,7 +440,7 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.settin
             >
               <UInput
                 v-model="row.label"
-                dir="auto"
+                :dir="mainDirection"
                 class="w-full"
               />
             </UFormField>
@@ -445,20 +450,22 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.settin
               required
             >
               <!-- The icon as the site will show it, as soon as the name has the right form. -->
-              <UInput
-                v-model="row.icon"
-                placeholder="i-simple-icons-mastodon"
-                spellcheck="false"
-                class="w-full"
-              >
-                <template #leading>
-                  <UIcon
-                    :name="ICON_NAME_PATTERN.test(row.icon) ? row.icon : 'i-lucide-circle-dashed'"
-                    class="size-4"
-                    aria-hidden="true"
-                  />
-                </template>
-              </UInput>
+              <div dir="ltr">
+                <UInput
+                  v-model="row.icon"
+                  placeholder="i-simple-icons-mastodon"
+                  spellcheck="false"
+                  class="w-full"
+                >
+                  <template #leading>
+                    <UIcon
+                      :name="ICON_NAME_PATTERN.test(row.icon) ? row.icon : 'i-lucide-circle-dashed'"
+                      class="size-4"
+                      aria-hidden="true"
+                    />
+                  </template>
+                </UInput>
+              </div>
             </UFormField>
             <UFormField
               :name="`channels.${index}.to`"
@@ -467,6 +474,7 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.settin
             >
               <UInput
                 v-model="row.to"
+                dir="ltr"
                 type="url"
                 placeholder="https://"
                 class="w-full"

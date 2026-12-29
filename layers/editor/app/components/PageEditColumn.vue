@@ -13,6 +13,8 @@ const props = defineProps<{
 }>()
 
 const { t } = useI18n()
+// Texts of the blog run in the direction of their language, not of the interface.
+const { direction } = useEditingLanguage()
 
 // For a new page the slug follows the title until it is changed by hand. An
 // existing page keeps its slug unless someone changes it on purpose: it is
@@ -74,7 +76,7 @@ watch(() => props.problem, (problem) => {
           >
             <UInput
               v-model="draft.title"
-              dir="auto"
+              :dir="direction"
               class="w-full"
             />
           </UFormField>
@@ -82,12 +84,14 @@ watch(() => props.problem, (problem) => {
           <UFormField
             :label="t('editor.post.fields.slug')"
             :hint="`/${draft.addressSlug || draft.slug || '…'}`"
+            :ui="{ hint: '[direction:ltr]' }"
             :help="linked ? t('editor.languages.linkedHelp') : isNew ? undefined : t('editor.page.slugHelp')"
             :error="slugError"
             :required="!linked"
           >
             <UInput
               v-model="slugField"
+              dir="ltr"
               :placeholder="linked ? draft.slug : undefined"
               class="w-full"
               @update:model-value="slugEdited = true"
@@ -100,7 +104,7 @@ watch(() => props.problem, (problem) => {
           >
             <UTextarea
               v-model="draft.description"
-              dir="auto"
+              :dir="direction"
               :rows="2"
               autoresize
               class="w-full"

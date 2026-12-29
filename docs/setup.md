@@ -2,7 +2,7 @@
 
 From nothing to a running blog with its own administration.
 
-In other languages: [Deutsch](setup.de.md) · [Français](setup.fr.md) · [Italiano](setup.it.md) · [Español](setup.es.md) · [Nederlands](setup.nl.md) · [Polski](setup.pl.md) · [Português](setup.pt.md) · [Svenska](setup.sv.md) · [Čeština](setup.cs.md). English and German are maintained by the author; the others are machine translations that no native speaker has reviewed yet. Where they differ, this file counts.
+In other languages: [Deutsch](setup.de.md) · [Français](setup.fr.md) · [Italiano](setup.it.md) · [Español](setup.es.md) · [Nederlands](setup.nl.md) · [Polski](setup.pl.md) · [Português](setup.pt.md) · [Svenska](setup.sv.md) · [Čeština](setup.cs.md) · [العربية](setup.ar.md). English and German are maintained by the author; the others are machine translations that no native speaker has reviewed yet. Where they differ, this file counts.
 
 At the end you have:
 
@@ -90,7 +90,7 @@ If several people write for the blog, each of them needs an account of their own
    | File | What to change |
    |---|---|
    | `content/settings.yml` | title, tagline, menu, channels, footer. Leave `url` empty until you know the address of the site (part 6). |
-   | `nuxt.config.ts` | `defaultLocale`: the language of the blog (`en`, `de`, `fr`, `it`, `es`, `nl`, `pl`, `pt`, `sv`, `cs`) |
+   | `nuxt.config.ts` | `defaultLocale`: the language of the blog (`en`, `de`, `fr`, `it`, `es`, `nl`, `pl`, `pt`, `sv`, `cs`, `ar`) |
    | `public/images/` | header image and icon; their paths are in `settings.yml` |
    | `content/posts/`, `content/pages/`, `content/sidebar/` | delete the examples you do not want |
 

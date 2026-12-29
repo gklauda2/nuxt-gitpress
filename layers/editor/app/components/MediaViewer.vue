@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useEventListener } from '@vueuse/core'
+import { textDirection } from '../../../../languages.mjs'
 import type { MediaItem } from '../composables/useMediaStore'
 
 // An image of the media library in full size, in a layer over it. The arrow
@@ -18,7 +19,7 @@ const emit = defineEmits<{
   closed: []
 }>()
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 
 function step(direction: -1 | 1) {
   if (direction < 0 ? props.hasPrevious : props.hasNext) emit('step', direction)
@@ -28,7 +29,9 @@ useEventListener(window, 'keydown', (event: KeyboardEvent) => {
   if (!open.value || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
   if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
   event.preventDefault()
-  step(event.key === 'ArrowLeft' ? -1 : 1)
+  // Where one reads from right to left, the next image is on the left.
+  const back = textDirection(locale.value) === 'rtl' ? 'ArrowRight' : 'ArrowLeft'
+  step(event.key === back ? -1 : 1)
 })
 
 // A click too many of a double click, which opened the layer, does not close it.
@@ -67,6 +70,7 @@ function onCloseAutoFocus(event: Event) {
       <!-- Always there, so that the focus does not get lost at either end. -->
       <UButton
         icon="i-lucide-chevron-left"
+        :ui="{ leadingIcon: 'rtl:-scale-x-100' }"
         color="neutral"
         size="lg"
         class="absolute top-1/2 start-2 -translate-y-1/2"
@@ -77,6 +81,7 @@ function onCloseAutoFocus(event: Event) {
       />
       <UButton
         icon="i-lucide-chevron-right"
+        :ui="{ leadingIcon: 'rtl:-scale-x-100' }"
         color="neutral"
         size="lg"
         class="absolute top-1/2 end-2 -translate-y-1/2"

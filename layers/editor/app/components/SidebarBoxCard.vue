@@ -29,6 +29,8 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useI18n()
+// Texts of the blog run in the direction of their language, not of the interface.
+const { direction } = useEditingLanguage()
 const { infoOf } = useSidebarKinds()
 
 const info = computed(() => infoOf(draft.value.kind))
@@ -174,7 +176,7 @@ const bodyId = useId()
         >
           <UInput
             v-model="draft.heading"
-            dir="auto"
+            :dir="direction"
             data-box-first-field
             class="w-full"
           />
@@ -189,6 +191,7 @@ const bodyId = useId()
         >
           <UInput
             v-model="draft.url"
+            dir="ltr"
             type="url"
             placeholder="https://"
             class="w-full"

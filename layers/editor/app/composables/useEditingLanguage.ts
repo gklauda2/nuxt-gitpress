@@ -19,6 +19,9 @@ export function useEditingLanguage() {
   // the language from here.
   if (isMultilingual) useState('content-language', () => code).value = code
 
+  // A blog with one language names it as the default locale.
+  const textLanguage = code || useNuxtApp().$i18n.defaultLocale
+
   /** The folder of a kind of content in a language, below the content folder: `en/posts`. */
   const dirOf = (dir: string, language = code) => languageFolder(language ? languageFolderName(language) : '', dir)
 
@@ -26,8 +29,9 @@ export function useEditingLanguage() {
   const queryOf = (language: string): LocationQueryRaw => (language && language !== main ? { lang: language } : {})
 
   return {
-    /** The direction the texts are written in. */
-    direction: textDirection(code || useNuxtApp().$i18n.defaultLocale),
+    /** The language of the texts and the direction it is written in, for the fields they are written in. */
+    textLanguage,
+    direction: textDirection(textLanguage),
     multilingual: isMultilingual,
     languages: blogLanguages,
     main,

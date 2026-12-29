@@ -68,11 +68,14 @@ html:root.dark:not([data-blog-preview]) {
   border-color: var(--ui-primary);
 }
 
-/* Arabic has no slanted letters: emphasis shows by weight, as in the blog. */
-.ProseMirror[dir='rtl'] :where(blockquote, em, i) {
-  font-style: normal;
-}
-
-.ProseMirror[dir='rtl'] :where(em, i) {
-  font-weight: 600;
+/* Icons that show a direction of reading turn with it. The arrows of Nuxt UI
+   do so on their own. The numbered list stays: its digits would be mirrored. */
+[dir='rtl'] .iconify:is(
+  .i-lucide\:undo, .i-lucide\:undo-2, .i-lucide\:redo,
+  .i-lucide\:list, .i-lucide\:text,
+  .i-lucide\:panel-right, .i-lucide\:corner-down-left,
+  .i-lucide\:indent-decrease, .i-lucide\:indent-increase,
+  .i-lucide\:external-link
+) {
+  transform: scaleX(-1);
 }

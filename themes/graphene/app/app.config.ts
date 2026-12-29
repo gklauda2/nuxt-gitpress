@@ -54,7 +54,7 @@ export default defineAppConfig({
         meta: 'mt-0.5 mb-0 block',
         date: 'border-b border-dotted border-ink/60 text-meta text-ink',
         description: 'prose-body mt-3 flow-root text-body text-wrap text-ink',
-        image: 'mx-auto mb-3 block h-auto w-thumb bg-frame p-1.5 sm:float-start sm:me-4 sm:mb-2',
+        image: 'mx-auto mb-3 block h-auto w-thumb bg-frame p-1.5 sm:float-left sm:rtl:float-right sm:me-4 sm:mb-2',
         footer: 'mt-1',
         more: 'inline-block rounded-sm bg-bar bg-bar-gradient px-3 py-1.5 text-meta font-bold text-bar-ink hover:opacity-85'
       },

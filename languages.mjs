@@ -8,17 +8,34 @@
 // share it.
 
 /** The languages the whole interface is translated into, the administration included. */
-export const INTERFACE_LANGUAGES = ['en', 'de', 'fr', 'it', 'es', 'nl', 'pl', 'pt', 'sv', 'cs']
+export const INTERFACE_LANGUAGES = ['en', 'de', 'fr', 'it', 'es', 'nl', 'pl', 'pt', 'sv', 'cs', 'ar']
 
 /**
  * The languages a blog can be written in: those the texts of the public pages
  * exist in ("Read more", "Search"). More than the administration speaks.
  */
-export const CONTENT_LANGUAGES = [...INTERFACE_LANGUAGES, 'ro', 'tr', 'vi', 'ar']
+export const CONTENT_LANGUAGES = [...INTERFACE_LANGUAGES, 'ro', 'tr', 'vi']
 
-const RIGHT_TO_LEFT = new Set(['ar'])
+const RIGHT_TO_LEFT = new Set(['ar', 'ckb', 'dv', 'fa', 'he', 'ps', 'sd', 'ug', 'ur', 'yi'])
 
-/** The direction a language is written in. The code may carry a country (`ar-EG`). */
+/**
+ * Which of the configured languages the administration can speak: all but
+ * those that ship with the texts of the public pages only (`ro`, `tr`, `vi`),
+ * even if a site brings the rest. Any other language a site has added counts,
+ * because its texts are the site's own.
+ *
+ * @template {string} Code
+ * @param {readonly Code[]} configured
+ * @returns {Code[]}
+ */
+export function administrationLanguages(configured) {
+  return configured.filter(code => INTERFACE_LANGUAGES.includes(code) || !CONTENT_LANGUAGES.includes(code))
+}
+
+/**
+ * The direction a language is written in. The code may carry a country (`ar-EG`).
+ * @returns {'ltr' | 'rtl'}
+ */
 export function textDirection(language) {
   return RIGHT_TO_LEFT.has(String(language ?? '').toLowerCase().split('-')[0]) ? 'rtl' : 'ltr'
 }
@@ -27,6 +44,8 @@ export function textDirection(language) {
 // short vowels are not written in Arabic, so they are missing here as well.
 const LATIN = Object.fromEntries([
   'ا=a أ=a إ=i آ=a ٱ=a ب=b ت=t ث=th ج=j ح=h خ=kh د=d ذ=dh ر=r ز=z س=s ش=sh ص=s ض=d ط=t ظ=z ع=a غ=gh',
+  'ڤ=v ٹ=t ڈ=d ڑ=r ڕ=r ڵ=l ں=n ہ=h ھ=h ۂ=h ۀ=h ۃ=a ە=a ے=y ۓ=y ې=e ێ=e ۆ=o ۇ=u ۈ=u ۋ=v ګ=g ڭ=ng',
+  'ټ=t ډ=d ړ=r ږ=g ښ=sh ځ=z څ=s ڼ=n ۍ=y ٻ=b ڀ=bh ٺ=th ٽ=t ٿ=th ڦ=ph ڄ=j ڃ=ny ڇ=ch ڌ=dh ڊ=d ڏ=d ڙ=r ڪ=k ڳ=g ڱ=ng ڻ=n',
   'ف=f ق=q ك=k ل=l م=m ن=n ه=h ة=a و=w ي=y ى=a ئ=y ؤ=w ء= پ=p چ=ch ژ=zh ک=k گ=g ی=y',
   '٠=0 ١=1 ٢=2 ٣=3 ٤=4 ٥=5 ٦=6 ٧=7 ٨=8 ٩=9 ۰=0 ۱=1 ۲=2 ۳=3 ۴=4 ۵=5 ۶=6 ۷=7 ۸=8 ۹=9'
 ].join(' ').split(' ').map(pair => pair.split('=')))
@@ -38,9 +57,25 @@ const LATIN = Object.fromEntries([
  */
 export function latinLetters(text) {
   return String(text)
+    // One form for every letter: text copied from a PDF brings the joined
+    // shapes as characters of their own, other text letter and hamza apart.
+    .replace(/[\u0600-\u06ff\ufb50-\ufdff\ufe70-\ufefc]+/g, word => word.normalize('NFKC'))
     // Vowel signs and the stroke that only stretches a word.
     .replace(/[\u0610-\u061a\u0640\u064b-\u065f\u0670]/g, '')
     .replace(/[\u0621-\u06f9]/g, char => LATIN[char] ?? char)
+}
+
+const UMLAUTS = { ä: 'ae', ö: 'oe', ü: 'ue', ß: 'ss' }
+
+/** A name as part of an address: a–z, digits and hyphens. Empty if nothing of it can be written that way. */
+export function addressPart(text) {
+  return latinLetters(text)
+    .toLowerCase()
+    .replace(/[äöüß]/g, char => UMLAUTS[char])
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
 }
 
 const KNOWN = new Set(CONTENT_LANGUAGES)

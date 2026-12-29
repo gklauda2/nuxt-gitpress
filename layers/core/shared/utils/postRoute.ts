@@ -1,5 +1,5 @@
 import { permalinks } from '#build/permalinks.mjs'
-import { latinLetters } from '../../../../languages.mjs'
+import { addressPart } from '../../../../languages.mjs'
 import { buildPermalink } from './permalinks'
 
 export interface PostRef {
@@ -65,17 +65,9 @@ export function shareImageUrl(siteUrl: string | undefined, name: string | number
   return `${base}/share/${name}.jpg`
 }
 
-const UMLAUTS: Record<string, string> = { ä: 'ae', ö: 'oe', ü: 'ue', ß: 'ss' }
-
 /** Address part for categories and tags. */
 export function termSlug(name: string): string {
-  return latinLetters(name)
-    .toLowerCase()
-    .replace(/[äöüß]/g, char => UMLAUTS[char] ?? char)
-    .normalize('NFKD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
+  return addressPart(name)
 }
 
 export function termPath(kind: 'category' | 'tag', name: string): string {

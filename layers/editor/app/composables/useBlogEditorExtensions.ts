@@ -9,7 +9,7 @@ import { readMore } from '../tiptap-extensions/readMore'
 /** Extensions of the post editor: deliberately only what a blog post needs. */
 export function useBlogEditorExtensions() {
   const media = useMediaStore()
-  const { t } = useNuxtApp().$i18n
+  const { t, locale } = useNuxtApp().$i18n
   const blogText = useBlogText()
 
   const extensions: Extensions = [
@@ -25,7 +25,7 @@ export function useBlogEditorExtensions() {
     }),
     numericOrderedList,
     imageParagraph,
-    readMore.configure({ label: t('editor.readMore.marker') }),
+    readMore.configure({ label: t('editor.readMore.marker'), language: locale.value }),
     // Replaces the image extension of UEditor (switched off there with `:image="false"`).
     // Inline, as Markdown has it: an image may stand inside a line of text. As
     // a block it would make such a paragraph invalid, and the editor then

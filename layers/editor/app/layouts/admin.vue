@@ -1,22 +1,12 @@
 <script setup lang="ts">
-import type { Locale, Messages } from '@nuxt/ui'
-import { localeContextInjectionKey } from '@nuxt/ui/composables'
-import { cs, de, en, es, fr, it, nl, pl, pt, sv } from '@nuxt/ui/locale'
 import { useLocalStorage } from '@vueuse/core'
-import { INTERFACE_LANGUAGES } from '../../../../languages.mjs'
+import { administrationLanguages } from '../../../../languages.mjs'
 
 // Images that the site does not serve yet come from the repository in the editor.
 useMediaFallback()
 
 const route = useRoute()
 const { t, locale, localeCodes, setLocale } = useI18n()
-
-// The components of Nuxt UI bring texts of their own ("Close", "Collapse
-// sidebar"), mostly as names for screen readers. They follow the language of
-// the editor as well. Listed are the languages the core ships; any other
-// falls back to English.
-const UI_LOCALES: Record<string, Locale<Messages>> = { cs, de, en, es, fr, it, nl, pl, pt, sv }
-provide(localeContextInjectionKey, computed(() => UI_LOCALES[locale.value] ?? en))
 
 // The sign-in page stands alone; everything else gets the menu.
 const hasMenu = computed(() => route.path.replace(/\/$/, '') !== '/login')
@@ -68,7 +58,7 @@ const collapsed = computed({
 // stored; every load of the editor decides anew.
 if (import.meta.client) {
   // The language of the blog may be one the administration does not speak.
-  const spoken = localeCodes.value.filter(code => INTERFACE_LANGUAGES.includes(code))
+  const spoken = administrationLanguages(localeCodes.value)
   const wanted = matchBrowserLocale(navigator.languages, spoken) ?? (spoken.includes(locale.value) ? undefined : 'en')
   if (wanted && wanted !== locale.value) await setLocale(wanted)
 }

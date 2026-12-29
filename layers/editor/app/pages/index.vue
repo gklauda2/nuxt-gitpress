@@ -5,6 +5,8 @@ import type { PostEntry, PostFlag, PostSummary } from '../composables/usePostSto
 definePageMeta({ layout: 'admin' })
 
 const { t } = useI18n()
+// Texts of the blog run in the direction of their language, not of the interface.
+const { direction } = useEditingLanguage()
 const publicAddress = await usePublicAddress()
 const language = useInterfaceLanguage()
 const toast = useToast()
@@ -205,7 +207,7 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.posts'
             <NuxtLink
               :to="`/post/${row.original.stem}`"
               data-row-link
-              dir="auto"
+              :dir="direction"
               class="font-medium text-highlighted hover:underline"
             >{{ nameOf(row.original) }}</NuxtLink>
             <UBadge
@@ -222,7 +224,7 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.posts'
           <template #categories-cell="{ row }">
             <span
               v-if="row.original.categories.length"
-              dir="auto"
+              :dir="direction"
             >{{ row.original.categories.join(', ') }}</span>
             <template v-else>
               <span aria-hidden="true">–</span>

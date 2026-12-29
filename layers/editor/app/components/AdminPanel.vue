@@ -3,6 +3,8 @@
 // (the only h1 of the screen) and the actions, below it the content.
 defineProps<{
   title: string
+  // For a title that is a text of the blog: the direction of its language.
+  titleDirection?: 'ltr' | 'rtl'
   // The content fills the panel itself (media library, editor columns)
   // instead of scrolling in a padded body.
   flush?: boolean
@@ -21,7 +23,7 @@ defineProps<{
         </template>
         <template #title>
           <span
-            dir="auto"
+            :dir="titleDirection"
             class="truncate"
           >{{ title }}</span>
           <slot name="title-trailing" />

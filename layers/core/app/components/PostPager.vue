@@ -22,11 +22,11 @@ defineProps<{
       v-if="older"
       :to="inSite(postPath(older))"
       :class="blog.ui.pager.older"
-    >« <bdi>{{ older.title }}</bdi></NuxtLink>
+    >« <span style="unicode-bidi: isolate">{{ older.title }}</span></NuxtLink>
     <NuxtLink
       v-if="newer"
       :to="inSite(postPath(newer))"
       :class="blog.ui.pager.newer"
-    ><bdi>{{ newer.title }}</bdi> »</NuxtLink>
+    ><span style="unicode-bidi: isolate">{{ newer.title }}</span> »</NuxtLink>
   </nav>
 </template>

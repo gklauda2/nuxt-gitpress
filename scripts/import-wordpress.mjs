@@ -43,7 +43,7 @@ import { dirname, join } from 'node:path'
 import { decodeHTML } from 'entities'
 import { XMLParser } from 'fast-xml-parser'
 import { fromParse5 } from 'hast-util-from-parse5'
-import { latinLetters } from '../languages.mjs'
+import { addressPart } from '../languages.mjs'
 import { toMdast } from 'hast-util-to-mdast'
 import { toString as hastText } from 'hast-util-to-string'
 import { gfmToMarkdown } from 'mdast-util-gfm'
@@ -155,8 +155,6 @@ const note = line => report.push(line)
 
 // --- Addresses ---------------------------------------------------------------
 
-const UMLAUTS = { ä: 'ae', ö: 'oe', ü: 'ue', ß: 'ss' }
-
 /** Lower case, ASCII, hyphens: the form of file names and addresses (`termSlug`). */
 function cleanSlug(raw) {
   let slug = raw
@@ -166,13 +164,7 @@ function cleanSlug(raw) {
   catch {
     // Not percent-encoded after all.
   }
-  return latinLetters(slug)
-    .toLowerCase()
-    .replace(/[äöüß]/g, char => UMLAUTS[char])
-    .normalize('NFKD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
+  return addressPart(slug)
 }
 
 const entries = items.filter(item => (item.type === 'post' || item.type === 'page') && (PUBLISHED.has(item.status) || DRAFT.has(item.status)))

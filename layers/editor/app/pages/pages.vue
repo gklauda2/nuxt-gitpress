@@ -5,6 +5,8 @@ import type { PageSummary } from '../composables/usePageStore'
 definePageMeta({ layout: 'admin' })
 
 const { t } = useI18n()
+// Texts of the blog run in the direction of their language, not of the interface.
+const { direction } = useEditingLanguage()
 const publicAddress = await usePublicAddress()
 const language = useInterfaceLanguage()
 const toast = useToast()
@@ -106,7 +108,7 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.pages'
           <NuxtLink
             :to="`/page/${row.original.stem}`"
             data-row-link
-            dir="auto"
+            :dir="direction"
             class="font-medium text-highlighted hover:underline"
           >{{ nameOf(row.original) }}</NuxtLink>
           <UBadge

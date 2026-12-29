@@ -30,7 +30,7 @@
     font-style: normal !important;
   }
 
-  :where(:lang(ar)) :where(em, i) {
-    font-weight: 600;
+  :where(em, i):where(:lang(ar)) {
+    font-weight: bolder;
   }
 }

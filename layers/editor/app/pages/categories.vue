@@ -13,7 +13,9 @@ const toast = useToast()
 const { polite: announce } = useAnnouncer()
 
 const store = useCategoryStore()
-const { data: loaded, error } = await useAsyncData(`admin-categories-${useEditingLanguage().code}`, () => store.loadCategories())
+// The names run in the direction of their language, not of the interface.
+const { code, direction } = useEditingLanguage()
+const { data: loaded, error } = await useAsyncData(`admin-categories-${code}`, () => store.loadCategories())
 
 const posts = computed(() => loaded.value?.posts ?? [])
 const usedNames = computed(() => posts.value.flatMap(post => post.categories))
@@ -389,7 +391,7 @@ const SHIFTS: Array<{ step: CategoryShift, icon: string }> = [
           >
             <UInput
               v-model="newName"
-              dir="auto"
+              :dir="direction"
               data-category-name
               class="w-full"
             />

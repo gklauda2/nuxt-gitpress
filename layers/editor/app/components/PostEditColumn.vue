@@ -15,6 +15,8 @@ const props = defineProps<{
 }>()
 
 const { t } = useI18n()
+// Texts of the blog run in the direction of their language, not of the interface.
+const { direction } = useEditingLanguage()
 
 // For a new post the slug follows the title until it is changed by hand.
 // After the first save it is fixed: it is part of the file name and of the
@@ -70,7 +72,7 @@ watch(() => props.problem, (problem) => {
           >
             <UInput
               v-model="draft.title"
-              dir="auto"
+              :dir="direction"
               class="w-full"
             />
           </UFormField>
@@ -91,12 +93,14 @@ watch(() => props.problem, (problem) => {
           <UFormField
             :label="t('editor.post.fields.slug')"
             :hint="postPath({ postId: draft.postId, slug: draft.addressSlug, stem: postFileStem({ date: draft.date, slug: draft.slug || '…' }) })"
+            :ui="{ hint: '[direction:ltr]' }"
             :error="problem === 'slug' ? t('editor.post.problems.slug') : undefined"
             :help="linked ? t('editor.languages.linkedHelp') : undefined"
             :required="!linked"
           >
             <UInput
               v-model="slugField"
+              dir="ltr"
               :placeholder="linked ? draft.slug : undefined"
               class="w-full"
               @update:model-value="slugEdited = true"
@@ -109,7 +113,7 @@ watch(() => props.problem, (problem) => {
           >
             <UTextarea
               v-model="draft.description"
-              dir="auto"
+              :dir="direction"
               :rows="2"
               autoresize
               class="w-full"
@@ -127,7 +131,7 @@ watch(() => props.problem, (problem) => {
           <UFormField :label="t('editor.post.fields.categories')">
             <UInputTags
               v-model="draft.categories"
-              dir="auto"
+              :dir="direction"
               :placeholder="t('editor.post.fields.termsPlaceholder')"
               class="w-full"
             />
@@ -136,7 +140,7 @@ watch(() => props.problem, (problem) => {
           <UFormField :label="t('editor.post.fields.tags')">
             <UInputTags
               v-model="draft.tags"
-              dir="auto"
+              :dir="direction"
               :placeholder="t('editor.post.fields.termsPlaceholder')"
               class="w-full"
             />

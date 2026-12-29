@@ -13,6 +13,8 @@ export const READ_MORE_MARKER = '<!--more-->'
 export interface ReadMoreOptions {
   /** Label of the boundary in the editor, in the language of the interface. */
   label: string
+  /** The language of the label; the text around it may be in another one. */
+  language?: string
 }
 
 // Excerpt boundary: the home page shows a post up to this point.
@@ -35,7 +37,7 @@ export const readMore = Node.create<ReadMoreOptions>({
   },
 
   renderHTML() {
-    return ['div', { 'data-read-more': '', 'class': 'read-more-marker' }, this.options.label]
+    return ['div', { 'data-read-more': '', 'class': 'read-more-marker', 'lang': this.options.language }, this.options.label]
   },
 
   addCommands() {

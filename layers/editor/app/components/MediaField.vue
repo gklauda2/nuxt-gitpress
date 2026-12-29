@@ -15,7 +15,10 @@ function onPicked(item: MediaItem) {
 </script>
 
 <template>
-  <UFieldGroup class="w-full">
+  <UFieldGroup
+    dir="ltr"
+    class="w-full"
+  >
     <UInput
       v-model="model"
       placeholder="/uploads/…"

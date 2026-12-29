@@ -60,7 +60,7 @@ export default defineAppConfig({
         meta: 'mt-3 mb-0 block',
         date: 'text-meta text-muted',
         description: 'prose-body mt-5 flow-root text-body text-wrap text-ink',
-        image: 'mx-auto mb-4 block h-auto w-thumb rounded-lg sm:float-start sm:mt-1.5 sm:me-7 sm:mb-3',
+        image: 'mx-auto mb-4 block h-auto w-thumb rounded-lg sm:float-left sm:rtl:float-right sm:mt-1.5 sm:me-7 sm:mb-3',
         footer: 'mt-5',
         more: 'inline-block rounded-full bg-ink px-5 py-2.5 text-meta font-medium text-page hover:bg-ink/80'
       },

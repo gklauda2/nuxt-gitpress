@@ -27,6 +27,8 @@ defineSlots<{
 }>()
 
 const { t } = useI18n()
+// The title is that of the post or page and runs in the direction of its language.
+const { direction } = useEditingLanguage()
 
 // From this window width on both columns stand side by side and can be
 // resized against each other; below it only one fits, with a switch above it.
@@ -47,6 +49,7 @@ const dragging = ref(false)
 <template>
   <AdminPanel
     :title="title"
+    :title-direction="direction"
     flush
   >
     <template #title-trailing>

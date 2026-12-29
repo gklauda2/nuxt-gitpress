@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { CONTENT_LANGUAGES, inLanguage, languageFolder, languagesOfSettings, latinLetters, preferredLanguage, splitLanguage, textDirection } from '../languages.mjs'
+import { CONTENT_LANGUAGES, INTERFACE_LANGUAGES, addressPart, administrationLanguages, inLanguage, languageFolder, languagesOfSettings, latinLetters, preferredLanguage, splitLanguage, textDirection } from '../languages.mjs'
 
 test('a blog names its languages in one line or one per line', () => {
   assert.deepEqual(languagesOfSettings('title: A\nlanguages: [de, en]\n'), { languages: ['de', 'en'], main: 'de' })
@@ -76,9 +76,37 @@ test('Arabic letters and digits become Latin ones, vowel signs go, other text st
   assert.equal(latinLetters('Über Nuxt – Žižkov'), 'Über Nuxt – Žižkov')
 })
 
+const keysOf = (value, path = '') => Object.entries(value).flatMap(([key, entry]) => typeof entry === 'object' ? keysOf(entry, `${path}${key}.`) : `${path}${key}`).sort()
+const textsOf = (layer, code) => JSON.parse(readFileSync(new URL(`../layers/${layer}/i18n/locales/${code}.json`, import.meta.url), 'utf8'))
+
 test('every language of the public pages has the same texts', () => {
-  const folder = new URL('../layers/core/i18n/locales/', import.meta.url)
-  const keysOf = (value, path = '') => Object.entries(value).flatMap(([key, entry]) => typeof entry === 'object' ? keysOf(entry, `${path}${key}.`) : `${path}${key}`).sort()
-  const read = code => keysOf(JSON.parse(readFileSync(new URL(`${code}.json`, folder), 'utf8')))
-  for (const code of CONTENT_LANGUAGES) assert.deepEqual(read(code), read('en'), code)
+  for (const code of CONTENT_LANGUAGES) assert.deepEqual(keysOf(textsOf('core', code)), keysOf(textsOf('core', 'en')), code)
+})
+
+test('every language of the administration has the same texts', () => {
+  for (const code of INTERFACE_LANGUAGES) assert.deepEqual(keysOf(textsOf('editor', code)), keysOf(textsOf('editor', 'en')), code)
+})
+
+test('the administration speaks its own languages and those a site has added', () => {
+  assert.deepEqual(administrationLanguages(['en', 'ar', 'ro', 'tr', 'vi', 'hu']), ['en', 'ar', 'hu'])
+})
+
+test('addresses of categories and tags', () => {
+  const slugs = {
+    'Über uns & Größe': 'ueber-uns-groesse',
+    'Čeština / Žižkov': 'cestina-zizkov',
+    'C++ 2026': 'c-2026',
+    '日本': '',
+    'أخبار 2026': 'akhbar-2026',
+    'ما الذي يقدّمه Nuxt': 'ma-aldhy-yqdmh-nuxt',
+    // The shapes a PDF brings, and letters of Persian, Urdu and Kurdish.
+    'ﻛﺘﺎﺏ': 'ktab',
+    'ڤيديو': 'vydyw',
+    'خانۀ ما': 'khanh-ma',
+    'ہے': 'hy',
+    'پښتو': 'pshtw',
+    'سنڌي': 'sndhy'
+  }
+  for (const [name, slug] of Object.entries(slugs)) assert.equal(addressPart(name), slug, name)
+  assert.equal(addressPart('إيران'.normalize('NFD')), addressPart('إيران'))
 })

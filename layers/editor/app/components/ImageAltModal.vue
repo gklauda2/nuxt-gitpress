@@ -15,6 +15,8 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useI18n()
+// Texts of the blog run in the direction of their language, not of the interface.
+const { direction } = useEditingLanguage()
 
 const alt = ref('')
 
@@ -52,7 +54,7 @@ function insert() {
         >
           <UInput
             v-model="alt"
-            dir="auto"
+            :dir="direction"
             autofocus
             class="w-full"
           />

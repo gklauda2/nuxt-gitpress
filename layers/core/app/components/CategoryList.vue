@@ -24,7 +24,7 @@ defineProps<{
       <NuxtLink
         :to="inSite(termPath('category', node.name))"
         :class="blog.ui.links.link"
-      >{{ node.name }}</NuxtLink>
+      ><bdi>{{ node.name }}</bdi></NuxtLink>
       <span :class="blog.ui.links.count"> ({{ node.count }})</span>
       <CategoryList
         v-if="node.children.length"

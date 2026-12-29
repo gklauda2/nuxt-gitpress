@@ -54,7 +54,7 @@ export default defineAppConfig({
         meta: 'mt-1 mb-0 block',
         date: 'text-meta text-muted',
         description: 'prose-body mt-4 flow-root text-body text-wrap text-ink',
-        image: 'mb-4 block h-auto w-thumb sm:float-start sm:me-5',
+        image: 'mb-4 block h-auto w-thumb sm:float-left sm:rtl:float-right sm:me-5',
         footer: 'mt-4 text-center',
         more: 'text-link hover:underline'
       },

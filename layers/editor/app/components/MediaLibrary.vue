@@ -681,7 +681,10 @@ async function copyUrl() {
       </div>
 
       <UFormField :label="t('editor.media.url')">
-        <UFieldGroup class="w-full">
+        <UFieldGroup
+          dir="ltr"
+          class="w-full"
+        >
           <UInput
             :model-value="selected.url"
             readonly

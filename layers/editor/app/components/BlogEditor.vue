@@ -14,7 +14,7 @@ const props = defineProps<{
 
 const { t } = useI18n()
 const { extensions, starterKit } = useBlogEditorExtensions()
-const { direction } = useEditingLanguage()
+const { direction, textLanguage } = useEditingLanguage()
 
 // Insert an image from the media library at the cursor.
 const pickerOpen = ref(false)
@@ -162,6 +162,7 @@ function showBubble({ editor, state }: { editor: { isEditable: boolean }, state:
     v-model="model"
     content-type="markdown"
     :dir="direction"
+    :lang="textLanguage"
     :extensions="extensions"
     :starter-kit="starterKit"
     :image="false"

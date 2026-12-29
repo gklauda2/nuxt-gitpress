@@ -78,6 +78,7 @@ function onKeydown(event: KeyboardEvent) {
     <template #content>
       <UInput
         v-model="url"
+        dir="ltr"
         autofocus
         name="url"
         type="url"

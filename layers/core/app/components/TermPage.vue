@@ -32,7 +32,7 @@ useSeoMeta({ title: pageTitle, ogTitle: pageTitle })
 <template>
   <div>
     <h1 :class="blog.ui.heading.root">
-      <span :class="blog.ui.heading.label">{{ label }}:</span> {{ term.name }}
+      <span :class="blog.ui.heading.label">{{ label }}:</span> <bdi>{{ term.name }}</bdi>
     </h1>
     <PostList
       :posts="term.posts"

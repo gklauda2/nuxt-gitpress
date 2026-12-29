@@ -7,9 +7,10 @@ const { locale } = useI18n()
 const settings = await useBlogSettings()
 
 // The components of Nuxt UI follow the language on their own, direction
-// included; the page itself has to say it here.
+// included; the page itself has to say it here. Left to right goes without
+// saying, so that a site can still set a direction of its own.
 useHead({
-  htmlAttrs: { lang: locale, dir: () => textDirection(locale.value) },
+  htmlAttrs: { lang: locale, dir: () => textDirection(locale.value) === 'rtl' ? 'rtl' : undefined },
   link: () => siteIconLinks(settings.value.icon)
 })
 </script>
