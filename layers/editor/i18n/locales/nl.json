@@ -7,8 +7,10 @@
       "mediaLibrary": "Mediabibliotheek",
       "pages": "Pagina's",
       "sidebar": "Zijbalk",
+      "design": "Weergave",
       "themes": "Thema’s",
       "settings": "Instellingen",
+      "tools": "Gereedschap",
       "actions": "Acties",
       "edit": "Bewerken",
       "preview": "Voorbeeld",
@@ -628,8 +630,6 @@
     },
     "import": {
       "title": "Een blog importeren",
-      "help": "Neemt de berichten, pagina's en afbeeldingen van een WordPress-blog over.",
-      "button": "Een WordPress-blog importeren",
       "intro": "Haal je oude WordPress-blog hierheen: met berichten, pagina's, categorieën, tags en afbeeldingen, en zo veel mogelijk op dezelfde adressen.",
       "how": {
         "title": "Zo kom je aan het bestand",

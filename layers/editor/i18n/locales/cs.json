@@ -7,8 +7,10 @@
       "mediaLibrary": "Knihovna médií",
       "pages": "Stránky",
       "sidebar": "Postranní panel",
+      "design": "Vzhled",
       "themes": "Motivy",
       "settings": "Nastavení",
+      "tools": "Nástroje",
       "actions": "Akce",
       "edit": "Upravit",
       "preview": "Náhled",
@@ -628,8 +630,6 @@
     },
     "import": {
       "title": "Import blogu",
-      "help": "Převezme příspěvky, stránky a obrázky z blogu na WordPressu.",
-      "button": "Importovat blog z WordPressu",
       "intro": "Přeneste sem svůj starý blog z WordPressu: s příspěvky, stránkami, kategoriemi, štítky a obrázky, a pokud možno na stejných adresách.",
       "how": {
         "title": "Jak získat soubor",

@@ -29,7 +29,7 @@ Bra att veta:
 - **Adressen:** om namnet du har valt är upptaget lägger Vercel till ett ord. Du kan ändra adressen i projektet hos Vercel under ”Settings” → ”Domains”, helst innan du öppnar administrationen för första gången. Senare visar inloggningssidan var du anger den nya adressen hos GitHub.
 - **Privat:** repot måste vara privat. Det innehåller dina utkast och, i filen `github-app.json`, nyckeln till din åtkomst. Själva bloggen syns ändå för alla.
 - **Om någon annan har sett nyckeln:** öppna din app hos GitHub under ”Settings” → ”Developer settings” → ”GitHub Apps”, skapa en ny client secret och ta bort den gamla. Lägg sedan in den nya i `github-app.json`. Det räcker inte att bara ta bort filen: den gamla nyckeln finns kvar i repots historik.
-- **Säkerhetskopia:** för det har administrationen en knapp under ”Inställningar”. Du får en ZIP-fil med alla texter, bilder och inställningar, utan nyckeln.
+- **Säkerhetskopia:** för det har administrationen en knapp under ”Verktyg”. Du får en ZIP-fil med alla texter, bilder och inställningar, utan nyckeln.
 - **Bloggar som tillhör en organisation:** administrationen skapar sin åtkomst bara i ditt personliga konto. Om repot tillhör en organisation väljer du den manuella vägen.
 - **Skriva tillsammans:** bjud in de andra i repot hos GitHub, under ”Settings” → ”Collaborators”. De öppnar `/admin/` och loggar in med sitt eget GitHub-konto; de behöver inte ställa in något. Om du skapade bloggen med version 0.9.0, öppna först din App hos GitHub och välj ”Danger zone” → ”Make public”. Repot förblir privat.
 
@@ -99,7 +99,7 @@ Om flera personer skriver för bloggen behöver var och en ett eget konto. De bj
 ## Del 3 (valfritt): Ta över en WordPress-blogg
 
 1. I WordPress: ”Verktyg” → ”Exportera” → ”Allt innehåll” → ”Ladda ned exportfil”. Du får en XML-fil.
-2. Öppna ”Inställningar” → ”Importera en WordPress-blogg” i din nya bloggs administration och välj filen. Du ser vad den innehåller; starta sedan importen.
+2. Öppna ”Verktyg” → ”Importera en blogg” i din nya bloggs administration och välj filen. Du ser vad den innehåller; starta sedan importen.
 
 GitHub gör resten: hämtar bilderna från den gamla bloggen, konverterar dem och lägger in allt i din nya blogg på en gång. Det tar några minuter för en liten blogg och flera timmar för en med tusentals bilder; under tiden kan du stänga fönstret. Låt den gamla bloggen vara online tills importen är klar. Om den stannar halvvägs fortsätter ”Fortsätt” där den slutade.
 

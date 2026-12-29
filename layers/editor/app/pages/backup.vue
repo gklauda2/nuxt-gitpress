@@ -1,5 +1,7 @@
 <script setup lang="ts">
 // A copy of the blog on one's own computer, in case the access to GitHub is lost.
+definePageMeta({ layout: 'admin' })
+
 const { t } = useI18n()
 const toast = useToast()
 const { configured, signedIn } = useEditorSession()
@@ -17,33 +19,28 @@ async function download() {
     pending.value = false
   }
 }
+
+useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.backup.title') }), robots: 'noindex' })
 </script>
 
 <template>
-  <section
-    class="mt-8 grid max-w-3xl gap-3 border-t border-default pt-8"
-    aria-labelledby="settings-backup"
-  >
-    <h2
-      id="settings-backup"
-      class="text-base font-semibold text-highlighted"
-    >
-      {{ t('editor.backup.title') }}
-    </h2>
-    <p class="text-muted">
-      {{ t('editor.backup.help') }}
-    </p>
-    <div>
-      <UButton
-        icon="i-lucide-download"
-        color="neutral"
-        variant="outline"
-        :loading="pending"
-        :disabled="!configured || !signedIn"
-        @click="download"
-      >
-        {{ t('editor.backup.button') }}
-      </UButton>
+  <AdminPanel :title="t('editor.backup.title')">
+    <div class="grid max-w-3xl gap-3">
+      <p class="text-muted">
+        {{ t('editor.backup.help') }}
+      </p>
+      <div>
+        <UButton
+          icon="i-lucide-download"
+          color="neutral"
+          variant="outline"
+          :loading="pending"
+          :disabled="!configured || !signedIn"
+          @click="download"
+        >
+          {{ t('editor.backup.button') }}
+        </UButton>
+      </div>
     </div>
-  </section>
+  </AdminPanel>
 </template>

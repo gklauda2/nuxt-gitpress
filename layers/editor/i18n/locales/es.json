@@ -7,8 +7,10 @@
       "mediaLibrary": "Biblioteca de medios",
       "pages": "Páginas",
       "sidebar": "Barra lateral",
+      "design": "Apariencia",
       "themes": "Temas",
       "settings": "Ajustes",
+      "tools": "Herramientas",
       "actions": "Acciones",
       "edit": "Editar",
       "preview": "Vista previa",
@@ -628,8 +630,6 @@
     },
     "import": {
       "title": "Importar un blog",
-      "help": "Recupera las entradas, las páginas y las imágenes de un blog de WordPress.",
-      "button": "Importar un blog de WordPress",
       "intro": "Trae aquí tu antiguo blog de WordPress: con sus entradas, páginas, categorías, etiquetas e imágenes, y en las mismas direcciones siempre que sea posible.",
       "how": {
         "title": "Cómo conseguir el archivo",

@@ -71,7 +71,7 @@ The editor of an admin instance writes only to the repository of the blog; it ca
 
 ### Importing from WordPress
 
-**In the administration** ("Settings" → "Import a WordPress blog"): choose the export file, see what is in it, start. The old blog has to be online, because the file holds only the texts. The work is done by GitHub Actions in the repository of the blog, since neither a browser nor a function at Vercel could move gigabytes of images:
+**In the administration** ("Tools" → "Import a blog"): choose the export file, see what is in it, start. The old blog has to be online, because the file holds only the texts. The work is done by GitHub Actions in the repository of the blog, since neither a browser nor a function at Vercel could move gigabytes of images:
 
 1. The browser reads the file piece by piece (`layers/editor/shared/utils/wordpressExport.ts`), never more than one entry at a time. Comments, accounts, passwords and the settings of plugins are left out; the rest is packed.
 2. One commit on a branch of its own, `gitpress-import`, carries the packed export, a workflow (`layers/editor/app/assets/import.yml`) and a `vercel.json` that keeps Vercel from building the branch. The push starts the workflow. The GitHub App needs no more than it has: "Contents" and "Workflows".
@@ -133,7 +133,7 @@ translations:
 - **Lists, categories, tags and the sidebar** show the posts and boxes of their language only. The search window looks through all languages.
 - `language: en` names a main language other than the first of the list. With several languages do not set `i18n.defaultLocale` in the site: the main language is the default.
 
-In the editor the languages and the main language are chosen in the settings, with a tab for the texts of every other language below them. A change takes effect with the next build of both instances. The list of posts shows the main language. The screen of a post or a page has a tab per language: a tab with a plus writes the text in that language for the first time, under the same file name, so date and slug are those of the main language there. A post that gets a new date or slug in the main language takes its other languages along. Categories and sidebar have the same tabs.
+In the editor the languages and the main language are chosen under "Settings" → "Languages", with a tab for the texts of every other language below them; the labels of the menu are translated under "Design" → "Menu". A change takes effect with the next build of both instances. The list of posts shows the main language. The screen of a post or a page has a tab per language: a tab with a plus writes the text in that language for the first time, under the same file name, so date and slug are those of the main language there. A post that gets a new date or slug in the main language takes its other languages along. Categories and sidebar have the same tabs.
 
 Deleting a post or a page in its list deletes it in every language. A single language of a text cannot be deleted in the editor yet; remove its file in the repository.
 
@@ -304,11 +304,15 @@ The editor is an administration in the manner of the WordPress admin: a side men
 | `/pages` | Pages: table of the static pages |
 | `/page/<slug>` | one page; `/page/new` starts a new one |
 | `/sidebar` | the boxes of the sidebar |
-| `/settings` | form for `settings.yml` |
+| `/themes` | the themes to choose from, where there are several |
+| `/menu` | the main menu, with its labels in every language |
+| `/settings`, `/settings/languages`, `/settings/channels` | forms for `settings.yml` |
+| `/import` | the import of a WordPress blog |
+| `/backup` | download of all texts, images and settings |
 | `/preview` | the preview that the post and page screens show in an iframe |
 | `/login` | sign-in |
 
-- **Menu:** Posts, Media library, Pages, Sidebar, Settings; at the bottom "View blog" (new tab) and the account. It collapses to icons, and the browser remembers that. On the screens for a post or a page it starts collapsed every time, because the two columns need the width. Below a window width of 1024 pixels it is a slide-over that the button in the header opens.
+- **Menu:** Posts, Categories, Media library, Pages, Design (Themes, Menu, Sidebar), Settings (General, Languages, Channels), Tools (Import a blog, Backup); at the bottom "View blog" (new tab) and the account. The screens of an area show while one is in it. The menu collapses to icons, and the browser remembers that. On the screens for a post or a page it starts collapsed every time, because the two columns need the width. Below a window width of 1024 pixels it is a slide-over that the button in the header opens, with the screens of all areas.
 - **Every save is a commit**, and the host rebuilds the public site after it. The editor therefore writes only on an explicit action (Save, a toggle in the post list, a confirmed deletion), never while typing or navigating.
 - **View only:** without a configured repository all areas show what is in the build, and every writing action is switched off with a note saying why.
 
@@ -354,7 +358,7 @@ A new category is added at the top level. A category leaves the tree only while 
 
 ### Settings
 
-`/settings` is a form for `content/settings.yml`: title, address of the site, tagline, header image, icon and the picture for sharing (all from the media library), posts per page, footer, the menu (rows of label and target) and the channels (rows of label, icon and target; the icon field shows the icon for the Iconify name typed). Rows can be added, removed and moved.
+Four screens are forms for `content/settings.yml`; each reads the file when it opens and changes only its own part. `/settings` has the title, address of the site, tagline, header image, icon and the picture for sharing (all from the media library), posts per page and footer, `/settings/languages` the languages of the blog and its texts in each, `/menu` the main menu (rows of label and target; the labels of the other languages move along with their row) and `/settings/channels` the channels (rows of label, icon and target; the icon field shows the icon for the Iconify name typed). Rows can be added, removed and moved.
 
 The icon is what the browser shows in the tab and in bookmarks (`siteIconLinks` in `shared/utils/media.ts`); it applies to the site and to the editor. A square SVG works best. A PNG is offered as the icon for a home screen too, but has to be uploaded with “Do not convert the full-size image to AVIF” switched on, otherwise it becomes an AVIF, which Safari does not show as an icon.
 

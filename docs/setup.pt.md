@@ -29,7 +29,7 @@ Convém saber:
 - **O endereço:** se o nome escolhido já estiver ocupado, a Vercel acrescenta-lhe uma palavra. Podes mudar o endereço no projeto da Vercel, em «Settings» → «Domains», de preferência antes de abrires a administração pela primeira vez. Mais tarde, a página de início de sessão mostra onde introduzir o novo endereço no GitHub.
 - **Privado:** o repositório tem de ser privado. Contém os teus rascunhos e, no ficheiro `github-app.json`, a chave do teu acesso. O blogue em si é visível para toda a gente na mesma.
 - **Se outra pessoa viu a chave:** abre a tua App no GitHub, em «Settings» → «Developer settings» → «GitHub Apps», gera um novo client secret e elimina o antigo. Depois coloca o novo em `github-app.json`. Apagar só o ficheiro não chega: a chave antiga fica no histórico do repositório.
-- **Cópia de segurança:** a administração tem um botão para isso em «Opções». Recebes um ficheiro ZIP com todos os textos, imagens e opções, sem a chave.
+- **Cópia de segurança:** a administração tem um botão para isso em «Ferramentas». Recebes um ficheiro ZIP com todos os textos, imagens e opções, sem a chave.
 - **Blogues de uma organização:** a administração só cria o acesso na tua conta pessoal. Se o repositório pertencer a uma organização, segue o caminho manual.
 - **Escrever com outras pessoas:** convida-as no repositório do GitHub, em «Settings» → «Collaborators». Elas abrem `/admin/` e iniciam sessão com a sua própria conta do GitHub; não têm de configurar nada. Se criaste o teu blogue com a versão 0.9.0, abre primeiro a tua App no GitHub e escolhe «Danger zone» → «Make public». O repositório continua privado.
 
@@ -99,7 +99,7 @@ Se várias pessoas escreverem para o blogue, cada uma precisa de uma conta próp
 ## Parte 3 (opcional): Trazer um blogue WordPress
 
 1. No WordPress: «Ferramentas» → «Exportar» → «Todo o conteúdo» → «Descarregar ficheiro de exportação». Recebes um ficheiro XML.
-2. Na administração do teu novo blogue, abre «Opções» → «Importar um blogue WordPress» e escolhe o ficheiro. Vês o que ele contém; depois inicia a importação.
+2. Na administração do teu novo blogue, abre «Ferramentas» → «Importar um blogue» e escolhe o ficheiro. Vês o que ele contém; depois inicia a importação.
 
 O GitHub faz o resto: vai buscar as imagens ao blogue antigo, converte-as e põe tudo no teu novo blogue de uma só vez. Isso demora minutos num blogue pequeno e horas num com milhares de imagens; entretanto, podes fechar a janela. Deixa o blogue antigo online até a importação terminar. Se parar a meio, «Continuar» retoma onde parou.
 

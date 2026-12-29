@@ -29,7 +29,7 @@ Good to know:
 - **The address:** if your name is taken, Vercel adds a word to it. You can change the address in the project at Vercel under "Settings" → "Domains", best before you open the administration for the first time. Later the sign-in page shows where to enter the new address at GitHub.
 - **Private:** the repository has to be private. It holds your drafts and, in the file `github-app.json`, the key of your access. The blog itself is visible to everyone all the same.
 - **If someone else has seen the key:** open your App at GitHub under "Settings" → "Developer settings" → "GitHub Apps", generate a new client secret and delete the old one. Then put the new one into `github-app.json`. Deleting the file alone is not enough: the old key stays in the history of the repository.
-- **Backup:** the administration has a button for it under "Settings". You get a ZIP file with all texts, images and settings, without the key.
+- **Backup:** the administration has a button for it under "Tools". You get a ZIP file with all texts, images and settings, without the key.
 - **Blogs of an organization:** the administration creates its access in your personal account only. If the repository belongs to an organization, take the way by hand.
 - **Writing with others:** invite them in the repository at GitHub under "Settings" → "Collaborators". They open `/admin/` and sign in with their own GitHub account; there is nothing for them to set up. If you created your blog with version 0.9.0, first open your App at GitHub and choose "Danger zone" → "Make public". The repository stays private.
 
@@ -99,7 +99,7 @@ If several people write for the blog, each of them needs an account of their own
 ## Part 3 (optional): Take over a WordPress blog
 
 1. In WordPress: "Tools" → "Export" → "All content" → "Download Export File". You get one XML file.
-2. In the administration of your new blog, open "Settings" → "Import a WordPress blog" and choose the file. You see what is in it; then start the import.
+2. In the administration of your new blog, open "Tools" → "Import a blog" and choose the file. You see what is in it; then start the import.
 
 GitHub does the rest: it fetches the images from the old blog, converts them and puts everything into your new blog at once. That takes minutes for a small blog and hours for one with thousands of images; you can close the window meanwhile. Leave the old blog online until the import is through. If it stops halfway, "Go on" continues where it stopped.
 

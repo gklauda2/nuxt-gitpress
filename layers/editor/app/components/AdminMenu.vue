@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { NavigationMenuItem } from '@nuxt/ui'
+import { useMediaQuery } from '@vueuse/core'
 
 // The side menu of the administration: the areas, below them the way to the
 // blog and the account. Collapses to icons; on narrow screens it is a
@@ -23,16 +24,69 @@ function entry(label: string, icon: string, to: string, active: boolean): Naviga
   return { label, icon, to, active, 'aria-label': label }
 }
 
-const areas = computed<NavigationMenuItem[]>(() => [
-  entry(t('editor.common.posts'), 'i-lucide-file-text', '/', route.path.replace(/\/$/, '') === '/' || isActive('/post')),
-  entry(t('editor.common.categories'), 'i-lucide-folder-tree', '/categories', isActive('/categories')),
-  entry(t('editor.common.mediaLibrary'), 'i-lucide-images', '/media', isActive('/media')),
-  entry(t('editor.common.pages'), 'i-lucide-files', '/pages', isActive('/pages', '/page')),
-  entry(t('editor.common.sidebar'), 'i-lucide-panel-right', '/sidebar', isActive('/sidebar')),
-  // Only where there is a choice: a blog with one theme has nothing to pick.
-  ...(themes.length > 1 ? [entry(t('editor.common.themes'), 'i-lucide-palette', '/themes', isActive('/themes'))] : []),
-  entry(t('editor.common.settings'), 'i-lucide-settings', '/settings', isActive('/settings'))
+// An area with screens of its own is a link to the first of them. As in
+// WordPress they show only below the area one is in, so the menu stays short.
+interface Area { name: string, label: string, icon: string, screens: NavigationMenuItem[] }
+const groups = computed<Area[]>(() => [
+  {
+    name: 'design',
+    label: t('editor.common.design'),
+    icon: 'i-lucide-paintbrush',
+    screens: [
+      // Only where there is a choice: a blog with one theme has nothing to pick.
+      ...(themes.length > 1 ? [entry(t('editor.common.themes'), 'i-lucide-palette', '/themes', isActive('/themes'))] : []),
+      entry(t('editor.settings.menu.title'), 'i-lucide-menu', '/menu', isActive('/menu')),
+      entry(t('editor.common.sidebar'), 'i-lucide-panel-right', '/sidebar', isActive('/sidebar'))
+    ]
+  },
+  {
+    name: 'settings',
+    label: t('editor.common.settings'),
+    icon: 'i-lucide-settings',
+    screens: [
+      entry(t('editor.settings.general'), 'i-lucide-sliders-horizontal', '/settings', route.path.replace(/\/$/, '') === '/settings'),
+      entry(t('editor.settings.languages.title'), 'i-lucide-languages', '/settings/languages', isActive('/settings/languages')),
+      entry(t('editor.settings.channels.title'), 'i-lucide-share-2', '/settings/channels', isActive('/settings/channels'))
+    ]
+  },
+  {
+    name: 'tools',
+    label: t('editor.common.tools'),
+    icon: 'i-lucide-wrench',
+    screens: [
+      entry(t('editor.import.title'), 'i-lucide-import', '/import', isActive('/import')),
+      entry(t('editor.backup.title'), 'i-lucide-archive', '/backup', isActive('/backup'))
+    ]
+  }
 ])
+
+// The slide-over of narrow screens closes with every choice: there the
+// screens of all areas are in sight at once.
+const wide = useMediaQuery('(min-width: 1024px)')
+const opened = computed(() => groups.value.filter(({ screens }) => !wide.value || screens.some(({ active }) => active)).map(({ name }) => name))
+
+function areasFor(narrow: boolean): NavigationMenuItem[] {
+  return [
+    entry(t('editor.common.posts'), 'i-lucide-file-text', '/', route.path.replace(/\/$/, '') === '/' || isActive('/post')),
+    entry(t('editor.common.categories'), 'i-lucide-folder-tree', '/categories', isActive('/categories')),
+    entry(t('editor.common.mediaLibrary'), 'i-lucide-images', '/media', isActive('/media')),
+    entry(t('editor.common.pages'), 'i-lucide-files', '/pages', isActive('/pages', '/page')),
+    ...groups.value.flatMap(({ name, label, icon, screens }) => {
+      const area = { ...entry(label, icon, String(screens[0]!.to), false), value: name, class: screens.some(({ active }) => active) ? 'text-highlighted' : undefined }
+      // Collapsed to icons there is no room for a second level: the screens follow their area.
+      return narrow ? [area, ...(opened.value.includes(name) ? screens : [])] : [{ ...area, children: screens }]
+    })
+  ]
+}
+
+// Collapsed, entries come and go around the one just used, and the focus would
+// end up on a neighbour or nowhere: it goes to the screen that was opened.
+watch(() => route.path, async () => {
+  const menu = collapsed.value ? document.activeElement?.closest('nav') : undefined
+  if (!menu) return
+  await nextTick()
+  menu.querySelector<HTMLElement>('a[aria-current="page"]')?.focus()
+})
 
 // The way to the blog: the public site, which is another instance.
 const links = computed<NavigationMenuItem[]>(() => {
@@ -73,10 +127,12 @@ const links = computed<NavigationMenuItem[]>(() => {
 
     <template #default="{ collapsed: narrow }">
       <UNavigationMenu
-        :items="areas"
+        :items="areasFor(Boolean(narrow))"
+        :model-value="opened"
         :collapsed="narrow"
         orientation="vertical"
         tooltip
+        :ui="{ linkTrailing: 'hidden' }"
         :aria-label="t('editor.menu.label')"
       />
     </template>

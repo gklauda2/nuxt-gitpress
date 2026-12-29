@@ -18,8 +18,13 @@ import { ExportReader, readExport } from '../layers/editor/shared/utils/wordpres
 
 const parent = mkdtempSync(join(tmpdir(), 'gitpress-import-test-'))
 const script = name => fileURLToPath(new URL(`../scripts/${name}`, import.meta.url))
+const drawings = { 'plain.svg': '<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0"/></svg>', 'evil.svg': '<svg xmlns="http://www.w3.org/2000/svg" onload="alert(1)"/>' }
+const frames = Buffer.concat([Buffer.alloc(300, 0), Buffer.alloc(300, 200)])
+const animation = await sharp(frames, { raw: { width: 10, height: 20, channels: 3, pageHeight: 10 } }).webp({ loop: 0 }).toBuffer()
+
 const asked = []
 // What the old blog does with a request besides; `true` if it has answered.
+// Only for tests that run alone: the ones at the same time share the server.
 let instead
 let blog
 let base
@@ -95,6 +100,8 @@ before(async () => {
     if (instead?.(request, response)) return
     const name = request.url.split('?')[0].split('/').pop()
     if (request.url === '/') return response.writeHead(200, { 'Content-Type': 'text/html' }).end('<h1>Old Blog</h1>')
+    if (drawings[name]) return response.writeHead(200, { 'Content-Type': 'image/svg+xml' }).end(drawings[name])
+    if (name === 'moving.webp') return response.writeHead(200, { 'Content-Type': 'image/webp' }).end(animation)
     if (name === 'photo.jpg') return response.writeHead(200, { 'Content-Type': 'image/jpeg' }).end(photo)
     if (name === 'lost-300x200.jpg') return response.writeHead(200, { 'Content-Type': 'image/jpeg' }).end(small)
     if (name === 'paper.pdf') return response.writeHead(200, { 'Content-Type': 'application/pdf' }).end('%PDF-1.4')
@@ -405,12 +412,7 @@ test('with --keep-originals images that differ only in their format do not share
 })
 
 test('an animation is kept as it is', async () => {
-  const frames = Buffer.concat([Buffer.alloc(300, 0), Buffer.alloc(300, 200)])
-  const animation = await sharp(frames, { raw: { width: 10, height: 20, channels: 3, pageHeight: 10 } }).webp({ loop: 0 }).toBuffer()
-  const before = instead
-  instead = (request, response) => request.url.includes('/moving.webp') ? response.writeHead(200, { 'Content-Type': 'image/webp' }).end(animation) : before?.(request, response)
   const { code, out, site } = await importInto('moving', wxr([item({ id: 3 }), file(20, '2015/03/moving.webp')]))
-  instead = before
   assert.equal(code, 0, out)
   assert.deepEqual(readdirSync(join(site, 'public/uploads/2015/03')), ['moving.webp'])
 })
@@ -430,15 +432,7 @@ test('files on another host, scaled originals and image services are recognized'
 })
 
 test('nothing comes in that a browser would run', async () => {
-  const drawings = { 'plain.svg': '<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0"/></svg>', 'evil.svg': '<svg xmlns="http://www.w3.org/2000/svg" onload="alert(1)"/>' }
-  const before = instead
-  instead = (request, response) => {
-    const drawing = drawings[request.url.split('?')[0].split('/').pop()]
-    if (drawing) return response.writeHead(200, { 'Content-Type': 'image/svg+xml' }).end(drawing)
-    return before?.(request, response)
-  }
   const { site, read } = await importInto('active', wxr([item({ id: 3 }), file(20, '2015/03/plain.svg'), file(21, '2015/03/evil.svg'), file(22, '2015/03/page.html')]))
-  instead = before
   assert.deepEqual(readdirSync(join(site, 'public/uploads/2015/03')), ['plain.svg'])
   assert.match(read('.data/import-report.txt'), /NOT TAKEN OVER 2015\/03\/evil\.svg[\s\S]*|NOT TAKEN OVER 2015\/03\/page\.html/)
 })

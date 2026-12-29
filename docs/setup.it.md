@@ -29,7 +29,7 @@ Buono a sapersi:
 - **L’indirizzo:** se il nome è già preso, Vercel aggiunge una parola. Puoi cambiare l’indirizzo nel progetto su Vercel in «Settings» → «Domains», meglio se prima di aprire l’amministrazione per la prima volta. Più tardi la pagina di accesso ti mostra dove inserire il nuovo indirizzo su GitHub.
 - **Privato:** il repository deve essere privato. Contiene le tue bozze e, nel file `github-app.json`, la chiave del tuo accesso. Il blog, invece, è comunque visibile a tutti.
 - **Se qualcun altro ha visto la chiave:** apri la tua App su GitHub in «Settings» → «Developer settings» → «GitHub Apps», genera un nuovo client secret ed elimina quello vecchio. Poi inserisci quello nuovo in `github-app.json`. Eliminare solo il file non basta: la vecchia chiave resta nella cronologia del repository.
-- **Backup:** l’amministrazione ha un pulsante apposito in «Impostazioni». Ottieni un file ZIP con tutti i testi, le immagini e le impostazioni, senza la chiave.
+- **Backup:** l’amministrazione ha un pulsante apposito in «Strumenti». Ottieni un file ZIP con tutti i testi, le immagini e le impostazioni, senza la chiave.
 - **Blog di un’organizzazione:** l’amministrazione crea il suo accesso solo nel tuo account personale. Se il repository appartiene a un’organizzazione, segui la via manuale.
 - **Scrivere in più persone:** invita gli altri nel repository su GitHub, in «Settings» → «Collaborators». Aprono `/admin/` e accedono con il proprio account GitHub; non devono configurare nulla. Se hai creato il blog con la versione 0.9.0, apri prima la tua App su GitHub e scegli «Danger zone» → «Make public». Il repository resta privato.
 
@@ -99,7 +99,7 @@ Se più persone scrivono per il blog, ognuna ha bisogno di un account proprio. V
 ## Parte 3 (facoltativa): Riprendere un blog WordPress
 
 1. In WordPress: «Strumenti» → «Esporta» → «Tutti i contenuti» → «Scarica il file di esportazione». Ottieni un file XML.
-2. Nell’amministrazione del tuo nuovo blog apri «Impostazioni» → «Importa un blog WordPress» e scegli il file. Vedi che cosa contiene; poi avvia l’importazione.
+2. Nell’amministrazione del tuo nuovo blog apri «Strumenti» → «Importa un blog» e scegli il file. Vedi che cosa contiene; poi avvia l’importazione.
 
 Al resto pensa GitHub: recupera le immagini dal vecchio blog, le converte e mette tutto in una volta nel tuo nuovo blog. Per un blog piccolo ci vogliono minuti, per uno con migliaia di immagini ore; nel frattempo puoi chiudere la finestra. Lascia online il vecchio blog finché l’importazione non è terminata. Se si ferma a metà, «Continua» riprende da dove si era fermata.
 

@@ -29,7 +29,7 @@ Dobré vědět:
 - **Adresa:** je-li tvůj název obsazený, Vercel k němu přidá slovo. Adresu můžeš změnit v projektu na Vercelu v „Settings“ → „Domains“, nejlépe dřív, než poprvé otevřeš administraci. Později ti přihlašovací stránka ukáže, kde na GitHubu zadat novou adresu.
 - **Soukromí:** repozitář musí být soukromý. Jsou v něm tvoje koncepty a v souboru `github-app.json` klíč tvého přístupu. Samotný blog je přesto viditelný pro všechny.
 - **Když klíč viděl někdo jiný:** otevři svou aplikaci na GitHubu v „Settings“ → „Developer settings“ → „GitHub Apps“, vygeneruj nový client secret a starý smaž. Potom nový zapiš do `github-app.json`. Jen smazat soubor nestačí: starý klíč zůstane v historii repozitáře.
-- **Záloha:** administrace na ni má tlačítko v „Nastavení“. Dostaneš soubor ZIP se všemi texty, obrázky a nastavením, bez klíče.
+- **Záloha:** administrace na ni má tlačítko v nabídce „Nástroje“. Dostaneš soubor ZIP se všemi texty, obrázky a nastavením, bez klíče.
 - **Blogy organizace:** administrace vytváří svůj přístup jen ve tvém osobním účtu. Patří-li repozitář organizaci, zvol ruční cestu.
 - **Psát společně:** pozvi ostatní v repozitáři na GitHubu, v „Settings“ → „Collaborators“. Otevřou `/admin/` a přihlásí se vlastním účtem GitHubu; nic nastavovat nemusí. Pokud tvůj blog vznikl ve verzi 0.9.0, otevři nejdřív svou aplikaci na GitHubu a zvol „Danger zone“ → „Make public“. Repozitář zůstává soukromý.
 
@@ -99,7 +99,7 @@ Pokud pro blog píše víc lidí, každý z nich potřebuje vlastní účet. Poz
 ## Část 3 (volitelně): Převezmi blog z WordPressu
 
 1. Ve WordPressu: „Nástroje“ → „Export“ → „Kompletní obsah“ → „Stáhnout soubor s exportem“. Dostaneš jeden soubor XML.
-2. V administraci svého nového blogu otevři „Nastavení“ → „Importovat blog z WordPressu“ a vyber soubor. Uvidíš, co v něm je; potom spusť import.
+2. V administraci svého nového blogu otevři „Nástroje“ → „Import blogu“ a vyber soubor. Uvidíš, co v něm je; potom spusť import.
 
 Zbytek udělá GitHub: stáhne obrázky ze starého blogu, převede je a všechno najednou vloží do tvého nového blogu. U malého blogu to trvá minuty, u blogu s tisíci obrázků hodiny; okno můžeš mezitím zavřít. Nech starý blog online, dokud import neskončí. Pokud se zastaví v polovině, „Pokračovat“ naváže tam, kde skončil.
 

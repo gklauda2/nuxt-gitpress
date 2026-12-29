@@ -7,8 +7,10 @@
       "mediaLibrary": "Media library",
       "pages": "Pages",
       "sidebar": "Sidebar",
+      "design": "Design",
       "themes": "Themes",
       "settings": "Settings",
+      "tools": "Tools",
       "actions": "Actions",
       "edit": "Edit",
       "preview": "Preview",
@@ -628,8 +630,6 @@
     },
     "import": {
       "title": "Import a blog",
-      "help": "Takes over the posts, pages and images of a WordPress blog.",
-      "button": "Import a WordPress blog",
       "intro": "Bring your old WordPress blog here: with its posts, pages, categories, tags and images, and at the same addresses as far as possible.",
       "how": {
         "title": "How to get the file",

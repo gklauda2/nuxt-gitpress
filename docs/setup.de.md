@@ -29,7 +29,7 @@ Gut zu wissen:
 - **Die Adresse:** Ist dein Name schon vergeben, hängt Vercel ein Wort an. Ändern kannst du die Adresse im Projekt bei Vercel unter „Settings“ → „Domains“, am besten bevor du die Verwaltung zum ersten Mal öffnest. Später zeigt dir die Anmeldeseite, wo du die neue Adresse bei GitHub einträgst.
 - **Privat:** Das Repository muss privat sein. Es enthält deine Entwürfe und in der Datei `github-app.json` den Schlüssel deines Zugangs. Der Blog selbst ist trotzdem für alle sichtbar.
 - **Falls jemand anderes den Schlüssel gesehen hat:** Öffne deine App bei GitHub unter „Settings“ → „Developer settings“ → „GitHub Apps“, erzeuge ein neues Client Secret und lösche das alte. Trage das neue dann in `github-app.json` ein. Die Datei nur zu löschen genügt nicht: Der alte Schlüssel bleibt im Verlauf des Repositorys stehen.
-- **Sicherung:** Dafür hat die Verwaltung unter „Einstellungen“ einen Knopf. Du bekommst eine ZIP-Datei mit allen Texten, Bildern und Einstellungen, ohne den Schlüssel.
+- **Sicherung:** Dafür hat die Verwaltung unter „Werkzeuge“ einen Knopf. Du bekommst eine ZIP-Datei mit allen Texten, Bildern und Einstellungen, ohne den Schlüssel.
 - **Blogs einer Organisation:** Die Verwaltung legt ihren Zugang nur in deinem persönlichen Konto an. Gehört das Repository einer Organisation, nimm den Weg von Hand.
 - **Gemeinsam schreiben:** Lade die anderen im Repository bei GitHub unter „Settings“ → „Collaborators“ ein. Sie öffnen `/admin/` und melden sich mit ihrem eigenen GitHub-Konto an; einzurichten haben sie nichts. Hast du deinen Blog mit Version 0.9.0 angelegt, öffne vorher deine App bei GitHub und wähle „Danger zone“ → „Make public“. Das Repository bleibt privat.
 
@@ -99,7 +99,7 @@ Schreiben mehrere Personen für den Blog, braucht jede ein eigenes Konto. Eingel
 ## Teil 3 (freiwillig): Einen WordPress-Blog übernehmen
 
 1. In WordPress: „Werkzeuge“ → „Daten exportieren“ → „Alle Inhalte“ → „Export-Datei herunterladen“. Du bekommst eine XML-Datei.
-2. Öffne in der Verwaltung deines neuen Blogs „Einstellungen“ → „WordPress-Blog importieren“ und wähle die Datei aus. Du siehst, was darin steht; starte dann den Import.
+2. Öffne in der Verwaltung deines neuen Blogs „Werkzeuge“ → „Blog importieren“ und wähle die Datei aus. Du siehst, was darin steht; starte dann den Import.
 
 Den Rest erledigt GitHub: Es holt die Bilder vom alten Blog, wandelt sie um und legt alles auf einmal in deinen neuen Blog. Bei einem kleinen Blog dauert das Minuten, bei tausenden Bildern Stunden; das Fenster kannst du solange schließen. Lass den alten Blog online, bis der Import fertig ist. Bleibt er unterwegs stehen, macht „Weitermachen“ dort weiter, wo er aufgehört hat.
 

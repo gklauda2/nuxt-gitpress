@@ -7,8 +7,10 @@
       "mediaLibrary": "Mediabibliotek",
       "pages": "Sidor",
       "sidebar": "Sidofält",
+      "design": "Utseende",
       "themes": "Teman",
       "settings": "Inställningar",
+      "tools": "Verktyg",
       "actions": "Åtgärder",
       "edit": "Redigera",
       "preview": "Förhandsgranska",
@@ -628,8 +630,6 @@
     },
     "import": {
       "title": "Importera en blogg",
-      "help": "Tar över inlägg, sidor och bilder från en WordPress-blogg.",
-      "button": "Importera en WordPress-blogg",
       "intro": "Flytta hit din gamla WordPress-blogg: med inlägg, sidor, kategorier, etiketter och bilder, och så långt det går på samma adresser.",
       "how": {
         "title": "Så får du tag i filen",

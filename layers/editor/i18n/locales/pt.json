@@ -7,8 +7,10 @@
       "mediaLibrary": "Biblioteca multimédia",
       "pages": "Páginas",
       "sidebar": "Barra lateral",
+      "design": "Apresentação",
       "themes": "Temas",
       "settings": "Opções",
+      "tools": "Ferramentas",
       "actions": "Ações",
       "edit": "Editar",
       "preview": "Pré-visualização",
@@ -628,8 +630,6 @@
     },
     "import": {
       "title": "Importar um blogue",
-      "help": "Traz os artigos, as páginas e as imagens de um blogue WordPress.",
-      "button": "Importar um blogue WordPress",
       "intro": "Traga para aqui o seu antigo blogue WordPress: com os artigos, páginas, categorias, etiquetas e imagens, e, tanto quanto possível, nos mesmos endereços.",
       "how": {
         "title": "Como obter o ficheiro",

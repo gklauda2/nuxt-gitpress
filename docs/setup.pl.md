@@ -29,7 +29,7 @@ Warto wiedzieć:
 - **Adres:** jeśli twoja nazwa jest zajęta, Vercel dodaje do niej słowo. Adres możesz zmienić w projekcie na Vercelu w „Settings” → „Domains”, najlepiej zanim pierwszy raz otworzysz panel administracyjny. Później strona logowania pokaże, gdzie wpisać nowy adres na GitHubie.
 - **Prywatność:** repozytorium musi być prywatne. Zawiera twoje szkice i, w pliku `github-app.json`, klucz twojego dostępu. Sam blog i tak jest widoczny dla wszystkich.
 - **Jeśli ktoś inny widział klucz:** otwórz swoją aplikację na GitHubie w „Settings” → „Developer settings” → „GitHub Apps”, wygeneruj nowy client secret i usuń stary. Potem wpisz nowy w `github-app.json`. Samo usunięcie pliku nie wystarczy: stary klucz zostaje w historii repozytorium.
-- **Kopia zapasowa:** panel administracyjny ma do tego przycisk w „Ustawieniach”. Dostajesz plik ZIP ze wszystkimi tekstami, obrazami i ustawieniami, bez klucza.
+- **Kopia zapasowa:** panel administracyjny ma do tego przycisk w menu „Narzędzia”. Dostajesz plik ZIP ze wszystkimi tekstami, obrazami i ustawieniami, bez klucza.
 - **Blogi organizacji:** panel administracyjny tworzy swój dostęp tylko na twoim osobistym koncie. Jeśli repozytorium należy do organizacji, wybierz drogę ręczną.
 - **Wspólne pisanie:** zaproś inne osoby w repozytorium na GitHubie, w „Settings” → „Collaborators”. Otwierają `/admin/` i logują się własnym kontem GitHuba; nie muszą niczego konfigurować. Jeśli twój blog powstał w wersji 0.9.0, otwórz najpierw swoją aplikację na GitHubie i wybierz „Danger zone” → „Make public”. Repozytorium pozostaje prywatne.
 
@@ -99,7 +99,7 @@ Jeśli na blogu pisze kilka osób, każda z nich potrzebuje własnego konta. Zap
 ## Część 3 (opcjonalnie): Przenieś bloga z WordPressa
 
 1. W WordPressie: „Narzędzia” → „Eksport” → „Wszystkie treści” → „Pobierz plik eksportu”. Dostajesz jeden plik XML.
-2. W panelu administracyjnym nowego bloga otwórz „Ustawienia” → „Importuj blog z WordPressa” i wybierz plik. Widzisz, co w nim jest; potem rozpocznij import.
+2. W panelu administracyjnym nowego bloga otwórz „Narzędzia” → „Import bloga” i wybierz plik. Widzisz, co w nim jest; potem rozpocznij import.
 
 Resztę robi GitHub: pobiera obrazy ze starego bloga, konwertuje je i umieszcza wszystko naraz w twoim nowym blogu. Przy małym blogu trwa to minuty, przy blogu z tysiącami obrazów godziny; w tym czasie możesz zamknąć okno. Zostaw starego bloga w sieci do końca importu. Jeśli import zatrzyma się w połowie, „Kontynuuj” wznowi go od miejsca, w którym się zatrzymał.
 
