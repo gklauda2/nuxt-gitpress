@@ -44,6 +44,15 @@ const columns: SplitterItem[] = [
   { slot: 'preview', sizeUnit: 'px', minSize: COLUMN_MIN_WIDTH }
 ]
 const dragging = ref(false)
+
+// The splitter measures itself while it is set up, and never again if it finds
+// no width. A page that is still loading is not in the document yet, so the
+// splitter waits until it is. Mended in reka-ui 2.13; this can go once Nuxt UI
+// brings that version.
+const inDocument = ref(false)
+onMounted(() => {
+  inDocument.value = true
+})
 </script>
 
 <template>
@@ -105,7 +114,7 @@ const dragging = ref(false)
     </template>
 
     <USplitter
-      v-if="isWide"
+      v-if="isWide && inDocument"
       :items="columns"
       auto-save-id="blog-editor-columns"
       class="min-h-0 flex-1"
@@ -124,7 +133,7 @@ const dragging = ref(false)
     </USplitter>
 
     <div
-      v-else
+      v-else-if="!isWide"
       class="flex min-h-0 flex-1"
     >
       <div
