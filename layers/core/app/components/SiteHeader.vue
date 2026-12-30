@@ -11,9 +11,11 @@ const { t } = useI18n()
 
 const items = await useSiteMenu()
 
-// The image has two places: in the banner it stands for the name, below the bar
-// it stands beside it. A theme chooses the second by giving it a look.
+// The image has three places: in the banner it stands for the name, behind the
+// name or below the bar it stands beside it. A theme chooses one of the last two
+// by giving it a look.
 const imageBelow = computed(() => Boolean(blog.ui.headerImage))
+const imageBehind = computed(() => Boolean(blog.ui.bannerBackdrop))
 // The channels are in the header only in a theme that gives them a look there.
 const channels = computed(() => blog.ui.headerChannels ? settings.value.channels : [])
 </script>
@@ -38,8 +40,17 @@ const channels = computed(() => blog.ui.headerChannels ? settings.value.channels
         :to="inSite('/')"
         :class="blog.ui.banner"
       >
+        <!-- Decoration: the name of the site stands on it as text. -->
         <img
-          v-if="settings.headerImage && !imageBelow"
+          v-if="settings.headerImage && imageBehind"
+          :src="settings.headerImage"
+          alt=""
+          :width="settings.headerImageWidth"
+          :height="settings.headerImageHeight"
+          :class="blog.ui.bannerBackdrop"
+        >
+        <img
+          v-if="settings.headerImage && !imageBelow && !imageBehind"
           :src="settings.headerImage"
           :alt="settings.title"
           :width="settings.headerImageWidth"
@@ -93,7 +104,7 @@ const channels = computed(() => blog.ui.headerChannels ? settings.value.channels
 
     <!-- Decoration: the name of the site stands above as text. -->
     <template
-      v-if="settings.headerImage && imageBelow"
+      v-if="settings.headerImage && imageBelow && !imageBehind"
       #bottom
     >
       <img

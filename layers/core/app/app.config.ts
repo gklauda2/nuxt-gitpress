@@ -32,6 +32,13 @@ export default defineAppConfig({
     menuSide: 'left' as 'left' | 'right',
     // A post in a list: 'vertical' or 'horizontal' (picture beside the text).
     postOrientation: 'vertical' as 'vertical' | 'horizontal',
+    // How wide the theme shows the picture of a post, in a list and on its own, as
+    // the attribute `sizes` of an image. Left empty, the picture is a thumbnail and
+    // comes in its narrowest version.
+    postImageSizes: { list: '', post: '' },
+    // Posts of a list as tiles of different heights without gaps between them.
+    // The theme says how many columns there are, with a grid on `list.posts`.
+    postTiles: false as boolean,
 
     // The parts a theme gives classes to. The keys of a component are those
     // of its `ui` property in Nuxt UI; the others belong to the core.
@@ -47,6 +54,9 @@ export default defineAppConfig({
       bannerTagline: '',
       // The icon of the site beside its name, in a theme that shows it.
       bannerIcon: '',
+      // The header image behind name and tagline instead of in their place, in a
+      // theme that has it there. The name needs a readable ground without one too.
+      bannerBackdrop: '',
       // The header image below the bar, beside the name of the site instead of
       // in its place, in a theme that has it there.
       headerImage: '',
@@ -64,7 +74,7 @@ export default defineAppConfig({
       links: {} as Record<string, string>,
       channels: {} as Record<string, string>,
       heading: {} as Record<string, string>,
-      list: {} as Record<string, string>,
+      list: { posts: '', empty: '', pagination: '' },
       sidebar: {} as Record<string, string>,
       // A blog in several languages: the offer to a reader whose browser asks
       // for another language. It has a plain look of its own, so that a theme

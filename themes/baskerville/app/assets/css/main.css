@@ -1,0 +1,215 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+/* Tailwind looks for classes only where it is pointed to: all layers
+   (core, editor) and the theme itself. */
+@source "../../../../../layers";
+@source "../..";
+
+/* Body text: larger from tablet width up. */
+:root {
+  --body-size: 1rem;
+  --body-leading: 1.7;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --body-size: 1.125rem;
+    --body-leading: 1.8;
+  }
+}
+
+@theme {
+  /* Fonts */
+  --font-body: 'Libre Baskerville', Baskerville, Georgia, serif;
+  --font-heading: 'Vollkorn', Georgia, serif;
+  --font-sans: var(--font-body);
+
+  /* Surfaces. `band` is the ground of the sidebar boxes, `dark` the strip below
+     a single post, `foot` the one below a tile. */
+  --color-page: #f1f1f1;
+  --color-canvas: #f1f1f1;
+  --color-surface: #ffffff;
+  --color-surface-pinned: #ffffff;
+  --color-frame: transparent;
+  --color-line: #eeeeee;
+  --color-foot: #f9f9f9;
+  --color-dark: #2b3542;
+  --color-band: #262626;
+
+  /* Text. The green of the original (#13c4a5) is too pale to read on white; it
+     stands only on the dark band. */
+  --color-ink: #444444;
+  --color-soft: #666666;
+  --color-heading: #2b3542;
+  --color-muted: #696969;
+  --color-link: #0b7a68;
+
+  /* Menu bar, buttons */
+  --color-bar: #1d1d1d;
+  --color-bar-ink: #a3a3a3;
+
+  /* Dimensions: the whole page and the sheet of a single post */
+  --container-frame: 1150px;
+  --container-sheet: 944px;
+  --spacing-thumb: 100%;
+
+  /* Shadows */
+  --shadow-frame: none;
+  --shadow-box: 0 1px 4px rgb(0 0 0 / 0.1);
+
+  /* Font sizes */
+  --text-title: 1.40625rem;
+  --text-title--line-height: 1.2;
+  --text-body: var(--body-size);
+  --text-body--line-height: var(--body-leading);
+  --text-meta: 0.875rem;
+  --text-meta--line-height: 1.6;
+}
+
+/* Backgrounds the classes of the parts name; this look has none. */
+@utility bg-pattern-page {
+  background-image: none;
+}
+
+@utility bg-pattern-canvas {
+  background-image: none;
+}
+
+@utility bg-bar-gradient {
+  background-image: none;
+}
+
+/* Post text: plain HTML elements from the Markdown. */
+.prose-body {
+  overflow-wrap: anywhere;
+}
+
+.prose-body > div > :last-child,
+.prose-body > :last-child {
+  margin-bottom: 0;
+}
+
+.prose-body p,
+.prose-body ul,
+.prose-body ol {
+  margin: 0 0 1.1em;
+}
+
+/* Links in a text are underlined: colour alone is not seen by everyone. */
+.prose-body a {
+  color: var(--color-link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+
+.prose-body a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.prose-body h2,
+.prose-body h3,
+.prose-body h4 {
+  margin: 1.6em 0 0.8em;
+  color: var(--color-heading);
+  font-family: var(--font-heading);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.prose-body h2 {
+  font-size: 1.6em;
+}
+
+.prose-body h3 {
+  font-size: 1.35em;
+}
+
+.prose-body h4 {
+  font-size: 1.15em;
+}
+
+.prose-body h2 a,
+.prose-body h3 a,
+.prose-body h4 a {
+  color: inherit;
+}
+
+.prose-body ul {
+  list-style: disc;
+  padding-inline-start: 1.4em;
+}
+
+.prose-body ol {
+  list-style: decimal;
+  padding-inline-start: 1.6em;
+}
+
+/* A quote stands in the middle, between two short lines. */
+.prose-body blockquote {
+  margin: 2.2em 0;
+  font-size: 1.15em;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.prose-body blockquote::before,
+.prose-body blockquote::after {
+  display: block;
+  width: 8rem;
+  height: 3px;
+  margin: 1.8em auto;
+  background: var(--color-line);
+  content: "";
+}
+
+.prose-body img {
+  max-width: 100%;
+  height: auto;
+}
+
+.prose-body hr {
+  margin: 2em 0;
+  border-color: var(--color-line);
+}
+
+.prose-body th,
+.prose-body td {
+  border-bottom: 1px solid var(--color-line);
+  padding: 0.5em 0.8em 0.5em 0;
+  text-align: start;
+}
+
+/* Sidebar boxes: slightly smaller and tighter. */
+.prose-compact {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.prose-compact p {
+  margin-bottom: 0.6em;
+}
+
+/* A link on a line of its own needs room around it: lines of links that
+   stand close together are hard to hit with a finger. */
+.prose-compact a {
+  display: inline-block;
+  padding-block: 0.2rem;
+}
+
+/* The accent colour of the controls (search window, focus rings) follows
+   the colour of the links instead of the green of Nuxt UI, and quiet text
+   the grey of this look: `text-muted` is a colour of Nuxt UI. */
+:root,
+.dark {
+  --ui-primary: var(--color-link);
+  --ui-text-muted: var(--color-muted);
+}
+
+/* Long lines in a block of code scroll inside it instead of running out of
+   the column. */
+pre {
+  max-width: 100%;
+  overflow-x: auto;
+}

@@ -21,19 +21,29 @@ const props = defineProps<{
   // every page is built statically.
   pageTo: (page: number) => string
 }>()
+
+const tiles = useTemplateRef<HTMLElement>('tiles')
+if (blog.postTiles) useTiles(tiles)
 </script>
 
 <template>
   <div>
-    <PostCard
-      v-for="(post, index) in posts"
-      :key="post.postId"
-      :post="post"
-      :lead="index === 0"
-    />
+    <div
+      v-if="posts.length"
+      ref="tiles"
+      :data-tiles="blog.postTiles ? '' : undefined"
+      :class="blog.ui.list.posts"
+    >
+      <PostCard
+        v-for="(post, index) in posts"
+        :key="post.postId"
+        :post="post"
+        :lead="index === 0"
+      />
+    </div>
 
     <p
-      v-if="!posts.length"
+      v-else
       :class="blog.ui.list.empty"
     >
       {{ $t('list.empty') }}

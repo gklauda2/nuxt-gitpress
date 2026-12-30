@@ -41,7 +41,7 @@ export function withoutPrivateParts(content: Content): void {
   content.description = ''
   content.body = emptied(content.body)
   if ('excerpt' in content) content.excerpt = undefined
-  for (const field of ['image', 'imageThumb', 'featuredImage', 'slug']) {
+  for (const field of ['image', 'imageThumb', 'imageSrcset', 'featuredImage', 'slug']) {
     if (field in content) content[field] = undefined
   }
   if ('categories' in content) content.categories = []

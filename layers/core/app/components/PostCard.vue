@@ -32,6 +32,8 @@ const hasMore = computed(() => !props.full && !!props.post.excerpt)
 // title and picture lead to the top of the post.
 const moreTo = computed(() => `${to.value}#more-${props.post.postId}`)
 
+const imageSizes = computed(() => props.full ? blog.postImageSizes.post : blog.postImageSizes.list)
+
 // In a list the picture leads to the post, like the title, and stays out of
 // the way of keyboard and screen reader, which have that title already. On
 // the post itself it opens in full size: what is shown is a small version,
@@ -79,6 +81,8 @@ const moreTo = computed(() => `${to.value}#more-${props.post.postId}`)
       >
         <img
           :src="post.imageThumb ?? post.image"
+          :srcset="imageSizes ? post.imageSrcset : undefined"
+          :sizes="imageSizes && post.imageSrcset ? imageSizes : undefined"
           alt=""
           :width="post.imageWidth"
           :height="post.imageHeight"

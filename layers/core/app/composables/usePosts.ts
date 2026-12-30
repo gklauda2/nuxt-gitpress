@@ -31,14 +31,14 @@ import { languageFolder } from '../../../../languages.mjs'
 // post that is not in it has no page.
 
 const INDEX_FIELDS = ['postId', 'stem', 'slug', 'title', 'description', 'date', 'pinned', 'featured', 'categories', 'tags'] as const
-const LIST_FIELDS = ['postId', 'stem', 'slug', 'title', 'date', 'image', 'imageThumb', 'imageWidth', 'imageHeight', 'pinned', 'body', 'excerpt'] as const
-const POST_FIELDS = ['postId', 'stem', 'slug', 'title', 'description', 'date', 'image', 'imageThumb', 'imageWidth', 'imageHeight', 'pinned', 'categories', 'tags', 'body'] as const
+const LIST_FIELDS = ['postId', 'stem', 'slug', 'title', 'date', 'image', 'imageThumb', 'imageSrcset', 'imageWidth', 'imageHeight', 'pinned', 'body', 'excerpt'] as const
+const POST_FIELDS = ['postId', 'stem', 'slug', 'title', 'description', 'date', 'image', 'imageThumb', 'imageSrcset', 'imageWidth', 'imageHeight', 'pinned', 'categories', 'tags', 'body'] as const
 const SLIDE_FIELDS = ['postId', 'stem', 'slug', 'title', 'description', 'date', 'image', 'featuredImage'] as const
 
 /** What `PostCard` renders: an entry of a list (excerpt, or the text if there is none) or a whole post. */
 export type PostCardItem
   = Pick<PostsCollectionItem, 'postId' | 'stem' | 'title' | 'date'>
-    & Partial<Pick<PostsCollectionItem, 'slug' | 'image' | 'imageThumb' | 'imageWidth' | 'imageHeight' | 'pinned' | 'categories' | 'tags' | 'body' | 'excerpt'>>
+    & Partial<Pick<PostsCollectionItem, 'slug' | 'image' | 'imageThumb' | 'imageSrcset' | 'imageWidth' | 'imageHeight' | 'pinned' | 'categories' | 'tags' | 'body' | 'excerpt'>>
 
 /** What a slide of the slider renders. */
 export type FeaturedSlide = Pick<PostsCollectionItem, 'postId' | 'stem' | 'title' | 'description' | 'image' | 'featuredImage'> & Partial<Pick<PostsCollectionItem, 'slug'>>

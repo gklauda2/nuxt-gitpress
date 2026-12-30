@@ -31,6 +31,8 @@ export function defineBlogCollections() {
         // Narrow version of the thumbnail, if one lies next to it; filled while
         // the file is read (modules/media-steps.ts), not written by hand.
         imageThumb: z.string().optional(),
+        // All its versions, for a theme that shows it larger than a thumbnail.
+        imageSrcset: z.string().optional(),
         // Size of the thumbnail in pixels, filled the same way.
         imageWidth: z.number().optional(),
         imageHeight: z.number().optional(),

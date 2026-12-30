@@ -14,6 +14,7 @@ import { defineNuxtModule } from 'nuxt/kit'
 // - an image whose full version is an original in another format is shown
 //   through its widest step; only the link leads to the original,
 // - the thumbnail of a post (`image`) gets its narrowest step as `imageThumb`,
+//   and all of them as `imageSrcset` for a theme that shows it larger,
 // - every image gets `width` and `height`, also one without steps, the
 //   thumbnail and the header image: the page then keeps the room free and
 //   does not jump while the images load.
@@ -151,6 +152,9 @@ export default defineNuxtModule<MediaStepsOptions>({
       return result
     }
 
+    // A space would end the address.
+    const srcsetOf = (steps: Steps) => steps.versions.map(version => `${version.address.replaceAll(' ', '%20')} ${version.width}w`).join(', ')
+
     /** `column` is the width the image has next to the sidebar; below the breakpoint it fills the screen. */
     function sizesFor(steps: Steps, column: string): string {
       const widest = steps.versions[steps.versions.length - 1]!.width
@@ -175,7 +179,7 @@ export default defineNuxtModule<MediaStepsOptions>({
             continue
           }
           props.src = steps.shown
-          props.srcset = steps.versions.map(version => `${version.address} ${version.width}w`).join(', ')
+          props.srcset = srcsetOf(steps)
           props.sizes = sizesFor(steps, column)
           if (steps.width && steps.height) {
             props.width = steps.width
@@ -219,7 +223,10 @@ export default defineNuxtModule<MediaStepsOptions>({
       }
       if (typeof content.image === 'string') {
         const steps = stepsOf(content.image)
-        if (steps) content.imageThumb = steps.versions[0]!.address
+        if (steps) {
+          content.imageThumb = steps.versions[0]!.address
+          content.imageSrcset = srcsetOf(steps)
+        }
         const size = measure(content.image)
         if (size) {
           content.imageWidth = size.width

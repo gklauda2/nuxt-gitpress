@@ -5,7 +5,7 @@ import { isOfOtherLanguage, withMoreAnchor, withoutPrivateParts } from '../layer
 import { isFilePath } from '../layers/core/shared/utils/filePath.ts'
 
 test('a draft keeps what places it and loses what it says', () => {
-  const draft = { draft: true, postId: 7, date: '2026-01-01', stem: 'posts/2026-01-01-a', title: 'Secret', description: 'Secret', rawbody: 'Secret', body: { type: 'minimark', value: [['p', {}, 'Secret']], toc: { links: [{ text: 'Secret' }] } }, categories: ['a'], tags: ['b'], image: '/uploads/secret.avif' }
+  const draft = { draft: true, postId: 7, date: '2026-01-01', stem: 'posts/2026-01-01-a', title: 'Secret', description: 'Secret', rawbody: 'Secret', body: { type: 'minimark', value: [['p', {}, 'Secret']], toc: { links: [{ text: 'Secret' }] } }, categories: ['a'], tags: ['b'], image: '/uploads/secret.avif', imageThumb: '/uploads/secret.480.avif', imageSrcset: '/uploads/secret.480.avif 480w' }
   withoutPrivateParts(draft)
   assert.equal(JSON.stringify(draft).includes('ecret'), false)
   assert.equal(draft.draft, true)

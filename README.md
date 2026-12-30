@@ -374,7 +374,7 @@ A new category is added at the top level. A category leaves the tree only while 
 
 ### Settings
 
-Four screens are forms for `content/settings.yml`; each reads the file when it opens and changes only its own part. `/settings` has the title, address of the site, tagline, header image, icon and the picture for sharing (all from the media library), posts per page and footer, `/settings/languages` the languages of the blog and its texts in each, `/menu` the main menu (rows of label and target; the labels of the other languages move along with their row) and `/settings/channels` the channels (rows of label, icon and target; the icon field shows the icon for the Iconify name typed), and a switch for the icon of the feed. Rows can be added, removed and moved.
+Four screens are forms for `content/settings.yml`; each reads the file when it opens and changes only its own part. `/settings` has the title, address of the site, tagline, header image, icon and the picture for sharing (all from the media library), posts per page and footer, `/settings/languages` the languages of the blog and its texts in each, `/menu` the main menu (rows of label and target; the labels of the other languages move along with their row) and `/settings/channels` the channels (rows of label, icon and target; the icon field shows the icon for the Iconify name typed) and a switch for the icon of the feed. Rows can be added, removed and moved.
 
 The icon is what the browser shows in the tab and in bookmarks (`siteIconLinks` in `shared/utils/media.ts`); it applies to the site and to the editor. A square SVG works best. A PNG is offered as the icon for a home screen too, but has to be uploaded with “Do not convert the full-size image to AVIF” switched on, otherwise it becomes an AVIF, which Safari does not show as an icon.
 
@@ -411,6 +411,8 @@ The admin instance does not tell a visitor where the blog is kept: the sign-in p
 The public site contains no editor code and no reference to the admin instance. Under one address, a script that someone managed to inject into a blog page could act with the session of an editor who is signed in; the texts of a blog come only from those who may write to its repository. A blog that embeds scripts of others and wants to rule this out keeps the administration at an address of its own (see “Two projects” below). The admin instance sends `X-Robots-Tag: noindex, nofollow` with every response.
 
 Saving in the editor is a commit; the host then rebuilds the public site.
+
+**Open windows outlive an update.** Blogs update themselves at any hour, and an administration that is open in a browser then talks to a newer server. So a route under `layers/editor/server/` never changes its address, its input or its answer in a way the previous version cannot deal with. A route that is to go is announced first: it is marked `@deprecated` with the version, the administration stops calling it, and it keeps working. It is removed in the version after the next at the earliest. New fields may be added at any time.
 
 ### Sign-in and saving through GitHub
 
@@ -489,7 +491,7 @@ On a post and on a page a click on an image opens it in full size in a layer ove
 - **Smaller versions:** while the Markdown files are read, `modules/media-steps.ts` looks in `public/` for the narrower versions of every image (see the media library below) and writes them into the page as `srcset` and `sizes`, with `width` and `height` of the full image. The browser then loads the narrowest file that is enough. Nothing is loaded in the browser for this, and no image is computed during the build.
 - **Pictures for sharing:** a link shared in a messenger or a social network is shown with a picture, and the services that fetch it read far fewer formats than browsers. `modules/share-images.ts` therefore writes a JPEG of at most 1200 pixels for every post with an image into the built site (`/share/<post number>.jpg`), and one for everything else (`/share/site.jpg`): from the picture the settings name for sharing (`shareImage`, best 1200 × 630 and shown large), else from the header image, else from the icon. Only raster images count; an SVG is skipped, so a blog whose pictures are all SVG needs `shareImage` to be shown with a picture at all. The pages name them as `og:image`, together with `og:title`, `og:description` and `og:site_name`. The pictures need the address of the site from the settings: without it, or with the address of another site, no service finds them. They are not part of the repository. `shareImages: { enabled: false }` in the `nuxt.config.ts` of a site switches them off.
 - **Full image:** such an image links to its full version, unless it already stands inside a link. If the full version is an original kept in its own format (wider than the largest step), the page shows the largest step and only the link leads to the original.
-- **Thumbnail:** the thumbnail of a post uses its narrowest version (`imageThumb`, filled while reading, not written by hand).
+- **Thumbnail:** the thumbnail of a post uses its narrowest version (`imageThumb`, filled while reading, not written by hand), or one that fits where the theme shows it larger (`blog.postImageSizes`).
 - **Layout:** `sizes` tells the browser how wide an image is shown, and that depends on the theme: an image in a text is as wide as the text column, one in a sidebar box as wide as the sidebar. A theme with other widths sets them in its `nuxt.config.ts`: `mediaSteps: { column: '46rem', sidebar: '16rem', thumb: '9rem', breakpoint: '48rem' }`. With wrong values the browser loads wider files than it shows.
 - **Size:** every image of the site gets `width` and `height`, also one without narrower versions, the thumbnail and the header image (`headerImageWidth`, `imageWidth` and so on, filled while reading). The page keeps the room free and does not jump while images load.
 - **Images in the editor:** an image is an inline node there, as in Markdown, and a lone image stays inside its paragraph (`tiptap-extensions/paragraph.ts`). As a block, which is what the editor's image is out of the box, an image inside a line of text makes the paragraph invalid: the image vanishes at the next keystroke and undo does not bring it back.
@@ -547,7 +549,7 @@ What a blog embeds on its own, an image with a foreign address in a post or in t
 
 ## Themes
 
-The software ships five looks, each a folder under `themes/`:
+The software ships six looks, each a folder under `themes/`:
 
 | Name | Look |
 |---|---|
@@ -556,6 +558,7 @@ The software ships five looks, each a folder under `themes/`:
 | `graphene` | after the WordPress theme Graphene: a striped page, a dark menu bar, posts and sidebar boxes as cards |
 | `hiero` | after the WordPress theme Hiero: a dark band with the name of the site, large condensed headings in capitals |
 | `mh-magazine` | after the WordPress theme MH Magazine in its dark colours: light text on a dark page, a menu in red capitals, posts with their picture beside the text |
+| `baskerville` | after the WordPress theme Baskerville 2: the name of the site on the header image, a dark menu bar, posts as white tiles in up to three columns, the boxes of the sidebar in a dark band at the end of the page. The headings are set in Vollkorn, the text in Libre Baskerville. |
 
 **Choosing one.** `theme:` in `content/settings.yml` names the theme the blog is built with. The administration has a screen “Themes” that shows them with a picture each; saving the choice is a commit like any other, and the public site shows the new look once it has been built again. Without an entry the blog is built with its own theme (`layers({ theme: './theme' })`), or with `twenty-twenty-four` where it has none.
 
@@ -591,7 +594,7 @@ The public pages are put together from components of Nuxt UI: `UHeader` with `UN
 | `layout` | the page as a whole and the frame around header, text and footer | |
 | `header` | the bar with the menu and, for a theme that has it there, the name of the site | `UHeader` |
 | `banner`, `bannerImage`, `bannerTitle`, `bannerTagline` | above the bar: the header image, or the name of the site with its tagline where there is no image. The tagline shows only in a theme that gives it classes. |  |
-| `bannerIcon`, `headerImage`, `headerChannels` | parts that show only in a theme that gives them classes: the icon beside the name in the bar, the header image below the bar (the name then stays above it), the channels at the end of the bar |  |
+| `bannerIcon`, `bannerBackdrop`, `headerImage`, `headerChannels` | parts that show only in a theme that gives them classes: the icon beside the name in the bar, the header image behind name and tagline, the header image below the bar (the name then stays above it), the channels at the end of the bar |  |
 | `menu` | the entries of the menu, in the bar and in the panel of a narrow screen | `UNavigationMenu` |
 | `page` | text and sidebar side by side | `UPage` |
 | `post` | a post, in a list and on its own | `UBlogPost` |
@@ -602,7 +605,7 @@ The public pages are put together from components of Nuxt UI: `UHeader` with `UN
 | `pager`, `terms`, `heading`, `list` | links to the neighbouring posts, categories and tags, headings of lists, pagination | `UPagination` |
 | `footer` | the footer | `UFooter` |
 
-Where a key belongs to a component, its entries are the names of that component's `ui` property in the documentation of Nuxt UI (`root`, `body`, `title`, …). Three choices are not classes: `blog.menuMode` (`modal`, `slideover` or `drawer`: how the menu opens on a narrow screen), `blog.menuSide` (`left` or `right`: where the button for it stands) and `blog.postOrientation` (`vertical` or `horizontal`).
+Where a key belongs to a component, its entries are the names of that component's `ui` property in the documentation of Nuxt UI (`root`, `body`, `title`, …). Four choices are not classes: `blog.menuMode` (`modal`, `slideover` or `drawer`: how the menu opens on a narrow screen), `blog.menuSide` (`left` or `right`: where the button for it stands), `blog.postOrientation` (`vertical` or `horizontal`) and `blog.postTiles` (`true`: the posts of a list stand as tiles close together, whatever their height; `list.posts` says in how many columns, for example `grid gap-9 md:grid-cols-2 lg:grid-cols-3`. A tile leaves the space below it to the grid: `in-data-tiles:mb-0` on `post.root`). A theme that shows the picture of a post larger than a thumbnail says how wide in `blog.postImageSizes` (`list` and `post`, as the attribute `sizes` of an image), so that the browser loads a version that is sharp enough.
 
 Three things to know:
 
@@ -630,6 +633,6 @@ This program is distributed in the hope that it will be useful, but WITHOUT ANY 
 
 Versions up to 0.4.1 were published under the MIT license and stay available under it.
 
-The themes `twenty-twelve`, `twenty-twenty-four`, `graphene`, `hiero` and `mh-magazine` follow the look of the WordPress themes of the same names, which are licensed under the GPL. They are written anew for this software and contain no file of those themes.
+The themes `twenty-twelve`, `twenty-twenty-four`, `graphene`, `hiero` and `mh-magazine` follow the look of the WordPress themes of the same names, `baskerville` that of Baskerville 2 by Anders Norén. All of these are licensed under the GPL. The themes here are written anew for this software and contain no file of those themes.
 
 What you write with the software, the content and images of your blog, is yours: the license covers the program, not what is made with it.

@@ -2,6 +2,19 @@
    read before it: otherwise `base` would come first. */
 @layer theme, base, components, utilities;
 
+/* On paper the tiles of a list stand below each other: the places they were
+   given belong to the width of the screen (utils/tiles.ts). */
+@media print {
+  [data-tiles] {
+    display: block !important;
+  }
+
+  [data-tiles] > * {
+    margin-bottom: 1.5rem;
+    break-inside: avoid;
+  }
+}
+
 /* Not a look but what every look needs: a long line of code continues on the
    next one. Otherwise it runs out of the text and, on a phone, widens the
    whole page. In the layer for such defaults, so that a theme decides
