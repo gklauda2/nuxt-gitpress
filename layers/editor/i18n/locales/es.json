@@ -414,7 +414,14 @@
         "empty": "Aún no hay canales.",
         "row": "Canal {position}",
         "rowNamed": "Canal {position}: {label}",
-        "iconHelp": "Un icono es un nombre de Iconify, como i-simple-icons-mastodon o i-lucide-rss. El campo muestra el icono en cuanto se reconoce el nombre."
+        "iconHelp": "Un icono es un nombre de Iconify, como i-simple-icons-mastodon o i-lucide-rss. El campo muestra el icono en cuanto se reconoce el nombre.",
+        "feed": {
+          "title": "Feed",
+          "help": "Con un feed (RSS), los lectores se suscriben al blog en un lector de feeds. El software lo crea por sí mismo, los lectores de feeds lo encuentran solos y su dirección es fija.",
+          "address": "Dirección del feed",
+          "addressIn": "Dirección del feed ({language})",
+          "icon": "Mostrar un icono para el feed junto a los canales"
+        }
       },
       "problems": {
         "required": "Este campo es obligatorio.",
@@ -658,7 +665,9 @@
       "action": "Actualizar la administración",
       "whatsNew": "¿Qué hay de nuevo?",
       "failed": "No se pudo iniciar la reconstrucción",
-      "failedHint": "Inténtalo de nuevo o vuelve a desplegar la administración en tu proveedor."
+      "failedHint": "Inténtalo de nuevo o vuelve a desplegar la administración en tu proveedor.",
+      "newsFailed": "No se pudieron cargar las novedades.",
+      "newsAtGitHub": "Verlas en GitHub"
     },
     "languages": {
       "label": "Idiomas del blog",

@@ -414,7 +414,14 @@
         "empty": "還沒有頻道。",
         "row": "頻道 {position}",
         "rowNamed": "頻道 {position}：{label}",
-        "iconHelp": "圖示使用 Iconify 名稱，例如 i-simple-icons-mastodon 或 i-lucide-rss。一旦辨識出名稱，欄位就會顯示該圖示。"
+        "iconHelp": "圖示使用 Iconify 名稱，例如 i-simple-icons-mastodon 或 i-lucide-rss。一旦辨識出名稱，欄位就會顯示該圖示。",
+        "feed": {
+          "title": "Feed",
+          "help": "讀者可以透過 Feed（RSS）在閱讀器中訂閱網誌。Feed 由軟體自動產生，閱讀器會自動找到它，其網址固定不變。",
+          "address": "Feed 網址",
+          "addressIn": "Feed 網址（{language}）",
+          "icon": "在頻道旁顯示 Feed 圖示"
+        }
       },
       "problems": {
         "required": "此欄位為必填。",
@@ -658,7 +665,9 @@
       "action": "更新管理後台",
       "whatsNew": "有哪些新功能？",
       "failed": "無法開始重新建置",
-      "failedHint": "請再試一次，或在您的主機服務上重新部署管理後台。"
+      "failedHint": "請再試一次，或在您的主機服務上重新部署管理後台。",
+      "newsFailed": "無法載入更新紀錄。",
+      "newsAtGitHub": "在 GitHub 上查看"
     },
     "languages": {
       "label": "網誌語言",

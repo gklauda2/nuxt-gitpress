@@ -414,7 +414,14 @@
         "empty": "还没有频道。",
         "row": "频道 {position}",
         "rowNamed": "频道 {position}：{label}",
-        "iconHelp": "图标使用 Iconify 名称，例如 i-simple-icons-mastodon 或 i-lucide-rss。名称一经识别，输入框就会显示该图标。"
+        "iconHelp": "图标使用 Iconify 名称，例如 i-simple-icons-mastodon 或 i-lucide-rss。名称一经识别，输入框就会显示该图标。",
+        "feed": {
+          "title": "Feed",
+          "help": "读者可以通过 Feed（RSS）在阅读器中订阅博客。Feed 由软件自动生成，阅读器会自动找到它，其地址固定不变。",
+          "address": "Feed 地址",
+          "addressIn": "Feed 地址（{language}）",
+          "icon": "在频道旁显示 Feed 图标"
+        }
       },
       "problems": {
         "required": "此项为必填项。",
@@ -658,7 +665,9 @@
       "action": "更新管理后台",
       "whatsNew": "有哪些新内容？",
       "failed": "无法启动重新构建",
-      "failedHint": "请重试，或在你的托管服务上重新部署管理后台。"
+      "failedHint": "请重试，或在你的托管服务上重新部署管理后台。",
+      "newsFailed": "无法加载更新日志。",
+      "newsAtGitHub": "在 GitHub 上查看"
     },
     "languages": {
       "label": "博客语言",

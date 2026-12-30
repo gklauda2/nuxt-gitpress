@@ -414,7 +414,14 @@
         "empty": "Inga kanaler än.",
         "row": "Kanal {position}",
         "rowNamed": "Kanal {position}: {label}",
-        "iconHelp": "En ikon är ett Iconify-namn som i-simple-icons-mastodon eller i-lucide-rss. Fältet visar ikonen så snart namnet är känt."
+        "iconHelp": "En ikon är ett Iconify-namn som i-simple-icons-mastodon eller i-lucide-rss. Fältet visar ikonen så snart namnet är känt.",
+        "feed": {
+          "title": "RSS-flöde",
+          "help": "Med ett flöde (RSS) prenumererar läsare på bloggen i en flödesläsare. Programvaran skapar det själv, flödesläsare hittar det av sig själva och adressen är fast.",
+          "address": "Flödets adress",
+          "addressIn": "Flödets adress ({language})",
+          "icon": "Visa en ikon för flödet bredvid kanalerna"
+        }
       },
       "problems": {
         "required": "Det här fältet är obligatoriskt.",
@@ -658,7 +665,9 @@
       "action": "Uppdatera administrationen",
       "whatsNew": "Vad är nytt?",
       "failed": "Det gick inte att starta ombyggnaden",
-      "failedHint": "Försök igen eller starta en ny driftsättning av administrationen hos din värd."
+      "failedHint": "Försök igen eller starta en ny driftsättning av administrationen hos din värd.",
+      "newsFailed": "Nyheterna kunde inte läsas in.",
+      "newsAtGitHub": "Visa på GitHub"
     },
     "languages": {
       "label": "Bloggens språk",

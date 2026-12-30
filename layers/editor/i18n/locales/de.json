@@ -414,7 +414,14 @@
         "empty": "Noch keine Kanäle.",
         "row": "Kanal {position}",
         "rowNamed": "Kanal {position}: {label}",
-        "iconHelp": "Ein Symbol ist ein Iconify-Name wie i-simple-icons-mastodon oder i-lucide-rss. Das Feld zeigt das Symbol, sobald der Name bekannt ist."
+        "iconHelp": "Ein Symbol ist ein Iconify-Name wie i-simple-icons-mastodon oder i-lucide-rss. Das Feld zeigt das Symbol, sobald der Name bekannt ist.",
+        "feed": {
+          "title": "Feed",
+          "help": "Mit einem Feed (RSS) abonnieren Leser den Blog in einem Feedreader. Die Software erzeugt ihn selbst, Feedreader finden ihn von allein, und seine Adresse steht fest.",
+          "address": "Adresse des Feeds",
+          "addressIn": "Adresse des Feeds ({language})",
+          "icon": "Neben den Kanälen ein Symbol für den Feed anzeigen"
+        }
       },
       "problems": {
         "required": "Dieses Feld ist erforderlich.",
@@ -658,7 +665,9 @@
       "action": "Verwaltung aktualisieren",
       "whatsNew": "Was ist neu?",
       "failed": "Der Neubau ließ sich nicht starten",
-      "failedHint": "Versuche es noch einmal oder stoße beim Hoster eine neue Auslieferung der Verwaltung an."
+      "failedHint": "Versuche es noch einmal oder stoße beim Hoster eine neue Auslieferung der Verwaltung an.",
+      "newsFailed": "Die Neuerungen ließen sich nicht laden.",
+      "newsAtGitHub": "Bei GitHub ansehen"
     },
     "languages": {
       "label": "Sprachen des Blogs",

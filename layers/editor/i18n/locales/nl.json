@@ -414,7 +414,14 @@
         "empty": "Nog geen kanalen.",
         "row": "Kanaal {position}",
         "rowNamed": "Kanaal {position}: {label}",
-        "iconHelp": "Een pictogram is een Iconify-naam zoals i-simple-icons-mastodon of i-lucide-rss. Het veld toont het pictogram zodra de naam bekend is."
+        "iconHelp": "Een pictogram is een Iconify-naam zoals i-simple-icons-mastodon of i-lucide-rss. Het veld toont het pictogram zodra de naam bekend is.",
+        "feed": {
+          "title": "Feed",
+          "help": "Met een feed (RSS) abonneren lezers zich in een feedlezer op het blog. De software maakt de feed zelf, feedlezers vinden hem vanzelf en het adres staat vast.",
+          "address": "Adres van de feed",
+          "addressIn": "Adres van de feed ({language})",
+          "icon": "Een pictogram voor de feed naast de kanalen tonen"
+        }
       },
       "problems": {
         "required": "Dit veld is verplicht.",
@@ -658,7 +665,9 @@
       "action": "Beheer bijwerken",
       "whatsNew": "Wat is er nieuw?",
       "failed": "Het opnieuw bouwen kon niet worden gestart",
-      "failedHint": "Probeer het opnieuw of start bij je host een nieuwe deployment van het beheer."
+      "failedHint": "Probeer het opnieuw of start bij je host een nieuwe deployment van het beheer.",
+      "newsFailed": "Het overzicht van wat er nieuw is, kon niet worden geladen.",
+      "newsAtGitHub": "Bekijken op GitHub"
     },
     "languages": {
       "label": "Talen van het blog",

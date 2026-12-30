@@ -8,17 +8,19 @@ const { resolve } = createResolver(import.meta.url)
 // version beside the logo, compares it with the newest published one and
 // offers to update (`useSoftwareUpdate`). Without a name it does not ask: a
 // checkout of the software under development has nothing to compare.
-function softwarePackage(): { name: string, version: string, releaseNotes: string } {
-  const none = { name: '', version: '', releaseNotes: '' }
+function softwarePackage(): { name: string, version: string, releaseNotes: string, changelog: string } {
+  const none = { name: '', version: '', releaseNotes: '', changelog: '' }
   const installed = /[\\/]node_modules[\\/]/.test(resolve('.'))
   try {
     const manifest = JSON.parse(readFileSync(resolve('../../package.json'), 'utf8')) as { name?: string, version?: string, repository?: { url?: string } }
     // Where the changes of every version are listed, for the notice about a new one.
-    const repository = /https:\/\/github\.com\/[\w.-]+\/[\w-]+/.exec(manifest.repository?.url ?? '')?.[0]
+    const repository = /https:\/\/github\.com\/([\w.-]+\/[\w-]+)/.exec(manifest.repository?.url ?? '')?.[1]
     return {
       name: installed ? manifest.name ?? '' : '',
       version: manifest.version ?? '',
-      releaseNotes: repository ? `${repository}/blob/main/CHANGELOG.md` : ''
+      releaseNotes: repository ? `https://github.com/${repository}/blob/main/CHANGELOG.md` : '',
+      // The same as text, from an address that answers a script of another site.
+      changelog: repository ? `https://raw.githubusercontent.com/${repository}/main/CHANGELOG.md` : ''
     }
   }
   catch {
@@ -168,7 +170,8 @@ export default defineNuxtConfig({
         // Filled in while building, see `softwarePackage` above.
         softwareName: software.name,
         softwareVersion: software.version,
-        releaseNotes: software.releaseNotes
+        releaseNotes: software.releaseNotes,
+        changelog: software.changelog
       }
     }
   },

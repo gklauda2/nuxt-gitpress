@@ -39,16 +39,6 @@ function store(key: string, value: unknown) {
   }
 }
 
-/** Whether version `a` is newer than `b`; both as `1.2.3`. */
-export function isNewerVersion(a: string, b: string): boolean {
-  const left = a.split('.').map(Number)
-  const right = b.split('.').map(Number)
-  for (let index = 0; index < 3; index++) {
-    if (left[index] !== right[index]) return (left[index] ?? 0) > (right[index] ?? 0)
-  }
-  return false
-}
-
 /** Newest published version; nothing when the registry cannot be asked. */
 async function latestVersion(name: string): Promise<string | undefined> {
   const known = read<StoredCheck>(CHECK_KEY)
@@ -75,11 +65,13 @@ export function useSoftwareUpdate() {
   const publishDialog = usePublishDialog()
 
   const name = String(config.softwareName ?? '')
-  const releaseNotes = String(config.releaseNotes ?? '')
+  // The version whose news are shown (`SoftwareNews.vue`), or nothing.
+  const news = useState<string | undefined>('editor-software-news', () => undefined)
   // The file lies next to the content folder, at the root of the blog.
   const path = [...String(config.contentPath).split('/').slice(0, -1), 'package.json'].join('/')
 
-  async function update(latest: string) {
+  /** Whether it went well; what went wrong is said here. */
+  async function update(latest: string): Promise<boolean> {
     try {
       const file = await client().getFile(target.value, path)
       const manifest = JSON.parse(file?.text ?? '') as { dependencies?: Record<string, string> }
@@ -88,6 +80,7 @@ export function useSoftwareUpdate() {
       await client().putFile(target.value, path, `${JSON.stringify(manifest, null, 2)}\n`, blogText('editor.commit.softwareUpdated'), file.sha)
       store(STARTED_KEY, latest)
       publishDialog.value = 'software'
+      return true
     }
     catch {
       toast.add({
@@ -97,6 +90,7 @@ export function useSoftwareUpdate() {
         color: 'error',
         duration: 0
       })
+      return false
     }
   }
 
@@ -117,11 +111,26 @@ export function useSoftwareUpdate() {
       color: 'info',
       duration: 0,
       actions: [
-        { label: t('editor.update.action'), onClick: () => void update(latest) },
-        ...(releaseNotes ? [{ label: t('editor.update.whatsNew'), color: 'neutral' as const, variant: 'outline' as const, to: releaseNotes, target: '_blank', closeOnClick: false }] : [])
+        {
+          label: t('editor.update.action'),
+          // The click takes the notice away; after a failure it is needed again.
+          onClick: async () => {
+            if (!await update(latest)) void check()
+          }
+        },
+        ...(config.changelog
+          ? [{
+              label: t('editor.update.whatsNew'),
+              color: 'neutral' as const,
+              variant: 'outline' as const,
+              onClick: () => {
+                news.value = latest
+              }
+            }]
+          : [])
       ]
     })
   }
 
-  return { check }
+  return { check, update, news }
 }

@@ -414,7 +414,14 @@
         "empty": "Henüz kanal yok.",
         "row": "Kanal {position}",
         "rowNamed": "Kanal {position}: {label}",
-        "iconHelp": "Simge, i-simple-icons-mastodon veya i-lucide-rss gibi bir Iconify adıdır. Ad tanınır tanınmaz alanda simge görünür."
+        "iconHelp": "Simge, i-simple-icons-mastodon veya i-lucide-rss gibi bir Iconify adıdır. Ad tanınır tanınmaz alanda simge görünür.",
+        "feed": {
+          "title": "RSS akışı",
+          "help": "Okurlar bir akış (RSS) ile bloga akış okuyucularından abone olur. Yazılım akışı kendisi oluşturur, akış okuyucuları onu kendiliğinden bulur ve adresi sabittir.",
+          "address": "Akışın adresi",
+          "addressIn": "Akışın adresi ({language})",
+          "icon": "Kanalların yanında akış için bir simge göster"
+        }
       },
       "problems": {
         "required": "Bu alan zorunludur.",
@@ -658,7 +665,9 @@
       "action": "Yönetim panelini güncelle",
       "whatsNew": "Yenilikler neler?",
       "failed": "Yeniden derleme başlatılamadı",
-      "failedHint": "Yeniden deneyin ya da barındırma sağlayıcınızdan yönetim panelini yeniden dağıtın."
+      "failedHint": "Yeniden deneyin ya da barındırma sağlayıcınızdan yönetim panelini yeniden dağıtın.",
+      "newsFailed": "Yenilikler yüklenemedi.",
+      "newsAtGitHub": "GitHub’da görüntüle"
     },
     "languages": {
       "label": "Blogun dilleri",

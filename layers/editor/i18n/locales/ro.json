@@ -414,7 +414,14 @@
         "empty": "Nu există încă niciun canal.",
         "row": "Canalul {position}",
         "rowNamed": "Canalul {position}: {label}",
-        "iconHelp": "Un icon este un nume Iconify, de exemplu i-simple-icons-mastodon sau i-lucide-rss. Câmpul arată iconul imediat ce numele este recunoscut."
+        "iconHelp": "Un icon este un nume Iconify, de exemplu i-simple-icons-mastodon sau i-lucide-rss. Câmpul arată iconul imediat ce numele este recunoscut.",
+        "feed": {
+          "title": "Flux RSS",
+          "help": "Cu un flux (RSS), cititorii se abonează la blog într-un cititor de fluxuri. Software-ul îl creează singur, cititoarele de fluxuri îl găsesc automat, iar adresa lui este fixă.",
+          "address": "Adresa fluxului",
+          "addressIn": "Adresa fluxului ({language})",
+          "icon": "Arată un icon pentru flux lângă canale"
+        }
       },
       "problems": {
         "required": "Acest câmp este obligatoriu.",
@@ -658,7 +665,9 @@
       "action": "Actualizează administrarea",
       "whatsNew": "Ce e nou?",
       "failed": "Reconstruirea nu a putut fi pornită",
-      "failedHint": "Încearcă din nou sau publică din nou administrarea la furnizorul de găzduire."
+      "failedHint": "Încearcă din nou sau publică din nou administrarea la furnizorul de găzduire.",
+      "newsFailed": "Noutățile nu au putut fi încărcate.",
+      "newsAtGitHub": "Vezi pe GitHub"
     },
     "languages": {
       "label": "Limbile blogului",

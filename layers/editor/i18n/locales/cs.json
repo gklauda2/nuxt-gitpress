@@ -414,7 +414,14 @@
         "empty": "Zatím žádné kanály.",
         "row": "Kanál {position}",
         "rowNamed": "Kanál {position}: {label}",
-        "iconHelp": "Ikona je název z Iconify, například i-simple-icons-mastodon nebo i-lucide-rss. Pole ikonu zobrazí, jakmile název rozpozná."
+        "iconHelp": "Ikona je název z Iconify, například i-simple-icons-mastodon nebo i-lucide-rss. Pole ikonu zobrazí, jakmile název rozpozná.",
+        "feed": {
+          "title": "Zdroj RSS",
+          "help": "Pomocí zdroje RSS mohou čtenáři odebírat blog ve čtečce. Software ho vytváří sám, čtečky ho najdou automaticky a jeho adresa je pevně daná.",
+          "address": "Adresa zdroje RSS",
+          "addressIn": "Adresa zdroje RSS ({language})",
+          "icon": "Zobrazit ikonu zdroje RSS vedle kanálů"
+        }
       },
       "problems": {
         "required": "Toto pole je povinné.",
@@ -658,7 +665,9 @@
       "action": "Aktualizovat administraci",
       "whatsNew": "Co je nového?",
       "failed": "Nové sestavení se nepodařilo spustit",
-      "failedHint": "Zkuste to znovu nebo spusťte u svého hostingu nové nasazení administrace."
+      "failedHint": "Zkuste to znovu nebo spusťte u svého hostingu nové nasazení administrace.",
+      "newsFailed": "Novinky se nepodařilo načíst.",
+      "newsAtGitHub": "Zobrazit na GitHubu"
     },
     "languages": {
       "label": "Jazyky blogu",

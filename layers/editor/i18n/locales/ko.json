@@ -414,7 +414,14 @@
         "empty": "아직 채널이 없습니다.",
         "row": "채널 {position}",
         "rowNamed": "채널 {position}: {label}",
-        "iconHelp": "아이콘은 i-simple-icons-mastodon 또는 i-lucide-rss 같은 Iconify 이름입니다. 이름이 인식되면 입력란에 아이콘이 표시됩니다."
+        "iconHelp": "아이콘은 i-simple-icons-mastodon 또는 i-lucide-rss 같은 Iconify 이름입니다. 이름이 인식되면 입력란에 아이콘이 표시됩니다.",
+        "feed": {
+          "title": "피드",
+          "help": "독자는 피드(RSS)를 이용해 피드 리더에서 블로그를 구독합니다. 피드는 소프트웨어가 자동으로 만들고 피드 리더가 스스로 찾으며, 주소는 고정되어 있습니다.",
+          "address": "피드 주소",
+          "addressIn": "피드 주소({language})",
+          "icon": "채널 옆에 피드 아이콘 표시"
+        }
       },
       "problems": {
         "required": "필수 입력 항목입니다.",
@@ -658,7 +665,9 @@
       "action": "관리 화면 업데이트",
       "whatsNew": "새로운 기능",
       "failed": "재빌드를 시작하지 못했습니다",
-      "failedHint": "다시 시도하거나 호스팅 서비스에서 관리 화면을 다시 배포하세요."
+      "failedHint": "다시 시도하거나 호스팅 서비스에서 관리 화면을 다시 배포하세요.",
+      "newsFailed": "변경 사항을 불러오지 못했습니다.",
+      "newsAtGitHub": "GitHub에서 보기"
     },
     "languages": {
       "label": "블로그의 언어",

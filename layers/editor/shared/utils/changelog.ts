@@ -12,3 +12,18 @@ export function changelogVersions(text: string): ChangelogVersion[] {
     return { version, date, changes: lines.filter(line => line.startsWith('- ')).map(line => line.slice(2)) }
   })
 }
+
+/** Whether version `a` is newer than `b`; both as `1.2.3`. */
+export function isNewerVersion(a: string, b: string): boolean {
+  const left = a.split('.').map(Number)
+  const right = b.split('.').map(Number)
+  for (let index = 0; index < 3; index++) {
+    if (left[index] !== right[index]) return (left[index] ?? 0) > (right[index] ?? 0)
+  }
+  return false
+}
+
+/** The versions a blog at `current` does not have yet, up to the published `latest`: the list may already name one that is not out. */
+export function newVersions(versions: ChangelogVersion[], current: string, latest: string): ChangelogVersion[] {
+  return versions.filter(({ version }) => /^\d+\.\d+\.\d+$/.test(version) && isNewerVersion(version, current) && !isNewerVersion(version, latest))
+}

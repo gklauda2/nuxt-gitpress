@@ -414,7 +414,14 @@
         "empty": "チャンネルはまだありません。",
         "row": "チャンネル {position}",
         "rowNamed": "チャンネル {position}: {label}",
-        "iconHelp": "アイコンは、i-simple-icons-mastodon や i-lucide-rss のような Iconify の名前で指定します。名前が認識されると、欄にアイコンが表示されます。"
+        "iconHelp": "アイコンは、i-simple-icons-mastodon や i-lucide-rss のような Iconify の名前で指定します。名前が認識されると、欄にアイコンが表示されます。",
+        "feed": {
+          "title": "フィード",
+          "help": "フィード（RSS）を使うと、読者はフィードリーダーでブログを購読できます。フィードはソフトウェアが自動で作成し、フィードリーダーが自動で見つけます。アドレスは変更できません。",
+          "address": "フィードのアドレス",
+          "addressIn": "フィードのアドレス（{language}）",
+          "icon": "チャンネルの横にフィードのアイコンを表示する"
+        }
       },
       "problems": {
         "required": "この項目は必須です。",
@@ -658,7 +665,9 @@
       "action": "管理画面を更新",
       "whatsNew": "新機能を見る",
       "failed": "再ビルドを開始できませんでした",
-      "failedHint": "もう一度試すか、ホスティングサービスで管理画面を再デプロイしてください。"
+      "failedHint": "もう一度試すか、ホスティングサービスで管理画面を再デプロイしてください。",
+      "newsFailed": "更新情報を読み込めませんでした。",
+      "newsAtGitHub": "GitHub で見る"
     },
     "languages": {
       "label": "ブログの言語",

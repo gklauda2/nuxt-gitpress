@@ -414,7 +414,14 @@
         "empty": "No channels yet.",
         "row": "Channel {position}",
         "rowNamed": "Channel {position}: {label}",
-        "iconHelp": "An icon is an Iconify name such as i-simple-icons-mastodon or i-lucide-rss. The field shows the icon as soon as the name is known."
+        "iconHelp": "An icon is an Iconify name such as i-simple-icons-mastodon or i-lucide-rss. The field shows the icon as soon as the name is known.",
+        "feed": {
+          "title": "Feed",
+          "help": "Readers subscribe to the blog with a feed (RSS) in a feed reader. The software creates it, feed readers find it by themselves, and its address is fixed.",
+          "address": "Address of the feed",
+          "addressIn": "Address of the feed ({language})",
+          "icon": "Show an icon for the feed next to the channels"
+        }
       },
       "problems": {
         "required": "This field is required.",
@@ -658,7 +665,9 @@
       "action": "Update the administration",
       "whatsNew": "What is new?",
       "failed": "The rebuild could not be started",
-      "failedHint": "Try again, or redeploy the administration at your host."
+      "failedHint": "Try again, or redeploy the administration at your host.",
+      "newsFailed": "The release notes could not be loaded.",
+      "newsAtGitHub": "View them on GitHub"
     },
     "languages": {
       "label": "Languages of the blog",

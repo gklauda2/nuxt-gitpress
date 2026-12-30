@@ -414,7 +414,14 @@
         "empty": "Aucun canal pour l’instant.",
         "row": "Canal {position}",
         "rowNamed": "Canal {position} : {label}",
-        "iconHelp": "Une icône est un nom Iconify tel que i-simple-icons-mastodon ou i-lucide-rss. Le champ affiche l’icône dès que le nom est reconnu."
+        "iconHelp": "Une icône est un nom Iconify tel que i-simple-icons-mastodon ou i-lucide-rss. Le champ affiche l’icône dès que le nom est reconnu.",
+        "feed": {
+          "title": "Flux RSS",
+          "help": "Avec un flux (RSS), les lecteurs s’abonnent au blog dans un lecteur de flux. Le logiciel le crée lui-même, les lecteurs de flux le trouvent tout seuls et son adresse est fixe.",
+          "address": "Adresse du flux",
+          "addressIn": "Adresse du flux ({language})",
+          "icon": "Afficher une icône pour le flux à côté des canaux"
+        }
       },
       "problems": {
         "required": "Ce champ est obligatoire.",
@@ -658,7 +665,9 @@
       "action": "Mettre à jour l’administration",
       "whatsNew": "Quoi de neuf ?",
       "failed": "La reconstruction n’a pas pu être lancée",
-      "failedHint": "Réessayez, ou relancez le déploiement de l’administration chez votre hébergeur."
+      "failedHint": "Réessayez, ou relancez le déploiement de l’administration chez votre hébergeur.",
+      "newsFailed": "Les nouveautés n’ont pas pu être chargées.",
+      "newsAtGitHub": "Les consulter sur GitHub"
     },
     "languages": {
       "label": "Langues du blog",
