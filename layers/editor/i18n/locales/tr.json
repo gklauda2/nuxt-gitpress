@@ -224,6 +224,7 @@
         "slug": "Kısa isim",
         "slugByHand": "Başlıkta a’dan z’ye harf yok. Lütfen adres için kısa bir ad girin.",
         "description": "Kısa açıklama",
+        "descriptionHelp": "Arama sonuçlarında, akışlarda, kaydırıcıda ve biri bağlantıyı paylaştığında gösterilir. Yazının kendisinde gösterilmez.",
         "categories": "Kategoriler",
         "tags": "Etiketler",
         "termsPlaceholder": "Arayın veya ekleyin",
@@ -231,6 +232,7 @@
         "termChosen": "“{name}” zaten seçili",
         "termsFailed": "Blogdaki mevcut liste yüklenemedi. Yine de bir ad yazabilirsiniz.",
         "image": "Önizleme görseli",
+        "imageHelp": "Tema onu metnin yanında ve listelerde gösterir. Metnin bir parçası değildir.",
         "pickFromLibrary": "Ortam kütüphanesinden seç",
         "featuredImage": "Kaydırıcı görseli",
         "featuredImageHelp": "Yazı öne çıkarıldığı sürece ana sayfadaki kaydırıcıda gösterilir.",
@@ -269,7 +271,8 @@
       },
       "errors": {
         "exists": "Bu kısa isimle bir sayfa zaten var."
-      }
+      },
+      "descriptionHelp": "Arama motorlarında ve biri bağlantıyı paylaştığında gösterilir. Sayfanın kendisinde gösterilmez."
     },
     "versions": {
       "section": "Sürümler",

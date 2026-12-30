@@ -224,6 +224,7 @@
         "slug": "Slug",
         "slugByHand": "Le titre ne contient aucune lettre de a à z. Saisissez vous-même un nom court pour l’adresse.",
         "description": "Description courte",
+        "descriptionHelp": "Affichée dans les résultats de recherche, dans les flux, dans le carrousel et lorsque quelqu’un partage le lien. Pas dans l’article lui-même.",
         "categories": "Catégories",
         "tags": "Mots-clés",
         "termsPlaceholder": "Rechercher ou ajouter",
@@ -231,6 +232,7 @@
         "termChosen": "« {name} » est déjà sélectionné",
         "termsFailed": "La liste existante n’a pas pu être chargée. Il reste possible de saisir un nom.",
         "image": "Image d’aperçu",
+        "imageHelp": "Le thème l’affiche à côté du texte et dans les listes. Elle ne fait pas partie du texte.",
         "pickFromLibrary": "Choisir dans la médiathèque",
         "featuredImage": "Image pour le carrousel",
         "featuredImageHelp": "Affichée dans le carrousel de la page d’accueil tant que l’article est à la une.",
@@ -269,7 +271,8 @@
       },
       "errors": {
         "exists": "Une page avec ce slug existe déjà."
-      }
+      },
+      "descriptionHelp": "Affichée par les moteurs de recherche et lorsque quelqu’un partage le lien. Pas sur la page elle-même."
     },
     "versions": {
       "section": "Versions",

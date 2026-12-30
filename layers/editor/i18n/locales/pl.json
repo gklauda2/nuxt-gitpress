@@ -224,6 +224,7 @@
         "slug": "Uproszczona nazwa",
         "slugByHand": "Tytuł nie zawiera liter od a do z. Wpisz samodzielnie krótką nazwę do adresu.",
         "description": "Krótki opis",
+        "descriptionHelp": "Wyświetlany w wynikach wyszukiwania, w kanałach RSS, w sliderze i gdy ktoś udostępnia odnośnik. Nie w samym wpisie.",
         "categories": "Kategorie",
         "tags": "Tagi",
         "termsPlaceholder": "Szukaj lub dodaj",
@@ -231,6 +232,7 @@
         "termChosen": "„{name}” jest już wybrane",
         "termsFailed": "Nie udało się wczytać istniejącej listy. Nazwę nadal można wpisać.",
         "image": "Obrazek podglądu",
+        "imageHelp": "Motyw wyświetla go obok tekstu i na listach. Nie jest częścią tekstu.",
         "pickFromLibrary": "Wybierz z biblioteki mediów",
         "featuredImage": "Obrazek do slidera",
         "featuredImageHelp": "Wyświetlany w sliderze na stronie głównej, dopóki wpis jest wyróżniony.",
@@ -269,7 +271,8 @@
       },
       "errors": {
         "exists": "Strona z tą uproszczoną nazwą już istnieje."
-      }
+      },
+      "descriptionHelp": "Wyświetlany w wyszukiwarkach i gdy ktoś udostępnia odnośnik. Nie na samej stronie."
     },
     "versions": {
       "section": "Wersje",

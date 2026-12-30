@@ -71,7 +71,22 @@ const { categories, tags, loading, failed, load } = useTermOptions(detailsOpen)
         block
         class="justify-between rounded-none px-4 py-2.5 font-semibold"
       >
-        {{ t('editor.post.fields.section') }}
+        <span class="flex min-w-0 items-center gap-3">
+          {{ t('editor.post.fields.section') }}
+          <!-- The thumbnail is not part of the text; without it here, one would look for it there. -->
+          <span
+            v-if="draft.image && !detailsOpen"
+            class="flex items-center gap-1.5 text-xs font-normal text-muted"
+          >
+            <img
+              :key="draft.image"
+              :src="draft.image"
+              alt=""
+              class="h-6 w-auto max-w-12 rounded-sm object-cover"
+            >
+            {{ t('editor.post.fields.image') }}
+          </span>
+        </span>
       </UButton>
 
       <template #content>
@@ -121,6 +136,7 @@ const { categories, tags, loading, failed, load } = useTermOptions(detailsOpen)
 
           <UFormField
             :label="t('editor.post.fields.description')"
+            :help="t('editor.post.fields.descriptionHelp')"
             class="sm:col-span-2"
           >
             <UTextarea
@@ -160,6 +176,7 @@ const { categories, tags, loading, failed, load } = useTermOptions(detailsOpen)
 
           <UFormField
             :label="t('editor.post.fields.image')"
+            :help="t('editor.post.fields.imageHelp')"
             class="sm:col-span-2"
           >
             <MediaField v-model="draft.image" />

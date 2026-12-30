@@ -224,6 +224,7 @@
         "slug": "Slug",
         "slugByHand": "De titel bevat geen letters van a tot z. Vul zelf een korte naam voor het adres in.",
         "description": "Korte beschrijving",
+        "descriptionHelp": "Verschijnt in zoekresultaten, in feeds, in de slider en wanneer iemand de link deelt. Niet in het bericht zelf.",
         "categories": "Categorieën",
         "tags": "Tags",
         "termsPlaceholder": "Zoeken of toevoegen",
@@ -231,6 +232,7 @@
         "termChosen": "“{name}” is al gekozen",
         "termsFailed": "De bestaande lijst kon niet worden geladen. Een naam typen kan nog steeds.",
         "image": "Voorbeeldafbeelding",
+        "imageHelp": "Het thema toont de afbeelding naast de tekst en in lijsten. Die maakt geen deel uit van de tekst.",
         "pickFromLibrary": "Kiezen uit de mediabibliotheek",
         "featuredImage": "Afbeelding voor de slider",
         "featuredImageHelp": "Verschijnt in de slider op de startpagina zolang het bericht is uitgelicht.",
@@ -269,7 +271,8 @@
       },
       "errors": {
         "exists": "Er bestaat al een pagina met deze slug."
-      }
+      },
+      "descriptionHelp": "Verschijnt in zoekmachines en wanneer iemand de link deelt. Niet op de pagina zelf."
     },
     "versions": {
       "section": "Versies",

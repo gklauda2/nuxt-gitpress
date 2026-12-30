@@ -224,6 +224,7 @@
         "slug": "Název v URL",
         "slugByHand": "Název neobsahuje žádná písmena od a do z. Zadejte krátké jméno pro adresu ručně.",
         "description": "Krátký popis",
+        "descriptionHelp": "Zobrazuje se ve výsledcích vyhledávání, ve zdrojích RSS, ve slideru a při sdílení odkazu. V samotném příspěvku ne.",
         "categories": "Rubriky",
         "tags": "Štítky",
         "termsPlaceholder": "Hledat nebo přidat",
@@ -231,6 +232,7 @@
         "termChosen": "„{name}“ už je vybráno",
         "termsFailed": "Stávající seznam se nepodařilo načíst. Název lze přesto napsat.",
         "image": "Náhledový obrázek",
+        "imageHelp": "Motiv ho zobrazuje vedle textu a v seznamech. Není součástí textu.",
         "pickFromLibrary": "Vybrat z knihovny médií",
         "featuredImage": "Obrázek pro slider",
         "featuredImageHelp": "Zobrazuje se ve slideru na úvodní stránce, dokud je příspěvek zvýrazněný.",
@@ -269,7 +271,8 @@
       },
       "errors": {
         "exists": "Stránka s tímto názvem v URL už existuje."
-      }
+      },
+      "descriptionHelp": "Zobrazuje se ve vyhledávačích a při sdílení odkazu. Na samotné stránce ne."
     },
     "versions": {
       "section": "Verze",

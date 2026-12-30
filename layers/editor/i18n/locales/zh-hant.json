@@ -224,6 +224,7 @@
         "slug": "代稱",
         "slugByHand": "標題中沒有 a 到 z 的字母。請自行輸入一個用於網址的簡短名稱。",
         "description": "簡短說明",
+        "descriptionHelp": "顯示在搜尋結果、Feed 和輪播中，他人分享連結時也會顯示。不會顯示在文章本身。",
         "categories": "分類",
         "tags": "標籤",
         "termsPlaceholder": "搜尋或新增",
@@ -231,6 +232,7 @@
         "termChosen": "已經選取「{name}」",
         "termsFailed": "無法載入網誌現有的項目。您仍然可以直接輸入名稱。",
         "image": "預覽圖片",
+        "imageHelp": "佈景主題會將它顯示在內文旁和列表中。它不屬於內文。",
         "pickFromLibrary": "從媒體庫中選取",
         "featuredImage": "輪播圖片",
         "featuredImageHelp": "文章設為精選時，會顯示在首頁的輪播中。",
@@ -269,7 +271,8 @@
       },
       "errors": {
         "exists": "已經有使用這個代稱的頁面。"
-      }
+      },
+      "descriptionHelp": "顯示在搜尋引擎中，他人分享連結時也會顯示。不會顯示在頁面本身。"
     },
     "versions": {
       "section": "版本",

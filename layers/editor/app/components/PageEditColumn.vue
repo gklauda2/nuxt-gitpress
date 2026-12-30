@@ -109,6 +109,7 @@ watch(() => props.problem, (problem) => {
 
           <UFormField
             :label="t('editor.post.fields.description')"
+            :help="t('editor.page.descriptionHelp')"
             class="sm:col-span-2"
           >
             <UTextarea

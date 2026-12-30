@@ -224,6 +224,7 @@
         "slug": "Slug",
         "slugByHand": "Il titolo non contiene lettere dalla a alla z. Inserisci tu un nome breve per l’indirizzo.",
         "description": "Descrizione breve",
+        "descriptionHelp": "Compare nei risultati di ricerca, nei feed, nel carosello e quando qualcuno condivide il link. Non nell’articolo stesso.",
         "categories": "Categorie",
         "tags": "Tag",
         "termsPlaceholder": "Cerca o aggiungi",
@@ -231,6 +232,7 @@
         "termChosen": "«{name}» è già selezionato",
         "termsFailed": "Non è stato possibile caricare l’elenco esistente. Si può comunque scrivere un nome.",
         "image": "Immagine di anteprima",
+        "imageHelp": "Il tema la mostra accanto al testo e negli elenchi. Non fa parte del testo.",
         "pickFromLibrary": "Scegli dalla libreria media",
         "featuredImage": "Immagine per il carosello",
         "featuredImageHelp": "Mostrata nel carosello della pagina iniziale finché l’articolo è in primo piano.",
@@ -269,7 +271,8 @@
       },
       "errors": {
         "exists": "Esiste già una pagina con questo slug."
-      }
+      },
+      "descriptionHelp": "Compare nei motori di ricerca e quando qualcuno condivide il link. Non nella pagina stessa."
     },
     "versions": {
       "section": "Versioni",

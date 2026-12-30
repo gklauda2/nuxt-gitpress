@@ -224,6 +224,7 @@
         "slug": "Slug",
         "slugByHand": "The title has no letters from a to z. Enter a short name for the address yourself.",
         "description": "Short description",
+        "descriptionHelp": "Shown in search results, in feeds, in the slider and when someone shares the link. Not in the post itself.",
         "categories": "Categories",
         "tags": "Tags",
         "termsPlaceholder": "Search or add",
@@ -231,6 +232,7 @@
         "termChosen": "“{name}” is already chosen",
         "termsFailed": "What the blog has could not be loaded. You can still type a name.",
         "image": "Preview image",
+        "imageHelp": "The theme shows it next to the text and in lists. It is not part of the text.",
         "pickFromLibrary": "Choose from the media library",
         "featuredImage": "Image for the slider",
         "featuredImageHelp": "Shown in the slider on the home page while the post is featured.",
@@ -269,7 +271,8 @@
       },
       "errors": {
         "exists": "A page with this slug already exists."
-      }
+      },
+      "descriptionHelp": "Shown by search engines and when someone shares the link. Not on the page itself."
     },
     "versions": {
       "section": "Versions",

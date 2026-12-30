@@ -224,6 +224,7 @@
         "slug": "Descriptor",
         "slugByHand": "Titlul nu conține litere de la a la z. Introdu tu un nume scurt pentru adresă.",
         "description": "Descriere scurtă",
+        "descriptionHelp": "Apare în rezultatele căutării, în fluxuri, în carusel și când cineva distribuie legătura. Nu în articolul în sine.",
         "categories": "Categorii",
         "tags": "Etichete",
         "termsPlaceholder": "Caută sau adaugă",
@@ -231,6 +232,7 @@
         "termChosen": "„{name}” este deja aleasă",
         "termsFailed": "Categoriile și etichetele existente nu au putut fi încărcate. Poți totuși să scrii un nume.",
         "image": "Imagine de previzualizare",
+        "imageHelp": "Tema o afișează lângă text și în liste. Nu face parte din text.",
         "pickFromLibrary": "Alege din biblioteca media",
         "featuredImage": "Imagine pentru carusel",
         "featuredImageHelp": "Apare în caruselul de pe prima pagină cât timp articolul este evidențiat.",
@@ -269,7 +271,8 @@
       },
       "errors": {
         "exists": "Există deja o pagină cu acest descriptor."
-      }
+      },
+      "descriptionHelp": "Apare în motoarele de căutare și când cineva distribuie legătura. Nu pe pagina în sine."
     },
     "versions": {
       "section": "Versiuni",

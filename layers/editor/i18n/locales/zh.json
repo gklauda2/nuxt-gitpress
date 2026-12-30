@@ -224,6 +224,7 @@
         "slug": "别名",
         "slugByHand": "标题中没有 a 到 z 的字母。请自行输入一个用于网址的简短名称。",
         "description": "简短描述",
+        "descriptionHelp": "显示在搜索结果、Feed 和轮播中，他人分享链接时也会显示。不会显示在文章本身。",
         "categories": "分类",
         "tags": "标签",
         "termsPlaceholder": "搜索或添加",
@@ -231,6 +232,7 @@
         "termChosen": "“{name}”已选择",
         "termsFailed": "无法加载博客中已有的项目。你仍然可以直接输入名称。",
         "image": "预览图片",
+        "imageHelp": "主题会将它显示在正文旁和列表中。它不属于正文。",
         "pickFromLibrary": "从媒体库中选择",
         "featuredImage": "轮播图片",
         "featuredImageHelp": "文章设为精选时，显示在首页轮播中。",
@@ -269,7 +271,8 @@
       },
       "errors": {
         "exists": "已存在使用此别名的页面。"
-      }
+      },
+      "descriptionHelp": "显示在搜索引擎中，他人分享链接时也会显示。不会显示在页面本身。"
     },
     "versions": {
       "section": "版本",

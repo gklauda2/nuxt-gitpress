@@ -157,16 +157,16 @@
     "flags": {
       "featuredLabel": "Hervorgehoben: „{title}“",
       "pinnedLabel": "Angeheftet: „{title}“",
-      "feature": "Hervorheben: Der Beitrag erscheint im Schieberegler oben auf der Startseite",
-      "unfeature": "Hervorgehoben: Der Beitrag steht im Schieberegler der Startseite. Klicken, um ihn herauszunehmen.",
+      "feature": "Hervorheben: Der Beitrag erscheint im Slider, der dann oben auf der Startseite steht",
+      "unfeature": "Hervorgehoben: Der Beitrag steht im Slider der Startseite. Klicken, um ihn herauszunehmen.",
       "pin": "Anheften: Der Beitrag bleibt oben in der Liste stehen",
       "unpin": "Angeheftet: Der Beitrag bleibt oben in der Liste stehen. Klicken, um ihn zu lösen.",
       "featuredOn": "„{title}“ ist jetzt hervorgehoben",
       "featuredOff": "„{title}“ ist nicht mehr hervorgehoben",
       "pinnedOn": "„{title}“ ist jetzt angeheftet",
       "pinnedOff": "„{title}“ ist nicht mehr angeheftet",
-      "noSliderImage": "Kein Bild für den Schieberegler",
-      "noSliderImageHint": "Der Beitrag ist hervorgehoben, hat aber kein Bild für den Schieberegler. Es lässt sich unter „Angaben zum Beitrag“ wählen."
+      "noSliderImage": "Kein Bild für den Slider",
+      "noSliderImageHint": "Der Beitrag ist hervorgehoben, hat aber kein Bild für den Slider. Es lässt sich unter „Angaben zum Beitrag“ wählen."
     },
     "posts": {
       "caption": "Alle Beiträge, die neuesten zuerst",
@@ -224,6 +224,7 @@
         "slug": "Adress-Teil",
         "slugByHand": "Der Titel enthält keine Buchstaben von a bis z. Bitte selbst einen kurzen Namen für die Adresse eintragen.",
         "description": "Kurzbeschreibung",
+        "descriptionHelp": "Erscheint in Suchergebnissen, in Feeds, im Slider und wenn jemand den Link teilt. Nicht im Beitrag selbst.",
         "categories": "Kategorien",
         "tags": "Schlagwörter",
         "termsPlaceholder": "Suchen oder neu anlegen",
@@ -231,9 +232,10 @@
         "termChosen": "„{name}“ ist schon ausgewählt",
         "termsFailed": "Die vorhandenen ließen sich nicht laden. Ein Name lässt sich trotzdem eingeben.",
         "image": "Vorschaubild",
+        "imageHelp": "Das Theme zeigt es neben dem Text und in Listen. Es ist kein Teil des Textes.",
         "pickFromLibrary": "Aus der Mediathek wählen",
-        "featuredImage": "Bild für den Schieberegler",
-        "featuredImageHelp": "Erscheint im Schieberegler der Startseite, solange der Beitrag hervorgehoben ist.",
+        "featuredImage": "Bild für den Slider",
+        "featuredImageHelp": "Erscheint im Slider der Startseite, solange der Beitrag hervorgehoben ist.",
         "draft": "Entwurf",
         "draftHelp": "Ein Entwurf ist gespeichert, erscheint aber nicht auf der Website."
       },
@@ -269,7 +271,8 @@
       },
       "errors": {
         "exists": "Unter diesem Adress-Teil gibt es schon eine Seite."
-      }
+      },
+      "descriptionHelp": "Erscheint in Suchmaschinen und wenn jemand den Link teilt. Nicht auf der Seite selbst."
     },
     "versions": {
       "section": "Versionen",

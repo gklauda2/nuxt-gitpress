@@ -224,6 +224,7 @@
         "slug": "Slug",
         "slugByHand": "Titeln innehåller inga bokstäver från a till z. Ange själv ett kort namn för adressen.",
         "description": "Kort beskrivning",
+        "descriptionHelp": "Visas i sökresultat, i flöden, i bildspelet och när någon delar länken. Inte i själva inlägget.",
         "categories": "Kategorier",
         "tags": "Etiketter",
         "termsPlaceholder": "Sök eller lägg till",
@@ -231,6 +232,7 @@
         "termChosen": "”{name}” är redan valt",
         "termsFailed": "De befintliga kunde inte läsas in. Det går ändå att skriva ett namn.",
         "image": "Förhandsvisningsbild",
+        "imageHelp": "Temat visar den bredvid texten och i listor. Den är inte en del av texten.",
         "pickFromLibrary": "Välj från mediabiblioteket",
         "featuredImage": "Bild för bildspelet",
         "featuredImageHelp": "Visas i bildspelet på startsidan så länge inlägget är utvalt.",
@@ -269,7 +271,8 @@
       },
       "errors": {
         "exists": "Det finns redan en sida med den här sluggen."
-      }
+      },
+      "descriptionHelp": "Visas av sökmotorer och när någon delar länken. Inte på själva sidan."
     },
     "versions": {
       "section": "Versioner",

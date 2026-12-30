@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { refDebounced } from '@vueuse/core'
 import type { MediaItem } from '../composables/useMediaStore'
 
 // A field for the address of an image, with a button that fills it from the
@@ -6,6 +7,9 @@ import type { MediaItem } from '../composables/useMediaStore'
 const model = defineModel<string>({ required: true })
 
 const { t } = useI18n()
+
+// Not one request for every letter of an address that is typed.
+const shown = refDebounced(model, 600)
 
 const pickerOpen = ref(false)
 
@@ -34,6 +38,14 @@ function onPicked(item: MediaItem) {
       />
     </UTooltip>
   </UFieldGroup>
+
+  <img
+    v-if="shown"
+    :key="shown"
+    :src="shown"
+    alt=""
+    class="mt-2 max-h-32 max-w-full rounded-md"
+  >
 
   <MediaPicker
     v-model:open="pickerOpen"
