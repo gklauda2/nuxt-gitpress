@@ -22,7 +22,7 @@ const DRAFTABLE = /^content\/(?:[a-z]{2,3}(?:-[a-z]{2,4})?\/)?(posts|pages)\/[^/
 const UPLOAD = /^public\/uploads\//
 // What the administration is not made of: texts and images, and files that
 // only accompany the blog.
-const NOT_ADMIN = /^(?:content\/(?!settings\.yml$)|public\/|\.|README\.md$|LICENSE$|ignore-build\.mjs$)/
+const NOT_ADMIN = /^(?:content\/(?!settings\.yml$)|public\/|\.|README\.md$|LICENSE$|ignore-build\.mjs$|publishing\.json$)/
 const forAdmin = process.argv.includes('--admin')
 
 function git(...args) {
@@ -44,8 +44,8 @@ function baseCommit() {
     }
     catch {
       // That state lies outside of what Vercel checked out. The commit before
-      // this one would not tell the administration what it has missed.
-      if (forAdmin) build('the state shown last is not at hand')
+      // this one would not tell what the site has missed since.
+      build('the state shown last is not at hand')
     }
   }
   return 'HEAD^'

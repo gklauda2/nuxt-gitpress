@@ -77,7 +77,15 @@ test('files that only accompany the blog do not build the administration', () =>
   }
 })
 
-test('the administration is built if the state shown last is not at hand', () => {
+test('it is built if the state shown last is not at hand', () => {
   commit('content/posts/d.md', draft)
   assert.equal(builds('0123456789012345678901234567890123456789', '--admin'), true)
+  assert.equal(builds('0123456789012345678901234567890123456789'), true)
+})
+
+test('the release of the changes of others builds the site alone', () => {
+  const before = commit('content/posts/e.md', draft)
+  commit('publishing.json', '{ "everyone": false, "released": "2026-12-30T12:00:00.000Z" }')
+  assert.equal(builds(before), true)
+  assert.equal(builds(before, '--admin'), false)
 })
