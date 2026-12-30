@@ -52,6 +52,8 @@
     "download": "Atsisiųsti {name}",
     "enlarge": "Atidaryti viso dydžio vaizdą",
     "viewer": "Vaizdo peržiūra",
+    "previous": "Ankstesnis vaizdas",
+    "next": "Kitas vaizdas",
     "close": "Uždaryti"
   },
   "language": {

@@ -52,6 +52,8 @@
     "download": "Preuzmi {name}",
     "enlarge": "Otvori sliku u punoj veličini",
     "viewer": "Prikaz slike",
+    "previous": "Prethodna slika",
+    "next": "Sljedeća slika",
     "close": "Zatvori"
   },
   "language": {

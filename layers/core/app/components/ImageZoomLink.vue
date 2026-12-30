@@ -9,6 +9,8 @@
 // original). Where the file is wider but the window is not, as on a phone,
 // the layer could not show more either: the link then simply opens the file,
 // which the browser lets the visitor zoom into.
+import type { ViewedImage } from '../utils/imageViewer'
+
 const props = defineProps<{
   src: string
   alt?: string
@@ -56,7 +58,13 @@ function open(event: MouseEvent) {
   // With a modifier key the visitor asks for a new tab or window.
   if (!show || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
   event.preventDefault()
-  show({ src: props.src, alt: props.alt ?? '' })
+  // The images of the text in their order, each once: the picture of a post is
+  // often in its text as well.
+  const images: ViewedImage[] = []
+  for (const { dataset } of document.querySelectorAll<HTMLElement>('[data-zoom]')) {
+    if (!images.some(image => image.src === dataset.zoom)) images.push({ src: dataset.zoom!, alt: dataset.zoomAlt ?? '' })
+  }
+  show(images, images.findIndex(image => image.src === props.src))
 }
 </script>
 
@@ -66,6 +74,8 @@ function open(event: MouseEvent) {
     ref="link"
     :href="worthwhile ? src : undefined"
     :aria-label="worthwhile ? label : undefined"
+    :data-zoom="worthwhile ? src : undefined"
+    :data-zoom-alt="worthwhile ? alt : undefined"
     :class="worthwhile ? blog.ui.viewer.link : undefined"
     @click="open"
   ><slot /></a>

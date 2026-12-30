@@ -52,6 +52,8 @@
     "download": "Lataa {name}",
     "enlarge": "Avaa kuva täysikokoisena",
     "viewer": "Kuvanäkymä",
+    "previous": "Edellinen kuva",
+    "next": "Seuraava kuva",
     "close": "Sulje"
   },
   "language": {

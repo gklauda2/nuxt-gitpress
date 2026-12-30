@@ -39,10 +39,12 @@ useSeoMeta({
 })
 
 // A click on an image of a post or a page opens it here.
-const viewedImage = ref<ViewedImage>()
+const viewedImages = ref<ViewedImage[]>([])
+const viewedIndex = ref(0)
 const viewerOpen = ref(false)
-provide(IMAGE_VIEWER, (image) => {
-  viewedImage.value = image
+provide(IMAGE_VIEWER, (images, index = 0) => {
+  viewedImages.value = Array.isArray(images) ? images : [images]
+  viewedIndex.value = index
   viewerOpen.value = true
 })
 </script>
@@ -86,9 +88,10 @@ provide(IMAGE_VIEWER, (image) => {
 
     <!-- The layer an image opens in; loaded with the first image asked for. -->
     <LazyImageViewer
-      v-if="viewedImage"
+      v-if="viewedImages.length"
       v-model:open="viewerOpen"
-      :image="viewedImage"
+      v-model:index="viewedIndex"
+      :images="viewedImages"
     />
   </div>
 </template>

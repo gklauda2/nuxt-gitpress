@@ -52,6 +52,8 @@
     "download": "Pobierz {name}",
     "enlarge": "Otwórz obraz w pełnym rozmiarze",
     "viewer": "Podgląd obrazu",
+    "previous": "Poprzedni obraz",
+    "next": "Następny obraz",
     "close": "Zamknij"
   },
   "language": {

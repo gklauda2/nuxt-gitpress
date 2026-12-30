@@ -52,6 +52,8 @@
     "download": "Lejupielādēt {name}",
     "enlarge": "Atvērt attēlu pilnā izmērā",
     "viewer": "Attēla skats",
+    "previous": "Iepriekšējais attēls",
+    "next": "Nākamais attēls",
     "close": "Aizvērt"
   },
   "language": {

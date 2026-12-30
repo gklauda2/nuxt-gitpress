@@ -52,6 +52,8 @@
     "download": "Scarica {name}",
     "enlarge": "Apri l’immagine a grandezza intera",
     "viewer": "Vista immagine",
+    "previous": "Immagine precedente",
+    "next": "Immagine successiva",
     "close": "Chiudi"
   },
   "language": {

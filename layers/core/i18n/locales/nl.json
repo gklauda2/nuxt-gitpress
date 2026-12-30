@@ -52,6 +52,8 @@
     "download": "{name} downloaden",
     "enlarge": "Afbeelding op volledige grootte openen",
     "viewer": "Afbeeldingsweergave",
+    "previous": "Vorige afbeelding",
+    "next": "Volgende afbeelding",
     "close": "Sluiten"
   },
   "language": {

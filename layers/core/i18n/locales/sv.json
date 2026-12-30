@@ -52,6 +52,8 @@
     "download": "Ladda ner {name}",
     "enlarge": "Öppna bilden i full storlek",
     "viewer": "Bildvisning",
+    "previous": "Föregående bild",
+    "next": "Nästa bild",
     "close": "Stäng"
   },
   "language": {

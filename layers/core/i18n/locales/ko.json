@@ -52,6 +52,8 @@
     "download": "{name} 다운로드",
     "enlarge": "이미지를 원본 크기로 열기",
     "viewer": "이미지 뷰어",
+    "previous": "이전 이미지",
+    "next": "다음 이미지",
     "close": "닫기"
   },
   "language": {

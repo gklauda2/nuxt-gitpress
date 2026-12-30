@@ -52,6 +52,8 @@
     "download": "{name} letöltése",
     "enlarge": "Kép megnyitása teljes méretben",
     "viewer": "Képnézegető",
+    "previous": "Előző kép",
+    "next": "Következő kép",
     "close": "Bezárás"
   },
   "language": {

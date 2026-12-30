@@ -52,6 +52,8 @@
     "download": "Baixa {name}",
     "enlarge": "Obre la imatge a mida completa",
     "viewer": "Visualització d'imatges",
+    "previous": "Imatge anterior",
+    "next": "Imatge següent",
     "close": "Tanca"
   },
   "language": {

@@ -6,11 +6,12 @@ export interface ViewedImage {
 }
 
 /**
- * Opens an image in full size in a layer over the page. Provided by the
+ * Opens an image in full size in a layer over the page, from where one can go
+ * on to the other images of the text. Provided by the
  * layout that carries the layer; where nobody provides it (the preview of
  * the editor), an image stays a plain image.
  */
-export const IMAGE_VIEWER: InjectionKey<(image: ViewedImage) => void> = Symbol('image-viewer')
+export const IMAGE_VIEWER: InjectionKey<(images: ViewedImage | ViewedImage[], index?: number) => void> = Symbol('image-viewer')
 
 /**
  * Set where images are meant to be enlarged: on a post and on a page, not in

@@ -66,7 +66,11 @@ export default defineAppConfig({
       post: {} as Record<string, string>,
       box: {} as Record<string, string>,
       footer: {} as Record<string, string>,
-      viewer: {} as Record<string, string>,
+      viewer: {
+        previous: 'absolute start-2 top-1/2 z-10 -translate-y-1/2 rtl:[&_svg]:rotate-180 rtl:[&>span]:rotate-180',
+        next: 'absolute end-2 top-1/2 z-10 -translate-y-1/2 rtl:[&_svg]:rotate-180 rtl:[&>span]:rotate-180',
+        counter: 'absolute start-1/2 bottom-2 z-10 -translate-x-1/2 rtl:translate-x-1/2 rounded bg-black/70 px-2 py-0.5 text-sm text-white tabular-nums'
+      },
       pager: {} as Record<string, string>,
       terms: {} as Record<string, string>,
       slider: {} as Record<string, string>,

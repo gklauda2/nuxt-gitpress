@@ -52,6 +52,8 @@
     "download": "{name} をダウンロード",
     "enlarge": "画像を原寸で表示",
     "viewer": "画像ビューアー",
+    "previous": "前の画像",
+    "next": "次の画像",
     "close": "閉じる"
   },
   "language": {

@@ -52,6 +52,8 @@
     "download": "Descarcă {name}",
     "enlarge": "Deschide imaginea la dimensiune completă",
     "viewer": "Vizualizare imagine",
+    "previous": "Imaginea anterioară",
+    "next": "Imaginea următoare",
     "close": "Închide"
   },
   "language": {

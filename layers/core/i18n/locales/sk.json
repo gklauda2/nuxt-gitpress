@@ -52,6 +52,8 @@
     "download": "Stiahnuť {name}",
     "enlarge": "Otvoriť obrázok v plnej veľkosti",
     "viewer": "Zobrazenie obrázka",
+    "previous": "Predchádzajúci obrázok",
+    "next": "Nasledujúci obrázok",
     "close": "Zavrieť"
   },
   "language": {

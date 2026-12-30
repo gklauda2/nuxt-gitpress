@@ -52,6 +52,8 @@
     "download": "Laadi alla {name}",
     "enlarge": "Ava pilt täissuuruses",
     "viewer": "Pildivaade",
+    "previous": "Eelmine pilt",
+    "next": "Järgmine pilt",
     "close": "Sulge"
   },
   "language": {
