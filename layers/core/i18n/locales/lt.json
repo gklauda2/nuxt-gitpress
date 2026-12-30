@@ -1,0 +1,64 @@
+{
+  "embed": {
+    "playerTitle": "{provider} leistuvas",
+    "load": "Įkelti {provider}",
+    "privacyNote": "Tik tada duomenys bus išsiųsti į {provider}.",
+    "openAt": "Atidaryti svetainėje {provider}"
+  },
+  "error": {
+    "pageNotFound": "Puslapis nerastas",
+    "postNotFound": "Įrašas nerastas"
+  },
+  "list": {
+    "separator": ", ",
+    "empty": "Įrašų nerasta.",
+    "pageTitle": "{page} puslapis"
+  },
+  "nav": {
+    "label": "Pagrindinis meniu",
+    "menu": "Meniu",
+    "skipToContent": "Pereiti prie turinio"
+  },
+  "pager": {
+    "label": "Gretimi įrašai"
+  },
+  "post": {
+    "readMore": "Skaityti daugiau »",
+    "categories": "Kategorijos:",
+    "tags": "Žymos:"
+  },
+  "search": {
+    "title": "Paieška",
+    "label": "Paieškos žodis",
+    "placeholder": "Ieškoti",
+    "posts": "Įrašai",
+    "unavailable": "Paieška veikia tik paskelbtoje svetainėje."
+  },
+  "sidebar": {
+    "label": "Šoninė juosta",
+    "showMore": "Rodyti daugiau"
+  },
+  "slider": {
+    "label": "Rekomenduojami įrašai",
+    "pause": "Pristabdyti skaidres",
+    "play": "Paleisti skaidres"
+  },
+  "term": {
+    "category": "Kategorija",
+    "tag": "Žyma"
+  },
+  "media": {
+    "download": "Atsisiųsti {name}",
+    "enlarge": "Atidaryti viso dydžio vaizdą",
+    "viewer": "Vaizdo peržiūra",
+    "close": "Uždaryti"
+  },
+  "language": {
+    "label": "Kalbos",
+    "offerPage": "Šis puslapis taip pat pateikiamas šia kalba: {language}.",
+    "offerSite": "Ši svetainė taip pat pateikiama šia kalba: {language}.",
+    "change": "Skaityti šia kalba: {language}",
+    "stay": "Likti čia",
+    "also": "Taip pat pateikiama šiomis kalbomis:"
+  }
+}

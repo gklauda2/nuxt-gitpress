@@ -17,11 +17,7 @@ const { t } = useI18n()
 const route = useRoute()
 const editing = useEditingLanguage()
 
-const names = new Intl.DisplayNames([useInterfaceLanguage().value], { type: 'language' })
-const nameOf = (code: string) => {
-  const name = names.of(code) ?? code
-  return name.charAt(0).toUpperCase() + name.slice(1)
-}
+const nameOf = useLanguageName()
 
 const tabs = computed(() => editing.languages.map((code) => {
   const current = code === editing.code

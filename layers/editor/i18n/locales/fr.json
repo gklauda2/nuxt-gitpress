@@ -403,13 +403,24 @@
         "title": "Langues",
         "help": "Un blog peut être écrit en plusieurs langues. La langue principale garde les adresses et les fichiers actuels du blog ; chaque autre langue reçoit un préfixe dans ses adresses (/en/…) et son propre dossier. Un article s’écrit dans une autre langue grâce aux onglets de langue de son éditeur.",
         "languages": "Langues du blog",
-        "none": "Une seule langue",
-        "needTwo": "Choisissez au moins deux langues, ou aucune.",
         "main": "Langue principale",
         "mainHelp": "La liste des articles et la recherche de l’administration affichent cette langue. La changer plus tard ne déplace aucun fichier : les textes de l’ancienne langue principale devraient être déplacés à la main.",
         "afterBuild": "Les nouvelles langues seront disponibles dans l’administration après la prochaine construction.",
         "texts": "Textes dans les autres langues",
-        "menuLabel": "Entrée de menu « {label} »"
+        "menuLabel": "Entrée de menu « {label} »",
+        "add": "Ajouter une langue",
+        "change": "Choisir une autre langue",
+        "makeMain": "Définir comme langue principale",
+        "actions": "Actions pour {language}",
+        "editTexts": "Textes",
+        "editTextsLabel": "Textes dans la langue : {language}",
+        "search": "Rechercher une langue",
+        "noMatch": "Aucune langue trouvée.",
+        "englishTexts": "Les quelques textes fixes du blog, comme « Lire la suite », apparaissent ici en anglais.",
+        "removedHelp": "Les textes des langues que vous avez retirées restent dans le dépôt. Ils n’apparaissent simplement plus sur le blog.",
+        "added": "Langue ajoutée : {language}.",
+        "nowMain": "La langue principale est désormais : {language}.",
+        "changeHelp": "Les articles et les pages existants restent tels quels. Ils sont désormais considérés comme des textes dans cette langue."
       }
     },
     "rowList": {

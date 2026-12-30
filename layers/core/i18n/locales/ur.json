@@ -1,0 +1,64 @@
+{
+  "embed": {
+    "playerTitle": "{provider} پلیئر",
+    "load": "{provider} لوڈ کریں",
+    "privacyNote": "لوڈ کرنے کے بعد ہی {provider} کو ڈیٹا بھیجا جاتا ہے۔",
+    "openAt": "{provider} پر کھولیں"
+  },
+  "error": {
+    "pageNotFound": "صفحہ نہیں ملا",
+    "postNotFound": "تحریر نہیں ملی"
+  },
+  "list": {
+    "separator": "، ",
+    "empty": "کوئی تحریر نہیں ملی۔",
+    "pageTitle": "صفحہ {page}"
+  },
+  "nav": {
+    "label": "مرکزی مینو",
+    "menu": "مینو",
+    "skipToContent": "مواد پر جائیں"
+  },
+  "pager": {
+    "label": "ملحقہ تحریریں"
+  },
+  "post": {
+    "readMore": "مزید پڑھیں »",
+    "categories": "زمرہ جات:",
+    "tags": "ٹیگز:"
+  },
+  "search": {
+    "title": "تلاش",
+    "label": "تلاش کا لفظ",
+    "placeholder": "تلاش کریں",
+    "posts": "تحریریں",
+    "unavailable": "تلاش صرف شائع شدہ سائٹ پر دستیاب ہے۔"
+  },
+  "sidebar": {
+    "label": "سائیڈ بار",
+    "showMore": "مزید دکھائیں"
+  },
+  "slider": {
+    "label": "نمایاں تحریریں",
+    "pause": "سلائیڈز روکیں",
+    "play": "سلائیڈز چلائیں"
+  },
+  "term": {
+    "category": "زمرہ",
+    "tag": "ٹیگ"
+  },
+  "media": {
+    "download": "{name} ڈاؤن لوڈ کریں",
+    "enlarge": "تصویر پورے سائز میں کھولیں",
+    "viewer": "تصویر کا منظر",
+    "close": "بند کریں"
+  },
+  "language": {
+    "label": "زبانیں",
+    "offerPage": "یہ صفحہ اس زبان میں بھی دستیاب ہے: {language}",
+    "offerSite": "یہ سائٹ اس زبان میں بھی دستیاب ہے: {language}",
+    "change": "اس زبان میں پڑھیں: {language}",
+    "stay": "یہیں رہیں",
+    "also": "ان زبانوں میں بھی دستیاب:"
+  }
+}

@@ -403,13 +403,24 @@
         "title": "Språk",
         "help": "En blogg kan skrivas på flera språk. Huvudspråket behåller de adresser och filer som bloggen har nu; varje annat språk får ett prefix i sina adresser (/en/…) och en egen mapp. Ett inlägg skrivs på ett annat språk med språkflikarna i redigeraren.",
         "languages": "Bloggens språk",
-        "none": "Endast ett språk",
-        "needTwo": "Välj minst två språk, eller inget.",
         "main": "Huvudspråk",
         "mainHelp": "Inläggslistan och sökningen i administrationen visar det här språket. Ett senare byte flyttar inga filer: texterna på det tidigare huvudspråket måste flyttas för hand.",
         "afterBuild": "De nya språken finns i administrationen efter nästa bygge.",
         "texts": "Texter på de andra språken",
-        "menuLabel": "Menypost ”{label}”"
+        "menuLabel": "Menypost ”{label}”",
+        "add": "Lägg till språk",
+        "change": "Välj ett annat språk",
+        "makeMain": "Gör till huvudspråk",
+        "actions": "Åtgärder för {language}",
+        "editTexts": "Texter",
+        "editTextsLabel": "Texter på språket: {language}",
+        "search": "Sök språk",
+        "noMatch": "Inget språk hittades.",
+        "englishTexts": "Bloggens få fasta texter, till exempel ”Läs mer”, visas här på engelska.",
+        "removedHelp": "Texterna på de språk du har tagit bort finns kvar i repot. De visas bara inte längre på bloggen.",
+        "added": "{language} har lagts till.",
+        "nowMain": "{language} är nu huvudspråket.",
+        "changeHelp": "Befintliga inlägg och sidor förblir som de är. De räknas nu som texter på det här språket."
       }
     },
     "rowList": {

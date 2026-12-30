@@ -11,7 +11,8 @@ export default defineNuxtConfig({
   extends: layers(),
 
   // Language of the blog: texts of the interface, dates and the `lang`
-  // attribute of the pages. The editor follows the browser.
+  // attribute of the pages. The one chosen in the administration under
+  // Settings → Languages wins over it.
   i18n: {
     defaultLocale: 'en'
   },

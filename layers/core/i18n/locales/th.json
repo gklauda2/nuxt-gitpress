@@ -1,0 +1,64 @@
+{
+  "embed": {
+    "playerTitle": "โปรแกรมเล่น {provider}",
+    "load": "โหลด {provider}",
+    "privacyNote": "ข้อมูลจะถูกส่งไปยัง {provider} หลังจากที่คุณโหลดเท่านั้น",
+    "openAt": "เปิดใน {provider}"
+  },
+  "error": {
+    "pageNotFound": "ไม่พบหน้า",
+    "postNotFound": "ไม่พบเรื่อง"
+  },
+  "list": {
+    "separator": ", ",
+    "empty": "ไม่พบเรื่อง",
+    "pageTitle": "หน้า {page}"
+  },
+  "nav": {
+    "label": "เมนูหลัก",
+    "menu": "เมนู",
+    "skipToContent": "ข้ามไปยังเนื้อหา"
+  },
+  "pager": {
+    "label": "เรื่องก่อนหน้าและถัดไป"
+  },
+  "post": {
+    "readMore": "อ่านเพิ่มเติม »",
+    "categories": "หมวดหมู่:",
+    "tags": "ป้ายกำกับ:"
+  },
+  "search": {
+    "title": "ค้นหา",
+    "label": "คำค้นหา",
+    "placeholder": "ค้นหา",
+    "posts": "เรื่อง",
+    "unavailable": "การค้นหาใช้ได้บนเว็บไซต์ที่เผยแพร่แล้วเท่านั้น"
+  },
+  "sidebar": {
+    "label": "แถบด้านข้าง",
+    "showMore": "แสดงเพิ่มเติม"
+  },
+  "slider": {
+    "label": "เรื่องเด่น",
+    "pause": "หยุดสไลด์ชั่วคราว",
+    "play": "เล่นสไลด์"
+  },
+  "term": {
+    "category": "หมวดหมู่",
+    "tag": "ป้ายกำกับ"
+  },
+  "media": {
+    "download": "ดาวน์โหลด {name}",
+    "enlarge": "เปิดรูปภาพขนาดเต็ม",
+    "viewer": "ตัวแสดงรูปภาพ",
+    "close": "ปิด"
+  },
+  "language": {
+    "label": "ภาษา",
+    "offerPage": "หน้านี้มีให้อ่านในภาษา {language} ด้วย",
+    "offerSite": "เว็บไซต์นี้มีให้อ่านในภาษา {language} ด้วย",
+    "change": "อ่านในภาษา {language}",
+    "stay": "อยู่ที่นี่ต่อ",
+    "also": "มีให้อ่านในภาษาอื่นด้วย:"
+  }
+}

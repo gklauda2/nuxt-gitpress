@@ -7,6 +7,7 @@ import { createJiti } from 'jiti'
 // The addresses of a site come from its build; nothing here needs them.
 const alias = { '#build/permalinks.mjs': fileURLToPath(new URL('../layers/core/shared/utils/permalinks.ts', import.meta.url)) }
 const { categoryOptions, isNewTerm, matchingTerms, tagOptions } = await createJiti(import.meta.url, { alias }).import('../layers/editor/shared/utils/termOptions.ts')
+const { formatPostDate } = await createJiti(import.meta.url, { alias }).import('../layers/core/shared/utils/postRoute.ts')
 const names = options => options.map(option => option.name)
 
 test('categories come as the tree has them, those only posts name last', () => {
@@ -34,4 +35,9 @@ test('only a term that is not there yet can be added', () => {
   assert.equal(isNewTerm(options, [], 'subkultur '), false)
   assert.equal(isNewTerm(options, ['Kultur'], 'kultur'), false)
   assert.equal(isNewTerm(options, [], ' ?! '), false)
+})
+
+test('a date is written out only where every browser can', () => {
+  assert.equal(formatPostDate('2026-12-09', 'de-DE'), '9. Dezember 2026')
+  assert.equal(formatPostDate('2026-12-09', 'cy'), '2026-12-09')
 })

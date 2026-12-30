@@ -1,0 +1,64 @@
+{
+  "embed": {
+    "playerTitle": "Prehrávač {provider}",
+    "load": "Načítať {provider}",
+    "privacyNote": "Až potom sa údaje odošlú službe {provider}.",
+    "openAt": "Otvoriť na {provider}"
+  },
+  "error": {
+    "pageNotFound": "Stránka sa nenašla",
+    "postNotFound": "Článok sa nenašiel"
+  },
+  "list": {
+    "separator": ", ",
+    "empty": "Nenašli sa žiadne články.",
+    "pageTitle": "Strana {page}"
+  },
+  "nav": {
+    "label": "Hlavné menu",
+    "menu": "Menu",
+    "skipToContent": "Preskočiť na obsah"
+  },
+  "pager": {
+    "label": "Susedné články"
+  },
+  "post": {
+    "readMore": "Čítať ďalej »",
+    "categories": "Kategórie:",
+    "tags": "Značky:"
+  },
+  "search": {
+    "title": "Vyhľadávanie",
+    "label": "Hľadaný výraz",
+    "placeholder": "Hľadať",
+    "posts": "Články",
+    "unavailable": "Vyhľadávanie je dostupné len na zverejnenom webe."
+  },
+  "sidebar": {
+    "label": "Bočný panel",
+    "showMore": "Zobraziť viac"
+  },
+  "slider": {
+    "label": "Odporúčané články",
+    "pause": "Zastaviť striedanie snímok",
+    "play": "Obnoviť striedanie snímok"
+  },
+  "term": {
+    "category": "Kategória",
+    "tag": "Značka"
+  },
+  "media": {
+    "download": "Stiahnuť {name}",
+    "enlarge": "Otvoriť obrázok v plnej veľkosti",
+    "viewer": "Zobrazenie obrázka",
+    "close": "Zavrieť"
+  },
+  "language": {
+    "label": "Jazyky",
+    "offerPage": "Táto stránka je dostupná aj v ďalšom jazyku: {language}.",
+    "offerSite": "Tento web je dostupný aj v ďalšom jazyku: {language}.",
+    "change": "Čítať v jazyku: {language}",
+    "stay": "Zostať tu",
+    "also": "Dostupné aj v ďalších jazykoch:"
+  }
+}

@@ -2,7 +2,7 @@
 
 何もない状態から、専用の管理画面を備えたブログを動かすまでを説明します。
 
-他の言語: [English](setup.md) · [Deutsch](setup.de.md) · [Français](setup.fr.md) · [Italiano](setup.it.md) · [Español](setup.es.md) · [Nederlands](setup.nl.md) · [Polski](setup.pl.md) · [Português](setup.pt.md) · [Português (Brasil)](setup.pt-br.md) · [Svenska](setup.sv.md) · [Čeština](setup.cs.md) · [العربية](setup.ar.md) · [Türkçe](setup.tr.md) · [Română](setup.ro.md) · [עברית](setup.he.md)。英語版とドイツ語版は作者が管理しています。それ以外は機械翻訳で、ネイティブスピーカーによる確認はまだ行われていません。内容が異なる場合は、英語版が正となります。
+他の言語: [English](setup.md) · [Deutsch](setup.de.md) · [Français](setup.fr.md) · [Italiano](setup.it.md) · [Español](setup.es.md) · [Nederlands](setup.nl.md) · [Polski](setup.pl.md) · [Português](setup.pt.md) · [Português (Brasil)](setup.pt-br.md) · [Svenska](setup.sv.md) · [Čeština](setup.cs.md) · [العربية](setup.ar.md) · [Türkçe](setup.tr.md) · [Română](setup.ro.md) · [עברית](setup.he.md) · [简体中文](setup.zh.md) · [한국어](setup.ko.md) · [Русский](setup.ru.md) · [Українська](setup.uk.md)。英語版とドイツ語版は作者が管理しています。それ以外は機械翻訳で、ネイティブスピーカーによる確認はまだ行われていません。内容が異なる場合は、英語版が正となります。
 
 完了すると、次のものができあがります。
 
@@ -90,7 +90,7 @@ git --version
    | ファイル | 変更する内容 |
    |---|---|
    | `content/settings.yml` | タイトル、キャッチフレーズ、メニュー、チャンネル、フッター。`url` は、サイトの URL が決まるまで空欄にします (パート 6)。 |
-   | `nuxt.config.ts` | `defaultLocale`: ブログの言語 (`en`、`de`、`fr`、`it`、`es`、`nl`、`pl`、`pt`、`sv`、`cs`、`ar`、`tr`、`ro`、`he`、`ja`) |
+   | `nuxt.config.ts` | `defaultLocale`: ブログの言語 (`en`、`de`、`vi`、`zh` …) |
    | `public/images/` | ヘッダー画像とアイコン。パスは `settings.yml` に記載します。 |
    | `content/posts/`、`content/pages/`、`content/sidebar/` | 不要なサンプルを削除します。 |
 

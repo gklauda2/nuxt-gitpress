@@ -4,7 +4,7 @@
 
 من الصفر إلى مدونة تعمل ولها لوحة تحكم خاصة بها.
 
-بلغات أخرى: [English](setup.md) · [Deutsch](setup.de.md) · [Français](setup.fr.md) · [Italiano](setup.it.md) · [Español](setup.es.md) · [Nederlands](setup.nl.md) · [Polski](setup.pl.md) · [Português](setup.pt.md) · [Português (Brasil)](setup.pt-br.md) · [Svenska](setup.sv.md) · [Čeština](setup.cs.md) · [Türkçe](setup.tr.md) · [Română](setup.ro.md) · [עברית](setup.he.md) · [日本語](setup.ja.md). يتولى المؤلف النسختين الإنجليزية والألمانية، أما البقية فترجمات آلية لم يراجعها بعد أي ناطق أصلي. وعند وجود اختلاف يُعتمد [النص الإنجليزي](setup.md).
+بلغات أخرى: [English](setup.md) · [Deutsch](setup.de.md) · [Français](setup.fr.md) · [Italiano](setup.it.md) · [Español](setup.es.md) · [Nederlands](setup.nl.md) · [Polski](setup.pl.md) · [Português](setup.pt.md) · [Português (Brasil)](setup.pt-br.md) · [Svenska](setup.sv.md) · [Čeština](setup.cs.md) · [Türkçe](setup.tr.md) · [Română](setup.ro.md) · [עברית](setup.he.md) · [日本語](setup.ja.md) · [简体中文](setup.zh.md) · [한국어](setup.ko.md) · [Русский](setup.ru.md) · [Українська](setup.uk.md). يتولى المؤلف النسختين الإنجليزية والألمانية، أما البقية فترجمات آلية لم يراجعها بعد أي ناطق أصلي. وعند وجود اختلاف يُعتمد [النص الإنجليزي](setup.md).
 
 في النهاية سيكون لديك:
 
@@ -110,7 +110,7 @@ git --version
    | الملف | ما الذي تغيّره |
    |---|---|
    | `content/settings.yml` | العنوان، والشعار النصي، والقائمة، والقنوات، وتذييل الصفحة. اترك `url` فارغًا إلى أن تعرف رابط الموقع (الجزء 6). |
-   | `nuxt.config.ts` | `defaultLocale`: لغة المدونة (`en`، `de`، `fr`، `it`، `es`، `nl`، `pl`، `pt`، `sv`، `cs`، `ar`، `tr`، `ro`، `he`، `ja`) |
+   | `nuxt.config.ts` | `defaultLocale`: لغة المدونة (`en`، `de`، `vi`، `zh` …) |
    | `public/images/`&lrm; | صورة الترويسة والأيقونة؛ مساراهما مذكوران في `settings.yml` |
    | `content/posts/`&lrm;، `content/pages/`&lrm;، `content/sidebar/`&lrm; | احذف الأمثلة التي لا تريدها |
 

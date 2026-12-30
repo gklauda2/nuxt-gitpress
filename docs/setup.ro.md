@@ -2,7 +2,7 @@
 
 De la zero la un blog funcțional, cu propria administrare.
 
-În alte limbi: [English](setup.md) · [Deutsch](setup.de.md) · [Français](setup.fr.md) · [Italiano](setup.it.md) · [Español](setup.es.md) · [Nederlands](setup.nl.md) · [Polski](setup.pl.md) · [Português](setup.pt.md) · [Português (Brasil)](setup.pt-br.md) · [Svenska](setup.sv.md) · [Čeština](setup.cs.md) · [العربية](setup.ar.md) · [Türkçe](setup.tr.md) · [עברית](setup.he.md) · [日本語](setup.ja.md). Versiunile în engleză și germană sunt întreținute de autor; celelalte sunt traduceri automate, pe care încă nu le-a verificat niciun vorbitor nativ. Acolo unde diferă, contează versiunea în engleză.
+În alte limbi: [English](setup.md) · [Deutsch](setup.de.md) · [Français](setup.fr.md) · [Italiano](setup.it.md) · [Español](setup.es.md) · [Nederlands](setup.nl.md) · [Polski](setup.pl.md) · [Português](setup.pt.md) · [Português (Brasil)](setup.pt-br.md) · [Svenska](setup.sv.md) · [Čeština](setup.cs.md) · [العربية](setup.ar.md) · [Türkçe](setup.tr.md) · [עברית](setup.he.md) · [日本語](setup.ja.md) · [简体中文](setup.zh.md) · [한국어](setup.ko.md) · [Русский](setup.ru.md) · [Українська](setup.uk.md). Versiunile în engleză și germană sunt întreținute de autor; celelalte sunt traduceri automate, pe care încă nu le-a verificat niciun vorbitor nativ. Acolo unde diferă, contează versiunea în engleză.
 
 La final vei avea:
 
@@ -92,7 +92,7 @@ Dacă mai multe persoane scriu pe blog, fiecare are nevoie de un cont propriu. L
    | Fișier | Ce schimbi |
    |---|---|
    | `content/settings.yml` | titlul, sloganul, meniul, canalele, subsolul. Lasă `url` gol până afli adresa site-ului (partea 6). |
-   | `nuxt.config.ts` | `defaultLocale`: limba blogului (`en`, `de`, `fr`, `it`, `es`, `nl`, `pl`, `pt`, `sv`, `cs`, `ar`, `tr`, `ro`, `he`, `ja`) |
+   | `nuxt.config.ts` | `defaultLocale`: limba blogului (`en`, `de`, `vi`, `zh` …) |
    | `public/images/` | imaginea de antet și iconul; căile lor sunt în `settings.yml` |
    | `content/posts/`, `content/pages/`, `content/sidebar/` | șterge exemplele pe care nu le vrei |
 

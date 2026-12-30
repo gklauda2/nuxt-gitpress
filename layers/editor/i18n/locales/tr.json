@@ -403,13 +403,24 @@
         "title": "Diller",
         "help": "Bir blog birkaç dilde yazılabilir. Ana dil, blogun şu anki adreslerini ve dosyalarını korur; diğer her dil adreslerinde bir ön ek (/en/…) ve kendine ait bir klasör alır. Bir yazıyı başka bir dilde yazmak için yazı düzenleyicisindeki dil sekmelerini kullanın.",
         "languages": "Blogun dilleri",
-        "none": "Yalnızca tek dil",
-        "needTwo": "En az iki dil seçin veya hiç seçmeyin.",
         "main": "Ana dil",
         "mainHelp": "Yönetim panelindeki yazı listesi ve arama bu dili gösterir. Ana dili sonradan değiştirmek hiçbir dosyayı taşımaz: eski ana dildeki metinlerin elle taşınması gerekir.",
         "afterBuild": "Yeni diller, bir sonraki derlemeden sonra yönetim panelinde kullanılabilir.",
         "texts": "Diğer dillerdeki metinler",
-        "menuLabel": "“{label}” menü öğesi"
+        "menuLabel": "“{label}” menü öğesi",
+        "add": "Dil ekle",
+        "change": "Başka bir dil seç",
+        "makeMain": "Ana dil yap",
+        "actions": "{language} için işlemler",
+        "editTexts": "Metinler",
+        "editTextsLabel": "Metinler: {language}",
+        "search": "Dil ara",
+        "noMatch": "Dil bulunamadı.",
+        "englishTexts": "Blogun “Devamını oku” gibi az sayıdaki sabit metni burada İngilizce görünür.",
+        "removedHelp": "Kaldırdığınız dillerin metinleri depoda kalır. Yalnızca artık blogda görünmezler.",
+        "added": "{language} eklendi.",
+        "nowMain": "Ana dil artık {language}.",
+        "changeHelp": "Mevcut yazılar ve sayfalar olduğu gibi kalır. Artık bu dilde yazılmış metinler olarak kabul edilir."
       }
     },
     "rowList": {

@@ -40,6 +40,7 @@
     "index.mjs",
     "theme-choice.mjs",
     "languages.mjs",
+    "languageNames.mjs",
     "index.d.ts",
     "layers",
     "themes",

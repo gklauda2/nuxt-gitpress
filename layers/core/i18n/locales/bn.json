@@ -1,0 +1,64 @@
+{
+  "embed": {
+    "playerTitle": "{provider} প্লেয়ার",
+    "load": "{provider} লোড করুন",
+    "privacyNote": "লোড করার পরেই কেবল {provider}-এ ডেটা পাঠানো হয়।",
+    "openAt": "{provider}-এ খুলুন"
+  },
+  "error": {
+    "pageNotFound": "পাতাটি পাওয়া যায়নি",
+    "postNotFound": "পোস্টটি পাওয়া যায়নি"
+  },
+  "list": {
+    "separator": ", ",
+    "empty": "কোনো পোস্ট পাওয়া যায়নি।",
+    "pageTitle": "পাতা {page}"
+  },
+  "nav": {
+    "label": "প্রধান মেনু",
+    "menu": "মেনু",
+    "skipToContent": "বিষয়বস্তুতে যান"
+  },
+  "pager": {
+    "label": "আগের ও পরের পোস্ট"
+  },
+  "post": {
+    "readMore": "আরও পড়ুন »",
+    "categories": "বিভাগসমূহ:",
+    "tags": "ট্যাগ:"
+  },
+  "search": {
+    "title": "অনুসন্ধান",
+    "label": "অনুসন্ধানের শব্দ",
+    "placeholder": "অনুসন্ধান করুন",
+    "posts": "পোস্ট",
+    "unavailable": "অনুসন্ধান শুধু প্রকাশিত সাইটে উপলব্ধ।"
+  },
+  "sidebar": {
+    "label": "সাইডবার",
+    "showMore": "আরও দেখান"
+  },
+  "slider": {
+    "label": "নির্বাচিত পোস্ট",
+    "pause": "স্লাইড থামান",
+    "play": "স্লাইড চালান"
+  },
+  "term": {
+    "category": "বিভাগ",
+    "tag": "ট্যাগ"
+  },
+  "media": {
+    "download": "{name} ডাউনলোড করুন",
+    "enlarge": "পূর্ণ আকারে ছবি খুলুন",
+    "viewer": "ছবি প্রদর্শক",
+    "close": "বন্ধ করুন"
+  },
+  "language": {
+    "label": "ভাষা",
+    "offerPage": "এই পাতাটি এই ভাষাতেও পাওয়া যায়: {language}",
+    "offerSite": "এই সাইটটি এই ভাষাতেও পাওয়া যায়: {language}",
+    "change": "এই ভাষায় পড়ুন: {language}",
+    "stay": "এখানেই থাকুন",
+    "also": "আরও যেসব ভাষায় পাওয়া যায়:"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "embed": {
+    "playerTitle": "Lêdera {provider}",
+    "load": "{provider} bar bike",
+    "privacyNote": "Dane tenê piştî vê yekê ji {provider} re têne şandin.",
+    "openAt": "Li ser {provider} veke"
+  },
+  "error": {
+    "pageNotFound": "Rûpel nehat dîtin",
+    "postNotFound": "Nivîs nehat dîtin"
+  },
+  "list": {
+    "separator": ", ",
+    "empty": "Tu nivîs nehat dîtin.",
+    "pageTitle": "Rûpel {page}"
+  },
+  "nav": {
+    "label": "Menuya sereke",
+    "menu": "Menu",
+    "skipToContent": "Derbasî naverokê bibe"
+  },
+  "pager": {
+    "label": "Nivîsên cîran"
+  },
+  "post": {
+    "readMore": "Bêhtir bixwîne »",
+    "categories": "Kategorî:",
+    "tags": "Etîket:"
+  },
+  "search": {
+    "title": "Lêgerîn",
+    "label": "Peyva lêgerînê",
+    "placeholder": "Lê bigere",
+    "posts": "Nivîs",
+    "unavailable": "Lêgerîn tenê li ser malpera weşandî heye."
+  },
+  "sidebar": {
+    "label": "Darika kêlekê",
+    "showMore": "Bêhtir nîşan bide"
+  },
+  "slider": {
+    "label": "Nivîsên bijartî",
+    "pause": "Slaytan rawestîne",
+    "play": "Slaytan bide destpêkirin"
+  },
+  "term": {
+    "category": "Kategorî",
+    "tag": "Etîket"
+  },
+  "media": {
+    "download": "{name} daxe",
+    "enlarge": "Wêneyê bi mezinahiya tevahî veke",
+    "viewer": "Dîtina wêneyê",
+    "close": "Bigire"
+  },
+  "language": {
+    "label": "Ziman",
+    "offerPage": "Ev rûpel bi zimanê {language} jî heye.",
+    "offerSite": "Ev malper bi zimanê {language} jî heye.",
+    "change": "Bi zimanê {language} bixwîne",
+    "stay": "Li vir bimîne",
+    "also": "Bi van zimanan jî heye:"
+  }
+}

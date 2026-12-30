@@ -1,0 +1,64 @@
+{
+  "embed": {
+    "playerTitle": "Teenuse {provider} pleier",
+    "load": "Laadi {provider}",
+    "privacyNote": "Alles siis saadetakse andmed teenusele {provider}.",
+    "openAt": "Ava teenuses {provider}"
+  },
+  "error": {
+    "pageNotFound": "Lehte ei leitud",
+    "postNotFound": "Postitust ei leitud"
+  },
+  "list": {
+    "separator": ", ",
+    "empty": "Postitusi ei leitud.",
+    "pageTitle": "Lehekülg {page}"
+  },
+  "nav": {
+    "label": "Peamenüü",
+    "menu": "Menüü",
+    "skipToContent": "Liigu sisu juurde"
+  },
+  "pager": {
+    "label": "Külgnevad postitused"
+  },
+  "post": {
+    "readMore": "Loe edasi »",
+    "categories": "Rubriigid:",
+    "tags": "Sildid:"
+  },
+  "search": {
+    "title": "Otsing",
+    "label": "Otsingusõna",
+    "placeholder": "Otsi",
+    "posts": "Postitused",
+    "unavailable": "Otsing on saadaval ainult avaldatud saidil."
+  },
+  "sidebar": {
+    "label": "Külgriba",
+    "showMore": "Näita rohkem"
+  },
+  "slider": {
+    "label": "Esiletõstetud postitused",
+    "pause": "Peata slaidiesitus",
+    "play": "Käivita slaidiesitus"
+  },
+  "term": {
+    "category": "Rubriik",
+    "tag": "Silt"
+  },
+  "media": {
+    "download": "Laadi alla {name}",
+    "enlarge": "Ava pilt täissuuruses",
+    "viewer": "Pildivaade",
+    "close": "Sulge"
+  },
+  "language": {
+    "label": "Keeled",
+    "offerPage": "See leht on saadaval ka selles keeles: {language}.",
+    "offerSite": "See sait on saadaval ka selles keeles: {language}.",
+    "change": "Loe selles keeles: {language}",
+    "stay": "Jää siia",
+    "also": "Saadaval ka keeltes:"
+  }
+}

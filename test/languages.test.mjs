@@ -1,7 +1,9 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { CONTENT_LANGUAGES, INTERFACE_LANGUAGES, addressPart, administrationLanguages, inLanguage, languageFolder, languagesOfSettings, latinLetters, preferredLanguage, splitLanguage, textDirection } from '../languages.mjs'
+import { FURTHER_PUBLIC_LANGUAGES, INTERFACE_LANGUAGES, addressPart, administrationLanguages, hasPublicTexts, inLanguage, languageFolder, languagesOfSettings, latinLetters, onlyLanguageOfSettings, pageLanguage, preferredLanguage, splitLanguage, textDirection, unknownLanguagesOfSettings } from '../languages.mjs'
+import { LANGUAGE_NAMES } from '../languageNames.mjs'
+import { languageColumns } from '../layers/core/shared/utils/languageColumns.ts'
 
 test('a blog names its languages in one line or one per line', () => {
   assert.deepEqual(languagesOfSettings('title: A\nlanguages: [de, en]\n'), { languages: ['de', 'en'], main: 'de' })
@@ -84,7 +86,7 @@ const keysOf = (value, path = '') => Object.entries(value).flatMap(([key, entry]
 const textsOf = (layer, code) => JSON.parse(readFileSync(new URL(`../layers/${layer}/i18n/locales/${code}.json`, import.meta.url), 'utf8'))
 
 test('every language of the public pages has the same texts', () => {
-  for (const code of new Set([...CONTENT_LANGUAGES, ...INTERFACE_LANGUAGES])) assert.deepEqual(keysOf(textsOf('core', code)), keysOf(textsOf('core', 'en')), code)
+  for (const code of [...FURTHER_PUBLIC_LANGUAGES, ...INTERFACE_LANGUAGES]) assert.deepEqual(keysOf(textsOf('core', code)), keysOf(textsOf('core', 'en')), code)
 })
 
 test('every language of the administration has the same texts', () => {
@@ -97,7 +99,7 @@ test('a blog has one Portuguese, the administration two', () => {
 })
 
 test('the administration speaks its own languages and those a site has added', () => {
-  assert.deepEqual(administrationLanguages(['en', 'ar', 'pt-br', 'vi', 'hu']), ['en', 'ar', 'pt-br', 'hu'])
+  assert.deepEqual(administrationLanguages(['en', 'ar', 'pt-br', 'vi', 'hu', 'cy'], ['hu']), ['en', 'ar', 'pt-br', 'hu'])
 })
 
 test('an address with a country in its language', () => {
@@ -110,7 +112,7 @@ test('a name in signs keeps them where that is asked for', () => {
   assert.equal(addressPart('ガイド 2026', true), 'ガイド-2026')
   assert.equal(addressPart('한국 소식', true), '한국-소식')
   assert.equal(addressPart('Größe', true), 'groesse')
-  assert.equal(addressPart('Новости', true), '')
+  assert.equal(addressPart('Новости', true), 'novosti')
 })
 
 test('addresses of categories and tags', () => {
@@ -140,4 +142,66 @@ test('addresses of categories and tags', () => {
   }
   for (const [name, slug] of Object.entries(slugs)) assert.equal(addressPart(name), slug, name)
   assert.equal(addressPart('إيران'.normalize('NFD')), addressPart('إيران'))
+})
+
+test('a blog can be written in a language the software has no texts for', () => {
+  assert.deepEqual(languagesOfSettings('languages: [de, cy, ckb, zh-Hant]\n').languages, ['de', 'cy', 'ckb', 'zh-hant'])
+  assert.equal(hasPublicTexts('cy'), false)
+  assert.equal(hasPublicTexts('zh-hant'), true)
+})
+
+test('every language with texts can be chosen, and every one has a name and a valid code', () => {
+  for (const code of FURTHER_PUBLIC_LANGUAGES) assert.ok(LANGUAGE_NAMES[code], code)
+  for (const [code, name] of Object.entries(LANGUAGE_NAMES)) {
+    assert.ok(name.trim(), code)
+    assert.equal(Intl.getCanonicalLocales(code)[0].toLowerCase(), code)
+    assert.deepEqual(splitLanguage(`/${code}/about/`, [code]), { language: code, path: '/about/' })
+  }
+})
+
+test('the settings name the language of a blog with one', () => {
+  assert.equal(onlyLanguageOfSettings('title: A\nlanguage: vi\n'), 'vi')
+  assert.equal(onlyLanguageOfSettings('languages: [de]\n'), 'de')
+  for (const text of ['', 'language: xx\n', 'languages: [de, en]\n']) assert.equal(onlyLanguageOfSettings(text), undefined)
+})
+
+test('a language the software does not know is named', () => {
+  assert.deepEqual(unknownLanguagesOfSettings('languages: [de, xx]\nlanguage: qq\n'), ['xx', 'qq'])
+  assert.deepEqual(unknownLanguagesOfSettings('languages: [de, EN]\n'), [])
+})
+
+test('a browser with another code for the same language is understood', () => {
+  assert.equal(preferredLanguage(['zh-TW'], ['en', 'zh', 'zh-hant']), 'zh-hant')
+  assert.equal(preferredLanguage(['zh-Hant-HK'], ['zh', 'zh-hant']), 'zh-hant')
+  assert.equal(preferredLanguage(['zh-CN'], ['zh-hant', 'zh']), 'zh')
+  assert.equal(preferredLanguage(['no'], ['en', 'nb']), 'nb')
+})
+
+test('Cyrillic and Greek names become Latin ones, other scripts stay in terms', () => {
+  assert.equal(addressPart('Новости города'), 'novosti-goroda')
+  assert.equal(addressPart('Київ і Львів'), 'kiiv-i-lviv')
+  assert.equal(addressPart('Ћирилица Џез'), 'cirilitsa-dzez')
+  assert.equal(addressPart('Ελληνική μουσική'), 'elliniki-mousiki')
+  assert.equal(addressPart('Йога'), 'ioga')
+  assert.equal(addressPart('ข่าว ไทย', true), 'ข่าว-ไทย')
+  assert.equal(addressPart('हिन्दी समाचार', true), 'हिन्दी-समाचार')
+  assert.equal(addressPart('ข่าว'), '')
+})
+
+test('many languages stand in two columns, the Latin script first', () => {
+  const named = (...names) => names.map(name => ({ name }))
+  const short = named('Русский', 'Deutsch')
+  assert.deepEqual(languageColumns(short), { links: short, first: 0 })
+  const even = languageColumns(named('Deutsch', 'العربية', 'English', '日本語', 'Türkçe', 'Русский', 'Tiếng Việt'))
+  assert.equal(even.first, 4)
+  assert.deepEqual(even.links.map(link => link.name), ['Deutsch', 'English', 'Türkçe', 'Tiếng Việt', 'العربية', '日本語', 'Русский'])
+  // Eleven against three: the same number in both columns.
+  const uneven = languageColumns(named('العربية', 'עברית', '日本語', ...Array.from({ length: 11 }, (_, index) => `A${index}`)))
+  assert.equal(uneven.first, 7)
+  assert.equal(uneven.links.at(-1).name, '日本語')
+})
+
+test('a Kurdish page does not name a code that style sheets mirror', () => {
+  assert.equal(pageLanguage('ku'), 'kmr')
+  assert.equal(pageLanguage('de'), 'de')
 })

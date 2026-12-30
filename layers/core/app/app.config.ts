@@ -66,6 +66,8 @@ export default defineAppConfig({
         // The links to the other languages in the sidebar (box `languages`).
         list: '',
         link: '',
+        // Added to the list from seven links on, which then has two columns.
+        columns: 'grid grid-cols-2 content-start gap-x-4',
         // The other languages in the menu of a small screen, below its entries.
         menu: 'mt-3 border-t border-current/20 pt-3',
         // The line below a post or a page that names its other languages.

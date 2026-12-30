@@ -1,0 +1,64 @@
+{
+  "embed": {
+    "playerTitle": "{provider} 播放器",
+    "load": "加载 {provider}",
+    "privacyNote": "加载后才会向 {provider} 发送数据。",
+    "openAt": "在 {provider} 上打开"
+  },
+  "error": {
+    "pageNotFound": "页面未找到",
+    "postNotFound": "文章未找到"
+  },
+  "list": {
+    "separator": "、",
+    "empty": "未找到文章。",
+    "pageTitle": "第 {page} 页"
+  },
+  "nav": {
+    "label": "主菜单",
+    "menu": "菜单",
+    "skipToContent": "跳至内容"
+  },
+  "pager": {
+    "label": "相邻文章"
+  },
+  "post": {
+    "readMore": "继续阅读 »",
+    "categories": "分类：",
+    "tags": "标签："
+  },
+  "search": {
+    "title": "搜索",
+    "label": "搜索关键词",
+    "placeholder": "搜索",
+    "posts": "文章",
+    "unavailable": "搜索功能仅在已发布的网站上可用。"
+  },
+  "sidebar": {
+    "label": "侧边栏",
+    "showMore": "显示更多"
+  },
+  "slider": {
+    "label": "精选文章",
+    "pause": "暂停轮播",
+    "play": "播放轮播"
+  },
+  "term": {
+    "category": "分类",
+    "tag": "标签"
+  },
+  "media": {
+    "download": "下载 {name}",
+    "enlarge": "查看原尺寸图片",
+    "viewer": "图片查看器",
+    "close": "关闭"
+  },
+  "language": {
+    "label": "语言",
+    "offerPage": "本页面也提供以下语言版本：{language}。",
+    "offerSite": "本网站也提供以下语言版本：{language}。",
+    "change": "切换语言阅读：{language}",
+    "stay": "留在此页",
+    "also": "其他语言版本："
+  }
+}

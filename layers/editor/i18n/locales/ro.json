@@ -403,13 +403,24 @@
         "title": "Limbi",
         "help": "Un blog poate fi scris în mai multe limbi. Limba principală păstrează adresele și fișierele pe care blogul le are acum; fiecare altă limbă primește un prefix în adrese (/en/…) și un dosar propriu. Un articol se scrie în altă limbă cu ajutorul filelor de limbă din editorul lui.",
         "languages": "Limbile blogului",
-        "none": "O singură limbă",
-        "needTwo": "Alege cel puțin două limbi sau niciuna.",
         "main": "Limba principală",
         "mainHelp": "Lista articolelor și căutarea din administrare folosesc această limbă. Dacă o schimbi mai târziu, niciun fișier nu se mută: textele vechii limbi principale ar trebui mutate manual.",
         "afterBuild": "Noile limbi vor fi disponibile în administrare după următoarea reconstruire.",
         "texts": "Texte în celelalte limbi",
-        "menuLabel": "Elementul de meniu „{label}”"
+        "menuLabel": "Elementul de meniu „{label}”",
+        "add": "Adaugă o limbă",
+        "change": "Alege altă limbă",
+        "makeMain": "Setează ca limbă principală",
+        "actions": "Acțiuni pentru {language}",
+        "editTexts": "Texte",
+        "editTextsLabel": "Texte în limba: {language}",
+        "search": "Caută o limbă",
+        "noMatch": "Nu s-a găsit nicio limbă.",
+        "englishTexts": "Puținele texte fixe ale blogului, de exemplu „Citește mai departe”, apar aici în engleză.",
+        "removedHelp": "Textele limbilor pe care le-ai eliminat rămân în repository. Doar că nu mai apar pe blog.",
+        "added": "Limbă adăugată: {language}.",
+        "nowMain": "Limba principală este acum: {language}.",
+        "changeHelp": "Articolele și paginile existente rămân așa cum sunt. Acum sunt considerate texte în această limbă."
       }
     },
     "rowList": {

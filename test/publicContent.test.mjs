@@ -1,7 +1,7 @@
 // node --test test/
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { withMoreAnchor, withoutPrivateParts } from '../layers/core/modules/public-content.ts'
+import { isOfOtherLanguage, withMoreAnchor, withoutPrivateParts } from '../layers/core/modules/public-content.ts'
 import { isFilePath } from '../layers/core/shared/utils/filePath.ts'
 
 test('a draft keeps what places it and loses what it says', () => {
@@ -48,4 +48,12 @@ test('an address with an ending names a file', () => {
   assert.equal(isFilePath('/about/'), false)
   assert.equal(isFilePath('/2026.01/'), false)
   assert.equal(isFilePath('https://example.org/a.pdf'), false)
+})
+
+test('a text in a language that was taken out is not public', () => {
+  assert.equal(isOfOtherLanguage('en/posts/2026-01-01-a', []), true)
+  assert.equal(isOfOtherLanguage('en/pages/about', ['de', 'fr']), true)
+  assert.equal(isOfOtherLanguage('en/pages/about', ['de', 'en']), false)
+  assert.equal(isOfOtherLanguage('zh-hant/sidebar/01-search', ['de', 'zh-hant']), false)
+  assert.equal(isOfOtherLanguage('posts/2026-01-01-a', []), false)
 })

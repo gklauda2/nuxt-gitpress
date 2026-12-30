@@ -403,13 +403,24 @@
         "title": "Talen",
         "help": "Een blog kan in meerdere talen worden geschreven. De hoofdtaal behoudt de adressen en bestanden die het blog nu heeft; elke andere taal krijgt een voorvoegsel in haar adressen (/en/…) en een eigen map. Een bericht schrijf je in een andere taal met de taaltabs van de editor.",
         "languages": "Talen van het blog",
-        "none": "Slechts één taal",
-        "needTwo": "Kies minstens twee talen, of geen.",
         "main": "Hoofdtaal",
         "mainHelp": "De berichtenlijst en de zoekfunctie van het beheer tonen deze taal. Later wijzigen verplaatst geen bestanden: de teksten van de oude hoofdtaal zouden met de hand verplaatst moeten worden.",
         "afterBuild": "De nieuwe talen zijn in het beheer beschikbaar na de volgende build.",
         "texts": "Teksten in de andere talen",
-        "menuLabel": "Menu-item “{label}”"
+        "menuLabel": "Menu-item “{label}”",
+        "add": "Taal toevoegen",
+        "change": "Een andere taal kiezen",
+        "makeMain": "Tot hoofdtaal maken",
+        "actions": "Acties voor {language}",
+        "editTexts": "Teksten",
+        "editTextsLabel": "Teksten in de taal: {language}",
+        "search": "Taal zoeken",
+        "noMatch": "Geen taal gevonden.",
+        "englishTexts": "De weinige vaste teksten van het blog, zoals “Lees verder”, verschijnen hier in het Engels.",
+        "removedHelp": "De teksten van de talen die je hebt verwijderd, blijven in de repository. Ze verschijnen alleen niet meer op het blog.",
+        "added": "{language} toegevoegd.",
+        "nowMain": "{language} is nu de hoofdtaal.",
+        "changeHelp": "De bestaande berichten en pagina’s blijven zoals ze zijn. Ze gelden nu als teksten in deze taal."
       }
     },
     "rowList": {

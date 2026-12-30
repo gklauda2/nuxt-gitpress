@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useLocalStorage } from '@vueuse/core'
+import { addedLanguages } from '#build/blog-languages.mjs'
 import { administrationLanguages } from '../../../../languages.mjs'
 
 // Images that the site does not serve yet come from the repository in the editor.
@@ -58,7 +59,7 @@ const collapsed = computed({
 // stored; every load of the editor decides anew.
 if (import.meta.client) {
   // The language of the blog may be one the administration does not speak.
-  const spoken = administrationLanguages(localeCodes.value)
+  const spoken = administrationLanguages(localeCodes.value, addedLanguages)
   const wanted = matchBrowserLocale(navigator.languages, spoken) ?? (spoken.includes(locale.value) ? undefined : 'en')
   if (wanted && wanted !== locale.value) await setLocale(wanted)
 }

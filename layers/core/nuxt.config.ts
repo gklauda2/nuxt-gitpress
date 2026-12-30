@@ -3,12 +3,16 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { languagesOfSettings } from '../../languages.mjs'
+import { FURTHER_PUBLIC_LANGUAGES, hasPublicTexts, languagesOfSettings, onlyLanguageOfSettings } from '../../languages.mjs'
+import { LANGUAGE_NAMES } from '../../languageNames.mjs'
+import blogLanguage from './blogLanguage'
 
 // The languages of the blog, from its settings (see `modules/languages.ts`).
 // Nuxt is started in the folder of the blog.
 const settingsFile = join(process.cwd(), 'content', 'settings.yml')
-const blog = languagesOfSettings(existsSync(settingsFile) ? readFileSync(settingsFile, 'utf8') : '')
+const settings = existsSync(settingsFile) ? readFileSync(settingsFile, 'utf8') : ''
+const blog = languagesOfSettings(settings)
+const only = onlyLanguageOfSettings(settings)
 
 // Only the public site has an address per language.
 const prefixed = !!blog.main && process.env.BLOG_ADMIN !== '1'
@@ -30,18 +34,30 @@ const LOCALES = [
   { code: 'ro', language: 'ro-RO', name: 'Română', file: 'ro.json' },
   { code: 'he', language: 'he-IL', name: 'עברית', file: 'he.json' },
   { code: 'ja', language: 'ja-JP', name: '日本語', file: 'ja.json' },
+  { code: 'zh', language: 'zh-CN', name: '简体中文', file: 'zh.json' },
+  { code: 'ko', language: 'ko-KR', name: '한국어', file: 'ko.json' },
+  { code: 'ru', language: 'ru-RU', name: 'Русский', file: 'ru.json' },
+  { code: 'uk', language: 'uk-UA', name: 'Українська', file: 'uk.json' },
   // For the administration only: a blog is written in `pt`.
   { code: 'pt-br', language: 'pt-BR', name: 'Português (Brasil)', file: 'pt-br.json' }
-] as const
+]
 
-// Languages a blog can be written in beyond those: the public pages have
-// their texts, the administration does not.
-const CONTENT_LOCALES = [
-  { code: 'vi', language: 'vi-VN', name: 'Tiếng Việt', file: 'vi.json' }
-] as const
+// Languages a blog can be written in beyond those. Where the public pages
+// have no texts in the language they use the English ones; the page is in
+// the language of the blog all the same, with its date and direction.
+const chosen: string[] = [...blog.languages, only].filter(code => code !== undefined)
+const CONTENT_LOCALES = [...new Set<string>([...FURTHER_PUBLIC_LANGUAGES, ...chosen])]
+  .filter(code => !LOCALES.some(locale => locale.code === code))
+  .map(code => ({
+    code,
+    language: Intl.getCanonicalLocales(code)[0] ?? code,
+    name: LANGUAGE_NAMES[code] ?? code,
+    file: hasPublicTexts(code) ? `${code}.json` : 'en.json'
+  }))
 
 export default defineNuxtConfig({
-  modules: ['@nuxt/ui', '@nuxt/content', '@nuxtjs/i18n'],
+  // The first one: the language module reads what it sets.
+  modules: [blogLanguage, '@nuxt/ui', '@nuxt/content', '@nuxtjs/i18n'],
 
   css: [fileURLToPath(new URL('./app/assets/css/base.css', import.meta.url))],
 
@@ -62,7 +78,8 @@ export default defineNuxtConfig({
     }
   },
 
-  // Interface texts. A blog has one language: a site sets `i18n.defaultLocale`
+  // Interface texts. A blog has one language: its settings name it
+  // (`language:`), or the site does with `i18n.defaultLocale`,
   // and the public pages are built in it, without language prefixes in the
   // address and without looking at the browser. Each layer brings its texts
   // under `i18n/locales`; texts of the same language are merged.
@@ -71,7 +88,7 @@ export default defineNuxtConfig({
     // every other one under its own (`/en/…`). The administration
     // has one set of pages and shows them in the language of its user.
     strategy: prefixed ? 'prefix_except_default' : 'no_prefix',
-    defaultLocale: blog.main ?? 'en',
+    defaultLocale: blog.main ?? only ?? 'en',
     detectBrowserLanguage: false,
     // Without prefixes all of them are there: the one language of a blog is
     // set by its site, which is not known here.
@@ -86,6 +103,13 @@ export default defineNuxtConfig({
   // Nuxt Content builds a throwaway index from the Markdown files. The SQLite
   // built into Node saves a native package for that (Node 22.5 or later).
   content: {
+    // Nuxt Content does not know this entry; it only makes these options part
+    // of the key it keeps read files under. What is left of a file depends on
+    // the languages of the blog (`modules/public-content.ts`), so all are
+    // read again when those change.
+    build: {
+      markdown: { blogLanguages: blog.languages } as object
+    },
     experimental: {
       sqliteConnector: 'native'
     }

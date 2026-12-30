@@ -403,13 +403,24 @@
         "title": "Sprachen",
         "help": "Ein Blog kann in mehreren Sprachen geschrieben werden. Die Hauptsprache behält die Adressen und Dateien, die der Blog jetzt hat; jede weitere Sprache bekommt einen Vorsatz in ihren Adressen (/en/…) und einen eigenen Ordner. Ein Beitrag wird über die Sprachreiter seines Editors in einer weiteren Sprache geschrieben.",
         "languages": "Sprachen des Blogs",
-        "none": "Nur eine Sprache",
-        "needTwo": "Bitte mindestens zwei Sprachen wählen, oder keine.",
         "main": "Hauptsprache",
         "mainHelp": "Die Beitragsliste und die Suche der Verwaltung zeigen diese Sprache. Ein späterer Wechsel verschiebt keine Dateien: Die Texte der bisherigen Hauptsprache müssten von Hand umziehen.",
         "afterBuild": "Die neuen Sprachen stehen in der Verwaltung nach dem nächsten Bau zur Verfügung.",
         "texts": "Texte in den anderen Sprachen",
-        "menuLabel": "Menüeintrag „{label}“"
+        "menuLabel": "Menüeintrag „{label}“",
+        "add": "Sprache hinzufügen",
+        "change": "Andere Sprache wählen",
+        "makeMain": "Zur Hauptsprache machen",
+        "actions": "Aktionen für {language}",
+        "editTexts": "Texte",
+        "editTextsLabel": "Texte auf {language}",
+        "search": "Sprache suchen",
+        "noMatch": "Keine Sprache gefunden.",
+        "englishTexts": "Die wenigen festen Texte des Blogs, etwa „Weiterlesen“, erscheinen hier auf Englisch.",
+        "removedHelp": "Die Texte der entfernten Sprachen bleiben im Repository. Sie erscheinen nur nicht mehr im Blog.",
+        "added": "{language} hinzugefügt.",
+        "nowMain": "{language} ist jetzt die Hauptsprache.",
+        "changeHelp": "Die vorhandenen Beiträge und Seiten bleiben, wie sie sind. Sie gelten jetzt als Texte in dieser Sprache."
       }
     },
     "rowList": {

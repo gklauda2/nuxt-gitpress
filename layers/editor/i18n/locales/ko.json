@@ -1,0 +1,749 @@
+{
+  "editor": {
+    "pageTitle": "{title} – 편집기",
+    "common": {
+      "posts": "글",
+      "allPosts": "모든 글",
+      "newPost": "새 글",
+      "mediaLibrary": "미디어 라이브러리",
+      "pages": "페이지",
+      "sidebar": "사이드바",
+      "design": "디자인",
+      "themes": "테마",
+      "settings": "설정",
+      "tools": "도구",
+      "actions": "작업",
+      "edit": "편집",
+      "preview": "미리보기",
+      "save": "저장",
+      "delete": "삭제",
+      "cancel": "취소",
+      "unknownError": "알 수 없는 오류",
+      "categories": "카테고리",
+      "loading": "불러오는 중 …",
+      "retry": "다시 시도"
+    },
+    "menu": {
+      "label": "관리 메뉴",
+      "description": "관리 화면의 각 영역, 블로그, 계정입니다.",
+      "linksLabel": "블로그",
+      "viewBlog": "블로그 보기",
+      "viewBlogNewTab": "블로그 보기 (새 탭에서 열림)"
+    },
+    "account": {
+      "readOnly": "보기 전용",
+      "readOnlyHint": "저장소가 설정되지 않았습니다(NUXT_EDITOR_REPOSITORY). 변경 사항을 저장할 수 없습니다.",
+      "signOut": "로그아웃",
+      "menu": "계정",
+      "menuOf": "{name}의 계정 메뉴",
+      "light": "라이트",
+      "dark": "다크",
+      "system": "시스템"
+    },
+    "demo": {
+      "title": "데모",
+      "hint": "데모입니다. 자유롭게 사용해 보세요. 아무것도 저장되지 않으며 페이지를 새로고침하면 원래대로 돌아갑니다.",
+      "notSaved": "아무것도 저장되지 않았습니다"
+    },
+    "login": {
+      "title": "로그인",
+      "intro": "편집기는 글과 이미지를 GitHub 저장소에 저장합니다. 저장소에 쓰기 권한이 있는 사람만 로그인할 수 있습니다.",
+      "signIn": "GitHub로 로그인",
+      "note": "로그인 정보는 이 편집기의 서버에 보관되며, 브라우저는 액세스 토큰을 받지 않습니다.",
+      "errors": {
+        "account": "이 GitHub 계정은 편집기를 사용할 수 없습니다.",
+        "permission": "이 GitHub 계정은 블로그 저장소에 쓸 수 없거나, 해당 저장소에 GitHub App이 설치되어 있지 않습니다.",
+        "setup": "로그인이 아직 설정되지 않았습니다. 서버에 GitHub App의 클라이언트 ID가 없습니다.",
+        "repository": "관리 화면이 저장할 저장소를 알지 못합니다. 호스팅 서비스에서 NUXT_EDITOR_REPOSITORY 변수를 설정하고 다시 빌드하세요.",
+        "login": "GitHub 로그인에 실패했습니다. 다시 시도해 주세요.",
+        "app": "GitHub에서 새 액세스를 알려주지 않았습니다. 한 번 더 만들어 주세요.",
+        "permissionOf": "GitHub에 “{account}” 계정으로 로그인되어 있습니다. 이 계정은 블로그 저장소에 접근할 수 없습니다. 액세스할 블로그가 아직 선택되지 않았거나, 블로그가 다른 GitHub 계정에 속해 있습니다. 후자라면 GitHub에서 계정을 전환한 후 다시 시도하세요.",
+        "owner": "액세스는 GitHub 계정 “{account}”에 만들어졌지만 블로그는 다른 계정에 속해 있어 작동할 수 없습니다. GitHub에서 계정을 전환하고 액세스를 다시 만드세요. 방금 만든 액세스는 그곳에서 삭제해도 됩니다."
+      },
+      "device": {
+        "enter": "로그인하려면 GitHub에서 다음 코드를 입력하세요.",
+        "copy": "코드 복사",
+        "copied": "복사됨",
+        "open": "GitHub 열기",
+        "waiting": "GitHub에 코드가 입력되면 이 창은 자동으로 다음으로 넘어갑니다.",
+        "warning": "방금 여기에서 직접 요청한 코드만 입력하세요.",
+        "place": "GitHub는 요청이 온 위치도 표시합니다. 이는 블로그 서버의 위치이며 사용자의 위치가 아닙니다.",
+        "expired": "코드가 더 이상 유효하지 않습니다. 새 코드를 요청하세요.",
+        "denied": "GitHub에서 로그인이 취소되었습니다.",
+        "access": "로그인되었습니다. 이제 이 액세스로 사용할 블로그를 선택하세요.",
+        "install": "GitHub에서 액세스 허용",
+        "again": "액세스를 허용했습니다",
+        "stillNoAccess": "GitHub에는 아직 블로그 저장소에 대한 쓰기 권한이 없는 것으로 나옵니다. 현재 “{account}” 계정으로 로그인되어 있습니다. 블로그가 다른 계정에 속해 있지 않나요?"
+      },
+      "setup": {
+        "title": "관리 화면 설정",
+        "intro": "한 번만 하면 되며 몇 분이면 끝납니다. 이후에는 로그인만 하면 됩니다.",
+        "steps": {
+          "app": "액세스",
+          "code": "로그인",
+          "access": "내 블로그"
+        },
+        "which": "어느 것을 사용하시겠습니까?",
+        "shared": {
+          "title": "패키지 제작자의 액세스",
+          "lead": "이 방식은 nuxt-gitpress 제작자를 신뢰한다는 뜻입니다. 개인에게 블로그 콘텐츠에 대한 액세스를 주게 됩니다. 제작자를 개인적으로 아는 경우에만 사용하세요.",
+          "easier": "GitHub에서 만들 것이 없습니다",
+          "support": "제작자가 블로그를 보고 도와줄 수 있습니다",
+          "dependent": "독립적이지 않습니다. 액세스를 허용한 저장소를 제작자가 기술적으로는 읽고 변경할 수 있습니다. 이 액세스가 없으면 아무도 로그인할 수 없으며 제작자가 액세스를 종료할 수 있습니다.",
+          "trust": "nuxt-gitpress 제작자를 개인적으로 알고 신뢰합니다.",
+          "button": "제작자의 액세스 사용"
+        },
+        "own": {
+          "title": "나만의 액세스",
+          "independent": "독립적입니다. 오직 본인 소유입니다",
+          "private": "다른 누구도 이것으로 블로그에 접근할 수 없습니다",
+          "more": "GitHub에서 몇 번 더 클릭해야 하며, 하나씩 안내합니다",
+          "button": "나만의 액세스 만들기"
+        },
+        "later": "나중에 변경할 수 있습니다.",
+        "create": "GitHub에서 블로그가 속한 계정으로 로그인하세요. 모든 항목이 이미 채워져 있으니 아래로 스크롤하여 녹색 “Create GitHub App for …” 버튼을 누르세요. 버튼 끝에는 계정 이름이 붙습니다. 이 액세스는 본인 소유이기 때문입니다. 그러면 다시 여기로 돌아옵니다.",
+        "switch": "코드로 로그인하려면 아직 체크박스 하나를 선택해야 하며, 액세스 소유자만 할 수 있습니다.",
+        "openSwitch": "GitHub에서 해당 페이지 열기",
+        "switched": "체크박스를 선택했습니다",
+        "switchWaiting": "이 창으로 돌아오면 자동으로 다음으로 넘어갑니다.",
+        "stillOff": "GitHub에는 아직 체크박스가 선택되지 않은 것으로 나옵니다. “Save changes”를 눌렀나요?",
+        "startOver": "처음부터 다시 시작",
+        "unfinished": "로그인되었지만 액세스를 블로그에 저장하지 못했습니다. 로그아웃 후 다시 로그인하면 다시 시도합니다. 그러지 않으면 다음 로그인은 처음부터 시작합니다.",
+        "brings": "장점",
+        "costs": "단점",
+        "why": "관리 화면은 글을 GitHub에 저장하며, 이를 위해 GitHub에서 “GitHub App”이라고 부르는 액세스가 필요합니다.",
+        "install": "액세스가 만들어졌습니다. 이제 이 액세스로 사용할 블로그를 선택하세요.",
+        "openInstall": "GitHub에서 블로그 선택",
+        "installed": "이미 선택했으면 로그인",
+        "private": {
+          "title": "모든 사람이 임시글을 읽을 수 있습니다",
+          "why": "블로그 저장소가 GitHub에서 공개 상태입니다. 설정을 계속하려면 비공개여야 합니다. 블로그 자체는 계속 누구나 볼 수 있습니다.",
+          "how": "저장소 설정을 열고 맨 아래의 “Change repository visibility”로 이동한 다음 “Change visibility”를 누르고 “Change to private”를 선택한 후 확인하세요.",
+          "open": "GitHub에서 설정 열기",
+          "done": "이제 비공개입니다",
+          "still": "GitHub에는 아직 저장소가 공개 상태로 나옵니다."
+        },
+        "installOnly": "“All repositories”가 아니라 “Only select repositories”를 선택하세요",
+        "installPick": "그 아래 목록에서 블로그 저장소를 고르세요",
+        "installPress": "녹색 “Install” 버튼을 누르세요",
+        "switchTick": "“Enable Device Flow”를 선택하세요",
+        "switchSave": "아래쪽의 녹색 “Save changes” 버튼을 누르세요",
+        "clicks": "GitHub에서 클릭할 항목",
+        "installClicks": "GitHub에서 클릭할 항목 (이 블로그 하나에만 해당)",
+        "installSign": "“Authorize”로 로그인을 확인하세요",
+        "progress": "{total}단계 중 {step}단계"
+      },
+      "moved": {
+        "title": "블로그 주소가 바뀌었습니다",
+        "text": "GitHub는 아직 새 주소를 모릅니다. GitHub에서 “Callback URL”에 {address} 주소를 추가하고 저장한 다음 여기에서 로그인하세요."
+      },
+      "public": {
+        "title": "액세스 키가 공개되어 있습니다",
+        "text": "블로그 저장소를 누구나 읽을 수 있고 그 안에 키가 있습니다. GitHub에서 저장소를 다시 비공개로 바꾸세요. 그사이 누군가 키를 복사했을 수 있으므로 블로그의 GitHub App과 저장소의 github-app.json 파일도 삭제하세요. 그러면 관리 화면이 새 액세스를 만드는 과정을 안내합니다."
+      }
+    },
+    "errors": {
+      "sessionExpired": "세션이 만료되었습니다. 다시 로그인하세요. 그때까지 변경 사항은 이 창에 남아 있습니다.",
+      "conflict": "그사이 다른 곳에서 파일이 변경되었습니다. 현재 버전을 보려면 새로고침하세요.",
+      "forbidden": "이 GitHub 계정은 저장소에 쓸 수 없습니다.",
+      "github": "GitHub에서 오류를 반환했습니다({status}): {message}"
+    },
+    "rows": {
+      "edit": "“{name}” 편집",
+      "view": "블로그에서 “{name}” 보기 (새 탭에서 열림)",
+      "viewHint": "블로그에서 보기 (새 탭)",
+      "delete": "“{name}” 삭제"
+    },
+    "flags": {
+      "featuredLabel": "추천 글: “{title}”",
+      "pinnedLabel": "상단 고정: “{title}”",
+      "feature": "추천: 홈 화면 상단 슬라이더에 글 표시",
+      "unfeature": "추천됨: 글이 홈 화면 슬라이더에 있습니다. 클릭하면 제외합니다.",
+      "pin": "고정: 글을 목록 상단에 유지",
+      "unpin": "고정됨: 글이 목록 상단에 유지됩니다. 클릭하면 해제합니다.",
+      "featuredOn": "추천 글로 지정했습니다: “{title}”",
+      "featuredOff": "추천 글에서 해제했습니다: “{title}”",
+      "pinnedOn": "상단에 고정했습니다: “{title}”",
+      "pinnedOff": "고정을 해제했습니다: “{title}”",
+      "noSliderImage": "슬라이더 이미지 없음",
+      "noSliderImageHint": "추천 글이지만 슬라이더용 이미지가 없습니다. “글 정보”에서 지정하세요."
+    },
+    "posts": {
+      "caption": "모든 글, 최신순",
+      "search": "글 검색",
+      "searchHint": "임시글을 포함한 모든 글의 전체 본문을 검색합니다.",
+      "searchPublished": "게시됨",
+      "searchDrafts": "임시글 및 새 글",
+      "columns": {
+        "flags": "추천 및 고정"
+      },
+      "loading": "글을 불러오는 중 …",
+      "loadFailed": "글을 불러오지 못했습니다",
+      "empty": "아직 글이 없습니다.",
+      "noMatch": "검색어와 일치하는 글이 없습니다.",
+      "noCategories": "카테고리 없음",
+      "confirmDeleteTitle": "글을 삭제할까요?",
+      "confirmDelete": "저장소와 블로그에서 “{title}” 글이 삭제됩니다. 여기에서는 되돌릴 수 없습니다.",
+      "deleted": "글을 삭제했습니다: “{title}”",
+      "deleteFailed": "글을 삭제하지 못했습니다"
+    },
+    "post": {
+      "notLoadable": "글을 불러올 수 없습니다",
+      "notFound": "글을 찾을 수 없습니다",
+      "unsaved": "저장 안 됨",
+      "saved": "저장됨",
+      "savedDescription": "사이트를 다시 빌드하는 중입니다.",
+      "savedDraft": "임시글이므로 사이트는 그대로입니다.",
+      "notSaved": "저장되지 않았습니다",
+      "confirmLeave": "저장하지 않은 변경 사항이 있습니다. 그래도 나가시겠습니까?",
+      "restore": {
+        "title": "저장하지 않은 변경 사항이 있습니다",
+        "description": "{date}에 이 브라우저에 보관된 내용입니다.",
+        "outdated": "{date}에 이 브라우저에 보관된 내용입니다. 그 후 저장된 버전이 변경되었으므로, 복원하면 이 이전 내용이 그 자리를 대신합니다.",
+        "restore": "복원",
+        "discard": "버리기"
+      },
+      "saveHints": {
+        "noRepository": "저장소가 설정되지 않아 편집기는 보기 전용입니다.",
+        "clean": "저장하지 않은 변경 사항이 없습니다",
+        "commit": "저장소에 커밋으로 기록"
+      },
+      "problems": {
+        "title": "제목이 없습니다.",
+        "date": "날짜가 없습니다.",
+        "slug": "슬러그에는 소문자, 숫자, 하이픈만 사용할 수 있습니다.",
+        "postId": "글 번호가 없습니다."
+      },
+      "errors": {
+        "exists": "같은 날짜와 슬러그를 가진 글이 이미 있습니다."
+      },
+      "fields": {
+        "section": "글 정보",
+        "title": "제목",
+        "date": "날짜",
+        "slug": "슬러그",
+        "slugByHand": "제목에 a~z 문자가 없습니다. 주소에 사용할 짧은 이름을 직접 입력하세요.",
+        "description": "짧은 설명",
+        "categories": "카테고리",
+        "tags": "태그",
+        "termsPlaceholder": "검색 또는 추가",
+        "termCreate": "“{name}” 추가",
+        "termChosen": "이미 선택한 항목입니다: “{name}”",
+        "termsFailed": "블로그의 기존 항목을 불러오지 못했습니다. 이름은 직접 입력할 수 있습니다.",
+        "image": "미리보기 이미지",
+        "pickFromLibrary": "미디어 라이브러리에서 선택",
+        "featuredImage": "슬라이더 이미지",
+        "featuredImageHelp": "추천 글인 동안 홈 화면 슬라이더에 표시됩니다.",
+        "draft": "임시글",
+        "draftHelp": "임시글은 저장되지만 웹사이트에는 표시되지 않습니다."
+      },
+      "text": {
+        "label": "본문",
+        "visual": "비주얼",
+        "source": "소스",
+        "sourceLabel": "Markdown 소스",
+        "placeholder": "본문을 작성하세요 …"
+      },
+      "draftBadge": "임시글"
+    },
+    "pages": {
+      "new": "새 페이지",
+      "caption": "모든 페이지, 제목순",
+      "address": "주소",
+      "loadFailed": "페이지를 불러오지 못했습니다",
+      "empty": "아직 페이지가 없습니다.",
+      "confirmDeleteTitle": "페이지를 삭제할까요?",
+      "confirmDelete": "저장소와 블로그에서 “{title}” 페이지가 삭제됩니다. 메뉴를 포함해 이 페이지로 연결된 링크는 더 이상 작동하지 않습니다. 여기에서는 되돌릴 수 없습니다.",
+      "deleted": "페이지를 삭제했습니다: “{title}”",
+      "deleteFailed": "페이지를 삭제하지 못했습니다"
+    },
+    "page": {
+      "section": "페이지 정보",
+      "notLoadable": "페이지를 불러올 수 없습니다",
+      "notFound": "페이지를 찾을 수 없습니다",
+      "slugHelp": "슬러그를 바꾸면 페이지 주소가 바뀝니다. 메뉴를 포함해 이전 주소로 연결된 링크는 자동으로 수정되지 않습니다.",
+      "problems": {
+        "slug": "슬러그에는 소문자, 숫자, 하이픈만 사용할 수 있습니다.",
+        "reserved": "“{slug}”: 사이트가 자체적으로 사용하는 주소입니다. 다른 슬러그를 선택하세요.",
+        "taken": "이 슬러그를 사용하는 다른 페이지가 있습니다."
+      },
+      "errors": {
+        "exists": "이 슬러그를 가진 페이지가 이미 있습니다."
+      }
+    },
+    "sidebar": {
+      "area": "사이드바",
+      "areaHelp": "블로그에 표시되는 순서대로 나열한 상자입니다. 손잡이를 끌거나 화살표를 눌러 옮기세요. 새 순서는 저장해야 적용됩니다.",
+      "available": "사용 가능한 상자",
+      "availableHelp": "새 상자는 사이드바 맨 끝에 놓이고 바로 편집할 수 있게 열립니다.",
+      "add": "추가",
+      "addLabel": "“{name}” 상자 추가",
+      "addHint": "사이드바 끝에 추가",
+      "added": "“{name}” 상자를 {position}번째 위치에 추가했습니다. 아직 저장되지 않았습니다.",
+      "empty": "사이드바에 아직 상자가 없습니다. 사용 가능한 상자에서 추가하세요.",
+      "loadFailed": "상자를 불러오지 못했습니다",
+      "hidden": "숨김",
+      "notSavedYet": "아직 저장 안 됨",
+      "dragHint": "끌어서 이동",
+      "moveUp": "위로 이동",
+      "moveDown": "아래로 이동",
+      "moveUpLabel": "“{name}” 위로 이동",
+      "moveDownLabel": "“{name}” 아래로 이동",
+      "moved": "“{name}” 위치를 {total}개 중 {position}번째로 옮겼습니다. 순서는 아직 저장되지 않았습니다.",
+      "orderUnsaved": "순서 저장 안 됨",
+      "saveOrder": "순서 저장",
+      "resetOrder": "순서 되돌리기",
+      "orderClean": "순서가 바뀌지 않았습니다",
+      "orderCommit": "새 순서를 저장소에 하나의 커밋으로 기록",
+      "orderSaved": "순서를 저장했습니다",
+      "orderNotSaved": "순서를 저장하지 못했습니다",
+      "orderReset": "저장된 순서로 되돌렸습니다.",
+      "saved": "“{name}” 상자를 저장했습니다",
+      "done": "완료",
+      "discard": "버리기",
+      "discardHint": "아직 저장되지 않은 이 상자 제거",
+      "discarded": "“{name}” 상자를 버렸습니다.",
+      "deleteHint": "사이드바에서 상자 제거",
+      "confirmDeleteTitle": "상자를 삭제할까요?",
+      "confirmDelete": "저장소와 블로그 사이드바에서 “{name}” 상자가 삭제됩니다. 여기에서는 되돌릴 수 없습니다.",
+      "deleted": "“{name}” 상자를 삭제했습니다",
+      "deleteFailed": "상자를 삭제하지 못했습니다",
+      "fields": {
+        "heading": "제목",
+        "headingHelp": "상자의 제목 표시줄입니다. 비워 두면 제목이 없습니다.",
+        "url": "동영상 또는 녹음의 주소",
+        "urlPlayer": "클릭하면 불러오는 {provider} 플레이어로 표시됩니다.",
+        "urlLinkOnly": "{provider} 콘텐츠는 삽입할 수 없으므로 상자에는 주소 링크가 표시됩니다.",
+        "visible": "표시",
+        "visibleDescription": "끄면 상자는 저장소에 남지만 블로그에는 표시되지 않습니다."
+      },
+      "problems": {
+        "url": "주소는 http:// 또는 https://로 시작해야 합니다."
+      },
+      "kinds": {
+        "content": {
+          "label": "자유 콘텐츠",
+          "description": "직접 작성한 글, 이미지, 링크입니다."
+        },
+        "embed": {
+          "label": "동영상 또는 오디오",
+          "description": "동영상이나 녹음 플레이어와 그 아래의 글입니다."
+        },
+        "channels": {
+          "label": "채널",
+          "description": "설정에 있는 채널의 아이콘입니다."
+        },
+        "search": {
+          "label": "검색",
+          "description": "글 검색 입력란입니다."
+        },
+        "recent": {
+          "label": "최신 글",
+          "description": "가장 최근 글로 가는 링크입니다."
+        },
+        "categories": {
+          "label": "카테고리",
+          "description": "모든 카테고리와 글 수입니다."
+        },
+        "languages": {
+          "label": "언어",
+          "description": "블로그의 다른 언어로 가는 링크"
+        }
+      }
+    },
+    "settings": {
+      "notLoadable": "설정을 불러올 수 없습니다",
+      "general": "일반",
+      "fields": {
+        "title": "블로그 제목",
+        "url": "사이트 주소",
+        "urlHelp": "블로그가 게시되는 주소입니다(예: https://example.org). 그러면 모든 페이지에 표준 주소가 지정됩니다.",
+        "tagline": "태그라인",
+        "taglineHelp": "제목과 함께 표시되는 짧은 문구입니다.",
+        "themeHelp": "블로그의 모양을 결정합니다. 변경 사항은 사이트를 다시 빌드한 후에 반영됩니다.",
+        "themeOwn": "블로그 자체 테마",
+        "headerImage": "헤더 이미지",
+        "siteIcon": "사이트 아이콘",
+        "siteIconHelp": "브라우저 탭과 북마크에 표시되는 작은 그림입니다. 정사각형이며 SVG가 가장 좋습니다. PNG를 사용하려면 업로드할 때 “원본 크기 이미지를 AVIF로 변환하지 않기”를 켜세요. 그러지 않으면 AVIF가 되는데, 일부 브라우저는 AVIF를 아이콘으로 표시하지 않습니다.",
+        "shareImage": "공유용 이미지",
+        "shareImageHelp": "메신저나 소셜 네트워크에서 블로그 링크를 공유할 때 표시됩니다. 1200 × 630픽셀이 가장 좋습니다. 없으면 헤더 이미지나 아이콘을 사용합니다. 자체 이미지가 있는 글은 그 이미지를 표시합니다.",
+        "postsPerPage": "페이지당 글 수",
+        "postsPerPageHelp": "홈 화면과 이후 목록 페이지에 표시할 글의 수입니다.",
+        "footer": "푸터",
+        "footerHelp": "모든 페이지 하단에 표시되는 글입니다.",
+        "label": "이름",
+        "icon": "아이콘",
+        "target": "링크 대상"
+      },
+      "menu": {
+        "title": "메뉴",
+        "help": "주 메뉴 항목을 순서대로 표시합니다. 링크 대상은 /about 같은 블로그 내 주소이거나 전체 주소입니다.",
+        "add": "메뉴 항목 추가",
+        "empty": "메뉴에 항목이 없습니다.",
+        "row": "메뉴 항목 {position}",
+        "rowNamed": "메뉴 항목 {position}: {label}"
+      },
+      "channels": {
+        "title": "채널",
+        "help": "블로그를 만날 수 있는 다른 곳입니다. 사이드바의 “채널” 상자에 아이콘으로 표시됩니다.",
+        "add": "채널 추가",
+        "empty": "아직 채널이 없습니다.",
+        "row": "채널 {position}",
+        "rowNamed": "채널 {position}: {label}",
+        "iconHelp": "아이콘은 i-simple-icons-mastodon 또는 i-lucide-rss 같은 Iconify 이름입니다. 이름이 인식되면 입력란에 아이콘이 표시됩니다."
+      },
+      "problems": {
+        "required": "필수 입력 항목입니다.",
+        "postsPerPage": "1 이상의 정수를 입력하세요.",
+        "icon": "아이콘 이름은 i-simple-icons-mastodon 같은 형식입니다.",
+        "url": "주소는 경로 없이 https://example.org 같은 형식입니다.",
+        "summary": "확인이 필요한 항목이 하나 있습니다. | 확인이 필요한 항목이 {count}개 있습니다."
+      },
+      "languages": {
+        "title": "언어",
+        "help": "블로그는 여러 언어로 작성할 수 있습니다. 기본 언어는 블로그의 현재 주소와 파일을 그대로 사용하고, 다른 언어는 주소에 접두사(/en/…)가 붙고 자체 폴더를 갖습니다. 글은 편집기의 언어 탭에서 다른 언어로 작성합니다.",
+        "languages": "블로그의 언어",
+        "main": "기본 언어",
+        "mainHelp": "관리 화면의 글 목록과 검색에는 이 언어가 표시됩니다. 나중에 변경해도 파일은 옮겨지지 않으므로, 이전 기본 언어의 글은 직접 옮겨야 합니다.",
+        "afterBuild": "새 언어는 다음 빌드 후 관리 화면에서 사용할 수 있습니다.",
+        "texts": "다른 언어의 문구",
+        "menuLabel": "메뉴 항목 “{label}”",
+        "add": "언어 추가",
+        "change": "다른 언어 선택",
+        "makeMain": "기본 언어로 지정",
+        "actions": "{language} 작업",
+        "editTexts": "문구",
+        "editTextsLabel": "{language} 문구",
+        "search": "언어 검색",
+        "noMatch": "언어를 찾을 수 없습니다.",
+        "englishTexts": "“더 읽기” 같은 블로그의 몇 가지 고정 문구는 여기에서 영어로 표시됩니다.",
+        "removedHelp": "제거한 언어의 글은 저장소에 남아 있습니다. 블로그에 표시되지 않을 뿐입니다.",
+        "added": "{language} 추가를 완료했습니다.",
+        "nowMain": "이제 기본 언어는 다음과 같습니다: {language}",
+        "changeHelp": "기존 글과 페이지는 그대로 유지되며, 이제 이 언어로 작성된 것으로 간주됩니다."
+      }
+    },
+    "rowList": {
+      "moveUp": "위로 이동",
+      "moveDown": "아래로 이동",
+      "remove": "제거",
+      "moveUpLabel": "{name} 위로 이동",
+      "moveDownLabel": "{name} 아래로 이동",
+      "removeLabel": "{name} 제거",
+      "added": "{position}번째 위치에 항목을 추가했습니다.",
+      "removed": "{name} 제거를 완료했습니다.",
+      "moved": "{name} 위치를 {total}개 중 {position}번째로 옮겼습니다."
+    },
+    "toolbar": {
+      "undo": "실행 취소",
+      "redo": "다시 실행",
+      "heading": "제목",
+      "subheading": "소제목",
+      "bold": "굵게",
+      "italic": "기울임꼴",
+      "strike": "취소선",
+      "code": "코드",
+      "codeBlock": "코드 블록",
+      "bulletList": "글머리 기호 목록",
+      "orderedList": "번호 매기기 목록",
+      "blockquote": "인용",
+      "horizontalRule": "구분선",
+      "image": "미디어 라이브러리의 이미지",
+      "readMore": "요약 경계: 홈 화면에는 여기까지 표시됩니다",
+      "link": "링크",
+      "linkAddress": "링크 주소",
+      "linkPlaceholder": "주소 붙여넣기 …",
+      "setLink": "링크 설정",
+      "removeLink": "링크 제거"
+    },
+    "readMore": {
+      "marker": "여기부터 더 읽기"
+    },
+    "typography": {
+      "openDoubleQuote": "“",
+      "closeDoubleQuote": "”",
+      "openSingleQuote": "‘",
+      "closeSingleQuote": "’",
+      "emDash": "—"
+    },
+    "preview": {
+      "postPage": "글 페이지",
+      "inList": "목록에서",
+      "noExcerptMarker": "더 읽기 표시가 없으면 목록에 전체 글이 표시됩니다. 도구 모음의 가위 버튼으로 표시를 넣을 수 있습니다.",
+      "deviceWidth": "{label} ({width}px)",
+      "frameTitle": "글 미리보기",
+      "pageFrameTitle": "페이지 미리보기",
+      "untitled": "제목 없음",
+      "waiting": "미리보기가 편집기를 기다리는 중입니다.",
+      "devices": {
+        "phone": "휴대전화",
+        "tablet": "태블릿",
+        "desktop": "데스크톱"
+      }
+    },
+    "media": {
+      "allMonths": "모든 달",
+      "search": "검색 …",
+      "searchLabel": "이미지 검색",
+      "month": "월",
+      "reload": "새로고침",
+      "upload": "업로드",
+      "keepOriginal": "원본 크기 이미지를 AVIF로 변환하지 않기",
+      "keepOriginalHelp": "파일을 그대로 저장합니다. 페이지용 작은 버전은 똑같이 만들어집니다. 인쇄용 원고처럼 원래 형식 그대로 내려받게 할 파일에만 사용하세요.",
+      "kind": {
+        "label": "종류",
+        "all": "전체",
+        "images": "이미지",
+        "files": "파일"
+      },
+      "uploading": "업로드 중 ({total}개 중 {current}번째)",
+      "uploaded": "이미지를 업로드했습니다 | 이미지 {count}개를 업로드했습니다",
+      "uploadFailed": "업로드 실패",
+      "dropHere": "여기에 놓아 업로드",
+      "needsRepository": "미디어 라이브러리에는 저장소가 필요합니다",
+      "needsRepositoryDescription": "저장소(NUXT_EDITOR_REPOSITORY) 설정과 로그인이 없으면 읽거나 쓸 곳이 없습니다.",
+      "loadFailed": "이미지를 불러오지 못했습니다",
+      "noMatch": "검색어와 일치하는 이미지가 없습니다.",
+      "showMore": "더 보기",
+      "shownCount": "전체 {total}개 파일 중 {shown}개 표시",
+      "empty": "아직 이미지가 없습니다. 파일을 여기로 끌어다 놓아 업로드하세요.",
+      "details": "이미지 정보",
+      "enlarge": "이미지 크게 보기",
+      "previous": "이전 이미지",
+      "next": "다음 이미지",
+      "pickHint": "파일을 선택하면 정보가 표시됩니다. 두 번 클릭하면 이미지를 크게 볼 수 있습니다.",
+      "url": "주소",
+      "copyUrl": "주소 복사",
+      "urlCopied": "주소를 복사했습니다",
+      "select": "사용",
+      "whereUsed": "어디에 사용되나요?",
+      "usedIn": "사용 위치",
+      "unused": "사용되는 곳이 없습니다",
+      "usageFailed": "사용 위치를 확인할 수 없습니다",
+      "askDelete": "삭제 …",
+      "confirmDelete": "이미지를 영구적으로 삭제할까요?",
+      "confirmDeleteUsed": "이 이미지는 아직 한 곳에서 사용 중입니다. 삭제하면 해당 위치에 표시되지 않습니다. | 이 이미지는 아직 {count}곳에서 사용 중입니다. 삭제하면 해당 위치에 표시되지 않습니다.",
+      "deleted": "이미지를 삭제했습니다",
+      "deleteFailed": "삭제 실패",
+      "picker": {
+        "title": "이미지 선택",
+        "description": "이미지를 클릭해 사용하거나 새 이미지를 업로드하세요."
+      },
+      "errors": {
+        "format": "{name}: 미디어 라이브러리에서 지원하지 않는 형식입니다.",
+        "tooLarge": "{name}: 파일이 너무 큽니다({size}, 최대 {max}).",
+        "convert": "이 브라우저에서는 이미지를 변환할 수 없습니다."
+      },
+      "cleanup": {
+        "start": "미사용 파일 찾기",
+        "title": "미사용 파일 1개 | 미사용 파일 {count}개",
+        "none": "미사용 파일이 없습니다.",
+        "help": "어떤 글, 페이지, 사이드바 상자, 설정도 이 파일을 참조하지 않습니다. 업로드한 파일만 한 번에 최대 {limit}개까지 확인합니다. 남길 파일은 선택을 해제하세요.",
+        "more": "더 있습니다. 이 파일들을 처리하면 다음 파일이 표시됩니다.",
+        "pick": "{name} 제거",
+        "remove": "파일 제거 | 파일 {count}개 제거",
+        "confirm": "파일을 영구적으로 제거할까요? | 파일 {count}개를 영구적으로 제거할까요?",
+        "removed": "파일을 제거했습니다 | 파일 {count}개를 제거했습니다",
+        "stillUsed": "파일 1개는 그사이 사용 중이어서 남겨 두었습니다. | 파일 {count}개는 그사이 사용 중이어서 남겨 두었습니다.",
+        "skip": "모두 유지하고 다음 보기",
+        "close": "마침",
+        "failed": "미사용 파일 검색에 실패했습니다"
+      }
+    },
+    "imageAlt": {
+      "title": "이미지 설명",
+      "description": "설명은 화면 낭독기가 읽어 주며, 이미지를 불러오지 못할 때 표시됩니다.",
+      "label": "설명",
+      "help": "순수 장식용 이미지인 경우에만 비워 두세요.",
+      "insert": "이미지 삽입"
+    },
+    "github": {
+      "unreachable": "GitHub에 연결할 수 없습니다.",
+      "queryFailed": "조회 실패"
+    },
+    "commit": {
+      "postCreated": "글 생성: “{title}”",
+      "postChanged": "글 변경: “{title}”",
+      "postDeleted": "글 삭제: “{title}”",
+      "postFeatured": "추천 글 지정: “{title}”",
+      "postUnfeatured": "추천 글 해제: “{title}”",
+      "postPinned": "글 고정: “{title}”",
+      "postUnpinned": "글 고정 해제: “{title}”",
+      "pageCreated": "페이지 생성: “{title}”",
+      "pageChanged": "페이지 변경: “{title}”",
+      "pageDeleted": "페이지 삭제: “{title}”",
+      "boxCreated": "사이드바 상자 생성: “{name}”",
+      "boxChanged": "사이드바 상자 변경: “{name}”",
+      "boxDeleted": "사이드바 상자 삭제: “{name}”",
+      "sidebarReordered": "사이드바 상자 순서 변경",
+      "settingsChanged": "설정 변경",
+      "imageUploaded": "이미지 업로드: {name}",
+      "imageDeleted": "이미지 삭제: {name}",
+      "fileUploaded": "파일 업로드: {name}",
+      "fileDeleted": "파일 삭제: {name}",
+      "categoriesChanged": "카테고리 트리 변경",
+      "mediaCleaned": "미사용 파일 제거: {count}",
+      "softwareUpdated": "관리 화면 소프트웨어 업데이트",
+      "importStarted": "가져오기 시작",
+      "imported": "WordPress에서 블로그 가져오기"
+    },
+    "categories": {
+      "tree": "카테고리 트리",
+      "treeHelp": "카테고리를 다른 카테고리 위로 끌면 하위에 놓이고, 가장자리로 끌면 옆에 놓입니다. 행의 버튼으로도 한 단계씩 같은 작업을 할 수 있습니다. 트리는 저장해야 적용됩니다. 블로그의 카테고리 페이지에는 하위 카테고리의 글도 표시됩니다.",
+      "empty": "아직 카테고리가 없습니다.",
+      "loadFailed": "카테고리를 불러오지 못했습니다",
+      "posts": "글: {count}",
+      "levelTop": "최상위",
+      "levelBelow": "{level}단계, 상위: “{parent}”",
+      "shift": {
+        "up": "위로",
+        "down": "아래로",
+        "out": "상위 단계로",
+        "in": "위 카테고리의 하위로"
+      },
+      "shiftLabel": {
+        "up": "“{name}” 위로 이동",
+        "down": "“{name}” 아래로 이동",
+        "out": "“{name}” 상위 단계로 이동",
+        "in": "“{name}” 카테고리를 바로 위 카테고리의 하위로 이동"
+      },
+      "movedTop": "“{name}” 카테고리는 이제 최상위의 {total}개 중 {position}번째입니다. 트리는 아직 저장되지 않았습니다.",
+      "movedBelow": "“{name}” 카테고리는 이제 “{parent}” 하위의 {total}개 중 {position}번째입니다. 트리는 아직 저장되지 않았습니다.",
+      "unsaved": "트리 저장 안 됨",
+      "save": "트리 저장",
+      "reset": "되돌리기",
+      "clean": "트리가 바뀌지 않았습니다",
+      "commitHint": "트리를 저장소에 하나의 커밋으로 기록",
+      "saved": "카테고리를 저장했습니다",
+      "notSaved": "카테고리를 저장하지 못했습니다",
+      "resetDone": "저장된 트리로 되돌렸습니다.",
+      "new": "새 카테고리",
+      "name": "이름",
+      "newHelp": "최상위의 맨 끝에 놓입니다. 글의 카테고리는 글 편집기에서 지정합니다.",
+      "taken": "같은 이름의 카테고리가 이미 있습니다.",
+      "add": "추가",
+      "added": "“{name}” 카테고리를 추가했습니다. 트리는 아직 저장되지 않았습니다.",
+      "remove": "트리에서 제거",
+      "removeLabel": "트리에서 “{name}” 제거",
+      "removeBlocked": "이 카테고리를 사용하는 글이 있습니다({count}). 글이 있는 동안에는 트리에 남습니다.",
+      "removed": "“{name}” 카테고리를 제거했습니다. 트리는 아직 저장되지 않았습니다."
+    },
+    "update": {
+      "title": "새 버전의 소프트웨어가 있습니다",
+      "description": "관리 화면은 아직 이전 버전으로 실행 중입니다. 업데이트는 커밋으로 저장되고 관리 화면을 다시 빌드합니다. 몇 분 정도 걸리며 그동안 계속 작업할 수 있습니다.",
+      "action": "관리 화면 업데이트",
+      "failed": "재빌드를 시작하지 못했습니다",
+      "failedHint": "다시 시도하거나 호스팅 서비스에서 관리 화면을 다시 배포하세요."
+    },
+    "languages": {
+      "label": "블로그의 언어",
+      "write": "다음 언어로 작성: {language}",
+      "saveFirst": "먼저 글을 저장하세요. 그러면 다른 언어로 작성할 수 있습니다.",
+      "linkedHelp": "날짜는 기본 언어의 날짜를 따릅니다. 파일 이름이 같아야 여러 언어로 된 하나의 글이 됩니다. 여기의 슬러그는 이 언어의 주소에만 적용되며, 비워 두면 기본 언어의 슬러그를 사용합니다."
+    },
+    "backup": {
+      "title": "백업",
+      "help": "모든 글, 페이지, 이미지, 설정을 ZIP 파일로 내려받습니다. 본인의 컴퓨터에 보관하세요. 그러면 GitHub에 접근할 수 없게 되어도 블로그를 잃지 않습니다.",
+      "button": "백업 다운로드",
+      "failed": "GitHub에서 백업을 제공하지 않았습니다. 다시 시도해 주세요."
+    },
+    "import": {
+      "title": "블로그 가져오기",
+      "intro": "기존 WordPress 블로그를 글, 페이지, 카테고리, 태그, 이미지와 함께 가능한 한 같은 주소로 가져옵니다.",
+      "how": {
+        "title": "파일을 받는 방법",
+        "export": "기존 블로그의 관리 화면에서 “도구” → “내보내기”를 열고 “모든 콘텐츠”를 선택해 파일을 내려받으세요.",
+        "online": "가져오기가 끝날 때까지 기존 블로그를 온라인 상태로 두세요. 파일에는 텍스트만 있고 이미지는 기존 블로그에서 가져옵니다."
+      },
+      "choose": {
+        "label": "내보내기 파일",
+        "drop": "여기에 파일을 놓거나 선택하세요",
+        "hint": ".xml로 끝나는 파일이며, WordPress가 블로그를 나눈 경우 여러 개를 선택합니다. 먼저 사용자의 컴퓨터에서 읽습니다.",
+        "reading": "파일을 읽는 중 …"
+      },
+      "errors": {
+        "zip": "ZIP 파일입니다. 먼저 압축을 풀고 그 안의 .xml 파일을 선택하세요.",
+        "blogger": "Blogger에서 내보낸 파일입니다. 현재는 WordPress 블로그만 가져올 수 있습니다.",
+        "foreign": "WordPress 내보내기 파일이 아닙니다.",
+        "incomplete": "파일의 끝부분이 없습니다. 블로그를 다시 내보내세요. 그래도 안 되면 글, 페이지, 미디어를 따로 내보낸 후 여기에서 모든 파일을 선택하세요.",
+        "mixed": "서로 다른 블로그의 파일입니다. 블로그를 하나씩 가져오세요.",
+        "empty": "파일에 글과 페이지가 없습니다.",
+        "public": "누구나 GitHub에서 이 블로그의 저장소를 읽을 수 있으므로 기존 블로그의 임시글도 읽을 수 있습니다. 먼저 비공개로 바꾸세요.",
+        "rights": "GitHub에서 관리 화면의 가져오기 시작을 허용하지 않습니다. 블로그의 GitHub App에 “Contents”와 “Workflows” 쓰기 권한이 필요합니다.",
+        "start": "가져오기를 시작하지 못했습니다. 다시 시도해 주세요."
+      },
+      "found": {
+        "title": "파일 내용",
+        "blog": "기존 블로그",
+        "posts": "글",
+        "pages": "페이지",
+        "drafts": "그중 임시글",
+        "files": "이미지 및 파일"
+      },
+      "notes": {
+        "title": "알아 두기",
+        "addresses": "이 블로그는 기존 주소 형식을 따릅니다. 여기에 이미 게시한 글이 있으면 그 주소도 함께 바뀝니다.",
+        "existing": "이미 있는 것은 덮어쓰지 않습니다.",
+        "locked": "이 블로그는 비밀번호를 요구할 수 없으므로 비밀번호가 있는 글은 임시글이 됩니다: {count}",
+        "comments": "댓글, 사용자, 메뉴는 가져오지 않습니다.",
+        "images": "이미지는 AVIF로 변환되어 저장 공간이 크게 절약됩니다."
+      },
+      "start": "가져오기 시작",
+      "other": "다른 파일 선택",
+      "running": {
+        "title": "가져오는 중입니다",
+        "waiting": "GitHub에서 준비 중 …",
+        "late": "GitHub에서 아직 시작하지 않았습니다. 계속 아무 일도 없으면 GitHub에서 Actions가 켜져 있는지, 남은 사용 시간(분)이 있는지 확인하세요.",
+        "reading": "내보내기 파일을 읽는 중 …",
+        "files": "이미지 및 파일: {of}개 중 {done}개",
+        "texts": "글과 페이지를 작성하는 중 …",
+        "leave": "이 창을 닫아도 GitHub에서 가져오기가 계속됩니다. 모두 준비될 때까지 블로그는 그대로입니다.",
+        "cancel": "가져오기 취소",
+        "log": "GitHub에서 보기"
+      },
+      "done": {
+        "title": "기존 블로그를 가져왔습니다",
+        "counts": "새 글: {posts}, 새 페이지: {pages}, 이미지 및 파일: {files}",
+        "missing": "가져오지 못한 파일: {missing}. 보고서에 파일 이름이 있습니다.",
+        "skipped": "이미 있어서 그대로 둔 글과 페이지: {skipped}. 보고서에 이름이 있습니다.",
+        "hint": "블로그를 다시 빌드하는 중입니다. 기존 블로그를 끄기 전에 글을 확인하세요.",
+        "report": "보고서 열기",
+        "posts": "글 목록으로"
+      },
+      "failed": {
+        "title": "가져오기가 중단되었습니다",
+        "offline": "기존 블로그가 응답하지 않습니다. 열리는지 확인한 후 계속하세요.",
+        "time": "GitHub에서 한 번의 실행에 허용하는 시간이 끝났습니다. 계속하세요. 이미 처리한 항목은 유지됩니다.",
+        "size": "이미지와 파일이 GitHub 저장소 하나에 담기에는 너무 큽니다(4.5GB 초과).",
+        "stuck": "가져오기가 더 이상 진행되지 않았습니다. 계속을 눌러 다시 시도하세요.",
+        "error": "문제가 발생했습니다. GitHub의 보고서에 원인이 있으며, 이미 처리한 항목은 유지됩니다.",
+        "unchanged": "블로그는 변경되지 않았습니다.",
+        "again": "계속",
+        "discard": "가져오기 버리기"
+      }
+    },
+    "publish": {
+      "building": "블로그를 다시 빌드하는 중입니다",
+      "buildingHint": "보통 1~3분이 걸립니다. 그동안 계속 작업할 수 있습니다.",
+      "ready": "변경 사항이 게시되었습니다",
+      "readyHint": "이제 모두가 새 내용을 볼 수 있습니다.",
+      "reloadHint": "새 버전으로 작업하려면 이 페이지를 새로고침하세요. 먼저 작업을 저장하세요.",
+      "failed": "다시 빌드하지 못했습니다",
+      "failedHint": "변경 사항은 저장되었지만 블로그에는 아직 이전 상태가 표시됩니다. 원인은 호스팅 서비스의 로그에서 확인할 수 있습니다.",
+      "saved": "변경 사항이 저장되었습니다",
+      "silent": "호스팅 서비스가 진행 상황을 알려주지 않습니다. 보통 몇 분 후면 모두가 변경 사항을 볼 수 있습니다.",
+      "forbidden": "몇 분 후면 모두가 볼 수 있습니다. 이 창에서 그 시점을 알려면 GitHub 액세스에 “Commit statuses: Read-only” 권한이 필요합니다.",
+      "steps": {
+        "saved": "저장됨",
+        "building": "블로그 빌드 중",
+        "built": "블로그 빌드 완료",
+        "online": "게시됨"
+      },
+      "view": "블로그 보기",
+      "log": "호스팅 서비스의 로그",
+      "reload": "새로고침",
+      "goOn": "계속 작업",
+      "close": "닫기"
+    }
+  }
+}

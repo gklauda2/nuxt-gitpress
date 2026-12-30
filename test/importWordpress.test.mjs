@@ -408,13 +408,13 @@ test('an untouched example page makes way, one of the blog does not', async () =
 
 test('categories and tags in other scripts have the addresses the site gives them', async () => {
   const category = (name, slug) => `<wp:category><wp:category_nicename>${cdata(slug)}</wp:category_nicename><wp:cat_name>${cdata(name)}</wp:cat_name></wp:category>`
-  const head = category('日本', encodeURIComponent('日本').toLowerCase()) + category('東京', 'tokyo') + category('Новости', 'novosti')
+  const head = category('日本', encodeURIComponent('日本').toLowerCase()) + category('東京', 'tokyo') + category('Новости', 'novosti') + category('★', 'star')
   const terms = `<category domain="category" nicename="${encodeURIComponent('日本').toLowerCase()}">${cdata('日本')}</category><category domain="category" nicename="tokyo">${cdata('東京')}</category><category domain="category" nicename="novosti">${cdata('Новости')}</category><category domain="post_tag" nicename="guide">${cdata('ガイド')}</category>`
   const { code, out, read } = await importInto('scripts', wxr([item({ id: 3, content: `<a href="${base}/category/tokyo/">Tokyo</a> <a href="${base}/category/${encodeURIComponent('日本').toLowerCase()}/">Japan</a>`, more: terms })], head))
   assert.equal(code, 0, out)
-  assert.match(read('content/categories.yml'), /日本[\s\S]*東京/)
+  assert.match(read('content/categories.yml'), /日本[\s\S]*東京[\s\S]*Новости/)
   assert.match(read('content/posts/2015-03-02-post-3.md'), /\]\(\/category\/東京\/\).*\]\(\/category\/日本\/\)/)
-  assert.match(read('.data/import-report.txt') + out, /category "Новости" has no letter/)
+  assert.match(read('.data/import-report.txt') + out, /category "★" has no letter/)
   const redirects = read('content/redirects.yml')
   assert.match(redirects, /from: \/category\/tokyo\/\s+to: \/category\/東京\//)
   assert.match(redirects, /from: \/tag\/guide\/\s+to: \/tag\/ガイド\//)

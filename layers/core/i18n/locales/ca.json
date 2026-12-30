@@ -1,0 +1,64 @@
+{
+  "embed": {
+    "playerTitle": "Reproductor de {provider}",
+    "load": "Carrega {provider}",
+    "privacyNote": "Només aleshores s'envien dades a {provider}.",
+    "openAt": "Obre a {provider}"
+  },
+  "error": {
+    "pageNotFound": "No s'ha trobat la pàgina",
+    "postNotFound": "No s'ha trobat l'entrada"
+  },
+  "list": {
+    "separator": ", ",
+    "empty": "No s'ha trobat cap entrada.",
+    "pageTitle": "Pàgina {page}"
+  },
+  "nav": {
+    "label": "Menú principal",
+    "menu": "Menú",
+    "skipToContent": "Vés al contingut"
+  },
+  "pager": {
+    "label": "Entrades adjacents"
+  },
+  "post": {
+    "readMore": "Llegiu-ne més »",
+    "categories": "Categories:",
+    "tags": "Etiquetes:"
+  },
+  "search": {
+    "title": "Cerca",
+    "label": "Terme de cerca",
+    "placeholder": "Cerca",
+    "posts": "Entrades",
+    "unavailable": "La cerca només està disponible al lloc web publicat."
+  },
+  "sidebar": {
+    "label": "Barra lateral",
+    "showMore": "Mostra'n més"
+  },
+  "slider": {
+    "label": "Entrades destacades",
+    "pause": "Posa en pausa les diapositives",
+    "play": "Reprodueix les diapositives"
+  },
+  "term": {
+    "category": "Categoria",
+    "tag": "Etiqueta"
+  },
+  "media": {
+    "download": "Baixa {name}",
+    "enlarge": "Obre la imatge a mida completa",
+    "viewer": "Visualització d'imatges",
+    "close": "Tanca"
+  },
+  "language": {
+    "label": "Idiomes",
+    "offerPage": "Aquesta pàgina també està disponible en aquest idioma: {language}.",
+    "offerSite": "Aquest lloc web també està disponible en aquest idioma: {language}.",
+    "change": "Llegiu en aquest idioma: {language}",
+    "stay": "Quedeu-vos aquí",
+    "also": "També disponible en:"
+  }
+}

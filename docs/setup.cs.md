@@ -90,7 +90,7 @@ Pokud pro blog píše víc lidí, každý z nich potřebuje vlastní účet. Poz
    | Soubor | Co změnit |
    |---|---|
    | `content/settings.yml` | název, podtitul, nabídka, kanály, patička. Pole `url` nech prázdné, dokud neznáš adresu webu (část 6). |
-   | `nuxt.config.ts` | `defaultLocale`: jazyk blogu (`en`, `de`, `fr`, `it`, `es`, `nl`, `pl`, `pt`, `sv`, `cs`, `ar`, `tr`, `ro`, `he`, `ja`) |
+   | `nuxt.config.ts` | `defaultLocale`: jazyk blogu (`en`, `de`, `vi`, `zh` …) |
    | `public/images/` | obrázek v záhlaví a ikona; jejich cesty jsou v `settings.yml` |
    | `content/posts/`, `content/pages/`, `content/sidebar/` | smaž ukázky, které nechceš |
 

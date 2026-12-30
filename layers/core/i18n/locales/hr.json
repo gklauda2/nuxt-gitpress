@@ -1,0 +1,64 @@
+{
+  "embed": {
+    "playerTitle": "{provider} player",
+    "load": "Učitaj {provider}",
+    "privacyNote": "Tek se tada podaci šalju na {provider}.",
+    "openAt": "Otvori na {provider}"
+  },
+  "error": {
+    "pageNotFound": "Stranica nije pronađena",
+    "postNotFound": "Objava nije pronađena"
+  },
+  "list": {
+    "separator": ", ",
+    "empty": "Nema pronađenih objava.",
+    "pageTitle": "Stranica {page}"
+  },
+  "nav": {
+    "label": "Glavni izbornik",
+    "menu": "Izbornik",
+    "skipToContent": "Preskoči na sadržaj"
+  },
+  "pager": {
+    "label": "Susjedne objave"
+  },
+  "post": {
+    "readMore": "Pročitaj više »",
+    "categories": "Kategorije:",
+    "tags": "Oznake:"
+  },
+  "search": {
+    "title": "Pretraživanje",
+    "label": "Pojam za pretraživanje",
+    "placeholder": "Pretraži",
+    "posts": "Objave",
+    "unavailable": "Pretraživanje je dostupno samo na objavljenom web-mjestu."
+  },
+  "sidebar": {
+    "label": "Bočna traka",
+    "showMore": "Prikaži više"
+  },
+  "slider": {
+    "label": "Istaknute objave",
+    "pause": "Zaustavi izmjenu slajdova",
+    "play": "Nastavi izmjenu slajdova"
+  },
+  "term": {
+    "category": "Kategorija",
+    "tag": "Oznaka"
+  },
+  "media": {
+    "download": "Preuzmi {name}",
+    "enlarge": "Otvori sliku u punoj veličini",
+    "viewer": "Prikaz slike",
+    "close": "Zatvori"
+  },
+  "language": {
+    "label": "Jezici",
+    "offerPage": "Ova je stranica dostupna i na drugom jeziku: {language}.",
+    "offerSite": "Ovo web-mjesto dostupno je i na drugom jeziku: {language}.",
+    "change": "Čitaj na jeziku: {language}",
+    "stay": "Ostani ovdje",
+    "also": "Dostupno i na drugim jezicima:"
+  }
+}

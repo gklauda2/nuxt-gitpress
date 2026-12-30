@@ -403,13 +403,24 @@
         "title": "Jazyky",
         "help": "Blog lze psát ve více jazycích. Hlavní jazyk si ponechá adresy a soubory, které blog má nyní; každý další jazyk dostane předponu v adresách (/en/…) a vlastní složku. Příspěvek se v dalším jazyce píše pomocí jazykových záložek v editoru.",
         "languages": "Jazyky blogu",
-        "none": "Pouze jeden jazyk",
-        "needTwo": "Vyberte alespoň dva jazyky, nebo žádný.",
         "main": "Hlavní jazyk",
         "mainHelp": "Seznam příspěvků a vyhledávání v administraci zobrazují tento jazyk. Pozdější změna nepřesune žádné soubory: texty dosavadního hlavního jazyka by bylo nutné přesunout ručně.",
         "afterBuild": "Nové jazyky budou v administraci k dispozici po příštím sestavení.",
         "texts": "Texty v ostatních jazycích",
-        "menuLabel": "Položka nabídky „{label}“"
+        "menuLabel": "Položka nabídky „{label}“",
+        "add": "Přidat jazyk",
+        "change": "Vybrat jiný jazyk",
+        "makeMain": "Nastavit jako hlavní jazyk",
+        "actions": "Akce pro jazyk: {language}",
+        "editTexts": "Texty",
+        "editTextsLabel": "Texty v jazyce: {language}",
+        "search": "Hledat jazyk",
+        "noMatch": "Žádný jazyk nenalezen.",
+        "englishTexts": "Několik pevných textů blogu, například „Číst dál“, se zde zobrazí anglicky.",
+        "removedHelp": "Texty odebraných jazyků zůstávají v repozitáři. Jen se už na blogu nezobrazují.",
+        "added": "Přidán jazyk: {language}.",
+        "nowMain": "Hlavním jazykem je nyní: {language}.",
+        "changeHelp": "Stávající příspěvky a stránky zůstávají, jak jsou. Nyní se považují za texty v tomto jazyce."
       }
     },
     "rowList": {

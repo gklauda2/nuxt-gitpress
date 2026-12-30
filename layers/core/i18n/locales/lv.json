@@ -1,0 +1,64 @@
+{
+  "embed": {
+    "playerTitle": "{provider} atskaņotājs",
+    "load": "Ielādēt {provider}",
+    "privacyNote": "Tikai pēc tam dati tiek nosūtīti pakalpojumam {provider}.",
+    "openAt": "Atvērt vietnē {provider}"
+  },
+  "error": {
+    "pageNotFound": "Lapa nav atrasta",
+    "postNotFound": "Raksts nav atrasts"
+  },
+  "list": {
+    "separator": ", ",
+    "empty": "Raksti nav atrasti.",
+    "pageTitle": "{page}. lapa"
+  },
+  "nav": {
+    "label": "Galvenā izvēlne",
+    "menu": "Izvēlne",
+    "skipToContent": "Pāriet uz saturu"
+  },
+  "pager": {
+    "label": "Blakus esošie raksti"
+  },
+  "post": {
+    "readMore": "Lasīt tālāk »",
+    "categories": "Kategorijas:",
+    "tags": "Birkas:"
+  },
+  "search": {
+    "title": "Meklēšana",
+    "label": "Meklēšanas vārds",
+    "placeholder": "Meklēt",
+    "posts": "Raksti",
+    "unavailable": "Meklēšana ir pieejama tikai publicētajā vietnē."
+  },
+  "sidebar": {
+    "label": "Sānjosla",
+    "showMore": "Rādīt vairāk"
+  },
+  "slider": {
+    "label": "Izceltie raksti",
+    "pause": "Apturēt slaidrādi",
+    "play": "Atskaņot slaidrādi"
+  },
+  "term": {
+    "category": "Kategorija",
+    "tag": "Birka"
+  },
+  "media": {
+    "download": "Lejupielādēt {name}",
+    "enlarge": "Atvērt attēlu pilnā izmērā",
+    "viewer": "Attēla skats",
+    "close": "Aizvērt"
+  },
+  "language": {
+    "label": "Valodas",
+    "offerPage": "Šī lapa ir pieejama arī šajā valodā: {language}.",
+    "offerSite": "Šī vietne ir pieejama arī šajā valodā: {language}.",
+    "change": "Lasīt šajā valodā: {language}",
+    "stay": "Palikt šeit",
+    "also": "Pieejams arī šajās valodās:"
+  }
+}

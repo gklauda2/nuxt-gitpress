@@ -90,7 +90,7 @@ Se várias pessoas escreverem para o blog, cada uma precisa de uma conta própri
    | Ficheiro | O que alterar |
    |---|---|
    | `content/settings.yml` | título, subtítulo, menu, canais, rodapé. Deixe `url` vazio até saber o endereço do site (parte 6). |
-   | `nuxt.config.ts` | `defaultLocale`: a língua do blog (`en`, `de`, `fr`, `it`, `es`, `nl`, `pl`, `pt`, `sv`, `cs`, `ar`, `tr`, `ro`, `he`, `ja`) |
+   | `nuxt.config.ts` | `defaultLocale`: a língua do blog (`en`, `de`, `vi`, `zh` …) |
    | `public/images/` | imagem de cabeçalho e ícone; os seus caminhos estão em `settings.yml` |
    | `content/posts/`, `content/pages/`, `content/sidebar/` | apague os exemplos que não quer |
 

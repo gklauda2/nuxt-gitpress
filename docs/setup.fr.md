@@ -90,7 +90,7 @@ Si plusieurs personnes écrivent pour le blog, chacune a besoin de son propre co
    | Fichier | Ce qu’il faut modifier |
    |---|---|
    | `content/settings.yml` | titre, sous-titre, menu, canaux, pied de page. Laissez `url` vide jusqu’à ce que vous connaissiez l’adresse du site (partie 6). |
-   | `nuxt.config.ts` | `defaultLocale` : la langue du blog (`en`, `de`, `fr`, `it`, `es`, `nl`, `pl`, `pt`, `sv`, `cs`, `ar`, `tr`, `ro`, `he`, `ja`) |
+   | `nuxt.config.ts` | `defaultLocale` : la langue du blog (`en`, `de`, `vi`, `zh` …) |
    | `public/images/` | image d’en-tête et icône ; leurs chemins figurent dans `settings.yml` |
    | `content/posts/`, `content/pages/`, `content/sidebar/` | supprimez les exemples dont vous ne voulez pas |
 

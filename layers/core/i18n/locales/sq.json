@@ -1,0 +1,64 @@
+{
+  "embed": {
+    "playerTitle": "Luajtësi {provider}",
+    "load": "Ngarko {provider}",
+    "privacyNote": "Vetëm atëherë dërgohen të dhëna te {provider}.",
+    "openAt": "Hap në {provider}"
+  },
+  "error": {
+    "pageNotFound": "Faqja nuk u gjet",
+    "postNotFound": "Postimi nuk u gjet"
+  },
+  "list": {
+    "separator": ", ",
+    "empty": "Nuk u gjet asnjë postim.",
+    "pageTitle": "Faqja {page}"
+  },
+  "nav": {
+    "label": "Menyja kryesore",
+    "menu": "Menyja",
+    "skipToContent": "Kalo te lënda"
+  },
+  "pager": {
+    "label": "Postimet fqinje"
+  },
+  "post": {
+    "readMore": "Lexo më tepër »",
+    "categories": "Kategori:",
+    "tags": "Etiketa:"
+  },
+  "search": {
+    "title": "Kërkim",
+    "label": "Termi i kërkimit",
+    "placeholder": "Kërko",
+    "posts": "Postime",
+    "unavailable": "Kërkimi ofrohet vetëm në sajtin e botuar."
+  },
+  "sidebar": {
+    "label": "Anështylla",
+    "showMore": "Shfaq më shumë"
+  },
+  "slider": {
+    "label": "Postime të zgjedhura",
+    "pause": "Ndal ndërrimin e diapozitivëve",
+    "play": "Vazhdo ndërrimin e diapozitivëve"
+  },
+  "term": {
+    "category": "Kategoria",
+    "tag": "Etiketa"
+  },
+  "media": {
+    "download": "Shkarko {name}",
+    "enlarge": "Hap figurën në madhësi të plotë",
+    "viewer": "Pamja e figurës",
+    "close": "Mbyll"
+  },
+  "language": {
+    "label": "Gjuhët",
+    "offerPage": "Kjo faqe ofrohet edhe në një gjuhë tjetër: {language}.",
+    "offerSite": "Ky sajt ofrohet edhe në një gjuhë tjetër: {language}.",
+    "change": "Lexo në gjuhën: {language}",
+    "stay": "Qëndro këtu",
+    "also": "Ofrohet edhe në gjuhë të tjera:"
+  }
+}

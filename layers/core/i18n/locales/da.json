@@ -1,0 +1,64 @@
+{
+  "embed": {
+    "playerTitle": "{provider}-afspiller",
+    "load": "Indlæs {provider}",
+    "privacyNote": "Der sendes først data til {provider}, når du gør det.",
+    "openAt": "Åbn på {provider}"
+  },
+  "error": {
+    "pageNotFound": "Siden blev ikke fundet",
+    "postNotFound": "Indlægget blev ikke fundet"
+  },
+  "list": {
+    "separator": ", ",
+    "empty": "Ingen indlæg fundet.",
+    "pageTitle": "Side {page}"
+  },
+  "nav": {
+    "label": "Hovedmenu",
+    "menu": "Menu",
+    "skipToContent": "Gå til indholdet"
+  },
+  "pager": {
+    "label": "Tilstødende indlæg"
+  },
+  "post": {
+    "readMore": "Læs mere »",
+    "categories": "Kategorier:",
+    "tags": "Tags:"
+  },
+  "search": {
+    "title": "Søg",
+    "label": "Søgeord",
+    "placeholder": "Søg",
+    "posts": "Indlæg",
+    "unavailable": "Søgningen er kun tilgængelig på det udgivne websted."
+  },
+  "sidebar": {
+    "label": "Sidebjælke",
+    "showMore": "Vis mere"
+  },
+  "slider": {
+    "label": "Fremhævede indlæg",
+    "pause": "Sæt diasshowet på pause",
+    "play": "Afspil diasshowet"
+  },
+  "term": {
+    "category": "Kategori",
+    "tag": "Tag"
+  },
+  "media": {
+    "download": "Download {name}",
+    "enlarge": "Åbn billedet i fuld størrelse",
+    "viewer": "Billedvisning",
+    "close": "Luk"
+  },
+  "language": {
+    "label": "Sprog",
+    "offerPage": "Denne side findes også på {language}.",
+    "offerSite": "Dette websted findes også på {language}.",
+    "change": "Læs på {language}",
+    "stay": "Bliv her",
+    "also": "Findes også på:"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "embed": {
+    "playerTitle": "{provider} प्लेयर",
+    "load": "{provider} लोड करें",
+    "privacyNote": "लोड करने के बाद ही {provider} को डेटा भेजा जाता है।",
+    "openAt": "{provider} पर खोलें"
+  },
+  "error": {
+    "pageNotFound": "पृष्ठ नहीं मिला",
+    "postNotFound": "पोस्ट नहीं मिली"
+  },
+  "list": {
+    "separator": ", ",
+    "empty": "कोई पोस्ट नहीं मिली।",
+    "pageTitle": "पृष्ठ {page}"
+  },
+  "nav": {
+    "label": "मुख्य मेनू",
+    "menu": "मेनू",
+    "skipToContent": "सामग्री पर जाएँ"
+  },
+  "pager": {
+    "label": "पिछली और अगली पोस्ट"
+  },
+  "post": {
+    "readMore": "और पढ़ें »",
+    "categories": "श्रेणियाँ:",
+    "tags": "टैग:"
+  },
+  "search": {
+    "title": "खोज",
+    "label": "खोज शब्द",
+    "placeholder": "खोजें",
+    "posts": "पोस्ट",
+    "unavailable": "खोज केवल प्रकाशित साइट पर उपलब्ध है।"
+  },
+  "sidebar": {
+    "label": "साइडबार",
+    "showMore": "और दिखाएँ"
+  },
+  "slider": {
+    "label": "विशेष रूप से प्रदर्शित पोस्ट",
+    "pause": "स्लाइड रोकें",
+    "play": "स्लाइड चलाएँ"
+  },
+  "term": {
+    "category": "श्रेणी",
+    "tag": "टैग"
+  },
+  "media": {
+    "download": "{name} डाउनलोड करें",
+    "enlarge": "छवि को पूरे आकार में खोलें",
+    "viewer": "छवि व्यूअर",
+    "close": "बंद करें"
+  },
+  "language": {
+    "label": "भाषाएँ",
+    "offerPage": "यह पृष्ठ इस भाषा में भी उपलब्ध है: {language}",
+    "offerSite": "यह साइट इस भाषा में भी उपलब्ध है: {language}",
+    "change": "इस भाषा में पढ़ें: {language}",
+    "stay": "यहीं रहें",
+    "also": "इन भाषाओं में भी उपलब्ध:"
+  }
+}

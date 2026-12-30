@@ -1,6 +1,6 @@
 import type { Document } from 'yaml'
 import { isMap, parseDocument } from 'yaml'
-import { CONTENT_LANGUAGES } from '../../../../languages.mjs'
+import { isBlogLanguage } from '../../../../languages.mjs'
 
 // Translates between `settings.yml` and the settings form.
 
@@ -49,9 +49,10 @@ export interface SettingsDraft {
   menu: MenuEntry[]
   channels: ChannelEntry[]
   // The languages the blog is written in, the main one first. A blog with
-  // one language has none here.
+  // one language has it here if its settings name it, and none otherwise.
   languages: string[]
-  // By language; an entry for every language but the main one.
+  // By language: every one but the main one, and those that were taken out
+  // of the blog and whose texts are still in the file.
   translations: Record<string, SettingsTranslation>
 }
 
@@ -77,11 +78,11 @@ function storedTranslations(data: Record<string, unknown>): Record<string, unkno
   return Object.fromEntries(Object.entries(stored).map(([code, texts]) => [languageCode(code), texts as unknown]))
 }
 
-/** The languages of the blog as the file names them: the main one first, nothing for a blog with one. */
+/** The languages of the blog as the file names them, the main one first; nothing if it names none. */
 function languagesFromData(data: Record<string, unknown>): string[] {
-  const named = [...new Set(asList(data.languages).map(languageCode).filter(code => CONTENT_LANGUAGES.includes(code)))]
-  if (named.length < 2) return []
+  const named = [...new Set(asList(data.languages).map(languageCode).filter(isBlogLanguage))]
   const main = languageCode(data.language)
+  if (!named.length) return isBlogLanguage(main) ? [main] : []
   return named.includes(main) ? [main, ...named.filter(code => code !== main)] : named
 }
 
@@ -119,6 +120,45 @@ export function emptySettingsTranslation(menu: MenuEntry[]): SettingsTranslation
   return { title: '', tagline: '', footer: '', menu: menu.map(() => ''), menuTo: menu.map(() => '') }
 }
 
+/**
+ * Makes another language of the blog the main one. Its title, tagline,
+ * footer and menu take the place of those of the main language so far, which
+ * become a translation. Wherever a language had no text of its own and showed
+ * that of the main language, it goes on showing the same one.
+ *
+ * A blog with one language takes the other instead of the one it had.
+ */
+export function makeMainLanguage(draft: SettingsDraft, code: string) {
+  const own = draft.translations[code] ?? emptySettingsTranslation(draft.menu)
+  const others = draft.languages.filter(other => other !== code)
+  // The texts of the main language are the settings themselves. An entry
+  // left from the time it was a translation would now hide them.
+  const main = draft.languages[0]
+  if (main && main !== code) draft.translations[main] = emptySettingsTranslation(draft.menu)
+  const rest = others.map(other => (draft.translations[other] ??= emptySettingsTranslation(draft.menu)))
+
+  for (const field of ['title', 'tagline', 'footer'] as const) {
+    const before = draft[field]
+    if (!own[field] || own[field] === before) continue
+    draft[field] = own[field]
+    for (const texts of rest) texts[field] ||= before
+  }
+  // The rows stay the same objects: the form keeps the labels of the other
+  // languages with them.
+  draft.menu.forEach((entry, at) => {
+    const { label, to } = entry
+    entry.label = own.menu[at] || label
+    entry.to = own.menuTo[at] || to
+    for (const texts of rest) {
+      if (entry.label !== label) texts.menu[at] ||= label
+      if (entry.to !== to) texts.menuTo[at] ||= to
+    }
+  })
+  // eslint-disable-next-line @typescript-eslint/no-dynamic-delete
+  delete draft.translations[code]
+  draft.languages = draft.languages.length > 1 ? [code, ...others] : [code]
+}
+
 /** Builds the form state from parsed settings, with the defaults of the schema. */
 export function settingsDraftFromData(data: Record<string, unknown>): SettingsDraft {
   const menu = asRows(data.menu).map(row => ({ label: asText(row.label), to: asText(row.to) }))
@@ -126,7 +166,7 @@ export function settingsDraftFromData(data: Record<string, unknown>): SettingsDr
   const stored = storedTranslations(data)
   return {
     languages,
-    translations: Object.fromEntries(languages.slice(1).map(code => [code, translationFromData(stored[code], menu)])),
+    translations: Object.fromEntries([...new Set([...languages.slice(1), ...Object.keys(stored).filter(isBlogLanguage)])].map(code => [code, translationFromData(stored[code], menu)])),
     title: asText(data.title),
     url: asText(data.url),
     tagline: asText(data.tagline),
@@ -184,20 +224,29 @@ export function serializeSettings(draft: SettingsDraft, existingRaw = ''): strin
   if (!same(settingsDraftFromData(current).channels, draft.channels)) doc.set('channels', draft.channels)
   setOptional('footer', draft.footer)
 
-  // The list names the main language first, so `language` is not needed.
-  const languages = draft.languages.length > 1 ? draft.languages : []
-  if (!same(languagesFromData(current), languages) || current.language !== undefined) {
-    doc.delete('language')
-    if (languages.length) doc.set('languages', doc.createNode(languages, { flow: true }))
+  // The list names the main language first, so `language` is only needed
+  // for a blog with one.
+  const { languages } = draft
+  const several = languages.length > 1
+  if (!same(languagesFromData(current), languages) || (several && current.language !== undefined)) {
+    if (several) doc.set('languages', doc.createNode(languages, { flow: true }))
     else doc.delete('languages')
+    if (languages.length === 1) doc.set('language', languages[0])
+    else doc.delete('language')
   }
-  // The texts of a language: only what is filled in, and only for the
-  // languages of the blog. A blog back at one language keeps what was
-  // written, in case the language comes back.
-  if (languages.length) {
-    const before = storedTranslations(current)
+  // The texts of a language: only what is filled in, for the languages of
+  // the blog and for one that was just taken out. Those taken out earlier
+  // stay as they are in the file, in case they come back.
+  const had = languagesFromData(current)
+  const inFile = storedTranslations(current)
+  const takenOut = Object.keys(draft.translations).filter(code => !languages.includes(code) && (had.includes(code) || !(code in inFile)))
+  if (several || takenOut.length) {
+    const before = inFile
     const translations: Record<string, unknown> = { ...before }
-    for (const code of languages.slice(1)) {
+    // The texts of the main language are the settings themselves.
+    // eslint-disable-next-line @typescript-eslint/no-dynamic-delete
+    if (had[0] !== languages[0] && !draft.translations[languages[0]!]) delete translations[languages[0]!]
+    for (const code of [...languages.slice(1), ...takenOut]) {
       const texts = draft.translations[code] ?? emptySettingsTranslation(draft.menu)
       const entry: Record<string, unknown> = {}
       if (texts.title) entry.title = texts.title

@@ -7,30 +7,54 @@
 // free of anything but text, so that the build, the editor and the tests
 // share it.
 
+import { LANGUAGE_NAMES } from './languageNames.mjs'
+
 /** The languages the whole interface is translated into, the administration included. */
-export const INTERFACE_LANGUAGES = ['en', 'de', 'fr', 'it', 'es', 'nl', 'pl', 'pt', 'sv', 'cs', 'ar', 'tr', 'ro', 'he', 'ja', 'pt-br']
+export const INTERFACE_LANGUAGES = ['en', 'de', 'fr', 'it', 'es', 'nl', 'pl', 'pt', 'sv', 'cs', 'ar', 'tr', 'ro', 'he', 'ja', 'zh', 'ko', 'ru', 'uk', 'pt-br']
 
 /**
- * The languages a blog can be written in: those the texts of the public pages
- * exist in ("Read more", "Search"). One more than the administration speaks,
- * and Portuguese only once: `pt` is for blogs from Brazil as well.
+ * Further languages the texts of the public pages exist in ("Read more",
+ * "Search"). A blog can be written in any language of `languageNames.mjs`; in
+ * those that are in neither list these texts are English.
  */
-export const CONTENT_LANGUAGES = [...INTERFACE_LANGUAGES.filter(code => code !== 'pt-br'), 'vi']
+export const FURTHER_PUBLIC_LANGUAGES = [
+  'bg', 'bn', 'ca', 'da', 'el', 'et', 'fa', 'fi', 'hi', 'hr', 'hu', 'id', 'ku', 'lt', 'lv',
+  'nb', 'sk', 'sl', 'sq', 'sr', 'th', 'ur', 'vi', 'zh-hant'
+]
+
+/** Whether a blog can be written in the language. */
+export function isBlogLanguage(code) {
+  return Object.hasOwn(LANGUAGE_NAMES, code)
+}
+
+/** Whether the public pages have their texts in the language; otherwise they are English. */
+export function hasPublicTexts(code) {
+  return INTERFACE_LANGUAGES.includes(code) || FURTHER_PUBLIC_LANGUAGES.includes(code)
+}
 
 const RIGHT_TO_LEFT = new Set(['ar', 'ckb', 'dv', 'fa', 'he', 'ps', 'sd', 'ug', 'ur', 'yi'])
 
 /**
- * Which of the configured languages the administration can speak: all but
- * those that ship with the texts of the public pages only (`vi`), even if a
- * site brings the rest. Any other language a site has added counts,
- * because its texts are the site's own.
+ * Which of the configured languages the administration can speak: its own and
+ * those the site has added (`added`). The rest is there for the blog and has
+ * the texts of the public pages at most.
  *
  * @template {string} Code
  * @param {readonly Code[]} configured
+ * @param {readonly string[]} [added]
  * @returns {Code[]}
  */
-export function administrationLanguages(configured) {
-  return configured.filter(code => INTERFACE_LANGUAGES.includes(code) || !CONTENT_LANGUAGES.includes(code))
+export function administrationLanguages(configured, added = []) {
+  return configured.filter(code => INTERFACE_LANGUAGES.includes(code) || added.includes(code))
+}
+
+/**
+ * The language a page names in its head. Kurdish says `kmr` there, Kurmanji
+ * in Latin letters: browsers and the style sheets of Tailwind take `ku` for
+ * a language written from right to left and would mirror half of the page.
+ */
+export function pageLanguage(code) {
+  return code === 'ku' ? 'kmr' : code
 }
 
 /**
@@ -54,8 +78,16 @@ const LATIN = Object.fromEntries([
 // Hebrew letters, likewise without the vowels.
 const HEBREW = Object.fromEntries('א=a ב=b ג=g ד=d ה=h ו=v ז=z ח=h ט=t י=y כ=k ך=k ל=l מ=m ם=m נ=n ן=n ס=s ע=a פ=p ף=f צ=ts ץ=ts ק=k ר=r ש=sh ת=t'.split(' ').map(pair => pair.split('=')))
 
+// Cyrillic and Greek letters. One table for all languages written in them, so
+// a letter that is read differently (`г`, `и`) has its most common form.
+const CYRILLIC = Object.fromEntries([
+  'а=a б=b в=v г=g ґ=g д=d е=e ё=e є=ie ж=zh з=z и=i і=i ї=i й=i к=k л=l м=m н=n о=o п=p р=r с=s т=t у=u ф=f х=kh ц=ts ч=ch ш=sh щ=shch',
+  'ъ= ы=y ь= э=e ю=yu я=ya ў=u ђ=dj ѓ=g ј=j љ=lj њ=nj ћ=c ќ=k џ=dz ѕ=dz ә=a ғ=g қ=q ң=ng ө=o ұ=u ү=u һ=h ҳ=h ҷ=j ӣ=i ӯ=u җ=j'
+].join(' ').split(' ').map(pair => pair.split('=')))
+const GREEK = Object.fromEntries('α=a β=v γ=g δ=d ε=e ζ=z η=i θ=th ι=i κ=k λ=l μ=m ν=n ξ=x ο=o π=p ρ=r σ=s ς=s τ=t υ=y φ=f χ=ch ψ=ps ω=o'.split(' ').map(pair => pair.split('=')))
+
 /**
- * Arabic and Hebrew text in Latin letters: `أخبار المدينة` → `akhbar almdyna`. An
+ * Text in Latin letters, where a script has them: `أخبار المدينة` → `akhbar almdyna`. An
  * address keeps to a–z, because browsers and messengers turn every other
  * letter into a row of percent signs. Other text stays as it is.
  */
@@ -73,30 +105,37 @@ export function latinLetters(text) {
 }
 
 // Letters that do not fall apart into a plain one and a mark.
-const LETTERS = { ä: 'ae', ö: 'oe', ü: 'ue', ß: 'ss', ı: 'i', ł: 'l', ø: 'o', æ: 'ae', œ: 'oe', đ: 'd', ð: 'd', þ: 'th', ħ: 'h', ŋ: 'n' }
+const LETTERS = { ä: 'ae', ö: 'oe', ü: 'ue', ß: 'ss', ı: 'i', ł: 'l', ø: 'o', æ: 'ae', œ: 'oe', đ: 'd', ð: 'd', þ: 'th', ħ: 'h', ŋ: 'n', ə: 'e', ɛ: 'e', ɔ: 'o', ŧ: 't', ɓ: 'b', ɗ: 'd', ƙ: 'k', ƴ: 'y' }
 
-// Scripts whose signs have no fixed Latin letters: how a sign is read depends on the word.
-const BESIDE_SIGNS = /[^a-z0-9ー\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]+/gu
+// What stays of the scripts that have no table above: letters, the vowel
+// signs that belong to them, and digits. In Japanese and Chinese how a sign
+// is read depends on the word; for the others nobody has written a table.
+const BESIDE_SIGNS = /[^a-z0-9ー\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\p{Script=Armenian}\p{Script=Georgian}\p{Lo}\p{Mn}\p{Mc}\p{Nd}]+/gu
 
 /**
  * A name as part of an address: a–z, digits and hyphens. Empty if nothing of
- * it can be written that way. With `keepSigns`, Japanese, Chinese and Korean
- * stay as they are.
+ * it can be written that way. With `keepSigns`, scripts without a table of
+ * Latin letters (Japanese, Korean, Thai, Hindi) stay as they are.
  */
 export function addressPart(text, keepSigns = false) {
   return latinLetters(text)
     .toLowerCase()
-    .replace(/[äöüßıłøæœđðþħŋ]/g, char => LETTERS[char])
+    // As one character: `й` and `ϊ` can also be a letter and its mark.
+    .normalize('NFC')
+    .replace(/[\u0400-\u04ff]/g, char => CYRILLIC[char] ?? char)
+    .replace(/[äöüßıłøæœđðþħŋəɛɔŧɓɗƙƴ]/g, char => LETTERS[char])
     .normalize('NFKD')
-    .replace(/[\u0300-\u036f]/g, '')
+    // Accents, and the signs that only choose how an emoji is drawn.
+    .replace(/[\u0300-\u036f\u20d0-\u20ff\ufe00-\ufe0f]/g, '')
+    .replace(/[\u0400-\u04ff]/g, char => CYRILLIC[char] ?? '')
+    .replace(/ου/g, 'ou')
+    .replace(/[\u0370-\u03ff]/g, char => GREEK[char] ?? '')
     // `ǿ` is an `ø` only now that its accent is gone.
-    .replace(/[ıłøæœđðþħŋ]/g, char => LETTERS[char])
+    .replace(/[ıłøæœđðþħŋəɛɔŧɓɗƙƴ]/g, char => LETTERS[char])
     .normalize('NFC')
     .replace(keepSigns ? BESIDE_SIGNS : /[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
 }
-
-const KNOWN = new Set(CONTENT_LANGUAGES)
 
 /** The value of a top-level key in the text of a YAML file, as written. */
 function scalarOf(text, key) {
@@ -128,12 +167,30 @@ function listOf(text, key) {
  */
 export function languagesOfSettings(text) {
   const source = String(text ?? '')
-  const listed = [...new Set(listOf(source, 'languages').map(code => code.toLowerCase()))].filter(code => KNOWN.has(code))
+  const listed = [...new Set(listOf(source, 'languages').map(code => code.toLowerCase()))].filter(isBlogLanguage)
   if (listed.length < 2) return { languages: [], main: undefined }
 
   const named = scalarOf(source, 'language')?.toLowerCase()
   const main = named && listed.includes(named) ? named : listed[0]
   return { languages: [main, ...listed.filter(code => code !== main)], main }
+}
+
+/**
+ * The language of a blog with one, if its settings name it: `language: vi`,
+ * or a list with one entry. Without it the site says so (`i18n.defaultLocale`).
+ */
+export function onlyLanguageOfSettings(text) {
+  const source = String(text ?? '')
+  const listed = [...new Set(listOf(source, 'languages').map(code => code.toLowerCase()))].filter(isBlogLanguage)
+  if (listed.length) return listed.length === 1 ? listed[0] : undefined
+  const named = scalarOf(source, 'language')?.toLowerCase()
+  return named && isBlogLanguage(named) ? named : undefined
+}
+
+/** What the settings name as a language and the software does not know: it is left out. */
+export function unknownLanguagesOfSettings(text) {
+  const source = String(text ?? '')
+  return [...listOf(source, 'languages'), scalarOf(source, 'language') ?? ''].filter(code => code && !isBlogLanguage(code.toLowerCase()))
 }
 
 /** The folder under `content/` that holds the files of a language; `content/` itself for a blog with one. */
@@ -158,10 +215,13 @@ export function inLanguage(path, language, languages = []) {
 
 /** The language an address of the site is in, and the address without it. */
 export function splitLanguage(path, languages = []) {
-  const match = /^\/([a-z]{2}(?:-[a-z]{2})?)(\/.*|$)/.exec(String(path ?? ''))
+  const match = /^\/([a-z]{2,3}(?:-[a-z]{2,4})?)(\/.*|$)/.exec(String(path ?? ''))
   if (!match || !languages.includes(match[1])) return { language: undefined, path }
   return { language: match[1], path: match[2] || '/' }
 }
+
+// Codes a browser may send for a language that has another one here.
+const OTHER_CODES = { 'no': 'nb', 'iw': 'he', 'in': 'id', 'tl': 'fil', 'zh-tw': 'zh-hant', 'zh-hk': 'zh-hant', 'zh-mo': 'zh-hant' }
 
 /**
  * Which language of the blog a reader's browser asks for: the first of the
@@ -178,7 +238,7 @@ export function preferredLanguage(wanted, languages) {
   for (const tag of wanted ?? []) {
     const code = String(tag).toLowerCase()
     const base = code.split('-')[0]
-    const known = [code, base].find(form => languages.includes(form)) ?? languages.find(form => form.split('-')[0] === base)
+    const known = [code, OTHER_CODES[code], code.split('-').slice(0, 2).join('-'), base, OTHER_CODES[base]].find(form => languages.includes(form)) ?? languages.find(form => form.split('-')[0] === base)
     if (known) return known
   }
   return undefined

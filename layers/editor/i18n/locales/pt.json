@@ -403,13 +403,24 @@
         "title": "Línguas",
         "help": "Um blog pode ser escrito em várias línguas. A língua principal mantém os endereços e os ficheiros que o blog tem agora; cada outra língua recebe um prefixo nos seus endereços (/en/…) e uma pasta própria. Um artigo escreve-se noutra língua com os separadores de língua do editor.",
         "languages": "Línguas do blog",
-        "none": "Apenas uma língua",
-        "needTwo": "Escolha pelo menos duas línguas, ou nenhuma.",
         "main": "Língua principal",
         "mainHelp": "A lista de artigos e a pesquisa da administração mostram esta língua. Mudá-la mais tarde não move ficheiros: os textos da antiga língua principal teriam de ser movidos à mão.",
         "afterBuild": "As novas línguas ficam disponíveis na administração após a próxima compilação.",
         "texts": "Textos nas outras línguas",
-        "menuLabel": "Item de menu «{label}»"
+        "menuLabel": "Item de menu «{label}»",
+        "add": "Adicionar língua",
+        "change": "Escolher outra língua",
+        "makeMain": "Tornar língua principal",
+        "actions": "Ações para {language}",
+        "editTexts": "Textos",
+        "editTextsLabel": "Textos na língua: {language}",
+        "search": "Procurar uma língua",
+        "noMatch": "Nenhuma língua encontrada.",
+        "englishTexts": "Os poucos textos fixos do blog, como «Ler mais», aparecem aqui em inglês.",
+        "removedHelp": "Os textos das línguas que removeu continuam no repositório. Apenas deixam de aparecer no blog.",
+        "added": "Língua adicionada: {language}.",
+        "nowMain": "A língua principal é agora: {language}.",
+        "changeHelp": "Os artigos e as páginas existentes ficam como estão. Passam a ser considerados textos nesta língua."
       }
     },
     "rowList": {

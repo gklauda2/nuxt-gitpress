@@ -1,0 +1,64 @@
+{
+  "embed": {
+    "playerTitle": "Predvajalnik {provider}",
+    "load": "Naloži {provider}",
+    "privacyNote": "Šele takrat se podatki pošljejo storitvi {provider}.",
+    "openAt": "Odpri na {provider}"
+  },
+  "error": {
+    "pageNotFound": "Strani ni mogoče najti",
+    "postNotFound": "Prispevka ni mogoče najti"
+  },
+  "list": {
+    "separator": ", ",
+    "empty": "Ni najdenih prispevkov.",
+    "pageTitle": "Stran {page}"
+  },
+  "nav": {
+    "label": "Glavni meni",
+    "menu": "Meni",
+    "skipToContent": "Preskoči na vsebino"
+  },
+  "pager": {
+    "label": "Sosednji prispevki"
+  },
+  "post": {
+    "readMore": "Preberi več »",
+    "categories": "Kategorije:",
+    "tags": "Oznake:"
+  },
+  "search": {
+    "title": "Iskanje",
+    "label": "Iskalni niz",
+    "placeholder": "Išči",
+    "posts": "Prispevki",
+    "unavailable": "Iskanje je na voljo samo na objavljenem spletnem mestu."
+  },
+  "sidebar": {
+    "label": "Stranska vrstica",
+    "showMore": "Prikaži več"
+  },
+  "slider": {
+    "label": "Izpostavljeni prispevki",
+    "pause": "Ustavi menjavanje diapozitivov",
+    "play": "Nadaljuj menjavanje diapozitivov"
+  },
+  "term": {
+    "category": "Kategorija",
+    "tag": "Oznaka"
+  },
+  "media": {
+    "download": "Prenesi {name}",
+    "enlarge": "Odpri sliko v polni velikosti",
+    "viewer": "Prikaz slike",
+    "close": "Zapri"
+  },
+  "language": {
+    "label": "Jeziki",
+    "offerPage": "Ta stran je na voljo tudi v drugem jeziku: {language}.",
+    "offerSite": "To spletno mesto je na voljo tudi v drugem jeziku: {language}.",
+    "change": "Beri v jeziku: {language}",
+    "stay": "Ostani tukaj",
+    "also": "Na voljo tudi v drugih jezikih:"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "embed": {
+    "playerTitle": "{provider}-soitin",
+    "load": "Lataa {provider}",
+    "privacyNote": "Tietoja lähetetään palveluun {provider} vasta sen jälkeen.",
+    "openAt": "Avaa palvelussa {provider}"
+  },
+  "error": {
+    "pageNotFound": "Sivua ei löytynyt",
+    "postNotFound": "Artikkelia ei löytynyt"
+  },
+  "list": {
+    "separator": ", ",
+    "empty": "Artikkeleita ei löytynyt.",
+    "pageTitle": "Sivu {page}"
+  },
+  "nav": {
+    "label": "Päävalikko",
+    "menu": "Valikko",
+    "skipToContent": "Siirry sisältöön"
+  },
+  "pager": {
+    "label": "Viereiset artikkelit"
+  },
+  "post": {
+    "readMore": "Lue lisää »",
+    "categories": "Kategoriat:",
+    "tags": "Avainsanat:"
+  },
+  "search": {
+    "title": "Haku",
+    "label": "Hakusana",
+    "placeholder": "Hae",
+    "posts": "Artikkelit",
+    "unavailable": "Haku on käytettävissä vain julkaistulla sivustolla."
+  },
+  "sidebar": {
+    "label": "Sivupalkki",
+    "showMore": "Näytä lisää"
+  },
+  "slider": {
+    "label": "Esittelyssä olevat artikkelit",
+    "pause": "Keskeytä diaesitys",
+    "play": "Toista diaesitys"
+  },
+  "term": {
+    "category": "Kategoria",
+    "tag": "Avainsana"
+  },
+  "media": {
+    "download": "Lataa {name}",
+    "enlarge": "Avaa kuva täysikokoisena",
+    "viewer": "Kuvanäkymä",
+    "close": "Sulje"
+  },
+  "language": {
+    "label": "Kielet",
+    "offerPage": "Tämä sivu on saatavilla myös tällä kielellä: {language}.",
+    "offerSite": "Tämä sivusto on saatavilla myös tällä kielellä: {language}.",
+    "change": "Lue kielellä: {language}",
+    "stay": "Pysy tässä",
+    "also": "Saatavilla myös kielillä:"
+  }
+}

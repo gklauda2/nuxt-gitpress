@@ -1,0 +1,64 @@
+{
+  "embed": {
+    "playerTitle": "{provider}-lejátszó",
+    "load": "{provider} betöltése",
+    "privacyNote": "Adatokat csak ezután küldünk a következőnek: {provider}.",
+    "openAt": "Megnyitás itt: {provider}"
+  },
+  "error": {
+    "pageNotFound": "Az oldal nem található",
+    "postNotFound": "A bejegyzés nem található"
+  },
+  "list": {
+    "separator": ", ",
+    "empty": "Nem található bejegyzés.",
+    "pageTitle": "{page}. oldal"
+  },
+  "nav": {
+    "label": "Főmenü",
+    "menu": "Menü",
+    "skipToContent": "Ugrás a tartalomra"
+  },
+  "pager": {
+    "label": "Szomszédos bejegyzések"
+  },
+  "post": {
+    "readMore": "Tovább olvasom »",
+    "categories": "Kategóriák:",
+    "tags": "Címkék:"
+  },
+  "search": {
+    "title": "Keresés",
+    "label": "Keresőkifejezés",
+    "placeholder": "Keresés",
+    "posts": "Bejegyzések",
+    "unavailable": "A keresés csak a közzétett webhelyen érhető el."
+  },
+  "sidebar": {
+    "label": "Oldalsáv",
+    "showMore": "Több megjelenítése"
+  },
+  "slider": {
+    "label": "Kiemelt bejegyzések",
+    "pause": "Diavetítés szüneteltetése",
+    "play": "Diavetítés indítása"
+  },
+  "term": {
+    "category": "Kategória",
+    "tag": "Címke"
+  },
+  "media": {
+    "download": "{name} letöltése",
+    "enlarge": "Kép megnyitása teljes méretben",
+    "viewer": "Képnézegető",
+    "close": "Bezárás"
+  },
+  "language": {
+    "label": "Nyelvek",
+    "offerPage": "Ez az oldal ezen a nyelven is elérhető: {language}.",
+    "offerSite": "Ez a webhely ezen a nyelven is elérhető: {language}.",
+    "change": "Olvasás ezen a nyelven: {language}",
+    "stay": "Maradok itt",
+    "also": "Elérhető még:"
+  }
+}

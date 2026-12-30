@@ -403,13 +403,24 @@
         "title": "Languages",
         "help": "A blog can be written in several languages. The main language keeps the addresses and files the blog has now; every other language gets a prefix in its addresses (/en/…) and a folder of its own. A post is written in another language with the language tabs of its editor.",
         "languages": "Languages of the blog",
-        "none": "One language only",
-        "needTwo": "Choose at least two languages, or none.",
         "main": "Main language",
         "mainHelp": "The posts list and the search of the administration show this language. Changing it later moves no files: the texts of the old main language would have to be moved by hand.",
         "afterBuild": "The new languages are available in the administration after the next build.",
         "texts": "Texts in the other languages",
-        "menuLabel": "Menu entry “{label}”"
+        "menuLabel": "Menu entry “{label}”",
+        "add": "Add language",
+        "change": "Choose another language",
+        "makeMain": "Make main language",
+        "actions": "Actions for {language}",
+        "editTexts": "Texts",
+        "editTextsLabel": "Texts in {language}",
+        "search": "Search for a language",
+        "noMatch": "No language found.",
+        "englishTexts": "The few fixed texts of the blog, such as “Read more”, appear in English here.",
+        "removedHelp": "The texts of the languages you removed stay in the repository. They just no longer appear on the blog.",
+        "added": "{language} added.",
+        "nowMain": "{language} is now the main language.",
+        "changeHelp": "The existing posts and pages stay as they are. They are now considered texts in this language."
       }
     },
     "rowList": {

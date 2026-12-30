@@ -2,7 +2,7 @@
 
 Do zero a um blog funcionando, com a sua própria administração.
 
-Em outros idiomas: [English](setup.md) · [Deutsch](setup.de.md) · [Français](setup.fr.md) · [Italiano](setup.it.md) · [Español](setup.es.md) · [Nederlands](setup.nl.md) · [Polski](setup.pl.md) · [Português](setup.pt.md) · [Svenska](setup.sv.md) · [Čeština](setup.cs.md) · [العربية](setup.ar.md) · [Türkçe](setup.tr.md) · [Română](setup.ro.md) · [עברית](setup.he.md) · [日本語](setup.ja.md). As versões em inglês e alemão são mantidas pelo autor; as outras são traduções automáticas que ainda não foram revisadas por falantes nativos. Em caso de divergência, vale a versão em inglês.
+Em outros idiomas: [English](setup.md) · [Deutsch](setup.de.md) · [Français](setup.fr.md) · [Italiano](setup.it.md) · [Español](setup.es.md) · [Nederlands](setup.nl.md) · [Polski](setup.pl.md) · [Português](setup.pt.md) · [Svenska](setup.sv.md) · [Čeština](setup.cs.md) · [العربية](setup.ar.md) · [Türkçe](setup.tr.md) · [Română](setup.ro.md) · [עברית](setup.he.md) · [日本語](setup.ja.md) · [简体中文](setup.zh.md) · [한국어](setup.ko.md) · [Русский](setup.ru.md) · [Українська](setup.uk.md). As versões em inglês e alemão são mantidas pelo autor; as outras são traduções automáticas que ainda não foram revisadas por falantes nativos. Em caso de divergência, vale a versão em inglês.
 
 No final, você terá:
 
@@ -92,7 +92,7 @@ Se várias pessoas escrevem para o blog, cada uma precisa da própria conta. Ela
    | Arquivo | O que alterar |
    |---|---|
    | `content/settings.yml` | título, descrição, menu, canais, rodapé. Deixe `url` vazio até saber o endereço do site (parte 6). |
-   | `nuxt.config.ts` | `defaultLocale`: o idioma do blog (`en`, `de`, `fr`, `it`, `es`, `nl`, `pl`, `pt`, `sv`, `cs`, `ar`, `tr`, `ro`, `he`, `ja`) |
+   | `nuxt.config.ts` | `defaultLocale`: o idioma do blog (`en`, `de`, `vi`, `zh` …) |
    | `public/images/` | imagem do cabeçalho e ícone; os caminhos deles estão em `settings.yml` |
    | `content/posts/`, `content/pages/`, `content/sidebar/` | exclua os exemplos que você não quiser |
 

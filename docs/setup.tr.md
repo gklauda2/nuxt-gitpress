@@ -2,7 +2,7 @@
 
 Sıfırdan, kendi yönetim paneli olan çalışan bir bloga.
 
-Diğer dillerde: [English](setup.md) · [Deutsch](setup.de.md) · [Français](setup.fr.md) · [Italiano](setup.it.md) · [Español](setup.es.md) · [Nederlands](setup.nl.md) · [Polski](setup.pl.md) · [Português](setup.pt.md) · [Português (Brasil)](setup.pt-br.md) · [Svenska](setup.sv.md) · [Čeština](setup.cs.md) · [العربية](setup.ar.md) · [Română](setup.ro.md) · [עברית](setup.he.md) · [日本語](setup.ja.md). İngilizce ve Almanca sürümlerin bakımını geliştirici yapıyor; diğerleri, henüz ana dili o dil olan kimsenin gözden geçirmediği makine çevirileridir. Aralarında fark olursa İngilizce dosya ([setup.md](setup.md)) geçerlidir.
+Diğer dillerde: [English](setup.md) · [Deutsch](setup.de.md) · [Français](setup.fr.md) · [Italiano](setup.it.md) · [Español](setup.es.md) · [Nederlands](setup.nl.md) · [Polski](setup.pl.md) · [Português](setup.pt.md) · [Português (Brasil)](setup.pt-br.md) · [Svenska](setup.sv.md) · [Čeština](setup.cs.md) · [العربية](setup.ar.md) · [Română](setup.ro.md) · [עברית](setup.he.md) · [日本語](setup.ja.md) · [简体中文](setup.zh.md) · [한국어](setup.ko.md) · [Русский](setup.ru.md) · [Українська](setup.uk.md). İngilizce ve Almanca sürümlerin bakımını geliştirici yapıyor; diğerleri, henüz ana dili o dil olan kimsenin gözden geçirmediği makine çevirileridir. Aralarında fark olursa İngilizce dosya ([setup.md](setup.md)) geçerlidir.
 
 Sonunda elinizde şunlar olur:
 
@@ -90,7 +90,7 @@ Blogda birkaç kişi yazacaksa her birinin kendi hesabı olmalıdır. Onları 6.
    | Dosya | Ne değiştirilir |
    |---|---|
    | `content/settings.yml` | başlık, slogan, menü, kanallar, alt bilgi. Sitenin adresini öğrenene kadar `url` alanını boş bırakın (6. bölüm). |
-   | `nuxt.config.ts` | `defaultLocale`: blogun dili (`en`, `de`, `fr`, `it`, `es`, `nl`, `pl`, `pt`, `sv`, `cs`, `ar`, `tr`, `ro`, `he`, `ja`) |
+   | `nuxt.config.ts` | `defaultLocale`: blogun dili (`en`, `de`, `vi`, `zh` …) |
    | `public/images/` | üst görsel ve site simgesi; yolları `settings.yml` dosyasındadır |
    | `content/posts/`, `content/pages/`, `content/sidebar/` | istemediğiniz örnekleri silin |
 

@@ -403,13 +403,24 @@
         "title": "Języki",
         "help": "Blog może być pisany w kilku językach. Język główny zachowuje adresy i pliki, które blog ma teraz; każdy kolejny język otrzymuje przedrostek w adresach (/en/…) i własny folder. Wpis pisze się w innym języku za pomocą kart języków w edytorze.",
         "languages": "Języki bloga",
-        "none": "Tylko jeden język",
-        "needTwo": "Wybierz co najmniej dwa języki albo żadnego.",
         "main": "Język główny",
         "mainHelp": "Lista wpisów i wyszukiwanie w administracji pokazują ten język. Późniejsza zmiana nie przenosi plików: teksty dotychczasowego języka głównego trzeba by przenieść ręcznie.",
         "afterBuild": "Nowe języki będą dostępne w administracji po następnym zbudowaniu.",
         "texts": "Teksty w pozostałych językach",
-        "menuLabel": "Pozycja menu „{label}”"
+        "menuLabel": "Pozycja menu „{label}”",
+        "add": "Dodaj język",
+        "change": "Wybierz inny język",
+        "makeMain": "Ustaw jako język główny",
+        "actions": "Działania dla języka: {language}",
+        "editTexts": "Teksty",
+        "editTextsLabel": "Teksty w języku: {language}",
+        "search": "Szukaj języka",
+        "noMatch": "Nie znaleziono języka.",
+        "englishTexts": "Nieliczne stałe teksty bloga, np. „Czytaj dalej”, są tutaj wyświetlane po angielsku.",
+        "removedHelp": "Teksty usuniętych języków pozostają w repozytorium. Po prostu nie pojawiają się już na blogu.",
+        "added": "Dodano język: {language}.",
+        "nowMain": "Językiem głównym jest teraz: {language}.",
+        "changeHelp": "Istniejące wpisy i strony pozostają bez zmian. Od teraz są traktowane jako teksty w tym języku."
       }
     },
     "rowList": {

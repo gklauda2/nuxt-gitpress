@@ -1,0 +1,749 @@
+{
+  "editor": {
+    "pageTitle": "{title} – 编辑器",
+    "common": {
+      "posts": "文章",
+      "allPosts": "所有文章",
+      "newPost": "写文章",
+      "mediaLibrary": "媒体库",
+      "pages": "页面",
+      "sidebar": "侧边栏",
+      "design": "外观",
+      "themes": "主题",
+      "settings": "设置",
+      "tools": "工具",
+      "actions": "操作",
+      "edit": "编辑",
+      "preview": "预览",
+      "save": "保存",
+      "delete": "删除",
+      "cancel": "取消",
+      "unknownError": "未知错误",
+      "categories": "分类",
+      "loading": "正在加载……",
+      "retry": "重试"
+    },
+    "menu": {
+      "label": "管理菜单",
+      "description": "管理后台、博客和账户的各个区域。",
+      "linksLabel": "博客",
+      "viewBlog": "查看博客",
+      "viewBlogNewTab": "查看博客（在新标签页中打开）"
+    },
+    "account": {
+      "readOnly": "仅查看",
+      "readOnlyHint": "未配置仓库（NUXT_EDITOR_REPOSITORY）：无法保存更改。",
+      "signOut": "退出登录",
+      "menu": "账户",
+      "menuOf": "{name} 的账户菜单",
+      "light": "浅色",
+      "dark": "深色",
+      "system": "跟随系统"
+    },
+    "demo": {
+      "title": "演示",
+      "hint": "这是一个演示：你可以随意尝试。任何内容都不会保存，重新加载页面即可恢复原状。",
+      "notSaved": "未保存任何内容"
+    },
+    "login": {
+      "title": "登录",
+      "intro": "编辑器将文章和图片保存到一个 GitHub 仓库。对该仓库有写入权限的人都可以登录。",
+      "signIn": "使用 GitHub 登录",
+      "note": "登录信息保留在本编辑器的服务器上，浏览器不会获得访问令牌。",
+      "errors": {
+        "account": "此 GitHub 账户无权使用编辑器。",
+        "permission": "此 GitHub 账户无权写入博客的仓库，或者尚未为该仓库安装 GitHub App。",
+        "setup": "登录功能尚未设置：服务器上缺少 GitHub App 的客户端 ID。",
+        "repository": "管理后台不知道要保存到哪个仓库。请在你的托管服务上设置变量 NUXT_EDITOR_REPOSITORY，然后重新构建。",
+        "login": "使用 GitHub 登录失败。请重试。",
+        "app": "GitHub 没有返回新的访问凭据。请重新创建一次。",
+        "permissionOf": "你当前在 GitHub 上登录的账户是“{account}”。此账户无法访问你博客的仓库。可能是尚未为访问凭据选择你的博客，也可能是博客属于另一个 GitHub 账户：如果是后者，请在 GitHub 上切换账户后重试。",
+        "owner": "访问凭据是在 GitHub 账户“{account}”中创建的，但你的博客属于另一个账户，因此无法生效。请在 GitHub 上切换账户，然后重新创建访问凭据。刚刚创建的那个可以在那里删除。"
+      },
+      "device": {
+        "enter": "请在 GitHub 上输入此代码以登录：",
+        "copy": "复制代码",
+        "copied": "已复制",
+        "open": "打开 GitHub",
+        "waiting": "GitHub 收到代码后，此窗口会自动继续。",
+        "warning": "只输入你自己刚刚在这里获取的代码。",
+        "place": "GitHub 还会显示请求来自何处。那是你博客服务器的位置，而不是你自己的位置。",
+        "expired": "代码已失效。请重新获取。",
+        "denied": "已在 GitHub 上取消登录。",
+        "access": "你已登录。现在请授权该访问凭据访问你的博客。",
+        "install": "在 GitHub 上授予访问权限",
+        "again": "我已授予访问权限",
+        "stillNoAccess": "GitHub 仍然显示没有博客仓库的写入权限。你在那里登录的账户是“{account}”。博客是否属于另一个账户？"
+      },
+      "setup": {
+        "title": "设置管理后台",
+        "intro": "只需设置一次，花几分钟即可。以后直接登录就行。",
+        "steps": {
+          "app": "访问凭据",
+          "code": "登录",
+          "access": "你的博客"
+        },
+        "which": "你想使用哪一种？",
+        "shared": {
+          "title": "软件包作者的访问凭据",
+          "lead": "使用它意味着你信任 nuxt-gitpress 的作者：你把博客内容的访问权限交给了某个个人。只有当你本人认识作者时才应这样做。",
+          "easier": "无需在 GitHub 上创建任何东西",
+          "support": "作者可以查看你的博客并帮助你",
+          "dependent": "你并不独立：作者在技术上可以读取和修改你授权的仓库。没有这个访问凭据，任何人都无法登录，而作者可以随时终止它。",
+          "trust": "我本人认识 nuxt-gitpress 的作者，并且信任作者。",
+          "button": "使用作者的访问凭据"
+        },
+        "own": {
+          "title": "自己的访问凭据",
+          "independent": "独立：只属于你一个人",
+          "private": "其他人无法通过它访问你的博客",
+          "more": "需要在 GitHub 上多点击几下，会逐一说明",
+          "button": "创建我自己的访问凭据"
+        },
+        "later": "以后可以更改。",
+        "create": "请在 GitHub 上登录博客所属的账户。那里的内容都已填好：向下滚动，点击绿色按钮“Create GitHub App for …”。按钮文字以你的账户名结尾，因为这个访问凭据是你的。之后会返回到这里。",
+        "switch": "在能够用代码登录之前，还有一个复选框需要勾选，而且只有访问凭据的所有者可以勾选。",
+        "openSwitch": "在 GitHub 上打开该页面",
+        "switched": "复选框已勾选",
+        "switchWaiting": "你回到此窗口后，它会自动继续。",
+        "stillOff": "GitHub 显示复选框尚未勾选。你点击“Save changes”了吗？",
+        "startOver": "从头开始",
+        "unfinished": "你已登录，但访问凭据未能保存到你的博客。退出后重新登录即可重试；否则下次登录时会从头开始。",
+        "brings": "优点",
+        "costs": "缺点",
+        "why": "管理后台将你的文字保存到 GitHub，为此需要那里的访问凭据，GitHub 称之为“GitHub App”。",
+        "install": "访问凭据已创建。现在请授权它访问你的博客。",
+        "openInstall": "在 GitHub 上选择博客",
+        "installed": "已经选好，登录",
+        "private": {
+          "title": "所有人都能看到你的草稿",
+          "why": "你博客的仓库在 GitHub 上是公开的。必须先将它设为私有，才能继续设置。博客本身仍然对所有人可见。",
+          "how": "打开仓库的设置，转到最底部的“Change repository visibility”，点击“Change visibility”，选择“Change to private”并确认。",
+          "open": "在 GitHub 上打开设置",
+          "done": "现在已设为私有",
+          "still": "GitHub 仍然显示该仓库是公开的。"
+        },
+        "installOnly": "选择“Only select repositories”，不要选“All repositories”",
+        "installPick": "从下方列表中选择你博客的仓库",
+        "installPress": "点击绿色按钮“Install”",
+        "switchTick": "勾选“Enable Device Flow”",
+        "switchSave": "点击下方的绿色按钮“Save changes”",
+        "clicks": "在 GitHub 上要点击什么",
+        "installClicks": "在 GitHub 上要点击什么（仅针对这一个博客）",
+        "installSign": "点击“Authorize”确认登录",
+        "progress": "第 {step} 步，共 {total} 步"
+      },
+      "moved": {
+        "title": "你的博客换了新网址",
+        "text": "GitHub 还不知道这个网址。请在那里将 {address} 添加为“Callback URL”并保存，然后在这里登录。"
+      },
+      "public": {
+        "title": "你的访问凭据的密钥已公开",
+        "text": "所有人都能读取你博客的仓库，而密钥就在其中。请在 GitHub 上将仓库重新设为私有。在此期间可能有人已经复制了密钥：因此还要删除你博客的 GitHub App 以及那里的 github-app.json 文件。之后管理后台会引导你创建新的访问凭据。"
+      }
+    },
+    "errors": {
+      "sessionExpired": "会话已过期。请重新登录；在此之前，你的更改会保留在此窗口中。",
+      "conflict": "该文件在此期间已在别处被修改。请重新加载以查看当前版本。",
+      "forbidden": "此 GitHub 账户无权写入该仓库。",
+      "github": "GitHub 返回错误（{status}）：{message}"
+    },
+    "rows": {
+      "edit": "编辑“{name}”",
+      "view": "在博客上查看“{name}”（在新标签页中打开）",
+      "viewHint": "在博客上查看（新标签页）",
+      "delete": "删除“{name}”"
+    },
+    "flags": {
+      "featuredLabel": "精选：“{title}”",
+      "pinnedLabel": "置顶：“{title}”",
+      "feature": "设为精选：在首页顶部的轮播中展示该文章",
+      "unfeature": "已精选：文章显示在首页轮播中。点击可移出。",
+      "pin": "置顶：让文章保持在列表顶部",
+      "unpin": "已置顶：文章保持在列表顶部。点击可取消。",
+      "featuredOn": "“{title}”已设为精选",
+      "featuredOff": "“{title}”已取消精选",
+      "pinnedOn": "“{title}”已置顶",
+      "pinnedOff": "“{title}”已取消置顶",
+      "noSliderImage": "没有轮播图片",
+      "noSliderImageHint": "文章已设为精选，但没有轮播图片。请在“文章设置”中添加。"
+    },
+    "posts": {
+      "caption": "所有文章，最新的在前",
+      "search": "搜索文章",
+      "searchHint": "搜索所有文章的全文，包括草稿。",
+      "searchPublished": "已发布",
+      "searchDrafts": "草稿和新文章",
+      "columns": {
+        "flags": "精选和置顶"
+      },
+      "loading": "正在加载文章……",
+      "loadFailed": "无法加载文章",
+      "empty": "还没有文章。",
+      "noMatch": "没有符合搜索条件的文章。",
+      "noCategories": "无分类",
+      "confirmDeleteTitle": "删除文章？",
+      "confirmDelete": "“{title}”将从仓库和博客中移除。此操作无法在这里撤销。",
+      "deleted": "文章“{title}”已删除",
+      "deleteFailed": "无法删除文章"
+    },
+    "post": {
+      "notLoadable": "无法加载文章",
+      "notFound": "找不到文章",
+      "unsaved": "未保存",
+      "saved": "已保存",
+      "savedDescription": "网站正在重新构建。",
+      "savedDraft": "这是草稿：网站保持不变。",
+      "notSaved": "未保存",
+      "confirmLeave": "有尚未保存的更改。仍要离开吗？",
+      "restore": {
+        "title": "发现未保存的更改",
+        "description": "来自 {date}，保存在此浏览器中。",
+        "outdated": "来自 {date}，保存在此浏览器中。此后已保存的版本有过改动：恢复将用这份较旧的文字替换它。",
+        "restore": "恢复",
+        "discard": "丢弃"
+      },
+      "saveHints": {
+        "noRepository": "未配置仓库：编辑器仅供查看。",
+        "clean": "没有未保存的更改",
+        "commit": "作为一次提交写入仓库"
+      },
+      "problems": {
+        "title": "缺少标题。",
+        "date": "缺少日期。",
+        "slug": "别名只能包含小写字母、数字和连字符。",
+        "postId": "缺少文章编号。"
+      },
+      "errors": {
+        "exists": "已存在日期和别名相同的文章。"
+      },
+      "fields": {
+        "section": "文章设置",
+        "title": "标题",
+        "date": "日期",
+        "slug": "别名",
+        "slugByHand": "标题中没有 a 到 z 的字母。请自行输入一个用于网址的简短名称。",
+        "description": "简短描述",
+        "categories": "分类",
+        "tags": "标签",
+        "termsPlaceholder": "搜索或添加",
+        "termCreate": "添加“{name}”",
+        "termChosen": "“{name}”已选择",
+        "termsFailed": "无法加载博客中已有的项目。你仍然可以直接输入名称。",
+        "image": "预览图片",
+        "pickFromLibrary": "从媒体库中选择",
+        "featuredImage": "轮播图片",
+        "featuredImageHelp": "文章设为精选时，显示在首页轮播中。",
+        "draft": "草稿",
+        "draftHelp": "草稿会保存，但不会出现在网站上。"
+      },
+      "text": {
+        "label": "正文",
+        "visual": "可视化",
+        "source": "源代码",
+        "sourceLabel": "Markdown 源代码",
+        "placeholder": "撰写正文……"
+      },
+      "draftBadge": "草稿"
+    },
+    "pages": {
+      "new": "新建页面",
+      "caption": "所有页面，按标题排序",
+      "address": "网址",
+      "loadFailed": "无法加载页面",
+      "empty": "还没有页面。",
+      "confirmDeleteTitle": "删除页面？",
+      "confirmDelete": "“{title}”将从仓库和博客中移除。指向它的链接（包括菜单中的链接）将失效。此操作无法在这里撤销。",
+      "deleted": "页面“{title}”已删除",
+      "deleteFailed": "无法删除页面"
+    },
+    "page": {
+      "section": "页面设置",
+      "notLoadable": "无法加载页面",
+      "notFound": "找不到页面",
+      "slugHelp": "更改别名会改变页面的网址。指向旧网址的链接（包括菜单中的链接）不会自动调整。",
+      "problems": {
+        "slug": "别名只能包含小写字母、数字和连字符。",
+        "reserved": "“{slug}”是网站自身使用的网址。请选择其他别名。",
+        "taken": "已有其他页面使用此别名。"
+      },
+      "errors": {
+        "exists": "已存在使用此别名的页面。"
+      }
+    },
+    "sidebar": {
+      "area": "侧边栏",
+      "areaHelp": "各区块按它们在博客上的顺序排列。拖动区块的手柄或使用箭头移动它；保存后新顺序生效。",
+      "available": "可用区块",
+      "availableHelp": "新区块会放在侧边栏末尾，并打开以供编辑。",
+      "add": "添加",
+      "addLabel": "添加区块“{name}”",
+      "addHint": "添加到侧边栏末尾",
+      "added": "区块“{name}”已添加到第 {position} 位，尚未保存。",
+      "empty": "侧边栏中还没有区块。请从可用区块中添加。",
+      "loadFailed": "无法加载区块",
+      "hidden": "已隐藏",
+      "notSavedYet": "尚未保存",
+      "dragHint": "拖动以移动",
+      "moveUp": "上移",
+      "moveDown": "下移",
+      "moveUpLabel": "上移“{name}”",
+      "moveDownLabel": "下移“{name}”",
+      "moved": "“{name}”已移到第 {position} 位（共 {total} 位）。顺序尚未保存。",
+      "orderUnsaved": "顺序未保存",
+      "saveOrder": "保存顺序",
+      "resetOrder": "重置顺序",
+      "orderClean": "顺序没有变化",
+      "orderCommit": "将新顺序作为一次提交写入仓库",
+      "orderSaved": "顺序已保存",
+      "orderNotSaved": "顺序未保存",
+      "orderReset": "顺序已恢复为上次保存的状态。",
+      "saved": "区块“{name}”已保存",
+      "done": "完成",
+      "discard": "丢弃",
+      "discardHint": "移除此区块；它尚未保存",
+      "discarded": "区块“{name}”已丢弃。",
+      "deleteHint": "从侧边栏移除此区块",
+      "confirmDeleteTitle": "删除区块？",
+      "confirmDelete": "“{name}”将从仓库和博客侧边栏中移除。此操作无法在这里撤销。",
+      "deleted": "区块“{name}”已删除",
+      "deleteFailed": "无法删除区块",
+      "fields": {
+        "heading": "标题",
+        "headingHelp": "区块的标题栏。留空则不显示。",
+        "url": "视频或音频的网址",
+        "urlPlayer": "显示为 {provider} 播放器，点击后加载。",
+        "urlLinkOnly": "{provider} 无法嵌入；区块将链接到该网址。",
+        "visible": "可见",
+        "visibleDescription": "关闭后，区块仍保留在仓库中，但不在博客上显示。"
+      },
+      "problems": {
+        "url": "网址必须以 http:// 或 https:// 开头。"
+      },
+      "kinds": {
+        "content": {
+          "label": "自定义内容",
+          "description": "你自己的文字、图片和链接。"
+        },
+        "embed": {
+          "label": "视频或音频",
+          "description": "视频或音频播放器，下方附文字。"
+        },
+        "channels": {
+          "label": "频道",
+          "description": "设置中各频道的图标。"
+        },
+        "search": {
+          "label": "搜索",
+          "description": "用于搜索文章的搜索框。"
+        },
+        "recent": {
+          "label": "近期文章",
+          "description": "最新文章的链接。"
+        },
+        "categories": {
+          "label": "分类",
+          "description": "所有分类及其文章数量。"
+        },
+        "languages": {
+          "label": "语言",
+          "description": "指向博客其他语言版本的链接"
+        }
+      }
+    },
+    "settings": {
+      "notLoadable": "无法加载设置",
+      "general": "常规",
+      "fields": {
+        "title": "博客标题",
+        "url": "网站网址",
+        "urlHelp": "博客发布的网址，例如 https://example.org。设置后每个页面都会声明其规范网址。",
+        "tagline": "副标题",
+        "taglineHelp": "与标题搭配的一句简短的话。",
+        "themeHelp": "构建博客所用的外观。网站重新构建后更改才会生效。",
+        "themeOwn": "博客自己的主题",
+        "headerImage": "页眉图片",
+        "siteIcon": "站点图标",
+        "siteIconHelp": "浏览器标签页和书签中的小图片。应为正方形，最好是 SVG。如果使用 PNG，上传时请开启“不将原尺寸图片转换为 AVIF”：否则它会变成 AVIF，而并非所有浏览器都能将其显示为图标。",
+        "shareImage": "分享图片",
+        "shareImageHelp": "在聊天软件或社交网络中分享博客链接时显示。最佳尺寸为 1200 × 630 像素。如未设置，则使用页眉图片或站点图标。有自己图片的文章会显示自己的图片。",
+        "postsPerPage": "每页文章数",
+        "postsPerPageHelp": "首页和后续每个列表页显示的文章数量。",
+        "footer": "页脚",
+        "footerHelp": "每个页面底部的文字。",
+        "label": "名称",
+        "icon": "图标",
+        "target": "目标"
+      },
+      "menu": {
+        "title": "菜单",
+        "help": "主菜单的项目及其顺序。目标可以是博客内的地址（如 /about），也可以是完整网址。",
+        "add": "添加菜单项",
+        "empty": "菜单中没有项目。",
+        "row": "菜单项 {position}",
+        "rowNamed": "菜单项 {position}：{label}"
+      },
+      "channels": {
+        "title": "频道",
+        "help": "还可以在哪些地方找到这个博客。侧边栏区块“频道”会以图标形式显示它们。",
+        "add": "添加频道",
+        "empty": "还没有频道。",
+        "row": "频道 {position}",
+        "rowNamed": "频道 {position}：{label}",
+        "iconHelp": "图标使用 Iconify 名称，例如 i-simple-icons-mastodon 或 i-lucide-rss。名称一经识别，输入框就会显示该图标。"
+      },
+      "problems": {
+        "required": "此项为必填项。",
+        "postsPerPage": "请输入不小于 1 的整数。",
+        "icon": "图标名称类似于 i-simple-icons-mastodon。",
+        "url": "网址类似于 https://example.org，不带路径。",
+        "summary": "还有一个字段需要处理。 | 还有 {count} 个字段需要处理。"
+      },
+      "languages": {
+        "title": "语言",
+        "help": "博客可以用多种语言撰写。主语言保留博客现有的网址和文件；其他每种语言的网址会带上前缀（/en/…），并有自己的文件夹。用编辑器中的语言标签页可以撰写文章的其他语言版本。",
+        "languages": "博客语言",
+        "main": "主语言",
+        "mainHelp": "管理后台的文章列表和搜索显示此语言。日后更改主语言不会移动任何文件：原主语言的文字需要手动移动。",
+        "afterBuild": "下次构建后，新语言即可在管理后台中使用。",
+        "texts": "其他语言的文字",
+        "menuLabel": "菜单项“{label}”",
+        "add": "添加语言",
+        "change": "选择其他语言",
+        "makeMain": "设为主语言",
+        "actions": "{language}的操作",
+        "editTexts": "文字",
+        "editTextsLabel": "{language}文字",
+        "search": "搜索语言",
+        "noMatch": "找不到语言。",
+        "englishTexts": "博客中少量固定文字（如“继续阅读”）在此语言下以英语显示。",
+        "removedHelp": "已移除语言的文字仍保留在仓库中，只是不再显示在博客上。",
+        "added": "已添加语言：{language}。",
+        "nowMain": "现在的主语言是：{language}。",
+        "changeHelp": "现有的文章和页面保持不变，它们现在会被视为此语言的文字。"
+      }
+    },
+    "rowList": {
+      "moveUp": "上移",
+      "moveDown": "下移",
+      "remove": "移除",
+      "moveUpLabel": "上移 {name}",
+      "moveDownLabel": "下移 {name}",
+      "removeLabel": "移除 {name}",
+      "added": "已在第 {position} 位添加条目。",
+      "removed": "已移除 {name}。",
+      "moved": "{name} 已移到第 {position} 位（共 {total} 位）。"
+    },
+    "toolbar": {
+      "undo": "撤销",
+      "redo": "重做",
+      "heading": "标题",
+      "subheading": "子标题",
+      "bold": "加粗",
+      "italic": "斜体",
+      "strike": "删除线",
+      "code": "代码",
+      "codeBlock": "代码块",
+      "bulletList": "无序列表",
+      "orderedList": "有序列表",
+      "blockquote": "引用",
+      "horizontalRule": "分隔线",
+      "image": "从媒体库插入图片",
+      "readMore": "摘要分界：首页只显示到此处",
+      "link": "链接",
+      "linkAddress": "链接网址",
+      "linkPlaceholder": "粘贴网址……",
+      "setLink": "设置链接",
+      "removeLink": "移除链接"
+    },
+    "readMore": {
+      "marker": "此处以下为“继续阅读”内容"
+    },
+    "typography": {
+      "openDoubleQuote": "“",
+      "closeDoubleQuote": "”",
+      "openSingleQuote": "‘",
+      "closeSingleQuote": "’",
+      "emDash": "——"
+    },
+    "preview": {
+      "postPage": "文章页",
+      "inList": "列表中",
+      "noExcerptMarker": "如果没有“继续阅读”标记，列表会显示全文。可用工具栏中的剪刀按钮插入标记。",
+      "deviceWidth": "{label}（{width} 像素）",
+      "frameTitle": "文章预览",
+      "pageFrameTitle": "页面预览",
+      "untitled": "无标题",
+      "waiting": "预览正在等待编辑器。",
+      "devices": {
+        "phone": "手机",
+        "tablet": "平板",
+        "desktop": "桌面"
+      }
+    },
+    "media": {
+      "allMonths": "所有月份",
+      "search": "搜索……",
+      "searchLabel": "搜索图片",
+      "month": "月份",
+      "reload": "重新加载",
+      "upload": "上传",
+      "keepOriginal": "不将原尺寸图片转换为 AVIF",
+      "keepOriginalHelp": "按原样保存文件；页面所用的较小版本照常生成。仅适用于需要以原格式下载的文件，例如打印模板。",
+      "kind": {
+        "label": "类型",
+        "all": "全部",
+        "images": "图片",
+        "files": "文件"
+      },
+      "uploading": "正在上传（{current}/{total}）",
+      "uploaded": "图片已上传 | 已上传 {count} 张图片",
+      "uploadFailed": "上传失败",
+      "dropHere": "拖放到此处上传",
+      "needsRepository": "媒体库需要一个仓库",
+      "needsRepositoryDescription": "如果没有配置仓库（NUXT_EDITOR_REPOSITORY）并登录，媒体库就没有可读取或写入的地方。",
+      "loadFailed": "无法加载图片",
+      "noMatch": "没有符合搜索条件的图片。",
+      "showMore": "显示更多",
+      "shownCount": "已显示 {shown} 个文件，共 {total} 个",
+      "empty": "还没有图片。将文件拖到此处即可上传。",
+      "details": "图片详情",
+      "enlarge": "放大显示图片",
+      "previous": "上一张图片",
+      "next": "下一张图片",
+      "pickHint": "选择文件以查看详情。双击可放大显示图片。",
+      "url": "网址",
+      "copyUrl": "复制网址",
+      "urlCopied": "网址已复制",
+      "select": "使用",
+      "whereUsed": "在哪里使用？",
+      "usedIn": "使用位置",
+      "unused": "未在任何地方使用",
+      "usageFailed": "无法确定使用情况",
+      "askDelete": "删除……",
+      "confirmDelete": "永久删除这张图片？",
+      "confirmDeleteUsed": "这张图片仍在一处使用。删除后那里将缺失图片。 | 这张图片仍在 {count} 处使用。删除后那些地方将缺失图片。",
+      "deleted": "图片已删除",
+      "deleteFailed": "删除失败",
+      "picker": {
+        "title": "选择图片",
+        "description": "点击一张图片并使用它，或上传新图片。"
+      },
+      "errors": {
+        "format": "{name}：媒体库不接受此格式。",
+        "tooLarge": "{name}：文件过大，大小为 {size}（最大 {max}）。",
+        "convert": "无法在此浏览器中转换该图片。"
+      },
+      "cleanup": {
+        "start": "查找未使用的文件",
+        "title": "一个未使用的文件 | {count} 个未使用的文件",
+        "none": "没有找到未使用的文件。",
+        "help": "没有任何文章、页面、侧边栏区块或设置引用这些文件。只检查上传的文件，每次最多 {limit} 个。请取消勾选需要保留的文件。",
+        "more": "还有更多：处理完这些后会显示下一批。",
+        "pick": "移除 {name}",
+        "remove": "移除该文件 | 移除 {count} 个文件",
+        "confirm": "永久移除该文件？ | 永久移除 {count} 个文件？",
+        "removed": "文件已移除 | 已移除 {count} 个文件",
+        "stillUsed": "有一个文件现已被使用，已保留。 | 有 {count} 个文件现已被使用，已保留。",
+        "skip": "全部保留，显示下一批",
+        "close": "结束",
+        "failed": "查找未使用的文件失败"
+      }
+    },
+    "imageAlt": {
+      "title": "描述图片",
+      "description": "屏幕阅读器会朗读此描述；图片无法加载时也会显示它。",
+      "label": "描述",
+      "help": "只有纯装饰性图片才应留空。",
+      "insert": "插入图片"
+    },
+    "github": {
+      "unreachable": "无法连接 GitHub。",
+      "queryFailed": "查询失败"
+    },
+    "commit": {
+      "postCreated": "新建文章“{title}”",
+      "postChanged": "修改文章“{title}”",
+      "postDeleted": "删除文章“{title}”",
+      "postFeatured": "将文章“{title}”设为精选",
+      "postUnfeatured": "文章“{title}”取消精选",
+      "postPinned": "置顶文章“{title}”",
+      "postUnpinned": "文章“{title}”取消置顶",
+      "pageCreated": "新建页面“{title}”",
+      "pageChanged": "修改页面“{title}”",
+      "pageDeleted": "删除页面“{title}”",
+      "boxCreated": "新建侧边栏区块“{name}”",
+      "boxChanged": "修改侧边栏区块“{name}”",
+      "boxDeleted": "删除侧边栏区块“{name}”",
+      "sidebarReordered": "调整侧边栏区块顺序",
+      "settingsChanged": "修改设置",
+      "imageUploaded": "上传图片 {name}",
+      "imageDeleted": "删除图片 {name}",
+      "fileUploaded": "上传文件 {name}",
+      "fileDeleted": "删除文件 {name}",
+      "categoriesChanged": "修改分类层级",
+      "mediaCleaned": "移除未使用的文件：{count}",
+      "softwareUpdated": "更新管理后台软件",
+      "importStarted": "开始导入",
+      "imported": "从 WordPress 导入博客"
+    },
+    "categories": {
+      "tree": "分类层级",
+      "treeHelp": "将一个分类拖到另一个分类上，使其成为子分类；拖到其边缘则放在它旁边。每行的按钮可以逐步完成同样的操作。保存后层级生效。在博客上，分类页面也会显示其子分类中的文章。",
+      "empty": "还没有分类。",
+      "loadFailed": "无法加载分类",
+      "posts": "文章：{count}",
+      "levelTop": "顶级",
+      "levelBelow": "第 {level} 级，位于“{parent}”之下",
+      "shift": {
+        "up": "上移",
+        "down": "下移",
+        "out": "提升一级",
+        "in": "归入上方分类"
+      },
+      "shiftLabel": {
+        "up": "上移“{name}”",
+        "down": "下移“{name}”",
+        "out": "将“{name}”提升一级",
+        "in": "将“{name}”归入其上方的分类"
+      },
+      "movedTop": "“{name}”现在位于顶级，第 {position} 位（共 {total} 位）。层级尚未保存。",
+      "movedBelow": "“{name}”现在位于“{parent}”之下，第 {position} 位（共 {total} 位）。层级尚未保存。",
+      "unsaved": "层级未保存",
+      "save": "保存层级",
+      "reset": "重置",
+      "clean": "层级没有变化",
+      "commitHint": "将层级作为一次提交写入仓库",
+      "saved": "分类已保存",
+      "notSaved": "分类未保存",
+      "resetDone": "层级已恢复为上次保存的状态。",
+      "new": "新建分类",
+      "name": "名称",
+      "newHelp": "它会放在顶级的末尾。在文章编辑器中为文章指定分类。",
+      "taken": "已存在同名分类。",
+      "add": "添加",
+      "added": "分类“{name}”已添加。层级尚未保存。",
+      "remove": "从层级中移除",
+      "removeLabel": "从层级中移除“{name}”",
+      "removeBlocked": "仍有文章使用此分类（{count} 篇），因此它会保留在层级中。",
+      "removed": "“{name}”已移除。层级尚未保存。"
+    },
+    "update": {
+      "title": "软件有新版本可用",
+      "description": "管理后台仍在运行旧版本。更新会作为一次提交保存并重新构建管理后台；这需要几分钟，期间你可以继续工作。",
+      "action": "更新管理后台",
+      "failed": "无法启动重新构建",
+      "failedHint": "请重试，或在你的托管服务上重新部署管理后台。"
+    },
+    "languages": {
+      "label": "博客语言",
+      "write": "用{language}撰写",
+      "saveFirst": "请先保存文章，然后才能用其他语言撰写。",
+      "linkedHelp": "日期沿用主语言版本：相同的文件名使它们成为同一篇文字的多种语言版本。这里的别名仅用于本语言版本的网址；留空则使用主语言的别名。"
+    },
+    "backup": {
+      "title": "备份",
+      "help": "将所有文章、页面、图片和设置打包为 ZIP 文件下载。请保存在自己的电脑上：有了它，即使无法再访问 GitHub，你的博客也不会丢失。",
+      "button": "下载备份",
+      "failed": "GitHub 未能提供备份。请重试。"
+    },
+    "import": {
+      "title": "导入博客",
+      "intro": "把旧的 WordPress 博客搬到这里：包括文章、页面、分类、标签和图片，并尽可能保留原有网址。",
+      "how": {
+        "title": "如何获取文件",
+        "export": "在旧博客的管理后台中打开“工具”→“导出”，选择“所有内容”并下载文件。",
+        "online": "导入完成前请保持旧博客在线：文件中只有文字，图片需要从旧博客下载。"
+      },
+      "choose": {
+        "label": "导出文件",
+        "drop": "将文件拖到此处或点击选择",
+        "hint": "扩展名为 .xml 的文件；如果 WordPress 将博客拆分，可能有多个。文件会先在你的电脑上读取。",
+        "reading": "正在读取文件……"
+      },
+      "errors": {
+        "zip": "这是一个 ZIP 文件。请先解压，再选择其中的 .xml 文件。",
+        "blogger": "这是 Blogger 的导出文件。目前只能导入 WordPress 博客。",
+        "foreign": "这不是 WordPress 的导出文件。",
+        "incomplete": "文件末尾缺失。请重新导出博客；如果仍然不行，请分别导出文章、页面和媒体，并在此处选择所有文件。",
+        "mixed": "这些文件来自不同的博客。请逐个导入。",
+        "empty": "文件中既没有文章也没有页面。",
+        "public": "所有人都能在 GitHub 上读取此博客的仓库，也就能读取旧博客的草稿。请先将仓库设为私有。",
+        "rights": "GitHub 不允许管理后台启动导入。博客的 GitHub App 需要“Contents”和“Workflows”的写入权限。",
+        "start": "无法启动导入。请重试。"
+      },
+      "found": {
+        "title": "文件内容",
+        "blog": "旧博客",
+        "posts": "文章",
+        "pages": "页面",
+        "drafts": "其中草稿",
+        "files": "图片和文件"
+      },
+      "notes": {
+        "title": "须知",
+        "addresses": "本博客将沿用旧网址的格式。如果你已经在这里发布过文章，它们的网址也会随之改变。",
+        "existing": "这里已有的内容不会被覆盖。",
+        "locked": "带密码的文章会变为草稿，因为本博客无法要求输入密码：{count}",
+        "comments": "评论、用户和菜单不会导入。",
+        "images": "图片会转换为 AVIF，可节省大量空间。"
+      },
+      "start": "开始导入",
+      "other": "选择其他文件",
+      "running": {
+        "title": "正在导入",
+        "waiting": "GitHub 正在准备……",
+        "late": "GitHub 尚未开始。如果一直没有进展，请在那里检查 Actions 是否已开启、是否还有剩余分钟数。",
+        "reading": "正在读取导出文件……",
+        "files": "图片和文件：{done}/{of}",
+        "texts": "正在写入文章和页面……",
+        "leave": "你可以关闭此窗口，导入会在 GitHub 上继续进行。全部完成之前，你的博客保持原样。",
+        "cancel": "取消导入",
+        "log": "在 GitHub 上查看"
+      },
+      "done": {
+        "title": "你的旧博客已经搬过来了",
+        "counts": "新文章：{posts}，新页面：{pages}，图片和文件：{files}",
+        "missing": "未能导入的文件：{missing}。报告中列出了它们。",
+        "skipped": "这里原本已有、保持不变的文章和页面：{skipped}。报告中列出了它们。",
+        "hint": "博客正在重新构建。关闭旧博客之前，请先检查一下文章。",
+        "report": "打开报告",
+        "posts": "前往文章"
+      },
+      "failed": {
+        "title": "导入已停止",
+        "offline": "旧博客没有响应。请确认它能否打开，然后继续。",
+        "time": "已用完 GitHub 允许单次运行的时间。请继续：已导入的内容会保留。",
+        "size": "图片和文件超出了单个 GitHub 仓库的容量（超过 4.5 GB）。",
+        "stuck": "导入没有新的进展。请点击继续再试一次。",
+        "error": "出错了。GitHub 上的报告说明了原因；已导入的内容会保留。",
+        "unchanged": "你的博客没有任何变化。",
+        "again": "继续",
+        "discard": "放弃导入"
+      }
+    },
+    "publish": {
+      "building": "你的博客正在重新构建",
+      "buildingHint": "通常需要一到三分钟。期间你可以继续工作。",
+      "ready": "你的更改已上线",
+      "readyHint": "现在所有人都能看到最新内容。",
+      "reloadHint": "重新加载此页面以使用新版本。请先保存你的工作。",
+      "failed": "重新构建未成功",
+      "failedHint": "你的更改已保存，但博客仍显示之前的状态。原因见托管服务的日志。",
+      "saved": "你的更改已保存",
+      "silent": "托管服务不报告进度。通常几分钟后所有人就能看到更改。",
+      "forbidden": "几分钟后所有人都能看到。若要让此窗口提示何时上线，你在 GitHub 上的访问凭据需要“Commit statuses: Read-only”权限。",
+      "steps": {
+        "saved": "已保存",
+        "building": "博客正在构建",
+        "built": "博客构建完成",
+        "online": "已上线"
+      },
+      "view": "查看博客",
+      "log": "托管服务日志",
+      "reload": "重新加载",
+      "goOn": "继续工作",
+      "close": "关闭"
+    }
+  }
+}

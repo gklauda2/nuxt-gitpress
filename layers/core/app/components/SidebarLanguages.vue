@@ -10,6 +10,14 @@ const { blog } = useAppConfig()
 const links = useLanguageLinks()
 const { remember } = useLanguageChoice()
 
+// Column by column, so the order in the page is the one that is read.
+const columns = computed(() => languageColumns(links.value))
+const place = (index: number) => {
+  const { first } = columns.value
+  if (!first) return undefined
+  return { gridArea: index < first ? `${index + 1} / 1` : `${index - first + 1} / 2` }
+}
+
 const settled = ref(false)
 onMounted(() => {
   settled.value = true
@@ -17,10 +25,11 @@ onMounted(() => {
 </script>
 
 <template>
-  <ul :class="blog.ui.language.list">
+  <ul :class="[blog.ui.language.list, columns.first && blog.ui.language.columns]">
     <li
-      v-for="link in links"
+      v-for="(link, index) in columns.links"
       :key="link.code"
+      :style="place(index)"
     >
       <NuxtLink
         :to="settled ? link.to : link.home"

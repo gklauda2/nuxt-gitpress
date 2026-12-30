@@ -1,0 +1,64 @@
+{
+  "embed": {
+    "playerTitle": "Pemutar {provider}",
+    "load": "Muat {provider}",
+    "privacyNote": "Data baru dikirim ke {provider} setelah Anda memuatnya.",
+    "openAt": "Buka di {provider}"
+  },
+  "error": {
+    "pageNotFound": "Halaman tidak ditemukan",
+    "postNotFound": "Pos tidak ditemukan"
+  },
+  "list": {
+    "separator": ", ",
+    "empty": "Tidak ada pos yang ditemukan.",
+    "pageTitle": "Halaman {page}"
+  },
+  "nav": {
+    "label": "Menu utama",
+    "menu": "Menu",
+    "skipToContent": "Langsung ke konten"
+  },
+  "pager": {
+    "label": "Pos sebelum dan sesudahnya"
+  },
+  "post": {
+    "readMore": "Baca selengkapnya »",
+    "categories": "Kategori:",
+    "tags": "Tag:"
+  },
+  "search": {
+    "title": "Cari",
+    "label": "Kata kunci pencarian",
+    "placeholder": "Cari",
+    "posts": "Pos",
+    "unavailable": "Pencarian hanya tersedia di situs yang sudah dipublikasikan."
+  },
+  "sidebar": {
+    "label": "Bilah samping",
+    "showMore": "Tampilkan lebih banyak"
+  },
+  "slider": {
+    "label": "Pos unggulan",
+    "pause": "Jeda salindia",
+    "play": "Putar salindia"
+  },
+  "term": {
+    "category": "Kategori",
+    "tag": "Tag"
+  },
+  "media": {
+    "download": "Unduh {name}",
+    "enlarge": "Buka gambar dalam ukuran penuh",
+    "viewer": "Penampil gambar",
+    "close": "Tutup"
+  },
+  "language": {
+    "label": "Bahasa",
+    "offerPage": "Halaman ini juga tersedia dalam: {language}",
+    "offerSite": "Situs ini juga tersedia dalam: {language}",
+    "change": "Baca dalam: {language}",
+    "stay": "Tetap di sini",
+    "also": "Juga tersedia dalam:"
+  }
+}

@@ -403,13 +403,24 @@
         "title": "Idiomas",
         "help": "Un blog puede escribirse en varios idiomas. El idioma principal conserva las direcciones y los archivos que el blog tiene ahora; cada idioma adicional recibe un prefijo en sus direcciones (/en/…) y una carpeta propia. Una entrada se escribe en otro idioma con las pestañas de idioma de su editor.",
         "languages": "Idiomas del blog",
-        "none": "Un solo idioma",
-        "needTwo": "Elige al menos dos idiomas, o ninguno.",
         "main": "Idioma principal",
         "mainHelp": "La lista de entradas y la búsqueda de la administración muestran este idioma. Cambiarlo más adelante no mueve ningún archivo: los textos del idioma principal anterior habría que moverlos a mano.",
         "afterBuild": "Los nuevos idiomas estarán disponibles en la administración tras la próxima compilación.",
         "texts": "Textos en los otros idiomas",
-        "menuLabel": "Entrada de menú «{label}»"
+        "menuLabel": "Entrada de menú «{label}»",
+        "add": "Añadir idioma",
+        "change": "Elegir otro idioma",
+        "makeMain": "Convertir en idioma principal",
+        "actions": "Acciones para {language}",
+        "editTexts": "Textos",
+        "editTextsLabel": "Textos en el idioma: {language}",
+        "search": "Buscar un idioma",
+        "noMatch": "No se ha encontrado ningún idioma.",
+        "englishTexts": "Los pocos textos fijos del blog, como «Seguir leyendo», aparecen aquí en inglés.",
+        "removedHelp": "Los textos de los idiomas que has quitado permanecen en el repositorio. Solo dejan de aparecer en el blog.",
+        "added": "Idioma añadido: {language}.",
+        "nowMain": "El idioma principal ahora es: {language}.",
+        "changeHelp": "Las entradas y páginas existentes se quedan como están. Ahora se consideran textos en este idioma."
       }
     },
     "rowList": {

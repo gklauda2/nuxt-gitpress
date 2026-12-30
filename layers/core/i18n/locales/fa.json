@@ -1,0 +1,64 @@
+{
+  "embed": {
+    "playerTitle": "پخش‌کنندهٔ {provider}",
+    "load": "بارگذاری {provider}",
+    "privacyNote": "تنها پس از بارگذاری، داده‌ها به {provider} فرستاده می‌شوند.",
+    "openAt": "باز کردن در {provider}"
+  },
+  "error": {
+    "pageNotFound": "برگه پیدا نشد",
+    "postNotFound": "نوشته پیدا نشد"
+  },
+  "list": {
+    "separator": "، ",
+    "empty": "هیچ نوشته‌ای پیدا نشد.",
+    "pageTitle": "برگهٔ {page}"
+  },
+  "nav": {
+    "label": "فهرست اصلی",
+    "menu": "فهرست",
+    "skipToContent": "پرش به محتوا"
+  },
+  "pager": {
+    "label": "نوشته‌های قبلی و بعدی"
+  },
+  "post": {
+    "readMore": "ادامهٔ مطلب »",
+    "categories": "دسته‌ها:",
+    "tags": "برچسب‌ها:"
+  },
+  "search": {
+    "title": "جستجو",
+    "label": "عبارت جستجو",
+    "placeholder": "جستجو",
+    "posts": "نوشته‌ها",
+    "unavailable": "جستجو فقط در سایت منتشرشده در دسترس است."
+  },
+  "sidebar": {
+    "label": "نوار کناری",
+    "showMore": "نمایش بیشتر"
+  },
+  "slider": {
+    "label": "نوشته‌های ویژه",
+    "pause": "توقف اسلایدها",
+    "play": "پخش اسلایدها"
+  },
+  "term": {
+    "category": "دسته",
+    "tag": "برچسب"
+  },
+  "media": {
+    "download": "دانلود {name}",
+    "enlarge": "باز کردن تصویر در اندازهٔ کامل",
+    "viewer": "نمایشگر تصویر",
+    "close": "بستن"
+  },
+  "language": {
+    "label": "زبان‌ها",
+    "offerPage": "این برگه به این زبان هم در دسترس است: {language}",
+    "offerSite": "این سایت به این زبان هم در دسترس است: {language}",
+    "change": "خواندن به این زبان: {language}",
+    "stay": "ماندن در همین‌جا",
+    "also": "به زبان‌های دیگر:"
+  }
+}

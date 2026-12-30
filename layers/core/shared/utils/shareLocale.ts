@@ -1,9 +1,17 @@
 // The services that show a shared link want the language with a country
-// (`de_DE`); a blog only names the language. These are the languages a blog
-// can be written in.
-const SHARE_LOCALES: Record<string, string> = { en: 'en_US', de: 'de_DE', cs: 'cs_CZ', es: 'es_ES', fr: 'fr_FR', it: 'it_IT', nl: 'nl_NL', pl: 'pl_PL', pt: 'pt_PT', sv: 'sv_SE', ro: 'ro_RO', tr: 'tr_TR', vi: 'vi_VN', ar: 'ar_AR', he: 'he_IL', ja: 'ja_JP' }
+// (`de_DE`); a blog only names the language. The country is the one most of
+// its readers live in, except where that is not what the blog means.
+const COUNTRIES: Record<string, string> = { ar: 'AR', pt: 'PT' }
 
 /** The language of a page as a shared link names it; nothing for one that is not known. */
 export function shareLocale(code: string | undefined): string | undefined {
-  return SHARE_LOCALES[String(code).slice(0, 2).toLowerCase()]
+  const base = String(code ?? '').toLowerCase().split('-')[0] ?? ''
+  if (!base) return undefined
+  try {
+    const country = COUNTRIES[base] ?? new Intl.Locale(String(code)).maximize().region
+    return country ? `${base}_${country}` : undefined
+  }
+  catch {
+    return undefined
+  }
 }

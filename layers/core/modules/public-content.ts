@@ -1,4 +1,7 @@
+import { existsSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { defineNuxtModule } from '@nuxt/kit'
+import { languagesOfSettings } from '../../../languages.mjs'
 
 // What the public site must not carry. Nuxt Content puts every file it read
 // into the data the browser loads (`/__nuxt_content/…`), whether or not a
@@ -9,6 +12,9 @@ import { defineNuxtModule } from '@nuxt/kit'
 //   loses everything a reader could learn from: title, description, text,
 //   pictures, categories and tags.
 // - The raw text of a file is for the editor only.
+//
+// - A text in a language that was taken out of the blog loses the same as a
+//   draft: its file is still there, but no page shows it.
 //
 // - A post with an excerpt gets a mark where the excerpt ends, so that "Read
 //   more" in a list leads to where the reader stopped and not to the top.
@@ -40,6 +46,12 @@ export function withoutPrivateParts(content: Content): void {
   if ('categories' in content) content.categories = []
   if ('tags' in content) content.tags = []
   if ('seo' in content) content.seo = {}
+}
+
+/** Whether the file lies in the folder of a language the blog is not written in: `en/posts/…`. */
+export function isOfOtherLanguage(stem: unknown, languages: ReadonlyArray<string | undefined>): boolean {
+  const folder = /^([^/]+)\/(?:posts|pages|sidebar)\//.exec(String(stem ?? ''))?.[1]
+  return folder !== undefined && !languages.slice(1).includes(folder)
 }
 
 /** The name of the mark where the excerpt of a post ends: `more-12`, as WordPress has it. */
@@ -76,9 +88,15 @@ export default defineNuxtModule({
   meta: { name: 'blog-public-content' },
   setup(_options, nuxt) {
     if (process.env.BLOG_ADMIN === '1') return
+    const file = join(nuxt.options.rootDir, 'content', 'settings.yml')
+    const { languages } = languagesOfSettings(existsSync(file) ? readFileSync(file, 'utf8') : '')
     // The hook comes from Nuxt Content.
     nuxt.hook('content:file:afterParse' as never, ((context: { content: Content, collection?: { name?: string } }) => {
       const name = context.collection?.name
+      if (isOfOtherLanguage(context.content.stem, languages)) {
+        withoutPrivateParts(Object.assign(context.content, { draft: true }))
+        return
+      }
       if (name === 'posts' || name === 'pages') withoutPrivateParts(context.content)
       if (name === 'posts') withMoreAnchor(context.content)
     }) as never)
