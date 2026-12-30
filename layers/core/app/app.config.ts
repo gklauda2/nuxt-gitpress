@@ -28,6 +28,8 @@ export default defineAppConfig({
   blog: {
     // How the menu opens on a narrow screen: 'modal', 'slideover' or 'drawer'.
     menuMode: 'slideover' as 'modal' | 'slideover' | 'drawer',
+    // The side of the button that opens it.
+    menuSide: 'left' as 'left' | 'right',
     // A post in a list: 'vertical' or 'horizontal' (picture beside the text).
     postOrientation: 'vertical' as 'vertical' | 'horizontal',
 
@@ -45,6 +47,11 @@ export default defineAppConfig({
       bannerTagline: '',
       // The icon of the site beside its name, in a theme that shows it.
       bannerIcon: '',
+      // The header image below the bar, beside the name of the site instead of
+      // in its place, in a theme that has it there.
+      headerImage: '',
+      // The channels at the end of the bar, in a theme that shows them there.
+      headerChannels: '',
       menu: {} as Record<string, string>,
       post: {} as Record<string, string>,
       box: {} as Record<string, string>,

@@ -589,7 +589,9 @@ The public pages are put together from components of Nuxt UI: `UHeader` with `UN
 | Key | Part | Component |
 |---|---|---|
 | `layout` | the page as a whole and the frame around header, text and footer | |
-| `header`, `banner`, `bannerImage`, `bannerTitle` | the bar with the menu, and the picture or name of the site above it | `UHeader` |
+| `header` | the bar with the menu and, for a theme that has it there, the name of the site | `UHeader` |
+| `banner`, `bannerImage`, `bannerTitle`, `bannerTagline` | above the bar: the header image, or the name of the site with its tagline where there is no image. The tagline shows only in a theme that gives it classes. |  |
+| `bannerIcon`, `headerImage`, `headerChannels` | parts that show only in a theme that gives them classes: the icon beside the name in the bar, the header image below the bar (the name then stays above it), the channels at the end of the bar |  |
 | `menu` | the entries of the menu, in the bar and in the panel of a narrow screen | `UNavigationMenu` |
 | `page` | text and sidebar side by side | `UPage` |
 | `post` | a post, in a list and on its own | `UBlogPost` |
@@ -600,7 +602,7 @@ The public pages are put together from components of Nuxt UI: `UHeader` with `UN
 | `pager`, `terms`, `heading`, `list` | links to the neighbouring posts, categories and tags, headings of lists, pagination | `UPagination` |
 | `footer` | the footer | `UFooter` |
 
-Where a key belongs to a component, its entries are the names of that component's `ui` property in the documentation of Nuxt UI (`root`, `body`, `title`, …). Two choices are not classes: `blog.menuMode` (`modal`, `slideover` or `drawer`: how the menu opens on a narrow screen) and `blog.postOrientation` (`vertical` or `horizontal`).
+Where a key belongs to a component, its entries are the names of that component's `ui` property in the documentation of Nuxt UI (`root`, `body`, `title`, …). Three choices are not classes: `blog.menuMode` (`modal`, `slideover` or `drawer`: how the menu opens on a narrow screen), `blog.menuSide` (`left` or `right`: where the button for it stands) and `blog.postOrientation` (`vertical` or `horizontal`).
 
 Three things to know:
 

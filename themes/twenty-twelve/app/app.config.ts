@@ -37,7 +37,7 @@ export default defineAppConfig({
       banner: 'mb-6 block',
       bannerTitle: 'block text-[1.625rem] leading-tight font-bold text-heading hover:text-link md:leading-[3rem]',
       bannerTagline: 'block text-[0.8125rem] leading-6 text-muted',
-      bannerImage: 'mt-6 block h-auto w-full rounded-[3px] shadow-image',
+      headerImage: 'mt-6 block h-auto w-full rounded-[3px] shadow-image',
 
       // UNavigationMenu: the entries of the menu, in the bar and in the
       // panel of a narrow screen.

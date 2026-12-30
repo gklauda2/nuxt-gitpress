@@ -6,6 +6,7 @@
 export default defineAppConfig({
   blog: {
     menuMode: 'slideover' as const,
+    menuSide: 'right' as const,
 
     ui: {
       // The page as a whole; header, text and footer share one width.
@@ -22,8 +23,7 @@ export default defineAppConfig({
       },
 
       // UHeader: one bar, the name of the site on the left and the menu on
-      // the right (components/SiteHeader.vue). On a narrow screen the menu
-      // gives way to its button.
+      // the right. On a narrow screen the menu gives way to its button.
       header: {
         root: 'static h-auto border-b-0 bg-transparent backdrop-blur-none',
         container: 'h-auto max-w-none gap-6 px-0 py-6 sm:px-0 md:py-8 lg:px-0',
@@ -40,7 +40,8 @@ export default defineAppConfig({
       banner: 'hidden',
       bannerIcon: 'size-8 shrink-0 rounded-lg',
       bannerTitle: 'hidden',
-      bannerImage: 'mb-2 block h-auto max-h-72 w-full rounded-2xl object-cover',
+      headerChannels: 'hidden md:block',
+      headerImage: 'mb-2 block h-auto max-h-72 w-full rounded-2xl object-cover',
 
       // UNavigationMenu: the entries of the menu, in the bar and in the
       // panel of a narrow screen.

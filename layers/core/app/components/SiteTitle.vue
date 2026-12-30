@@ -8,7 +8,7 @@ const { blog } = useAppConfig()
 <template>
   <!-- Decoration: the name beside it says what the icon stands for. -->
   <img
-    v-if="settings.icon"
+    v-if="settings.icon && blog.ui.bannerIcon"
     :src="settings.icon"
     alt=""
     width="32"
