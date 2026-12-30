@@ -56,3 +56,8 @@ test('a number as a tag, and a film with its files inside', () => {
   assert.equal(feedHtml([['video', {}, ['source', { src: '/uploads/a.mp4', type: 'video/mp4' }]]], 'https://a.org', 'https://a.org/1/'),
     '<video controls><source src="https://a.org/uploads/a.mp4" type="video/mp4"></video>')
 })
+
+test('a caption stays below its image in a feed', () => {
+  const figure = ['span', { class: 'image-figure', role: 'figure' }, ['img', { src: '/a.avif', alt: 'A' }], ['span', { class: 'image-caption' }, 'Photo: Ann & Co']]
+  assert.equal(feedHtml([figure], 'https://example.org', 'https://example.org/1/'), '<img src="https://example.org/a.avif" alt="A"><br><small>Photo: Ann &amp; Co</small>')
+})

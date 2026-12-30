@@ -3,6 +3,7 @@ import type { InjectionKey } from 'vue'
 export interface ViewedImage {
   src: string
   alt: string
+  caption?: string
 }
 
 /**

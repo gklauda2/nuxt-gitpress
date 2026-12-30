@@ -61,8 +61,12 @@ function open(event: MouseEvent) {
   // The images of the text in their order, each once: the picture of a post is
   // often in its text as well.
   const images: ViewedImage[] = []
-  for (const { dataset } of document.querySelectorAll<HTMLElement>('[data-zoom]')) {
-    if (!images.some(image => image.src === dataset.zoom)) images.push({ src: dataset.zoom!, alt: dataset.zoomAlt ?? '' })
+  for (const element of document.querySelectorAll<HTMLElement>('[data-zoom]')) {
+    const { zoom, zoomAlt } = element.dataset
+    const caption = element.closest(`.${FIGURE_CLASS}`)?.querySelector(`.${CAPTION_CLASS}`)?.textContent ?? undefined
+    const known = images.find(image => image.src === zoom)
+    if (known) known.caption ??= caption
+    else images.push({ src: zoom!, alt: zoomAlt ?? '', caption })
   }
   show(images, images.findIndex(image => image.src === props.src))
 }

@@ -34,11 +34,22 @@ type Shown
 
 const shown = shallowRef<Shown>()
 
+interface ShownNode { type?: string, tag?: string, value?: string, props?: Record<string, unknown>, children?: ShownNode[] }
+
 /** What the build does with the images of a text (modules/media-steps.ts), short of their smaller versions. */
 function placeImages(parent?: { children?: unknown[] }) {
-  for (const node of (parent?.children ?? []) as Array<{ tag?: string, props?: Record<string, unknown>, children?: unknown[] }>) {
-    if (node.tag === 'img' && node.props) placeImage(node.props)
+  const nodes = (parent?.children ?? []) as ShownNode[]
+  for (const [index, node] of nodes.entries()) {
     placeImages(node)
+    if (node.tag !== 'img' || !node.props) continue
+    const { figure } = placeImage(node.props)
+    if (!figure) continue
+    nodes[index] = {
+      type: 'element',
+      tag: 'span',
+      props: figureProps(figure),
+      children: [node, { type: 'element', tag: 'span', props: { class: CAPTION_CLASS }, children: [{ type: 'text', value: figure.caption }] }]
+    }
   }
 }
 

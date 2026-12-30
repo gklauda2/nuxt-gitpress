@@ -1,4 +1,5 @@
 import { sitePath } from './filePath'
+import { CAPTION_CLASS } from './imagePlace'
 import { isAudioAddress } from './media'
 
 // The feed of the blog (RSS 2.0), as text. Readers of feeds show the text of
@@ -83,6 +84,7 @@ export function feedHtml(nodes: unknown, base: string, page: string): string {
     if ((tag === 'img' || tag === 'source') && !src) return ''
 
     const inside = feedHtml(children, base, page)
+    if (tag === 'span' && props.class === CAPTION_CLASS) return `<br><small>${inside}</small>`
     if (!KEPT.has(tag)) return inside
 
     const written = Object.entries(props).flatMap(([key, value]) => {

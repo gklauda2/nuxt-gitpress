@@ -53,6 +53,23 @@
     display: none;
   }
 
+  /* An image with a caption: as wide as the image, which the caption fills
+     without making it wider. */
+  .image-figure {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  .image-caption {
+    display: block;
+    contain: inline-size;
+    margin-top: 0.35em;
+    font-size: 0.85em;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
   /* Code is written from left to right in every language. */
   :where([dir='rtl']) :where(pre, code, kbd, samp) {
     direction: ltr;

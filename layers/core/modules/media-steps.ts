@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { imageSize } from 'image-size'
 import { defineNuxtModule } from 'nuxt/kit'
-import { placeImage, widthLimit, type ImagePlace } from '../shared/utils/imagePlace'
+import { CAPTION_CLASS, figureProps, placeImage, widthLimit } from '../shared/utils/imagePlace'
 
 // Smaller versions of an image may lie next to it in the public folder:
 // `photo.480.avif` next to `photo.avif`, or next to an original kept in its
@@ -22,7 +22,7 @@ import { placeImage, widthLimit, type ImagePlace } from '../shared/utils/imagePl
 //
 // What the text says about the place and the width of an image
 // (`{width=300 align=left}`) becomes its style; `width` and `height` are
-// always those of the file.
+// always those of the file. A `caption` puts a figure around the image.
 //
 // How wide an image is shown depends on the theme: the text column, the
 // sidebar and the thumbnail have their widths from its CSS. A theme with
@@ -167,9 +167,10 @@ export default defineNuxtModule<MediaStepsOptions>({
     }
 
     // Text and excerpt share their images: what the text says about one is read once.
-    const places = new WeakMap<Record<string, unknown>, ImagePlace>()
+    const places = new WeakMap<Record<string, unknown>, ReturnType<typeof placeImage>>()
+    const figures = new WeakSet<object>()
 
-    function placeOf(props: Record<string, unknown>): ImagePlace {
+    function placeOf(props: Record<string, unknown>) {
       let place = places.get(props)
       if (!place) {
         place = placeImage(props, measure(String(props.src))?.width)
@@ -182,11 +183,19 @@ export default defineNuxtModule<MediaStepsOptions>({
     function walk(nodes: Node[], insideLink: boolean, column: string): boolean {
       let changed = false
       for (const [index, node] of nodes.entries()) {
-        if (!isElement(node)) continue
+        // Text and excerpt may even share whole paragraphs.
+        if (!isElement(node) || figures.has(node)) continue
         const [tag, props] = node
         if (tag === 'img' && typeof props.src === 'string') {
           const place = placeOf(props)
-          if (place.width || place.align) changed = true
+          if (place.width || place.align || place.figure) changed = true
+          const { figure } = place
+          const putInFigure = () => {
+            if (!figure) return
+            const around: Node = ['span', figureProps(figure), nodes[index]!, ['span', { class: CAPTION_CLASS }, figure.caption]]
+            figures.add(around)
+            nodes[index] = around
+          }
           const steps = stepsOf(props.src)
           if (!steps) {
             const size = measure(props.src)
@@ -195,6 +204,7 @@ export default defineNuxtModule<MediaStepsOptions>({
               props.height = size.height
               changed = true
             }
+            putInFigure()
             continue
           }
           props.src = steps.shown
@@ -212,6 +222,7 @@ export default defineNuxtModule<MediaStepsOptions>({
             // on a post the layer takes its place (ContentLink).
             nodes[index] = ['a', props.alt ? { 'href': steps.full, 'data-full-image': '' } : { 'href': steps.full, 'aria-label': name, 'data-full-image': '' }, node]
           }
+          putInFigure()
           changed = true
           continue
         }

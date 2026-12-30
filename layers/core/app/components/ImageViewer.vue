@@ -85,6 +85,15 @@ function onTouchEnd(event: TouchEvent) {
             :class="blog.ui.viewer.image"
           >
         </div>
+        <!-- Always there, so that a caption that comes up is read out. -->
+        <div role="status">
+          <p
+            v-if="image.caption"
+            :class="blog.ui.viewer.caption"
+          >
+            {{ image.caption }}
+          </p>
+        </div>
         <template v-if="several">
           <UButton
             icon="i-lucide-chevron-left"

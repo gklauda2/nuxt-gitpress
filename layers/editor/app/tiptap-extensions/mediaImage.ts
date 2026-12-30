@@ -2,7 +2,7 @@ import { Extension } from '@tiptap/core'
 import Image from '@tiptap/extension-image'
 import { Plugin } from '@tiptap/pm/state'
 import { Decoration, DecorationSet } from '@tiptap/pm/view'
-import { imagePlace, imageStyle, type ImagePlace } from '../../../core/shared/utils/imagePlace'
+import { CAPTION_CLASS, FIGURE_CLASS, imageCaption, imagePlace, imageStyle, type ImagePlace } from '../../../core/shared/utils/imagePlace'
 
 export interface MediaImageOptions {
   /** Whether the image stands inside a line of text (the option of the standard extension). */
@@ -26,18 +26,28 @@ const PLACED_IMAGE = new RegExp(`^${IMAGE}(?:${PLACE})?`)
 
 const KNOWN = /(?<=^|\s)(?:width=(["']?)\d+\1|align=(["']?)(?:left|center|right)\2)(?=\s|$)/g
 
-/** What stands in the braces: `width=300 align=left` and, word for word, the rest. */
-function placeFrom(text = ''): ImagePlace & { others: string | null } {
+const CAPTION = /(?<=^|\s)caption=(?:"([^"]*)"|'([^']*)'|([^\s"']+))(?=\s|$)/
+
+// Inside the quotes and the braces these would end them, or the table cell.
+const written = (caption: string) => caption.replace(/[&"{}|]/g, letter => ({ '&': '&amp;', '"': '&quot;' })[letter] ?? `&#${letter.charCodeAt(0)};`)
+const NAMED: Record<string, string> = { amp: '&', quot: '"', apos: '\'', lt: '<', gt: '>' }
+const read = (caption: string) => caption.replace(/&(?:#(\d{1,6})|(amp|quot|apos|lt|gt));/g, (_, code?: string, name?: string) => name ? NAMED[name]! : String.fromCodePoint(Number(code)))
+
+/** What stands in the braces: `width=300 align=left`, a caption and, word for word, the rest. */
+function placeFrom(braces = ''): ImagePlace & { caption: string | null, others: string | null } {
+  const [found, double, single, bare] = CAPTION.exec(braces) ?? []
+  const caption = read(double ?? single ?? bare ?? '') || null
+  const text = found ? braces.replace(CAPTION, '') : braces
   const known = [...text.matchAll(KNOWN)].map(([entry]) => entry.replace(/["']/g, '').split('='))
   const place = imagePlace(Object.fromEntries(known))
   const others = text.replace(KNOWN, (entry) => (entry.startsWith('width') && !place.width ? entry : '')).trim().replace(/\s+/g, ' ')
-  return { ...place, others: others || null }
+  return { ...place, caption, others: others || null }
 }
 
 const unescaped = (text?: string) => text?.replace(/\\([!-/:-@[-`{-~])/g, '$1') ?? null
 
 interface LinkedImage {
-  image: { alt: string | null, src: string, title: string | null, others: string | null } & ImagePlace
+  image: { alt: string | null, src: string, title: string | null, caption: string | null, others: string | null } & ImagePlace
   link?: { href: string, title: string | null }
 }
 
@@ -72,6 +82,11 @@ export const mediaImage = Image.extend<MediaImageOptions>({
         parseHTML: element => imagePlace({ align: element.getAttribute('data-align') }).align ?? null,
         renderHTML: ({ align }) => align ? { 'data-align': align } : {}
       },
+      caption: {
+        default: null,
+        parseHTML: element => element.getAttribute('data-caption'),
+        renderHTML: ({ caption }) => caption ? { 'data-caption': caption } : {}
+      },
       // What else the braces behind the image say, as it stands in the file.
       others: {
         default: null,
@@ -86,9 +101,11 @@ export const mediaImage = Image.extend<MediaImageOptions>({
     const alt = String(node.attrs?.alt ?? '').replace(/[[\]]|\\(?=[!-/:-@[-`{-~]|$)/g, '\\$&')
     const plain = Image.config.renderMarkdown!.call(this as never, { ...node, attrs: { ...node.attrs, alt } }, helpers, context)
     const known = Object.entries(imagePlace(node.attrs ?? {})).map(([name, value]) => `${name}=${value}`)
+    const caption = imageCaption(node.attrs ?? {})
+    if (caption) known.push(`caption="${written(caption)}"`)
     // Of two entries with one name the site takes the last.
     let others = String(node.attrs?.others ?? '')
-    for (const name of Object.keys(imagePlace(node.attrs ?? {}))) others = others.replace(new RegExp(`(^|\\s)${name}=(?:"[^"]*"|'[^']*'|\\S+)`, 'g'), '')
+    for (const name of [...Object.keys(imagePlace(node.attrs ?? {})), ...(caption ? ['caption'] : [])]) others = others.replace(new RegExp(`(^|\\s)${name}=(?:"[^"]*"|'[^']*'|\\S+)`, 'g'), '')
     const place = [...known, others.trim()].filter(Boolean).join(' ')
     const image = place ? `${plain}{${place}}` : plain
     const link = (node.marks ?? []).find(mark => mark.type === 'link')?.attrs
@@ -135,32 +152,43 @@ export const mediaImage = Image.extend<MediaImageOptions>({
         return { dom: audio, ignoreMutation: () => true }
       }
 
-      const dom = document.createElement('img')
+      const img = document.createElement('img')
       // The fallback for the rest of the document is to skip this image.
-      dom.dataset.mediaFallback = 'own'
+      img.dataset.mediaFallback = 'own'
+
+      // With a caption the image stands in a figure, as on the site.
+      let dom: HTMLElement = img
+      const below = imageCaption(node.attrs) ? document.createElement('span') : undefined
+      if (below) {
+        below.className = CAPTION_CLASS
+        dom = document.createElement('span')
+        dom.className = FIGURE_CLASS
+        dom.append(img, below)
+      }
 
       let shown = ''
       let tried = ''
 
       const apply = (attrs: Record<string, unknown>) => {
-        dom.alt = typeof attrs.alt === 'string' ? attrs.alt : ''
-        if (typeof attrs.title === 'string' && attrs.title) dom.title = attrs.title
-        else dom.removeAttribute('title')
+        if (below) below.textContent = imageCaption(attrs)
+        img.alt = typeof attrs.alt === 'string' ? attrs.alt : ''
+        if (typeof attrs.title === 'string' && attrs.title) img.title = attrs.title
+        else img.removeAttribute('title')
         dom.style.cssText = imageStyle(imagePlace(attrs))
 
         const src = typeof attrs.src === 'string' ? attrs.src : ''
         if (src !== shown) {
           shown = src
-          dom.src = src
+          img.src = src
         }
       }
 
-      dom.addEventListener('error', () => {
+      img.addEventListener('error', () => {
         const src = shown
         if (!src || tried === src) return
         tried = src
         this.options.resolveUrl(src).then((replacement) => {
-          if (replacement && shown === src) dom.src = replacement
+          if (replacement && shown === src) img.src = replacement
         }).catch(() => {})
       })
 
@@ -170,7 +198,8 @@ export const mediaImage = Image.extend<MediaImageOptions>({
         dom,
         update: (updated) => {
           // An audio file in place of the image is drawn anew, as a player.
-          if (updated.type !== node.type || isAudioAddress(String(updated.attrs.src ?? ''))) return false
+          // So is an image that gets its first caption or loses it.
+          if (updated.type !== node.type || isAudioAddress(String(updated.attrs.src ?? '')) || !below !== !imageCaption(updated.attrs)) return false
           apply(updated.attrs)
           return true
         },
