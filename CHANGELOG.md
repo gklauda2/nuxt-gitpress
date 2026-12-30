@@ -2,6 +2,12 @@
 
 What changes with each version of nuxt-gitpress, the newest first.
 
+## 0.15.0 (2026-12-30)
+
+- The administration speaks Traditional Chinese
+- A running build can be made small and says how long the last one took
+- The administration lists what each version of the software brought
+
 ## 0.14.0 (2026-12-30)
 
 - Arabic script is fifteen percent larger
