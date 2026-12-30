@@ -4,7 +4,7 @@ import type { DropdownMenuItem } from '@nuxt/ui'
 // The account at the foot of the menu: as whom the editor works, with the
 // picture GitHub has of that account, or that it only reads without a
 // repository. It opens a menu with the light or dark look of the
-// administration and the way out.
+// administration, what is new in the software, and the way out.
 const props = defineProps<{
   // In the collapsed menu there is only room for the picture.
   collapsed?: boolean
@@ -43,6 +43,7 @@ const items = computed<DropdownMenuItem[][]>(() => [
     look('dark', t('editor.account.dark'), 'i-lucide-moon'),
     look('system', t('editor.account.system'), 'i-lucide-monitor')
   ],
+  [{ label: t('editor.changelog.title'), icon: 'i-lucide-megaphone', to: '/changelog' }],
   ...(configured.value ? [[{ label: t('editor.account.signOut'), icon: 'i-lucide-log-out', onSelect: leave }]] : [])
 ])
 </script>

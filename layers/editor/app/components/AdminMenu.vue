@@ -181,8 +181,7 @@ function areasFor(narrow: boolean): NavigationMenuItem[] {
     posts!,
     entry(t('editor.common.mediaLibrary'), 'i-lucide-images', '/media', isActive('/media')),
     entry(t('editor.common.pages'), 'i-lucide-files', '/pages', isActive('/pages', '/page')),
-    ...others,
-    entry(t('editor.changelog.title'), 'i-lucide-megaphone', '/changelog', isActive('/changelog'))
+    ...others
   ]
 }
 
