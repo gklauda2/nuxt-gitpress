@@ -228,6 +228,8 @@ permalinks:
 - A value that cannot be used is reported when the site starts or builds, and the default applies.
 - The settings are read while the site is put together (`modules/permalinks.ts`): a change takes effect with the next build, in development with the next start. The admin instance builds its links the same way, so it has to be built again as well (`--one-project` and `ignore-build.mjs` see to that).
 
+Where the addresses of the posts begin with the number (`/%post_id%/%postname%/`, the default), the number alone leads to the post as well: `/123/`, and the short link of WordPress, `/?p=123` (`modules/short-addresses.ts`).
+
 Addresses that moved are listed in `content/redirects.yml`:
 
 ```yaml
