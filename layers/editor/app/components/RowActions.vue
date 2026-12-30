@@ -20,7 +20,7 @@ const { t } = useI18n()
 </script>
 
 <template>
-  <div class="flex items-center justify-end gap-0.5">
+  <div class="flex items-center gap-0.5 max-md:-ms-1.5 md:justify-end">
     <UTooltip :text="t('editor.common.edit')">
       <UButton
         :to="editTo"

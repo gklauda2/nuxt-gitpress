@@ -53,8 +53,8 @@ const loading = computed(() => status.value === 'pending' || reading.value)
 const visible = computed(() => sortByDate(pageEntries.value.flatMap(entry => posts.get(entry.stem) ?? [])))
 
 const columns = computed<TableColumn<PostSummary>[]>(() => [
-  { id: 'flags', header: t('editor.posts.columns.flags'), meta: { class: { th: 'w-0', td: 'w-0' } } },
-  { id: 'title', header: t('editor.post.fields.title'), meta: { class: { td: 'whitespace-normal' } } },
+  { id: 'flags', header: t('editor.posts.columns.flags'), meta: { class: { th: 'w-0', td: 'md:w-0 max-md:col-span-1 max-md:pe-0' } } },
+  { id: 'title', header: t('editor.post.fields.title'), meta: { class: { td: 'whitespace-normal max-md:col-span-1 max-md:ps-2' } } },
   { id: 'categories', header: t('editor.post.fields.categories'), meta: { class: { td: 'whitespace-normal' } } },
   { id: 'date', header: t('editor.post.fields.date') },
   { id: 'actions', header: t('editor.common.actions'), meta: { class: { th: 'text-end' } } }
@@ -183,7 +183,7 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.posts'
           :loading="loading"
           :empty="t('editor.posts.empty')"
           class="rounded-md border border-default"
-          :ui="{ loading: 'p-0' }"
+          :ui="stackedTable"
         >
           <template #loading>
             <TableSkeleton :label="t('editor.posts.loading')" />
@@ -229,6 +229,7 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.posts'
           </template>
 
           <template #categories-cell="{ row }">
+            <CellLabel :label="t('editor.post.fields.categories')" />
             <span
               v-if="row.original.categories.length"
               :dir="direction"
@@ -240,6 +241,7 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.posts'
           </template>
 
           <template #date-cell="{ row }">
+            <CellLabel :label="t('editor.post.fields.date')" />
             <time :datetime="row.original.date">{{ formatPostDate(row.original.date, language) }}</time>
           </template>
 

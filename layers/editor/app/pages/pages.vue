@@ -109,7 +109,7 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.pages'
         :loading="loading"
         :empty="t('editor.pages.empty')"
         class="rounded-md border border-default"
-        :ui="{ loading: 'p-0' }"
+        :ui="stackedTable"
       >
         <template #loading>
           <TableSkeleton
@@ -137,6 +137,7 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.pages'
         </template>
 
         <template #address-cell="{ row }">
+          <CellLabel :label="t('editor.pages.address')" />
           <code>/{{ row.original.stem }}</code>
         </template>
 
