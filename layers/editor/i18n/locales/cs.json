@@ -642,7 +642,8 @@
       "importStarted": "Import spuštěn",
       "imported": "Blog importován z WordPressu",
       "publishingChanged": "Změněno, kdo smí zveřejňovat",
-      "released": "Zveřejněny změny ostatních"
+      "released": "Zveřejněny změny ostatních",
+      "themeCreated": "Vytvořen motiv „{title}“"
     },
     "categories": {
       "tree": "Strom kategorií",
@@ -840,6 +841,106 @@
       "help": "Koncepty zůstávají koncepty. Cokoli příště uložíte, dostane online i tyto změny.",
       "published": "Zveřejněno",
       "failed": "Nezveřejněno"
+    },
+    "newTheme": {
+      "title": "Nový motiv",
+      "next": "Další",
+      "copied": "Zkopírováno. Teď to vložte do chatu.",
+      "pictureCopied": "Obrázek zkopírován. Teď ho vložte do chatu.",
+      "notCopied": "Prohlížeč kopírování nepovolil",
+      "confirmLeave": "Motiv ještě není uložený. Přesto odejít?",
+      "progress": "Krok {step} z {total}",
+      "steps": {
+        "find": "Najít motiv",
+        "prompt": "Zeptat se AI",
+        "answer": "Vložit odpověď",
+        "preview": "Náhled",
+        "save": "Uložit"
+      },
+      "headings": {
+        "find": "Kterému motivu se má nový podobat?",
+        "prompt": "Zadejte úkol umělé inteligenci",
+        "answer": "Vložte odpověď od AI",
+        "preview": "Takhle by váš blog vypadal",
+        "save": "Uložit motiv"
+      },
+      "find": {
+        "help": "Vyberte si bezplatný motiv pro WordPress. AI chat podle vaší volby, například ChatGPT, Claude nebo Gemini, pak jeho vzhled napodobí pro váš blog. Vy sem jen kopírujete jeho odpovědi.",
+        "label": "Hledat motivy pro WordPress",
+        "placeholder": "Název nebo klíčové slovo",
+        "search": "Hledat",
+        "results": "Nalezené motivy",
+        "installs": "používá {count} webů",
+        "more": "Zobrazit další",
+        "nothing": "Žádný motiv nenalezen. Zkuste jiné slovo.",
+        "failed": "Katalog motivů WordPressu právě neodpovídá. Zkuste to později, nebo níže zadejte motiv sami.",
+        "byHand": "Váš motiv tu není?",
+        "byHandHelp": "Zadejte ho sami. Jak vypadá, pak umělé inteligenci ukážete na vlastních snímcích obrazovky.",
+        "name": "Název motivu",
+        "address": "Adresa webu, který ho používá",
+        "addressHelp": "Nepovinné. Některé AI umějí web otevřít a podívat se samy."
+      },
+      "prompt": {
+        "first": "Zkopírujte prompt pro „{name}“ a vložte ho do nové konverzace se svou AI.",
+        "copy": "Kopírovat prompt",
+        "reading": "Načítání motivu …",
+        "noSource": "Šablonu stylů motivu se nepodařilo přečíst. Prompt funguje i bez ní, ale výsledek bude méně přesný.",
+        "show": "Zobrazit prompt",
+        "picture": "Do stejné zprávy přidejte obrázek motivu, aby AI viděla, jak má vypadat. Zprávu neodesílejte, dokud v ní není obojí.",
+        "copyPicture": "Kopírovat obrázek",
+        "screenshots": "Do stejné zprávy přidejte snímky obrazovky motivu, nejlépe úvodní stránky a jednoho příspěvku. Zprávu neodesílejte, dokud v ní nejsou.",
+        "back": "Odešlete zprávu. AI odpoví dlouhým blokem kódu: zkopírujte ho a vraťte se sem.",
+        "haveAnswer": "Mám odpověď",
+        "original": "Zobrazit originál"
+      },
+      "answer": {
+        "label": "Odpověď od AI",
+        "help": "Nevadí, když je kolem kódu i další text.",
+        "checking": "Kontrola …",
+        "unusable": "Tohle zatím nelze zobrazit",
+        "flaws": "Funguje to, ale ještě není všechno v pořádku",
+        "good": "Všechno je v pořádku",
+        "look": "Podívat se na náhled",
+        "copyProblems": "Kopírovat připomínky pro AI"
+      },
+      "problems": {
+        "details": "Podrobnosti pro AI",
+        "unreadable": "V tomto textu není celý motiv. Zkopírujte celý blok kódu; pokud není úplný, musí ho AI poslat znovu.",
+        "missing": "Něco chybí.",
+        "unknown": "Jsou tu položky, které tento software nezná. Budou ignorovány.",
+        "value": "Některé hodnoty nejsou platné.",
+        "address": "Motiv chce něco načítat z jiného webu. To není povoleno.",
+        "contrast": "Některý text by se na svém pozadí špatně četl.",
+        "hidden": "Část, kterou čtenáři potřebují, by byla skrytá.",
+        "class": "Některé pokyny ke vzhledu nemají žádný účinek.",
+        "font": "Některé písmo není k dispozici."
+      },
+      "preview": {
+        "frameTitle": "Náhled blogu v novém motivu",
+        "home": "Úvodní stránka",
+        "post": "Příspěvek",
+        "page": "Stránka",
+        "failed": "Náhled se nepodařilo vytvořit",
+        "keep": "Takhle se mi to líbí",
+        "attempts": "Verze",
+        "attempt": "Verze {number}",
+        "notes": "Co k tomu říká AI",
+        "wishes": "Co ještě není v pořádku?",
+        "wishesHelp": "Například: nabídka má být vpravo. To, co našla kontrola, se pošle spolu se zprávou.",
+        "copyWishes": "Kopírovat zprávu pro AI",
+        "copyPicture": "Kopírovat obrázek náhledu",
+        "pasteNext": "Vložit další odpověď",
+        "newConversation": "Kopírovat pro novou konverzaci"
+      },
+      "save": {
+        "name": "Název motivu",
+        "unusable": "Tento název nelze použít. Musí obsahovat alespoň jedno písmeno nebo číslici.",
+        "taken": "Motiv s tímto názvem už existuje.",
+        "use": "Rovnou použít",
+        "useHelp": "Jinak ho najdete v části Motivy a můžete si ho vybrat později.",
+        "save": "Uložit",
+        "saveAndUse": "Uložit a použít"
+      }
     }
   }
 }

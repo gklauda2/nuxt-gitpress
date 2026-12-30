@@ -642,7 +642,8 @@
       "importStarted": "Importen startad",
       "imported": "Blogg importerad från WordPress",
       "publishingChanged": "Ändrade vem som får publicera",
-      "released": "Publicerade andras ändringar"
+      "released": "Publicerade andras ändringar",
+      "themeCreated": "Temat ”{title}” skapat"
     },
     "categories": {
       "tree": "Kategoriträd",
@@ -840,6 +841,106 @@
       "help": "Utkast förblir utkast. Vad du än sparar härnäst, så läggs även de här ändringarna ut på nätet.",
       "published": "Publicerat",
       "failed": "Inte publicerat"
+    },
+    "newTheme": {
+      "title": "Nytt tema",
+      "next": "Nästa",
+      "copied": "Kopierat. Klistra nu in det i chatten.",
+      "pictureCopied": "Bilden har kopierats. Klistra nu in den i chatten.",
+      "notCopied": "Webbläsaren tillät inte kopieringen",
+      "confirmLeave": "Temat är inte sparat än. Vill du lämna sidan ändå?",
+      "progress": "Steg {step} av {total}",
+      "steps": {
+        "find": "Hitta ett tema",
+        "prompt": "Fråga AI:n",
+        "answer": "Klistra in svaret",
+        "preview": "Förhandsgranskning",
+        "save": "Spara"
+      },
+      "headings": {
+        "find": "Vilket tema ska det nya likna?",
+        "prompt": "Ge uppgiften till en AI",
+        "answer": "Klistra in svaret från AI:n",
+        "preview": "Så här skulle din blogg se ut",
+        "save": "Spara temat"
+      },
+      "find": {
+        "help": "Välj ett gratis WordPress-tema. En AI-chatt som du själv väljer, till exempel ChatGPT, Claude eller Gemini, bygger sedan efter utseendet för din blogg. Du kopierar bara svaren hit.",
+        "label": "Sök WordPress-teman",
+        "placeholder": "Namn eller sökord",
+        "search": "Sök",
+        "results": "Hittade teman",
+        "installs": "används av {count} webbplatser",
+        "more": "Visa fler",
+        "nothing": "Inget tema hittades. Prova ett annat ord.",
+        "failed": "WordPress temakatalog svarar inte just nu. Försök igen senare eller ange själv ett tema här nedanför.",
+        "byHand": "Finns inte ditt tema med?",
+        "byHandHelp": "Ange det själv. Sedan visar du AI:n hur det ser ut med egna skärmbilder.",
+        "name": "Temats namn",
+        "address": "Adress till en webbplats som använder det",
+        "addressHelp": "Valfritt. Vissa AI-tjänster kan öppna webbplatsen och titta själva."
+      },
+      "prompt": {
+        "first": "Kopiera prompten för ”{name}” och klistra in den i en ny konversation med din AI.",
+        "copy": "Kopiera prompten",
+        "reading": "Läser temat …",
+        "noSource": "Temats stilmall kunde inte läsas. Prompten fungerar utan den, men resultatet blir mindre exakt.",
+        "show": "Visa prompten",
+        "picture": "Lägg till bilden av temat i samma meddelande, så att AI:n ser hur det ska se ut. Skicka inte meddelandet förrän båda finns med.",
+        "copyPicture": "Kopiera bilden",
+        "screenshots": "Lägg till skärmbilder av temat i samma meddelande, helst av startsidan och ett enskilt inlägg. Skicka inte meddelandet förrän de finns med.",
+        "back": "Skicka meddelandet. AI:n svarar med ett långt kodblock: kopiera det och kom tillbaka hit.",
+        "haveAnswer": "Jag har svaret",
+        "original": "Visa originalet"
+      },
+      "answer": {
+        "label": "Svaret från AI:n",
+        "help": "Det gör inget om det finns annan text runt koden.",
+        "checking": "Kontrollerar …",
+        "unusable": "Det här går inte att visa än",
+        "flaws": "Det fungerar, men allt stämmer inte än",
+        "good": "Allt är i sin ordning",
+        "look": "Titta på förhandsgranskningen",
+        "copyProblems": "Kopiera återkopplingen till AI:n"
+      },
+      "problems": {
+        "details": "Detaljer för AI:n",
+        "unreadable": "Det finns inget komplett tema i den här texten. Kopiera hela kodblocket; om det bryts av måste AI:n skicka det igen.",
+        "missing": "Något saknas.",
+        "unknown": "Det finns poster som programvaran inte känner till. De ignoreras.",
+        "value": "Vissa värden är inte giltiga.",
+        "address": "Temat vill hämta något från en annan webbplats. Det är inte tillåtet.",
+        "contrast": "En del text skulle bli svår att läsa mot bakgrunden.",
+        "hidden": "Något som dina läsare behöver skulle bli dolt.",
+        "class": "Vissa anvisningar för utseendet har ingen effekt.",
+        "font": "Ett typsnitt är inte tillgängligt."
+      },
+      "preview": {
+        "frameTitle": "Förhandsgranskning av bloggen med det nya temat",
+        "home": "Startsida",
+        "post": "Inlägg",
+        "page": "Sida",
+        "failed": "Förhandsgranskningen kunde inte skapas",
+        "keep": "Så vill jag ha det",
+        "attempts": "Versioner",
+        "attempt": "Version {number}",
+        "notes": "Vad AI:n säger om det",
+        "wishes": "Vad stämmer inte än?",
+        "wishesHelp": "Till exempel: menyn ska ligga till höger. Det som kontrollen har hittat följer med meddelandet.",
+        "copyWishes": "Kopiera meddelandet till AI:n",
+        "copyPicture": "Kopiera bild av förhandsgranskningen",
+        "pasteNext": "Klistra in nästa svar",
+        "newConversation": "Kopiera för en ny konversation"
+      },
+      "save": {
+        "name": "Temats namn",
+        "unusable": "Det namnet går inte att använda. Det behöver minst en bokstav eller siffra.",
+        "taken": "Det finns redan ett tema med det namnet.",
+        "use": "Använd det direkt",
+        "useHelp": "Annars hittar du det under Teman och kan välja det senare.",
+        "save": "Spara",
+        "saveAndUse": "Spara och använd"
+      }
     }
   }
 }

@@ -7,6 +7,11 @@ import { test } from 'node:test'
 // waits for it (`await useAsyncData`) keeps the one before it standing, and
 // the click seems to do nothing: it has to use `useLazyAsyncData` and show
 // that it is loading (LoadedScreen.vue).
+// Runs only in the iframe of the theme assistant, never as a screen. The
+// preview reports itself complete once everything in it has loaded, and the
+// assistant shows a progress bar over it until then.
+const IN_PREVIEW = [join('components', 'ThemeSamplePage.vue')]
+
 test('no screen of the administration waits for its data before it opens', () => {
   const root = new URL('../layers/editor/app/', import.meta.url)
   const waiting = ['pages', 'components', 'layouts', 'composables'].flatMap((folder) => {
@@ -15,5 +20,5 @@ test('no screen of the administration waits for its data before it opens', () =>
       .filter(name => /await\s+use(?:Lazy)?(?:AsyncData|Fetch)\b/.test(readFileSync(new URL(join(folder, name).replaceAll('\\', '/').replaceAll('[', '%5B').replaceAll(']', '%5D'), root), 'utf8')))
       .map(name => join(folder, name))
   })
-  assert.deepEqual(waiting, [])
+  assert.deepEqual(waiting.filter(name => !IN_PREVIEW.includes(name)), [])
 })

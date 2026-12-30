@@ -642,7 +642,8 @@
       "importStarted": "Import pornit",
       "imported": "Blog importat din WordPress",
       "publishingChanged": "S-a schimbat cine poate publica",
-      "released": "Au fost publicate modificările celorlalți"
+      "released": "Au fost publicate modificările celorlalți",
+      "themeCreated": "Temă creată: „{title}”"
     },
     "categories": {
       "tree": "Arborele categoriilor",
@@ -840,6 +841,106 @@
       "help": "Ciornele rămân ciorne. Orice salvezi data viitoare pune online și aceste modificări.",
       "published": "Publicat",
       "failed": "Nepublicat"
+    },
+    "newTheme": {
+      "title": "Temă nouă",
+      "next": "Înainte",
+      "copied": "Copiat. Acum lipește textul în chat.",
+      "pictureCopied": "Imaginea a fost copiată. Acum lipește-o în chat.",
+      "notCopied": "Browserul nu a permis copierea",
+      "confirmLeave": "Tema nu este încă salvată. Pleci totuși?",
+      "progress": "Pasul {step} din {total}",
+      "steps": {
+        "find": "Găsește o temă",
+        "prompt": "Întreabă IA",
+        "answer": "Lipește răspunsul",
+        "preview": "Previzualizare",
+        "save": "Salvează"
+      },
+      "headings": {
+        "find": "Cu ce temă să semene cea nouă?",
+        "prompt": "Încredințează sarcina unei IA",
+        "answer": "Lipește răspunsul IA",
+        "preview": "Așa ar arăta blogul tău",
+        "save": "Salvează tema"
+      },
+      "find": {
+        "help": "Alege o temă WordPress gratuită. Un chat cu IA ales de tine, de exemplu ChatGPT, Claude sau Gemini, îi reconstruiește apoi aspectul pentru blogul tău. Tu doar copiezi aici răspunsurile lui.",
+        "label": "Caută teme WordPress",
+        "placeholder": "Nume sau cuvânt-cheie",
+        "search": "Caută",
+        "results": "Teme găsite",
+        "installs": "site-uri care o folosesc: {count}",
+        "more": "Arată mai multe",
+        "nothing": "Nu s-a găsit nicio temă. Încearcă alt cuvânt.",
+        "failed": "Directorul de teme WordPress nu răspunde acum. Încearcă mai târziu sau indică tu o temă mai jos.",
+        "byHand": "Tema ta nu este aici?",
+        "byHandHelp": "Indic-o tu. Apoi îi arăți IA cum arată, cu propriile capturi de ecran.",
+        "name": "Numele temei",
+        "address": "Adresa unui site care o folosește",
+        "addressHelp": "Opțional. Unele IA pot deschide site-ul și se pot uita singure."
+      },
+      "prompt": {
+        "first": "Copiază promptul pentru „{name}” și lipește-l într-o conversație nouă din chatul tău cu IA.",
+        "copy": "Copiază promptul",
+        "reading": "Se citește tema…",
+        "noSource": "Foaia de stil a temei nu a putut fi citită. Promptul funcționează și fără ea, dar rezultatul va fi mai puțin exact.",
+        "show": "Arată promptul",
+        "picture": "Adaugă imaginea temei în același mesaj, ca IA să vadă cum trebuie să arate. Nu trimite mesajul până nu conține ambele.",
+        "copyPicture": "Copiază imaginea",
+        "screenshots": "Adaugă în același mesaj capturi de ecran ale temei, ideal cu prima pagină și cu un articol. Nu trimite mesajul până nu sunt în el.",
+        "back": "Trimite mesajul. IA răspunde cu un bloc lung de cod: copiază-l și revino aici.",
+        "haveAnswer": "Am răspunsul",
+        "original": "Vezi originalul"
+      },
+      "answer": {
+        "label": "Răspunsul IA",
+        "help": "Nu contează dacă în jurul codului mai există și alt text.",
+        "checking": "Se verifică…",
+        "unusable": "Încă nu se poate afișa",
+        "flaws": "Funcționează, dar nu e totul în regulă încă",
+        "good": "Totul este în regulă",
+        "look": "Vezi previzualizarea",
+        "copyProblems": "Copiază observațiile pentru IA"
+      },
+      "problems": {
+        "details": "Detalii pentru IA",
+        "unreadable": "În acest text nu există o temă completă. Copiază tot blocul de cod; dacă se întrerupe, IA trebuie să îl trimită din nou.",
+        "missing": "Lipsește ceva.",
+        "unknown": "Există intrări pe care acest software nu le cunoaște. Sunt ignorate.",
+        "value": "Unele valori nu sunt valide.",
+        "address": "Tema vrea să încarce ceva de pe alt site. Acest lucru nu este permis.",
+        "contrast": "O parte din text ar fi greu de citit pe fundalul său.",
+        "hidden": "O parte de care au nevoie cititorii tăi ar fi ascunsă.",
+        "class": "Unele instrucțiuni pentru aspect nu au niciun efect.",
+        "font": "Un font nu este disponibil."
+      },
+      "preview": {
+        "frameTitle": "Previzualizarea blogului cu tema nouă",
+        "home": "Prima pagină",
+        "post": "Articol",
+        "page": "Pagină",
+        "failed": "Previzualizarea nu a putut fi creată",
+        "keep": "Îmi place așa",
+        "attempts": "Versiuni",
+        "attempt": "Versiunea {number}",
+        "notes": "Ce spune IA despre ea",
+        "wishes": "Ce nu este încă în regulă?",
+        "wishesHelp": "De exemplu: meniul să fie în dreapta. Ce a găsit verificarea se trimite împreună cu mesajul.",
+        "copyWishes": "Copiază mesajul pentru IA",
+        "copyPicture": "Copiază imaginea previzualizării",
+        "pasteNext": "Lipește următorul răspuns",
+        "newConversation": "Copiază pentru o conversație nouă"
+      },
+      "save": {
+        "name": "Numele temei",
+        "unusable": "Acest nume nu poate fi folosit. Are nevoie de cel puțin o literă sau o cifră.",
+        "taken": "Există deja o temă cu acest nume.",
+        "use": "Folosește-o imediat",
+        "useHelp": "Altfel o găsești la Teme și o poți alege mai târziu.",
+        "save": "Salvează",
+        "saveAndUse": "Salvează și folosește"
+      }
     }
   }
 }

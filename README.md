@@ -314,6 +314,8 @@ The editor is an administration in the manner of the WordPress admin: a side men
 | `/page/<slug>` | one page; `/page/new` starts a new one |
 | `/sidebar` | the boxes of the sidebar |
 | `/themes` | the themes to choose from, where there are several |
+| `/themes/new` | a new theme with the help of an AI chat, see [below](#a-theme-with-the-help-of-an-ai) |
+| `/themes/preview` | the blog in a theme that is not saved yet, shown in an iframe by the screen above |
 | `/menu` | the main menu, with its labels in every language |
 | `/settings`, `/settings/languages`, `/settings/channels` | forms for `settings.yml` |
 | `/import` | the import of a WordPress blog |
@@ -583,11 +585,27 @@ The software ships six looks, each a folder under `themes/`:
 
 **More themes of your own.** A blog keeps them in the folder `themes/`, one folder each (`themes/winter`, `themes/classic`); they appear in the choice beside those of the software. A theme of the blog wins over one of the software with the same name. `layers({ themes: './looks' })` names another folder.
 
-**The picture.** A file `screenshot.webp` (or `.avif`, `.png`, `.jpg`) in the folder of a theme, best 800 × 600. The administration finds the themes and their pictures while it is built, so a new theme shows in the choice after the next build of the administration; `--one-project` and `ignore-build.mjs` see to that.
+**The picture.** A file `screenshot.webp` (or `.avif`, `.png`, `.jpg`) in the folder of a theme, best 800 × 600. The administration finds the themes and their pictures while it is built, so a new theme shows in the choice after the next build of the administration; `--one-project` and `ignore-build.mjs` see to that. One made with the assistant shows at once.
 
 The pictures of the themes that ship with the software show each of them with the same small blog. Its photos come from [StockSnap](https://stocksnap.io) under CC0, by Bernard Spragg, Ian Schneider, Thomas Tucker and Freestocks.org.
 
 **Trying a look.** `GITPRESS_THEME=graphene npm run dev` builds with that theme whatever the settings say, without a commit.
+
+## A theme with the help of an AI
+
+“New theme” on the screen “Themes” leads to a look of one's own without a line of code: an AI chat such as ChatGPT, Claude or Gemini rebuilds the look of a WordPress theme. The software has no connection to any AI and needs no key; the user carries the messages by copy and paste.
+
+1. **Find a theme.** The search goes through the free themes of the directory of WordPress. A theme that is not there is named by hand.
+2. **Ask the AI.** The prompt explains the format, brings the stylesheet of the theme and a complete example; the picture of the theme is copied with a second button.
+3. **Paste the answer.** It is checked at once: is it complete, do all classes exist, can everything be read, does nothing readers need disappear? What is wrong can be copied as an answer to the AI.
+4. **Preview.** The blog itself in the new look: home page, post and page, wide and narrow. What does not fit yet goes back to the AI as a message, together with what the browser measured. Every version stays at hand.
+5. **Save**, and on request use it right away. That is one commit.
+
+What is saved is data, not code: `themes/<name>/theme.json`, with a picture beside it. The build makes the theme from it (`theme-build.mjs`, into `.data/themes/`). Only what `theme-format.mjs` lists gets into it: values, classes and rules for the elements of a text, no addresses and no scripts. A file the build cannot use is named in its log, and the blog keeps its usual look.
+
+The administration asks the directory of WordPress, its image service and Google Fonts through its own server (`server/api/themes/`), so the browser contacts none of them. The preview makes the stylesheet with Tailwind in the browser.
+
+A theme made this way can be turned into one to write by hand: copy the folder of the same name from `.data/themes/` over it after a build, delete `theme.json`, and adjust the first `@source` line.
 
 ## Creating a theme
 

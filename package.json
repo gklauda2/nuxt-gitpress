@@ -39,6 +39,8 @@
     "bin",
     "index.mjs",
     "theme-choice.mjs",
+    "theme-format.mjs",
+    "theme-build.mjs",
     "languages.mjs",
     "languageNames.mjs",
     "index.d.ts",

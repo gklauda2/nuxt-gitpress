@@ -12,11 +12,14 @@ const own = useLanguageCode()
 const links = useLanguageLinks()
 const { chosen, remember } = useLanguageChoice()
 
+// Nobody arrives in the preview of a theme.
+const preview = inject(SHOWN_ADDRESS, undefined)
+
 const offered = ref<Locale>()
 const link = computed(() => links.value.find(entry => entry.code === offered.value))
 
 onMounted(async () => {
-  if (chosen()) return
+  if (preview || chosen()) return
   const wanted = preferredLanguage(navigator.languages ?? [navigator.language], blogLanguages)
   if (!wanted || wanted === own.value) return
   // The texts of the other language are not part of this page.

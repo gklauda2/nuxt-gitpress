@@ -642,7 +642,8 @@
       "importStarted": "Import started",
       "imported": "Blog imported from WordPress",
       "publishingChanged": "Changed who may publish",
-      "released": "Published the changes of others"
+      "released": "Published the changes of others",
+      "themeCreated": "Created theme “{title}”"
     },
     "categories": {
       "tree": "Tree of the categories",
@@ -840,6 +841,106 @@
       "help": "Drafts stay drafts. Whatever you save next also puts this online.",
       "published": "Published",
       "failed": "Not published"
+    },
+    "newTheme": {
+      "title": "New theme",
+      "next": "Next",
+      "copied": "Copied. Now paste it into the chat.",
+      "pictureCopied": "Picture copied. Now paste it into the chat.",
+      "notCopied": "The browser did not allow copying",
+      "confirmLeave": "The theme is not saved yet. Leave anyway?",
+      "progress": "Step {step} of {total}",
+      "steps": {
+        "find": "Find a theme",
+        "prompt": "Ask the AI",
+        "answer": "Paste the answer",
+        "preview": "Preview",
+        "save": "Save"
+      },
+      "headings": {
+        "find": "Which theme should the new one look like?",
+        "prompt": "Give the task to an AI",
+        "answer": "Paste the answer of the AI",
+        "preview": "This is how your blog would look",
+        "save": "Save the theme"
+      },
+      "find": {
+        "help": "Choose a free WordPress theme. An AI chat of your choice, such as ChatGPT, Claude or Gemini, then rebuilds its look for your blog. You only copy its answers back here.",
+        "label": "Search WordPress themes",
+        "placeholder": "Name or keyword",
+        "search": "Search",
+        "results": "Themes found",
+        "installs": "used by {count} sites",
+        "more": "Show more",
+        "nothing": "No theme found. Try another word.",
+        "failed": "The WordPress theme directory does not answer right now. Try again later, or name a theme yourself below.",
+        "byHand": "Is your theme not there?",
+        "byHandHelp": "Name it yourself. You then show the AI what it looks like with your own screenshots.",
+        "name": "Name of the theme",
+        "address": "Address of a site that uses it",
+        "addressHelp": "Optional. Some AIs can open the site and look for themselves."
+      },
+      "prompt": {
+        "first": "Copy the prompt for “{name}” and paste it into a new conversation with your AI.",
+        "copy": "Copy the prompt",
+        "reading": "Reading the theme …",
+        "noSource": "The stylesheet of the theme could not be read. The prompt works without it, but the result will be less exact.",
+        "show": "Show the prompt",
+        "picture": "Add the picture of the theme to the same message, so that the AI sees what it should look like. Do not send the message before both are in it.",
+        "copyPicture": "Copy the picture",
+        "screenshots": "Add screenshots of the theme to the same message, ideally the home page and a single post. Do not send the message before they are in it.",
+        "back": "Send the message. The AI answers with a long block of code: copy it and come back here.",
+        "haveAnswer": "I have the answer",
+        "original": "View the original"
+      },
+      "answer": {
+        "label": "Answer of the AI",
+        "help": "It does not matter if there is other text around the code.",
+        "checking": "Checking …",
+        "unusable": "This cannot be shown yet",
+        "flaws": "This works, but not everything is right yet",
+        "good": "Everything is fine",
+        "look": "Look at the preview",
+        "copyProblems": "Copy the feedback for the AI"
+      },
+      "problems": {
+        "details": "Details for the AI",
+        "unreadable": "There is no complete theme in this text. Copy the whole block of code; if it breaks off, the AI has to send it again.",
+        "missing": "Something is missing.",
+        "unknown": "There are entries this software does not know. They are ignored.",
+        "value": "Some values are not valid.",
+        "address": "The theme wants to load something from another website. That is not allowed.",
+        "contrast": "Some text would be hard to read against its background.",
+        "hidden": "A part your readers need would be hidden.",
+        "class": "Some instructions for the look have no effect.",
+        "font": "A font is not available."
+      },
+      "preview": {
+        "frameTitle": "Preview of the blog in the new theme",
+        "home": "Home page",
+        "post": "Post",
+        "page": "Page",
+        "failed": "The preview could not be made",
+        "keep": "I like it",
+        "attempts": "Versions",
+        "attempt": "Version {number}",
+        "notes": "What the AI says about it",
+        "wishes": "What is not right yet?",
+        "wishesHelp": "For example: the menu should be on the right. What the check has found goes with the message.",
+        "copyWishes": "Copy the message for the AI",
+        "copyPicture": "Copy a picture of the preview",
+        "pasteNext": "Paste the next answer",
+        "newConversation": "Copy for a new conversation"
+      },
+      "save": {
+        "name": "Name of the theme",
+        "unusable": "This name does not work. It needs at least one letter or digit.",
+        "taken": "There is already a theme with this name.",
+        "use": "Use it right away",
+        "useHelp": "Otherwise you will find it under Themes and can choose it later.",
+        "save": "Save",
+        "saveAndUse": "Save and use"
+      }
     }
   }
 }

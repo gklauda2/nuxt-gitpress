@@ -6,6 +6,8 @@ import type { LoadedSettings, StoredSettings } from '../composables/useSettingsS
 // writes that file as one commit and leaves the rest of it alone.
 const props = defineProps<{
   loaded: LoadedSettings
+  // Saved since the administration was built.
+  added: ThemeChoice[]
 }>()
 
 const { t } = useI18n()
@@ -17,14 +19,17 @@ const stored = ref<StoredSettings>(props.loaded.stored)
 
 // As the build of the administration found them (modules/themes.ts): the
 // themes of the software and those of the blog.
-const themes = useRuntimeConfig().public.themes as ThemeChoice[]
 const base = useRuntimeConfig().app.baseURL.replace(/\/+$/, '')
+const themes: ThemeChoice[] = [
+  // A file the administration serves itself: under the path it lives at.
+  ...(useRuntimeConfig().public.themes as ThemeChoice[]).map(theme => ({ ...theme, preview: theme.preview && `${base}${theme.preview}` })),
+  ...props.added
+]
 const items = computed(() => {
   const known = themes.map(theme => ({
     value: theme.name,
     label: theme.name ? theme.label : t('editor.settings.fields.themeOwn'),
-    // A file the administration serves itself: under the path it lives at.
-    preview: theme.preview ? `${base}${theme.preview}` : ''
+    preview: theme.preview
   }))
   // A name in the file that no folder answers to stays selectable, so that
   // opening the screen does not change it.
@@ -64,6 +69,15 @@ const { dirty, saving, saveHint, saveDisabled, save } = useDraftSession({
     </template>
 
     <template #actions>
+      <UButton
+        icon="i-lucide-plus"
+        size="sm"
+        color="neutral"
+        variant="outline"
+        to="/themes/new"
+      >
+        {{ t('editor.newTheme.title') }}
+      </UButton>
       <UTooltip :text="saveHint">
         <span>
           <UButton

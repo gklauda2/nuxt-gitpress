@@ -30,6 +30,18 @@ export function themeOfSettings(text) {
   return THEME_NAME.test(name) ? name : undefined
 }
 
+/** The title in the text of a `theme.json`, otherwise one made of its name. */
+export function themeTitle(text, name) {
+  try {
+    const { title } = JSON.parse(text)
+    if (typeof title === 'string' && title.trim()) return title.trim().slice(0, 60)
+  }
+  catch {
+    // Not readable: the name of the folder will do.
+  }
+  return themeLabel(name)
+}
+
 /** How a theme is called in the choice: `twenty-twelve` becomes "Twenty Twelve". */
 export function themeLabel(name) {
   return String(name).split('-').filter(Boolean).map(word => word[0].toUpperCase() + word.slice(1)).join(' ')

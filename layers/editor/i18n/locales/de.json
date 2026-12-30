@@ -642,7 +642,8 @@
       "importStarted": "Import gestartet",
       "imported": "Blog aus WordPress importiert",
       "publishingChanged": "Geändert, wer veröffentlichen darf",
-      "released": "Änderungen der anderen veröffentlicht"
+      "released": "Änderungen der anderen veröffentlicht",
+      "themeCreated": "Theme „{title}“ angelegt"
     },
     "categories": {
       "tree": "Kategorienbaum",
@@ -840,6 +841,106 @@
       "help": "Entwürfe bleiben Entwürfe. Auch was du als Nächstes speicherst, stellt das hier online.",
       "published": "Veröffentlicht",
       "failed": "Nicht veröffentlicht"
+    },
+    "newTheme": {
+      "title": "Neues Theme",
+      "next": "Weiter",
+      "copied": "Kopiert. Füge es jetzt in den Chat ein.",
+      "pictureCopied": "Bild kopiert. Füge es jetzt in den Chat ein.",
+      "notCopied": "Der Browser hat das Kopieren nicht erlaubt",
+      "confirmLeave": "Das Theme ist noch nicht gespeichert. Trotzdem verlassen?",
+      "progress": "Schritt {step} von {total}",
+      "steps": {
+        "find": "Theme finden",
+        "prompt": "KI fragen",
+        "answer": "Antwort einfügen",
+        "preview": "Vorschau",
+        "save": "Speichern"
+      },
+      "headings": {
+        "find": "Welchem Theme soll das neue ähneln?",
+        "prompt": "Übergib die Aufgabe einer KI",
+        "answer": "Füge die Antwort der KI ein",
+        "preview": "So würde dein Blog aussehen",
+        "save": "Theme speichern"
+      },
+      "find": {
+        "help": "Wähle ein kostenloses WordPress-Theme. Ein KI-Chat deiner Wahl, etwa ChatGPT, Claude oder Gemini, baut sein Aussehen dann für deinen Blog nach. Du kopierst nur seine Antworten hierher zurück.",
+        "label": "WordPress-Themes durchsuchen",
+        "placeholder": "Name oder Stichwort",
+        "search": "Suchen",
+        "results": "Gefundene Themes",
+        "installs": "auf {count} Websites genutzt",
+        "more": "Mehr anzeigen",
+        "nothing": "Kein Theme gefunden. Versuche ein anderes Wort.",
+        "failed": "Das Theme-Verzeichnis von WordPress antwortet gerade nicht. Versuche es später erneut oder nenne unten selbst ein Theme.",
+        "byHand": "Dein Theme ist nicht dabei?",
+        "byHandHelp": "Nenne es selbst. Wie es aussieht, zeigst du der KI dann mit eigenen Screenshots.",
+        "name": "Name des Themes",
+        "address": "Adresse einer Website, die es nutzt",
+        "addressHelp": "Freiwillig. Manche KIs können die Seite öffnen und selbst nachsehen."
+      },
+      "prompt": {
+        "first": "Kopiere den Prompt für „{name}“ und füge ihn in eine neue Unterhaltung mit deiner KI ein.",
+        "copy": "Prompt kopieren",
+        "reading": "Das Theme wird gelesen …",
+        "noSource": "Das Stylesheet des Themes konnte nicht gelesen werden. Der Prompt funktioniert auch ohne, das Ergebnis wird aber weniger genau.",
+        "show": "Prompt anzeigen",
+        "picture": "Füge das Bild des Themes in dieselbe Nachricht ein, damit die KI sieht, wie es aussehen soll. Sende die Nachricht erst ab, wenn beides darin ist.",
+        "copyPicture": "Bild kopieren",
+        "screenshots": "Füge Screenshots des Themes in dieselbe Nachricht ein, am besten von der Startseite und von einem einzelnen Beitrag. Sende die Nachricht erst ab, wenn sie darin sind.",
+        "back": "Sende die Nachricht ab. Die KI antwortet mit einem langen Codeblock: Kopiere ihn und komm hierher zurück.",
+        "haveAnswer": "Ich habe die Antwort",
+        "original": "Original ansehen"
+      },
+      "answer": {
+        "label": "Antwort der KI",
+        "help": "Es macht nichts, wenn rund um den Code noch anderer Text steht.",
+        "checking": "Wird geprüft …",
+        "unusable": "Das lässt sich noch nicht anzeigen",
+        "flaws": "Das funktioniert, aber noch stimmt nicht alles",
+        "good": "Alles in Ordnung",
+        "look": "Vorschau ansehen",
+        "copyProblems": "Rückmeldung für die KI kopieren"
+      },
+      "problems": {
+        "details": "Einzelheiten für die KI",
+        "unreadable": "In diesem Text steckt kein vollständiges Theme. Kopiere den ganzen Codeblock; bricht er ab, muss die KI ihn noch einmal senden.",
+        "missing": "Es fehlt etwas.",
+        "unknown": "Es gibt Einträge, die diese Software nicht kennt. Sie werden ignoriert.",
+        "value": "Einige Werte sind nicht gültig.",
+        "address": "Das Theme will etwas von einer anderen Website laden. Das ist nicht erlaubt.",
+        "contrast": "Mancher Text wäre auf seinem Hintergrund schwer zu lesen.",
+        "hidden": "Etwas, das deine Leser brauchen, wäre versteckt.",
+        "class": "Einige Angaben zum Aussehen haben keine Wirkung.",
+        "font": "Eine Schrift ist nicht verfügbar."
+      },
+      "preview": {
+        "frameTitle": "Vorschau des Blogs im neuen Theme",
+        "home": "Startseite",
+        "post": "Beitrag",
+        "page": "Seite",
+        "failed": "Die Vorschau konnte nicht erstellt werden",
+        "keep": "So gefällt es mir",
+        "attempts": "Versionen",
+        "attempt": "Version {number}",
+        "notes": "Was die KI dazu sagt",
+        "wishes": "Was passt noch nicht?",
+        "wishesHelp": "Zum Beispiel: Das Menü soll rechts stehen. Was die Prüfung gefunden hat, geht mit der Nachricht mit.",
+        "copyWishes": "Nachricht für die KI kopieren",
+        "copyPicture": "Bild der Vorschau kopieren",
+        "pasteNext": "Nächste Antwort einfügen",
+        "newConversation": "Für neue Unterhaltung kopieren"
+      },
+      "save": {
+        "name": "Name des Themes",
+        "unusable": "Dieser Name geht nicht. Er braucht mindestens einen Buchstaben oder eine Ziffer.",
+        "taken": "Ein Theme mit diesem Namen gibt es schon.",
+        "use": "Gleich verwenden",
+        "useHelp": "Sonst findest du es unter Themes und kannst es später wählen.",
+        "save": "Speichern",
+        "saveAndUse": "Speichern und verwenden"
+      }
     }
   }
 }

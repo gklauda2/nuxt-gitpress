@@ -642,7 +642,8 @@
       "importStarted": "Rozpoczęto import",
       "imported": "Zaimportowano blog z WordPressa",
       "publishingChanged": "Zmieniono, kto może publikować",
-      "released": "Opublikowano zmiany innych osób"
+      "released": "Opublikowano zmiany innych osób",
+      "themeCreated": "Utworzono motyw „{title}”"
     },
     "categories": {
       "tree": "Drzewo kategorii",
@@ -840,6 +841,106 @@
       "help": "Szkice pozostają szkicami. Cokolwiek zapiszesz następnym razem, opublikuje też te zmiany.",
       "published": "Opublikowano",
       "failed": "Nie opublikowano"
+    },
+    "newTheme": {
+      "title": "Nowy motyw",
+      "next": "Dalej",
+      "copied": "Skopiowano. Teraz wklej to do czatu.",
+      "pictureCopied": "Skopiowano obrazek. Teraz wklej go do czatu.",
+      "notCopied": "Przeglądarka nie pozwoliła na kopiowanie",
+      "confirmLeave": "Motyw nie jest jeszcze zapisany. Opuścić stronę mimo to?",
+      "progress": "Krok {step} z {total}",
+      "steps": {
+        "find": "Znajdź motyw",
+        "prompt": "Zapytaj AI",
+        "answer": "Wklej odpowiedź",
+        "preview": "Podgląd",
+        "save": "Zapisz"
+      },
+      "headings": {
+        "find": "Do którego motywu ma być podobny nowy?",
+        "prompt": "Zleć zadanie sztucznej inteligencji",
+        "answer": "Wklej odpowiedź AI",
+        "preview": "Tak wyglądałby twój blog",
+        "save": "Zapisz motyw"
+      },
+      "find": {
+        "help": "Wybierz darmowy motyw WordPressa. Następnie wybrany przez ciebie czat AI, na przykład ChatGPT, Claude lub Gemini, odtworzy jego wygląd dla twojego bloga. Ty tylko kopiujesz tutaj jego odpowiedzi.",
+        "label": "Szukaj motywów WordPressa",
+        "placeholder": "Nazwa lub słowo kluczowe",
+        "search": "Szukaj",
+        "results": "Znalezione motywy",
+        "installs": "używany w {count} witrynach",
+        "more": "Pokaż więcej",
+        "nothing": "Nie znaleziono motywu. Spróbuj innego słowa.",
+        "failed": "Katalog motywów WordPressa teraz nie odpowiada. Spróbuj później albo podaj motyw samodzielnie poniżej.",
+        "byHand": "Nie ma tu twojego motywu?",
+        "byHandHelp": "Podaj go samodzielnie. Jego wygląd pokażesz potem AI na własnych zrzutach ekranu.",
+        "name": "Nazwa motywu",
+        "address": "Adres witryny, która go używa",
+        "addressHelp": "Opcjonalnie. Niektóre AI potrafią otworzyć witrynę i same ją obejrzeć."
+      },
+      "prompt": {
+        "first": "Skopiuj prompt dla „{name}” i wklej go do nowej rozmowy ze swoją AI.",
+        "copy": "Kopiuj prompt",
+        "reading": "Odczytywanie motywu …",
+        "noSource": "Nie udało się odczytać arkusza stylów motywu. Prompt działa i bez niego, ale efekt będzie mniej dokładny.",
+        "show": "Pokaż prompt",
+        "picture": "Dodaj obrazek motywu do tej samej wiadomości, aby AI widziała, jak ma to wyglądać. Nie wysyłaj wiadomości, zanim nie będzie w niej jednego i drugiego.",
+        "copyPicture": "Kopiuj obrazek",
+        "screenshots": "Dodaj do tej samej wiadomości zrzuty ekranu motywu, najlepiej strony głównej i pojedynczego wpisu. Nie wysyłaj wiadomości, zanim ich w niej nie będzie.",
+        "back": "Wyślij wiadomość. AI odpowie długim blokiem kodu: skopiuj go i wróć tutaj.",
+        "haveAnswer": "Mam odpowiedź",
+        "original": "Zobacz oryginał"
+      },
+      "answer": {
+        "label": "Odpowiedź AI",
+        "help": "Nie szkodzi, jeśli wokół kodu jest jeszcze inny tekst.",
+        "checking": "Sprawdzanie …",
+        "unusable": "Tego nie da się jeszcze pokazać",
+        "flaws": "To działa, ale nie wszystko jest jeszcze w porządku",
+        "good": "Wszystko w porządku",
+        "look": "Zobacz podgląd",
+        "copyProblems": "Kopiuj uwagi dla AI"
+      },
+      "problems": {
+        "details": "Szczegóły dla AI",
+        "unreadable": "W tym tekście nie ma kompletnego motywu. Skopiuj cały blok kodu; jeśli się urywa, AI musi wysłać go jeszcze raz.",
+        "missing": "Czegoś brakuje.",
+        "unknown": "Są tu pozycje, których to oprogramowanie nie zna. Zostaną pominięte.",
+        "value": "Niektóre wartości są nieprawidłowe.",
+        "address": "Motyw chce wczytać coś z innej witryny. To niedozwolone.",
+        "contrast": "Część tekstu byłaby słabo czytelna na swoim tle.",
+        "hidden": "Element potrzebny czytelnikom byłby ukryty.",
+        "class": "Niektóre instrukcje dotyczące wyglądu nie dają żadnego efektu.",
+        "font": "Jedna z czcionek jest niedostępna."
+      },
+      "preview": {
+        "frameTitle": "Podgląd bloga w nowym motywie",
+        "home": "Strona główna",
+        "post": "Wpis",
+        "page": "Strona",
+        "failed": "Nie udało się utworzyć podglądu",
+        "keep": "Tak mi się podoba",
+        "attempts": "Wersje",
+        "attempt": "Wersja {number}",
+        "notes": "Co mówi o tym AI",
+        "wishes": "Co jeszcze jest nie tak?",
+        "wishesHelp": "Na przykład: menu powinno być po prawej. To, co wykryło sprawdzenie, zostanie dołączone do wiadomości.",
+        "copyWishes": "Kopiuj wiadomość dla AI",
+        "copyPicture": "Kopiuj obrazek podglądu",
+        "pasteNext": "Wklej następną odpowiedź",
+        "newConversation": "Kopiuj do nowej rozmowy"
+      },
+      "save": {
+        "name": "Nazwa motywu",
+        "unusable": "Ta nazwa się nie nadaje. Musi zawierać co najmniej jedną literę lub cyfrę.",
+        "taken": "Motyw o tej nazwie już istnieje.",
+        "use": "Użyj od razu",
+        "useHelp": "W przeciwnym razie znajdziesz go w sekcji Motywy i wybierzesz później.",
+        "save": "Zapisz",
+        "saveAndUse": "Zapisz i użyj"
+      }
     }
   }
 }

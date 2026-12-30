@@ -642,7 +642,8 @@
       "importStarted": "開始匯入",
       "imported": "從 WordPress 匯入網誌",
       "publishingChanged": "修改可發佈的人",
-      "released": "發佈其他人的變更"
+      "released": "發佈其他人的變更",
+      "themeCreated": "新增佈景主題「{title}」"
     },
     "categories": {
       "tree": "分類階層",
@@ -840,6 +841,106 @@
       "help": "草稿仍是草稿。您下次無論儲存什麼，這些變更也會一併上線。",
       "published": "已發佈",
       "failed": "未能發佈"
+    },
+    "newTheme": {
+      "title": "新增佈景主題",
+      "next": "下一步",
+      "copied": "已複製。現在請貼到對話中。",
+      "pictureCopied": "圖片已複製。現在請貼到對話中。",
+      "notCopied": "瀏覽器不允許複製",
+      "confirmLeave": "佈景主題尚未儲存。仍要離開嗎？",
+      "progress": "第 {step} 步，共 {total} 步",
+      "steps": {
+        "find": "挑選佈景主題",
+        "prompt": "詢問 AI",
+        "answer": "貼上回答",
+        "preview": "預覽",
+        "save": "儲存"
+      },
+      "headings": {
+        "find": "新的佈景主題要像哪一個？",
+        "prompt": "把任務交給 AI",
+        "answer": "貼上 AI 的回答",
+        "preview": "您的網誌看起來會是這樣",
+        "save": "儲存佈景主題"
+      },
+      "find": {
+        "help": "挑選一個免費的 WordPress 佈景主題。接著由您選擇的 AI 對話工具（例如 ChatGPT、Claude 或 Gemini）為您的網誌重現它的外觀。您只要把它的回答複製回這裡即可。",
+        "label": "搜尋 WordPress 佈景主題",
+        "placeholder": "名稱或關鍵字",
+        "search": "搜尋",
+        "results": "找到的佈景主題",
+        "installs": "{count} 個網站正在使用",
+        "more": "顯示更多",
+        "nothing": "找不到佈景主題。請換個詞試試。",
+        "failed": "WordPress 佈景主題目錄目前沒有回應。請稍後再試，或在下方自行填寫佈景主題。",
+        "byHand": "找不到您要的佈景主題？",
+        "byHandHelp": "自行填寫名稱。接著用您自己的螢幕截圖讓 AI 看看它的樣子。",
+        "name": "佈景主題名稱",
+        "address": "使用此佈景主題的網站網址",
+        "addressHelp": "選填。有些 AI 可以開啟網站自行查看。"
+      },
+      "prompt": {
+        "first": "複製「{name}」的提示詞，貼到與 AI 的新對話中。",
+        "copy": "複製提示詞",
+        "reading": "正在讀取佈景主題……",
+        "noSource": "無法讀取此佈景主題的樣式表。沒有它提示詞仍可使用，但結果會較不精確。",
+        "show": "顯示提示詞",
+        "picture": "請把佈景主題的圖片加到同一則訊息中，讓 AI 看到應有的樣子。兩者都放入後再傳送。",
+        "copyPicture": "複製圖片",
+        "screenshots": "請把佈景主題的螢幕截圖加到同一則訊息中，最好包含首頁和一篇文章。放入截圖後再傳送。",
+        "back": "傳送訊息。AI 會回覆一大段程式碼：複製它，然後回到這裡。",
+        "haveAnswer": "我拿到回答了",
+        "original": "檢視原始佈景主題"
+      },
+      "answer": {
+        "label": "AI 的回答",
+        "help": "程式碼前後有其他文字也沒關係。",
+        "checking": "正在檢查……",
+        "unusable": "目前還無法顯示",
+        "flaws": "可以使用，但還有些地方不太對",
+        "good": "一切正常",
+        "look": "查看預覽",
+        "copyProblems": "複製給 AI 的意見"
+      },
+      "problems": {
+        "details": "給 AI 的詳細資訊",
+        "unreadable": "這段文字中沒有完整的佈景主題。請複製整段程式碼；如果中途斷掉，必須請 AI 重新傳送。",
+        "missing": "缺少某些內容。",
+        "unknown": "有些項目本軟體無法辨識，將予以忽略。",
+        "value": "有些值無效。",
+        "address": "此佈景主題想從其他網站載入內容。這是不允許的。",
+        "contrast": "有些文字在其背景上會難以閱讀。",
+        "hidden": "讀者需要的某個部分會被隱藏。",
+        "class": "有些外觀指令沒有作用。",
+        "font": "有一種字型無法使用。"
+      },
+      "preview": {
+        "frameTitle": "套用新佈景主題的網誌預覽",
+        "home": "首頁",
+        "post": "文章",
+        "page": "頁面",
+        "failed": "無法產生預覽",
+        "keep": "我喜歡",
+        "attempts": "版本",
+        "attempt": "版本 {number}",
+        "notes": "AI 對此的說明",
+        "wishes": "還有哪裡不滿意？",
+        "wishesHelp": "例如：選單應該在右側。檢查發現的問題會隨訊息一起送出。",
+        "copyWishes": "複製給 AI 的訊息",
+        "copyPicture": "複製預覽圖片",
+        "pasteNext": "貼上下一個回答",
+        "newConversation": "複製到新對話使用"
+      },
+      "save": {
+        "name": "佈景主題名稱",
+        "unusable": "這個名稱無法使用。至少需要一個文字或數字。",
+        "taken": "已經有同名的佈景主題。",
+        "use": "立即使用",
+        "useHelp": "否則您可以在「佈景主題」中找到它，之後再選用。",
+        "save": "儲存",
+        "saveAndUse": "儲存並使用"
+      }
     }
   }
 }

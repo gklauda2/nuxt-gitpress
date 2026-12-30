@@ -1,0 +1,213 @@
+{
+ "title": "Hiero",
+ "basedOn": "WordPress theme Hiero",
+ "menuMode": "slideover",
+ "menuSide": "left",
+ "postOrientation": "vertical",
+ "postTiles": false,
+ "fonts": {
+  "body": "Arial, Helvetica, sans-serif",
+  "heading": "'Yanone Kaffeesatz', Arial, Helvetica, sans-serif",
+  "weights": [
+   400,
+   700
+  ]
+ },
+ "colors": {
+  "page": "#ffffff",
+  "canvas": "#ffffff",
+  "surface": "#ffffff",
+  "surface-pinned": "#ffffff",
+  "line": "#d6d6d6",
+  "ink": "#000000",
+  "muted": "#767676",
+  "link": "#52007f",
+  "bar": "#16171b",
+  "bar-ink": "#ffffff",
+  "accent": "#52007f"
+ },
+ "sizes": {
+  "frame": "980px",
+  "thumb": "16rem",
+  "title": [
+   "2rem",
+   "2.4rem"
+  ],
+  "titleLeading": 1.2,
+  "body": [
+   "1rem",
+   "1rem"
+  ],
+  "bodyLeading": 1.8,
+  "meta": "0.9rem",
+  "metaLeading": 1.6
+ },
+ "shadows": {
+  "frame": "none",
+  "box": "none"
+ },
+ "backgrounds": {
+  "page": "none",
+  "canvas": "none",
+  "bar": "none"
+ },
+ "prose": {
+  "p, ul, ol, blockquote": {
+   "margin": "0 0 0.9em"
+  },
+  "a": {
+   "color": "var(--color-link)",
+   "text-decoration": "underline",
+   "text-decoration-thickness": "1px",
+   "text-underline-offset": "0.15em"
+  },
+  "a:hover": {
+   "text-decoration-thickness": "2px"
+  },
+  "h2, h3, h4": {
+   "margin": "1.3em 0 0.3em",
+   "font-weight": "700"
+  },
+  "h2 a, h3 a, h4 a": {
+   "color": "inherit"
+  },
+  "ul": {
+   "list-style": "disc",
+   "padding-inline-start": "1.4em"
+  },
+  "ol": {
+   "list-style": "decimal",
+   "padding-inline-start": "1.6em"
+  },
+  "blockquote": {
+   "border-inline-start": "3px solid var(--color-line)",
+   "padding-inline-start": "0.8em",
+   "font-style": "italic"
+  },
+  "img": {
+   "max-width": "100%",
+   "height": "auto"
+  },
+  "hr": {
+   "margin": "1.2em 0",
+   "border-color": "var(--color-line)"
+  }
+ },
+ "compact": {
+  "p": {
+   "margin-bottom": "0.4em"
+  },
+  "a": {
+   "display": "inline-block",
+   "padding-block": "0.3rem"
+  }
+ },
+ "ui": {
+  "layout": {
+   "root": "min-h-screen bg-page font-body text-body text-ink",
+   "frame": ""
+  },
+  "page": {
+   "root": "mx-auto grid max-w-frame gap-10 px-4 py-10 md:grid-cols-[minmax(0,1fr)_300px] lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-10 lg:px-0",
+   "center": "min-w-0 lg:col-auto",
+   "right": "order-last lg:col-auto"
+  },
+  "header": {
+   "root": "static h-auto border-b-0 bg-bar pt-10 backdrop-blur-none [--ui-text-highlighted:#fff] [--ui-text-muted:#fff]",
+   "container": "h-[50px] max-w-frame justify-start gap-0 bg-[#060608] px-0 sm:px-0 lg:px-0",
+   "left": "md:hidden lg:flex-none",
+   "center": "md:flex",
+   "right": "hidden",
+   "title": "hidden",
+   "toggle": "ms-0 h-[50px] gap-2 rounded-none px-5 font-heading text-xl font-normal tracking-[1px] text-white uppercase hover:bg-transparent hover:text-white md:hidden",
+   "content": "bg-bar text-white [--ui-text-highlighted:#fff] [--ui-text-muted:#fff] md:hidden",
+   "overlay": "md:hidden",
+   "header": "h-auto px-0 sm:px-0",
+   "body": "p-0 sm:p-0"
+  },
+  "banner": "mx-auto block w-full max-w-frame px-5 pb-8 md:px-0",
+  "bannerImage": "",
+  "bannerTitle": "font-heading text-[2.6rem] leading-none tracking-[1px] text-white uppercase",
+  "menu": {
+   "root": "gap-0",
+   "item": "py-0",
+   "link": "h-[50px] gap-0 rounded-none px-5 font-heading text-[1.2rem] leading-[50px] font-normal tracking-[1px] uppercase hover:bg-link data-[active]:bg-link aria-[current=page]:bg-link"
+  },
+  "post": {
+   "root": "mb-8 block overflow-visible rounded-none border-b border-line p-0 pb-6 sm:p-0 sm:pb-6",
+   "body": "flex flex-col p-0 sm:p-0",
+   "title": "order-first font-heading text-title font-bold text-wrap text-ink uppercase",
+   "titleLink": "hover:text-link",
+   "meta": "mt-1 mb-0 block",
+   "date": "text-meta text-muted",
+   "description": "prose-body mt-4 flow-root text-body text-wrap text-ink",
+   "image": "mb-4 block h-auto w-thumb sm:float-left sm:rtl:float-right sm:me-5",
+   "footer": "mt-4 text-center",
+   "more": "text-link hover:underline"
+  },
+  "box": {
+   "root": "mb-10 block rounded-none",
+   "container": "block gap-0 p-0 sm:p-0",
+   "wrapper": "block",
+   "body": "block",
+   "title": "mb-4 border-b-[3px] border-link font-heading text-[1.44rem] leading-10 font-bold tracking-[2px] text-wrap text-ink uppercase",
+   "description": "mt-0 text-[0.9rem] leading-[1.8] text-wrap text-ink"
+  },
+  "footer": {
+   "root": "bg-bar text-meta text-[#999]",
+   "container": "block max-w-frame px-4 py-4 sm:px-4 lg:block lg:px-0 lg:py-4",
+   "left": "mt-0 block lg:block",
+   "center": "hidden",
+   "right": "hidden"
+  },
+  "pager": {
+   "root": "mb-2.5 flex flex-wrap justify-between gap-x-6 gap-y-1 text-xs text-muted",
+   "older": "hover:text-link",
+   "newer": "ms-auto text-end hover:text-link"
+  },
+  "terms": {
+   "root": "mt-4 text-meta text-muted",
+   "link": "text-link hover:underline"
+  },
+  "slider": {
+   "root": "relative mb-10",
+   "toggle": "absolute top-2 end-2 z-10",
+   "slide": "relative block aspect-[11/5] bg-bar bg-cover bg-center",
+   "caption": "absolute inset-x-0 bottom-0 block bg-black/80 px-2.5 py-1.5 text-white",
+   "title": "block text-lg leading-snug font-bold",
+   "description": "line-clamp-2 text-sm leading-snug max-sm:hidden",
+   "dot": "bg-ink/25 data-[state=active]:bg-ink"
+  },
+  "article": {
+   "root": "",
+   "title": "font-heading text-title font-bold text-ink uppercase",
+   "body": "prose-body mt-4"
+  },
+  "links": {
+   "categories": "space-y-1 text-sm leading-snug",
+   "link": "text-link hover:underline",
+   "count": "text-muted",
+   "nested": "ms-4 mt-1",
+   "posts": "space-y-1.5 text-sm leading-snug"
+  },
+  "channels": {
+   "root": "flex flex-wrap gap-2",
+   "link": "block text-ink hover:text-link",
+   "icon": "block size-7"
+  },
+  "heading": {
+   "root": "mb-6 font-heading text-title font-bold uppercase",
+   "label": "text-muted"
+  },
+  "list": {
+   "posts": "",
+   "empty": "py-5",
+   "pagination": "mt-4 flex justify-center"
+  },
+  "sidebar": {
+   "more": "w-full border border-line px-3 py-2 text-sm font-bold text-link md:hidden"
+  },
+  "bannerTagline": "mt-2 block text-base text-white/80"
+ },
+ "notes": "What could not be carried over, in one or two sentences."
+}

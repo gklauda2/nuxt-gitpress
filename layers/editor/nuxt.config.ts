@@ -180,9 +180,11 @@ export default defineNuxtConfig({
   },
 
   // The AVIF encoder ships a WebAssembly file; Vite's dependency pre-bundling
-  // in dev mode would lose its path.
+  // in dev mode would lose its path. Tailwind runs in the browser for the
+  // preview of a new theme only; found that late, Vite would reload the page.
   vite: {
     optimizeDeps: {
+      include: ['tailwindcss'],
       exclude: ['@jsquash/avif']
     }
   },

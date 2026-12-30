@@ -642,7 +642,8 @@
       "importStarted": "İçe aktarma başlatıldı",
       "imported": "Blog WordPress’ten içe aktarıldı",
       "publishingChanged": "Kimlerin yayımlayabileceği değiştirildi",
-      "released": "Diğerlerinin değişiklikleri yayımlandı"
+      "released": "Diğerlerinin değişiklikleri yayımlandı",
+      "themeCreated": "“{title}” teması oluşturuldu"
     },
     "categories": {
       "tree": "Kategori ağacı",
@@ -840,6 +841,106 @@
       "help": "Taslaklar taslak olarak kalır. Bundan sonra ne kaydederseniz kaydedin, bu değişiklikler de yayına girer.",
       "published": "Yayımlandı",
       "failed": "Yayımlanmadı"
+    },
+    "newTheme": {
+      "title": "Yeni tema",
+      "next": "İleri",
+      "copied": "Kopyalandı. Şimdi sohbete yapıştırın.",
+      "pictureCopied": "Görsel kopyalandı. Şimdi sohbete yapıştırın.",
+      "notCopied": "Tarayıcı kopyalamaya izin vermedi",
+      "confirmLeave": "Tema henüz kaydedilmedi. Yine de ayrılmak istiyor musunuz?",
+      "progress": "Adım {step} / {total}",
+      "steps": {
+        "find": "Tema bul",
+        "prompt": "Yapay zekâya sor",
+        "answer": "Yanıtı yapıştır",
+        "preview": "Önizleme",
+        "save": "Kaydet"
+      },
+      "headings": {
+        "find": "Yeni tema hangi temaya benzesin?",
+        "prompt": "Görevi bir yapay zekâya verin",
+        "answer": "Yapay zekânın yanıtını yapıştırın",
+        "preview": "Blogunuz böyle görünecek",
+        "save": "Temayı kaydedin"
+      },
+      "find": {
+        "help": "Ücretsiz bir WordPress teması seçin. Ardından ChatGPT, Claude veya Gemini gibi seçtiğiniz bir yapay zekâ sohbeti, temanın görünümünü blogunuz için yeniden oluşturur. Siz yalnızca yanıtlarını kopyalayıp buraya getirirsiniz.",
+        "label": "WordPress temalarında ara",
+        "placeholder": "Ad veya anahtar kelime",
+        "search": "Ara",
+        "results": "Bulunan temalar",
+        "installs": "{count} sitede kullanılıyor",
+        "more": "Daha fazla göster",
+        "nothing": "Tema bulunamadı. Başka bir kelime deneyin.",
+        "failed": "WordPress tema dizini şu anda yanıt vermiyor. Daha sonra yeniden deneyin veya aşağıdan temayı kendiniz belirtin.",
+        "byHand": "Temanız listede yok mu?",
+        "byHandHelp": "Adını kendiniz yazın. Ardından nasıl göründüğünü yapay zekâya kendi ekran görüntülerinizle gösterirsiniz.",
+        "name": "Temanın adı",
+        "address": "Temayı kullanan bir sitenin adresi",
+        "addressHelp": "İsteğe bağlı. Bazı yapay zekâlar siteyi açıp kendileri bakabilir."
+      },
+      "prompt": {
+        "first": "“{name}” için hazırlanan istemi kopyalayın ve yapay zekânızla yeni bir sohbete yapıştırın.",
+        "copy": "İstemi kopyala",
+        "reading": "Tema okunuyor …",
+        "noSource": "Temanın stil dosyası okunamadı. İstem onsuz da işe yarar, ancak sonuç daha az isabetli olur.",
+        "show": "İstemi göster",
+        "picture": "Yapay zekânın temanın nasıl görünmesi gerektiğini görebilmesi için aynı mesaja temanın görselini de ekleyin. İkisi de eklenmeden mesajı göndermeyin.",
+        "copyPicture": "Görseli kopyala",
+        "screenshots": "Aynı mesaja temanın ekran görüntülerini ekleyin; tercihen ana sayfanın ve tek bir yazının. Görüntüler eklenmeden mesajı göndermeyin.",
+        "back": "Mesajı gönderin. Yapay zekâ uzun bir kod bloğuyla yanıt verir: onu kopyalayıp buraya dönün.",
+        "haveAnswer": "Yanıtı aldım",
+        "original": "Özgün temayı görüntüle"
+      },
+      "answer": {
+        "label": "Yapay zekânın yanıtı",
+        "help": "Kodun çevresinde başka metin olması sorun değil.",
+        "checking": "Denetleniyor …",
+        "unusable": "Bu henüz gösterilemiyor",
+        "flaws": "Çalışıyor, ama henüz her şey doğru değil",
+        "good": "Her şey yolunda",
+        "look": "Önizlemeye bak",
+        "copyProblems": "Yapay zekâ için geri bildirimi kopyala"
+      },
+      "problems": {
+        "details": "Yapay zekâ için ayrıntılar",
+        "unreadable": "Bu metinde eksiksiz bir tema yok. Kod bloğunun tamamını kopyalayın; yarıda kesiliyorsa yapay zekânın onu yeniden göndermesi gerekir.",
+        "missing": "Bir şey eksik.",
+        "unknown": "Bu yazılımın tanımadığı girdiler var. Bunlar yok sayılır.",
+        "value": "Bazı değerler geçerli değil.",
+        "address": "Tema başka bir web sitesinden bir şey yüklemek istiyor. Buna izin verilmiyor.",
+        "contrast": "Bazı metinler arka planında zor okunur.",
+        "hidden": "Okurlarınızın ihtiyaç duyduğu bir bölüm gizlenmiş olurdu.",
+        "class": "Görünümle ilgili bazı talimatların hiçbir etkisi yok.",
+        "font": "Bir yazı tipi kullanılamıyor."
+      },
+      "preview": {
+        "frameTitle": "Blogun yeni temayla önizlemesi",
+        "home": "Ana sayfa",
+        "post": "Yazı",
+        "page": "Sayfa",
+        "failed": "Önizleme oluşturulamadı",
+        "keep": "Beğendim",
+        "attempts": "Sürümler",
+        "attempt": "Sürüm {number}",
+        "notes": "Yapay zekânın bu konuda söyledikleri",
+        "wishes": "Henüz neler istediğiniz gibi değil?",
+        "wishesHelp": "Örneğin: menü sağda olmalı. Denetimde bulunanlar da mesaja eklenir.",
+        "copyWishes": "Yapay zekâ için mesajı kopyala",
+        "copyPicture": "Önizlemenin görselini kopyala",
+        "pasteNext": "Sonraki yanıtı yapıştır",
+        "newConversation": "Yeni sohbet için kopyala"
+      },
+      "save": {
+        "name": "Temanın adı",
+        "unusable": "Bu ad kullanılamaz. En az bir harf veya rakam içermeli.",
+        "taken": "Bu adda bir tema zaten var.",
+        "use": "Hemen kullan",
+        "useHelp": "Aksi halde onu “Temalar” altında bulur, daha sonra seçebilirsiniz.",
+        "save": "Kaydet",
+        "saveAndUse": "Kaydet ve kullan"
+      }
     }
   }
 }

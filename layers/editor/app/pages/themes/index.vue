@@ -3,7 +3,11 @@ definePageMeta({ layout: 'admin' })
 
 const { t } = useI18n()
 const store = useSettingsStore()
-const { data, status, error, refresh } = useLazyAsyncData('admin-themes', () => store.loadSettings())
+const { newThemes } = useThemeStore()
+const { data, status, error, refresh } = useLazyAsyncData('admin-themes', async () => {
+  const [settings, added] = await Promise.all([store.loadSettings(), newThemes()])
+  return { settings, added }
+})
 
 useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.themes') }), robots: 'noindex' })
 </script>
@@ -18,6 +22,9 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.themes
     :failed="t('editor.settings.notLoadable')"
     :retry="refresh"
   >
-    <ThemesScreen :loaded="loaded" />
+    <ThemesScreen
+      :loaded="loaded.settings"
+      :added="loaded.added"
+    />
   </LoadedScreen>
 </template>

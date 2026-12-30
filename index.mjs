@@ -9,6 +9,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { DEFAULT_THEME, THEMES_DIR, themeNames, themeOfSettings } from './theme-choice.mjs'
+import { buildTheme, isDataTheme } from './theme-build.mjs'
 
 const root = dirname(fileURLToPath(import.meta.url))
 
@@ -45,7 +46,8 @@ export function themeFolders(site = process.cwd(), themes = THEMES_DIR) {
  * `content/settings.yml` names (GITPRESS_THEME in the environment wins over
  * that, to try a look without a commit). Without an entry, or if it names a
  * theme that is missing, `fallback`: the theme the configuration of the blog
- * names, otherwise the default one.
+ * names, otherwise the default one. A theme that is only data (`theme.json`)
+ * is turned into a layer first.
  */
 export function themeOf({ site = process.cwd(), themes = THEMES_DIR, fallback = defaultTheme } = {}) {
   const settings = join(site, 'content', 'settings.yml')
@@ -53,7 +55,8 @@ export function themeOf({ site = process.cwd(), themes = THEMES_DIR, fallback = 
   if (!wanted) return fallback
   const folder = themeFolders(site, themes).get(wanted)
   if (!folder) console.warn(`[gitpress] The theme "${wanted}" is neither in the package nor in ${themes}; building with the usual one.`)
-  return folder ?? fallback
+  if (!folder) return fallback
+  return isDataTheme(folder) ? buildTheme(folder, { site, software: root }) ?? fallback : folder
 }
 
 /**
@@ -71,5 +74,7 @@ export function layers({ theme, themes = THEMES_DIR, admin = process.env.BLOG_AD
   // The editor offers the blog's own theme in its choice (modules/themes.ts).
   if (theme) process.env.GITPRESS_OWN_THEME = theme
   else delete process.env.GITPRESS_OWN_THEME
+  // And it saves new themes where the build looks for them.
+  process.env.GITPRESS_THEMES = themes
   return [themeOf({ themes, fallback: theme ?? defaultTheme }), ...(admin ? [editor] : []), core]
 }

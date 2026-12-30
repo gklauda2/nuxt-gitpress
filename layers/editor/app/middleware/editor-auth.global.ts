@@ -1,6 +1,6 @@
 // The editor demands a sign-in as soon as a repository is configured.
-// The preview stays open: it only shows what the editor sends it.
-const OPEN_PATHS = ['/login', '/preview']
+// The previews stay open: they only show what the editor sends them.
+const OPEN_PATHS = ['/login', '/preview', '/themes/preview']
 
 export default defineNuxtRouteMiddleware((to) => {
   if (OPEN_PATHS.includes(to.path.replace(/\/$/, ''))) return

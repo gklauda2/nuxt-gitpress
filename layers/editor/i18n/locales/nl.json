@@ -642,7 +642,8 @@
       "importStarted": "Import gestart",
       "imported": "Blog uit WordPress geïmporteerd",
       "publishingChanged": "Gewijzigd wie mag publiceren",
-      "released": "Wijzigingen van anderen gepubliceerd"
+      "released": "Wijzigingen van anderen gepubliceerd",
+      "themeCreated": "Thema “{title}” aangemaakt"
     },
     "categories": {
       "tree": "Categorieboom",
@@ -840,6 +841,106 @@
       "help": "Concepten blijven concepten. Alles wat je hierna opslaat, zet ook deze wijzigingen online.",
       "published": "Gepubliceerd",
       "failed": "Niet gepubliceerd"
+    },
+    "newTheme": {
+      "title": "Nieuw thema",
+      "next": "Volgende",
+      "copied": "Gekopieerd. Plak het nu in de chat.",
+      "pictureCopied": "Afbeelding gekopieerd. Plak die nu in de chat.",
+      "notCopied": "De browser stond kopiëren niet toe",
+      "confirmLeave": "Het thema is nog niet opgeslagen. Toch verlaten?",
+      "progress": "Stap {step} van {total}",
+      "steps": {
+        "find": "Thema zoeken",
+        "prompt": "AI vragen",
+        "answer": "Antwoord plakken",
+        "preview": "Voorbeeld",
+        "save": "Opslaan"
+      },
+      "headings": {
+        "find": "Op welk thema moet het nieuwe lijken?",
+        "prompt": "Geef de opdracht aan een AI",
+        "answer": "Plak het antwoord van de AI",
+        "preview": "Zo zou je blog eruitzien",
+        "save": "Thema opslaan"
+      },
+      "find": {
+        "help": "Kies een gratis WordPress-thema. Een AI-chat naar keuze, zoals ChatGPT, Claude of Gemini, bouwt daarna het uiterlijk ervan na voor je blog. Jij kopieert alleen de antwoorden hierheen.",
+        "label": "WordPress-thema’s zoeken",
+        "placeholder": "Naam of trefwoord",
+        "search": "Zoeken",
+        "results": "Gevonden thema’s",
+        "installs": "gebruikt door {count} sites",
+        "more": "Meer tonen",
+        "nothing": "Geen thema gevonden. Probeer een ander woord.",
+        "failed": "De themabibliotheek van WordPress reageert op dit moment niet. Probeer het later opnieuw of vul hieronder zelf een thema in.",
+        "byHand": "Staat je thema er niet bij?",
+        "byHandHelp": "Vul het zelf in. Daarna laat je de AI met je eigen schermafbeeldingen zien hoe het eruitziet.",
+        "name": "Naam van het thema",
+        "address": "Adres van een site die het gebruikt",
+        "addressHelp": "Niet verplicht. Sommige AI’s kunnen de site openen en zelf kijken."
+      },
+      "prompt": {
+        "first": "Kopieer de prompt voor “{name}” en plak die in een nieuw gesprek met je AI.",
+        "copy": "Prompt kopiëren",
+        "reading": "Thema wordt gelezen …",
+        "noSource": "Het stijlblad van het thema kon niet worden gelezen. De prompt werkt ook zonder, maar het resultaat wordt minder nauwkeurig.",
+        "show": "Prompt tonen",
+        "picture": "Voeg de afbeelding van het thema toe aan hetzelfde bericht, zodat de AI ziet hoe het eruit moet zien. Verstuur het bericht pas als beide erin staan.",
+        "copyPicture": "Afbeelding kopiëren",
+        "screenshots": "Voeg schermafbeeldingen van het thema toe aan hetzelfde bericht, liefst van de startpagina en van één blogbericht. Verstuur het bericht pas als ze erin staan.",
+        "back": "Verstuur het bericht. De AI antwoordt met een lang blok code: kopieer het en kom hier terug.",
+        "haveAnswer": "Ik heb het antwoord",
+        "original": "Het origineel bekijken"
+      },
+      "answer": {
+        "label": "Antwoord van de AI",
+        "help": "Het geeft niet als er nog andere tekst rond de code staat.",
+        "checking": "Controleren …",
+        "unusable": "Dit kan nog niet worden getoond",
+        "flaws": "Dit werkt, maar nog niet alles klopt",
+        "good": "Alles is in orde",
+        "look": "Voorbeeld bekijken",
+        "copyProblems": "Feedback voor de AI kopiëren"
+      },
+      "problems": {
+        "details": "Details voor de AI",
+        "unreadable": "In deze tekst staat geen volledig thema. Kopieer het hele blok code; breekt het af, dan moet de AI het opnieuw sturen.",
+        "missing": "Er ontbreekt iets.",
+        "unknown": "Er staan onderdelen in die deze software niet kent. Ze worden genegeerd.",
+        "value": "Sommige waarden zijn niet geldig.",
+        "address": "Het thema wil iets van een andere website laden. Dat is niet toegestaan.",
+        "contrast": "Sommige tekst zou slecht leesbaar zijn tegen de achtergrond.",
+        "hidden": "Een onderdeel dat je lezers nodig hebben, zou verborgen zijn.",
+        "class": "Sommige aanwijzingen voor het uiterlijk hebben geen effect.",
+        "font": "Een lettertype is niet beschikbaar."
+      },
+      "preview": {
+        "frameTitle": "Voorbeeld van het blog in het nieuwe thema",
+        "home": "Startpagina",
+        "post": "Bericht",
+        "page": "Pagina",
+        "failed": "Het voorbeeld kon niet worden gemaakt",
+        "keep": "Zo vind ik het goed",
+        "attempts": "Versies",
+        "attempt": "Versie {number}",
+        "notes": "Wat de AI erover zegt",
+        "wishes": "Wat klopt er nog niet?",
+        "wishesHelp": "Bijvoorbeeld: het menu moet rechts staan. Wat de controle heeft gevonden, gaat met het bericht mee.",
+        "copyWishes": "Bericht voor de AI kopiëren",
+        "copyPicture": "Afbeelding van voorbeeld kopiëren",
+        "pasteNext": "Volgende antwoord plakken",
+        "newConversation": "Kopiëren voor een nieuw gesprek"
+      },
+      "save": {
+        "name": "Naam van het thema",
+        "unusable": "Deze naam kan niet. Er is minstens één letter of cijfer nodig.",
+        "taken": "Er bestaat al een thema met deze naam.",
+        "use": "Meteen gebruiken",
+        "useHelp": "Anders vind je het onder Thema’s en kun je het later kiezen.",
+        "save": "Opslaan",
+        "saveAndUse": "Opslaan en gebruiken"
+      }
     }
   }
 }

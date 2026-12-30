@@ -642,7 +642,8 @@
       "importStarted": "Importação iniciada",
       "imported": "Blog importado do WordPress",
       "publishingChanged": "Alterado quem pode publicar",
-      "released": "Publicadas as alterações dos outros"
+      "released": "Publicadas as alterações dos outros",
+      "themeCreated": "Tema «{title}» criado"
     },
     "categories": {
       "tree": "Árvore de categorias",
@@ -840,6 +841,106 @@
       "help": "Os rascunhos continuam a ser rascunhos. O que guardar a seguir, seja o que for, também coloca estas alterações online.",
       "published": "Publicado",
       "failed": "Não publicado"
+    },
+    "newTheme": {
+      "title": "Novo tema",
+      "next": "Seguinte",
+      "copied": "Copiado. Agora cole-o no chat.",
+      "pictureCopied": "Imagem copiada. Agora cole-a no chat.",
+      "notCopied": "O navegador não permitiu copiar",
+      "confirmLeave": "O tema ainda não está guardado. Sair mesmo assim?",
+      "progress": "Passo {step} de {total}",
+      "steps": {
+        "find": "Procurar um tema",
+        "prompt": "Perguntar à IA",
+        "answer": "Colar a resposta",
+        "preview": "Pré-visualização",
+        "save": "Guardar"
+      },
+      "headings": {
+        "find": "Com que tema se deve parecer o novo?",
+        "prompt": "Entregue a tarefa a uma IA",
+        "answer": "Cole a resposta da IA",
+        "preview": "O seu blog ficaria assim",
+        "save": "Guardar o tema"
+      },
+      "find": {
+        "help": "Escolha um tema gratuito do WordPress. Um chat de IA à sua escolha, como o ChatGPT, o Claude ou o Gemini, recria depois o aspeto dele para o seu blog. Só tem de copiar as respostas para aqui.",
+        "label": "Procurar temas do WordPress",
+        "placeholder": "Nome ou palavra-chave",
+        "search": "Procurar",
+        "results": "Temas encontrados",
+        "installs": "usado por {count} sites",
+        "more": "Mostrar mais",
+        "nothing": "Nenhum tema encontrado. Experimente outra palavra.",
+        "failed": "O diretório de temas do WordPress não está a responder. Tente mais tarde ou indique um tema em baixo.",
+        "byHand": "O seu tema não está aqui?",
+        "byHandHelp": "Indique-o manualmente. Depois mostra à IA o aspeto dele com as suas próprias capturas de ecrã.",
+        "name": "Nome do tema",
+        "address": "Endereço de um site que o usa",
+        "addressHelp": "Opcional. Algumas IA conseguem abrir o site e vê-lo por si próprias."
+      },
+      "prompt": {
+        "first": "Copie o prompt para «{name}» e cole-o numa nova conversa com a sua IA.",
+        "copy": "Copiar o prompt",
+        "reading": "A ler o tema…",
+        "noSource": "Não foi possível ler a folha de estilos do tema. O prompt funciona sem ela, mas o resultado será menos fiel.",
+        "show": "Mostrar o prompt",
+        "picture": "Junte a imagem do tema à mesma mensagem, para a IA ver como deve ficar. Não envie a mensagem antes de lá estarem as duas coisas.",
+        "copyPicture": "Copiar a imagem",
+        "screenshots": "Junte à mesma mensagem capturas de ecrã do tema, de preferência da página inicial e de um artigo. Não envie a mensagem antes de elas lá estarem.",
+        "back": "Envie a mensagem. A IA responde com um longo bloco de código: copie-o e volte aqui.",
+        "haveAnswer": "Já tenho a resposta",
+        "original": "Ver o original"
+      },
+      "answer": {
+        "label": "Resposta da IA",
+        "help": "Não faz mal se houver outro texto à volta do código.",
+        "checking": "A verificar…",
+        "unusable": "Ainda não é possível mostrar isto",
+        "flaws": "Funciona, mas ainda não está tudo certo",
+        "good": "Está tudo bem",
+        "look": "Ver a pré-visualização",
+        "copyProblems": "Copiar as observações para a IA"
+      },
+      "problems": {
+        "details": "Detalhes para a IA",
+        "unreadable": "Este texto não contém um tema completo. Copie o bloco de código inteiro; se estiver cortado, a IA tem de o enviar de novo.",
+        "missing": "Falta alguma coisa.",
+        "unknown": "Há entradas que este software não conhece. São ignoradas.",
+        "value": "Alguns valores não são válidos.",
+        "address": "O tema quer carregar algo de outro site. Isso não é permitido.",
+        "contrast": "Parte do texto seria difícil de ler sobre o fundo.",
+        "hidden": "Uma parte de que os seus leitores precisam ficaria escondida.",
+        "class": "Algumas instruções de aspeto não têm efeito.",
+        "font": "Um tipo de letra não está disponível."
+      },
+      "preview": {
+        "frameTitle": "Pré-visualização do blog com o novo tema",
+        "home": "Página inicial",
+        "post": "Artigo",
+        "page": "Página",
+        "failed": "Não foi possível criar a pré-visualização",
+        "keep": "Gosto assim",
+        "attempts": "Versões",
+        "attempt": "Versão {number}",
+        "notes": "O que a IA diz sobre isto",
+        "wishes": "O que ainda não está bem?",
+        "wishesHelp": "Por exemplo: o menu devia estar à direita. O que a verificação encontrou segue com a mensagem.",
+        "copyWishes": "Copiar a mensagem para a IA",
+        "copyPicture": "Copiar imagem da pré-visualização",
+        "pasteNext": "Colar a resposta seguinte",
+        "newConversation": "Copiar para uma nova conversa"
+      },
+      "save": {
+        "name": "Nome do tema",
+        "unusable": "Este nome não serve. Precisa de pelo menos uma letra ou um algarismo.",
+        "taken": "Já existe um tema com este nome.",
+        "use": "Usar já",
+        "useHelp": "Caso contrário, encontra-o em Temas e pode escolhê-lo mais tarde.",
+        "save": "Guardar",
+        "saveAndUse": "Guardar e usar"
+      }
     }
   }
 }
