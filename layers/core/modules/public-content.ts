@@ -35,7 +35,8 @@ function emptied(tree: unknown): unknown {
 /** Empties a draft and drops the raw text. Exported for the tests. */
 export function withoutPrivateParts(content: Content): void {
   if ('rawbody' in content) content.rawbody = ''
-  if (content.draft !== true) return
+  // As Nuxt Content does: `draft: "yes"` is a draft too.
+  if (!content.draft) return
   content.title = ''
   content.description = ''
   content.body = emptied(content.body)
