@@ -666,6 +666,10 @@
       "saveFirst": "Erst speichern; danach lässt sich der Text in den anderen Sprachen schreiben.",
       "linkedHelp": "Das Datum ist das der Hauptsprache: Der gleiche Dateiname macht daraus einen Text in mehreren Sprachen. Ein Slug hier benennt den Text nur in der Adresse dieser Sprache; leer gilt der der Hauptsprache."
     },
+    "changelog": {
+      "title": "Neuerungen",
+      "help": "Was jede Version der Software bringt, die neueste zuerst. Die Einträge selbst sind auf Englisch."
+    },
     "backup": {
       "title": "Sicherung",
       "help": "Lädt alle Beiträge, Seiten, Bilder und Einstellungen als ZIP-Datei herunter. Bewahre sie auf deinem eigenen Rechner auf: Damit ist dein Blog auch dann nicht verloren, wenn du den Zugang zu GitHub verlierst.",
@@ -768,6 +772,8 @@
       "log": "Protokoll beim Hoster",
       "reload": "Neu laden",
       "goOn": "Weiterarbeiten",
+      "show": "Fortschritt anzeigen",
+      "last": "zuletzt {time}",
       "close": "Schließen"
     }
   }

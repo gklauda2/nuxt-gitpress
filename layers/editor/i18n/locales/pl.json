@@ -666,6 +666,10 @@
       "saveFirst": "Najpierw zapisz; potem tekst można napisać w pozostałych językach.",
       "linkedHelp": "Data pochodzi z języka głównego: ta sama nazwa pliku sprawia, że to jeden tekst w kilku językach. Slug podany tutaj nazywa tekst tylko w adresie tego języka; pusty oznacza slug języka głównego."
     },
+    "changelog": {
+      "title": "Nowości",
+      "help": "Co przynosi każda wersja oprogramowania, od najnowszej. Same opisy zmian są po angielsku."
+    },
     "backup": {
       "title": "Kopia zapasowa",
       "help": "Pobiera wszystkie wpisy, strony, obrazki i ustawienia jako plik ZIP. Przechowuj go na własnym komputerze: dzięki niemu blog nie przepadnie, nawet jeśli stracisz dostęp do GitHuba.",
@@ -768,6 +772,8 @@
       "log": "Dziennik w hostingu",
       "reload": "Wczytaj ponownie",
       "goOn": "Pracuj dalej",
+      "show": "Pokaż postęp",
+      "last": "poprzednio {time}",
       "close": "Zamknij"
     }
   }

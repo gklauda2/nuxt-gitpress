@@ -666,6 +666,10 @@
       "saveFirst": "Sla eerst op; daarna kan de tekst in de andere talen worden geschreven.",
       "linkedHelp": "De datum is die van de hoofdtaal: dezelfde bestandsnaam maakt er één tekst in meerdere talen van. Een slug hier benoemt de tekst alleen in het adres van deze taal; leeg geldt die van de hoofdtaal."
     },
+    "changelog": {
+      "title": "Wat is er nieuw",
+      "help": "Wat elke versie van de software brengt, de nieuwste eerst. De punten zelf zijn in het Engels."
+    },
     "backup": {
       "title": "Back-up",
       "help": "Downloadt alle berichten, pagina's, afbeeldingen en instellingen als ZIP-bestand. Bewaar het op je eigen computer: zo raak je je blog niet kwijt, ook niet als je de toegang tot GitHub verliest.",
@@ -768,6 +772,8 @@
       "log": "Logboek bij de host",
       "reload": "Opnieuw laden",
       "goOn": "Doorwerken",
+      "show": "Voortgang tonen",
+      "last": "vorige keer {time}",
       "close": "Sluiten"
     }
   }

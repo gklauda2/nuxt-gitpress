@@ -463,6 +463,31 @@ export function createGithubClient(apiUrl: string, messages: GithubClientMessage
     async commitStatuses(target: GithubTarget, sha: string): Promise<CommitStatus[]> {
       const result = await request<{ statuses?: CommitStatus[] }>('GET', `/repos/${target.repository}/commits/${sha}/status`)
       return result.statuses ?? []
+    },
+
+    /**
+     * How long the last successful build before this commit took, in seconds.
+     * GitHub keeps when the host began and when it was through, so nothing
+     * has to be stored. `undefined` if none of the last commits was built.
+     */
+    async lastBuildSeconds(target: GithubTarget, before: string): Promise<number | undefined> {
+      const [owner, name] = target.repository.split('/')
+      const data = await query<{ repository?: { object?: { history?: {
+        nodes: Array<{ oid: string, status?: { contexts: Array<{ state: string, description?: string | null }> } | null }>
+      } } | null } }>(
+        `query($owner: String!, $name: String!, $before: String!) {
+          repository(owner: $owner, name: $name) {
+            object(expression: $before) {
+              ... on Commit { history(first: 30) { nodes { oid status { contexts { state description } } } } }
+            }
+          }
+        }`,
+        { owner: owner ?? '', name: name ?? '', before }
+      )
+      const built = data?.repository?.object?.history?.nodes.find(node => node.oid !== before
+        && publishState((node.status?.contexts ?? []).map(status => ({ ...status, state: status.state.toLowerCase() }))) === 'ready')
+      if (!built) return undefined
+      return buildSeconds(await request<CommitStatus[]>('GET', `/repos/${target.repository}/commits/${built.oid}/statuses?per_page=100`))
     }
   }
 }

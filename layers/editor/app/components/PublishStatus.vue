@@ -2,81 +2,53 @@
 // Says when a change has reached the readers. Every commit of the
 // administration is followed until the host is through with it: in a dialog
 // where the whole blog changes (another look, a new version of the software),
-// otherwise in a notice at the edge that nobody has to answer.
+// otherwise small at the edge (`PublishProgress.vue`). Whoever closes the
+// dialog to go on working finds it there as well.
+// What is shown when is decided in `publishTracker.ts`.
 import { useNow, useSessionStorage } from '@vueuse/core'
 
-interface Watched {
-  sha: string
-  since: number
-  state: PublishState
-  // Where the host shows the build
-  address?: string
-}
-
 const ASK_EVERY_MS = 4000
-// Hosts begin within seconds. Without a word after this time there is none
-// that reports, and no reason to ask on.
-const SILENT_MS = 90 * 1000
-const GIVE_UP_MS = 20 * 60 * 1000
+const READY_MS = 10 * 1000
 
 const { t } = useI18n()
-const toast = useToast()
 const { target, client, signedIn } = useEditorSession()
 const committed = useCommitted()
 const dialog = usePublishDialog()
 
 // Kept over a reload: a build takes longer than some people wait.
-const watched = useSessionStorage<Watched[]>('blog:publishing', [])
-// What the dialog shows in the end, when nothing is followed any more.
-const outcome = ref<{ state: 'ready' | 'failed' | 'silent' | 'forbidden', address?: string }>()
+const tracker = useSessionStorage<PublishTracker>('blog:publishing-state', { commits: [] })
+const outcome = computed(() => shownOutcome(tracker.value))
+const current = computed(() => runningCommit(tracker.value) ?? tracker.value.commits.at(-1))
+const software = computed(() => !!tracker.value.software)
 
-const building = computed(() => watched.value.findLast(entry => entry.state === 'building'))
 const open = computed({
   get: () => dialog.value !== undefined,
-  set: (value) => { if (!value) dialog.value = undefined }
+  set: (value) => {
+    if (value) return
+    // Someone who saves first still finds the button to load the page anew.
+    if (outcome.value && !(software.value && outcome.value.state === 'ready')) tracker.value = closeOutcome(tracker.value)
+    dialog.value = undefined
+  }
 })
-
 const publicAddress = ref<string>()
 void usePublicAddress().then((address) => { publicAddress.value = address('/') })
 
 const now = useNow({ interval: 1000 })
 const elapsed = computed(() => {
-  const since = building.value?.since ?? watched.value.at(-1)?.since
-  if (!since) return ''
-  const seconds = Math.max(0, Math.floor((now.value.getTime() - since) / 1000))
-  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
+  if (!current.value) return ''
+  const time = clockTime((now.value.getTime() - current.value.since) / 1000)
+  return lastSeconds.value === undefined ? time : `${time} · ${t('editor.publish.last', { time: clockTime(lastSeconds.value) })}`
 })
 
-function notice(content: { title: string, description?: string, icon: string, color: 'info' | 'success' | 'error', duration: number, actions?: Array<Record<string, unknown>>, ui?: { icon: string } }) {
-  const whole = { actions: [], ui: { icon: '' }, ...content }
-  if (toast.toasts.value.some(entry => entry.id === PUBLISH_NOTICE)) toast.update(PUBLISH_NOTICE, whole)
-  else toast.add({ id: PUBLISH_NOTICE, ...whole })
-}
-
-function finish(state: 'ready' | 'failed' | 'silent' | 'forbidden', address?: string) {
-  outcome.value = { state, address }
-  if (open.value) return
-  if (state === 'ready') {
-    notice({
-      title: t('editor.publish.ready'),
-      icon: 'i-lucide-circle-check',
-      color: 'success',
-      duration: 10000,
-      actions: publicAddress.value ? [{ label: t('editor.publish.view'), to: publicAddress.value, target: '_blank', color: 'neutral', variant: 'outline' }] : []
-    })
-  } else if (state === 'failed') {
-    notice({
-      title: t('editor.publish.failed'),
-      description: t('editor.publish.failedHint'),
-      icon: 'i-lucide-triangle-alert',
-      color: 'error',
-      duration: 0,
-      actions: address ? [{ label: t('editor.publish.log'), to: address, target: '_blank', color: 'neutral', variant: 'outline' }] : []
-    })
-  } else {
-    // Nobody can tell: the notice would otherwise stay for good.
-    toast.remove(PUBLISH_NOTICE)
-  }
+// How long it took the last time, as far as GitHub knows.
+const lastSeconds = ref<number>()
+let lastAskedFor = ''
+async function askLast(sha: string) {
+  if (lastAskedFor === sha) return
+  lastAskedFor = sha
+  lastSeconds.value = undefined
+  const seconds = await client().lastBuildSeconds(target.value, sha).catch(() => undefined)
+  if (lastAskedFor === sha) lastSeconds.value = seconds
 }
 
 let timer: ReturnType<typeof setTimeout> | undefined
@@ -87,44 +59,22 @@ async function ask() {
   if (asking || !signedIn.value) return
   asking = true
   try {
-    for (const entry of [...watched.value]) {
-      let statuses: CommitStatus[]
+    for (const { sha } of [...tracker.value.commits]) {
+      let statuses: CommitStatus[] = []
       try {
-        statuses = await client().commitStatuses(target.value, entry.sha)
+        statuses = await client().commitStatuses(target.value, sha)
       } catch (error) {
         // The access has no right to read it; asking again changes nothing.
         if (error instanceof GithubError && (error.status === 403 || error.status === 404)) {
-          watched.value = []
-          finish('forbidden')
+          tracker.value = endWithoutWord(tracker.value, 'forbidden', open.value)
           return
         }
-        statuses = []
       }
-      const state = publishState(statuses)
-      const age = Date.now() - entry.since
-      // Another commit can have come in meanwhile.
-      const rest = watched.value.filter(other => other.sha !== entry.sha)
-      if (state === 'waiting' || state === 'building') {
-        if (age > (state === 'waiting' && entry.state === 'waiting' ? SILENT_MS : GIVE_UP_MS)) {
-          watched.value = rest
-          if (!rest.length) finish('silent')
-        } else if (state === 'building') {
-          // The newer build contains everything the older ones would have brought.
-          const at = watched.value.findIndex(other => other.sha === entry.sha)
-          watched.value = watched.value.slice(at).map(other => other.sha === entry.sha ? { ...other, state, address: buildAddress(statuses) } : other)
-        }
-      } else if (state === 'skipped') {
-        watched.value = rest
-        if (!rest.length && open.value) finish('silent')
-      } else {
-        const at = watched.value.findIndex(other => other.sha === entry.sha)
-        watched.value = watched.value.slice(at + 1)
-        if (!watched.value.length) finish(state, buildAddress(statuses))
-      }
+      tracker.value = reportCommit(tracker.value, sha, { state: publishState(statuses), address: buildAddress(statuses) }, Date.now(), open.value)
     }
   } finally {
     asking = false
-    if (watched.value.length) again()
+    if (tracker.value.commits.length) again()
   }
 }
 
@@ -133,29 +83,72 @@ function again() {
 }
 
 watch(committed, (sha) => {
-  if (!sha || watched.value.some(entry => entry.sha === sha)) return
-  outcome.value = undefined
-  watched.value = [...watched.value, { sha, since: Date.now(), state: 'waiting' }]
-  again()
+  tracker.value = followCommit(tracker.value, sha, Date.now())
+  if (tracker.value.commits.length) again()
 })
 
-// The notice while a build runs, unless the dialog says it already.
-watch([() => building.value?.sha, open], ([sha, shown]) => {
-  if (shown) toast.remove(PUBLISH_NOTICE)
-  else if (sha) {
-    notice({
-      title: t('editor.publish.building'),
-      description: t('editor.publish.buildingHint'),
-      icon: 'i-lucide-loader-circle',
-      ui: { icon: 'animate-spin motion-reduce:animate-none' },
-      color: 'info',
-      duration: 0
-    })
-  }
+// Opened by a change, not by a click on the small display. After the commit:
+// that comes first, and is the one the dialog is about.
+let reopened = false
+watch(dialog, (kind) => {
+  if (kind && !reopened) tracker.value = wantDialog(tracker.value, kind)
 })
 
-onMounted(() => { if (watched.value.length) again() })
-onBeforeUnmount(() => clearTimeout(timer))
+const building = computed(() => tracker.value.commits.findLast(commit => commit.state === 'building')?.sha)
+watch(building, (sha) => { if (sha && signedIn.value) void askLast(sha) }, { immediate: true })
+
+// Small at the edge, as long as the dialog does not say it itself.
+const aside = computed(() => open.value ? undefined : asideState(tracker.value))
+const progress = useTemplateRef('progress')
+
+// Good news goes by itself, but not from under the pointer or the focus.
+let hiding: ReturnType<typeof setTimeout> | undefined
+function hideReady() {
+  if (progress.value?.inUse()) hiding = setTimeout(hideReady, 2000)
+  else tracker.value = closeOutcome(tracker.value)
+}
+watch(aside, (state) => {
+  clearTimeout(hiding)
+  if (state === 'ready' && !software.value) hiding = setTimeout(hideReady, READY_MS)
+}, { immediate: true })
+
+function showDialog() {
+  reopened = true
+  dialog.value = software.value ? 'software' : 'look'
+}
+
+// What had the focus is gone: it goes on in the screen, not at the top of the page.
+function focusScreen() {
+  const screen = document.querySelector<HTMLElement>('[role="main"]')
+  if (!screen) return
+  screen.tabIndex = -1
+  screen.focus({ preventScroll: true })
+}
+
+async function dismiss() {
+  tracker.value = dismissAside(tracker.value)
+  await nextTick()
+  if (!aside.value) focusScreen()
+}
+
+// The button that opened the dialog is disabled or gone by now: the focus goes
+// to the small display, or else to the screen.
+async function giveFocusBack(event: Event) {
+  reopened = false
+  event.preventDefault()
+  await nextTick()
+  if (progress.value) progress.value.focus()
+  else focusScreen()
+}
+
+onMounted(() => {
+  tracker.value = afterReload(tracker.value)
+  if (tracker.value.commits.length) again()
+})
+onBeforeUnmount(() => {
+  clearTimeout(timer)
+  clearTimeout(hiding)
+})
 
 const title = computed(() => {
   if (outcome.value?.state === 'ready') return t('editor.publish.ready')
@@ -164,7 +157,7 @@ const title = computed(() => {
 })
 const description = computed(() => {
   switch (outcome.value?.state) {
-    case 'ready': return dialog.value === 'software' ? t('editor.publish.reloadHint') : t('editor.publish.readyHint')
+    case 'ready': return software.value ? t('editor.publish.reloadHint') : t('editor.publish.readyHint')
     case 'failed': return t('editor.publish.failedHint')
     case 'silent': return t('editor.publish.silent')
     case 'forbidden': return t('editor.publish.forbidden')
@@ -173,7 +166,7 @@ const description = computed(() => {
 })
 const steps = computed(() => {
   const state = outcome.value?.state
-  const running = !!building.value
+  const running = !!current.value && current.value.state === 'building'
   return [
     { label: t('editor.publish.steps.saved'), mark: 'done' },
     { label: t(state === 'ready' ? 'editor.publish.steps.built' : 'editor.publish.steps.building'), mark: state === 'ready' ? 'done' : state === 'failed' ? 'failed' : 'running', time: !state && running },
@@ -186,13 +179,14 @@ const MARKS: Record<string, { icon: string, class: string }> = {
   failed: { icon: 'i-lucide-circle-x', class: 'text-error' },
   open: { icon: 'i-lucide-circle', class: 'text-dimmed' }
 }
-const log = computed(() => outcome.value ? outcome.value.address : building.value?.address)
+const log = computed(() => outcome.value ? outcome.value.address : current.value?.address)
 const reload = () => window.location.reload()
 </script>
 
 <template>
   <UModal
     v-model:open="open"
+    :content="{ onCloseAutoFocus: giveFocusBack }"
     :title="title"
     :description="description"
     :ui="{ footer: 'flex-wrap justify-end' }"
@@ -248,7 +242,7 @@ const reload = () => window.location.reload()
         {{ outcome ? t('editor.publish.close') : t('editor.publish.goOn') }}
       </UButton>
       <UButton
-        v-if="outcome?.state === 'ready' && dialog === 'software'"
+        v-if="outcome?.state === 'ready' && software"
         icon="i-lucide-refresh-cw"
         @click="reload"
       >
@@ -264,4 +258,49 @@ const reload = () => window.location.reload()
       </UButton>
     </template>
   </UModal>
+
+  <!-- The same for the small display: the element is there before its text. -->
+  <p
+    class="sr-only"
+    role="status"
+  >
+    {{ aside ? title : '' }}
+  </p>
+  <PublishProgress
+    v-if="aside"
+    ref="progress"
+    :state="aside"
+    :title="title"
+    :detail="aside === 'building' ? elapsed : undefined"
+    @open="showDialog"
+    @close="dismiss"
+  >
+    <UButton
+      v-if="aside === 'failed' && outcome?.address"
+      size="sm"
+      color="neutral"
+      variant="outline"
+      :to="outcome.address"
+      target="_blank"
+    >
+      {{ t('editor.publish.log') }}
+    </UButton>
+    <UButton
+      v-else-if="aside === 'ready' && software"
+      size="sm"
+      @click="reload"
+    >
+      {{ t('editor.publish.reload') }}
+    </UButton>
+    <UButton
+      v-else-if="aside === 'ready' && publicAddress"
+      size="sm"
+      color="neutral"
+      variant="outline"
+      :to="publicAddress"
+      target="_blank"
+    >
+      {{ t('editor.publish.view') }}
+    </UButton>
+  </PublishProgress>
 </template>

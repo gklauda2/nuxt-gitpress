@@ -666,6 +666,10 @@
       "saveFirst": "Nejprve uložte; poté lze text napsat v ostatních jazycích.",
       "linkedHelp": "Datum je převzato z hlavního jazyka: stejný název souboru z nich dělá jeden text ve více jazycích. Slug zadaný zde pojmenuje text jen v adrese tohoto jazyka; prázdný znamená slug hlavního jazyka."
     },
+    "changelog": {
+      "title": "Novinky",
+      "help": "Co přináší každá verze softwaru, od nejnovější. Samotné položky jsou v angličtině."
+    },
     "backup": {
       "title": "Záloha",
       "help": "Stáhne všechny příspěvky, stránky, obrázky a nastavení jako soubor ZIP. Uchovejte ho ve vlastním počítači: díky němu o blog nepřijdete, ani když ztratíte přístup ke GitHubu.",
@@ -768,6 +772,8 @@
       "log": "Protokol u hostingu",
       "reload": "Načíst znovu",
       "goOn": "Pokračovat v práci",
+      "show": "Zobrazit průběh",
+      "last": "minule {time}",
       "close": "Zavřít"
     }
   }

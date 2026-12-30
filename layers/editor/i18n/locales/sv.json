@@ -666,6 +666,10 @@
       "saveFirst": "Spara först; sedan kan texten skrivas på de andra språken.",
       "linkedHelp": "Datumet är huvudspråkets: samma filnamn gör det till en text på flera språk. En slug här namnger texten bara i adressen för det här språket; tom gäller huvudspråkets."
     },
+    "changelog": {
+      "title": "Nyheter",
+      "help": "Vad varje version av programvaran innehåller, den senaste först. Själva punkterna är på engelska."
+    },
     "backup": {
       "title": "Säkerhetskopia",
       "help": "Laddar ner alla inlägg, sidor, bilder och inställningar som en ZIP-fil. Spara den på din egen dator: då går din blogg inte förlorad, även om du mister åtkomsten till GitHub.",
@@ -768,6 +772,8 @@
       "log": "Loggen hos webbhotellet",
       "reload": "Ladda om",
       "goOn": "Fortsätt arbeta",
+      "show": "Visa förloppet",
+      "last": "förra gången {time}",
       "close": "Stäng"
     }
   }

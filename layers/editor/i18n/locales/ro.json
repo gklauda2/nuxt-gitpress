@@ -666,6 +666,10 @@
       "saveFirst": "Salvează mai întâi articolul; apoi poate fi scris în celelalte limbi.",
       "linkedHelp": "Data este cea din limba principală: același nume de fișier face din texte un singur articol în mai multe limbi. Un descriptor pus aici denumește textul doar în adresa acestei limbi; dacă e gol, se folosește cel din limba principală."
     },
+    "changelog": {
+      "title": "Noutăți",
+      "help": "Ce aduce fiecare versiune a software-ului, începând cu cea mai recentă. Punctele propriu-zise sunt în engleză."
+    },
     "backup": {
       "title": "Copie de siguranță",
       "help": "Descarcă toate articolele, paginile, imaginile și setările într-un fișier ZIP. Păstrează-l pe calculatorul tău: cu el nu îți pierzi blogul nici dacă pierzi accesul la GitHub.",
@@ -768,6 +772,8 @@
       "log": "Jurnalul de la găzduire",
       "reload": "Reîncarcă",
       "goOn": "Lucrează în continuare",
+      "show": "Arată progresul",
+      "last": "data trecută {time}",
       "close": "Închide"
     }
   }

@@ -79,3 +79,9 @@ html:root.dark:not([data-blog-preview]) {
 ) {
   transform: scaleX(-1);
 }
+
+/* The notices stack above the small display of a running build, which has the
+   same corner, or on narrow screens the same width (`PublishProgress.vue`). */
+body:has(.publish-progress) [data-slot="viewport"].fixed.bottom-4 {
+  bottom: calc(var(--publish-progress, 3.5rem) + 1.75rem);
+}

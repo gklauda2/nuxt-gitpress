@@ -666,6 +666,10 @@
       "saveFirst": "Save the post first; then it can be written in the other languages.",
       "linkedHelp": "The date is that of the main language: the same file name is what makes it one text in several languages. A slug here names the text in the address of this language only; empty, it is the one of the main language."
     },
+    "changelog": {
+      "title": "Release notes",
+      "help": "What each version of the software brings, the newest first."
+    },
     "backup": {
       "title": "Backup",
       "help": "Downloads all posts, pages, images and settings as a ZIP file. Keep it on your own computer: with it your blog is not lost, even if you lose your access to GitHub.",
@@ -768,6 +772,8 @@
       "log": "Log at the host",
       "reload": "Reload",
       "goOn": "Go on working",
+      "show": "Show the progress",
+      "last": "last time {time}",
       "close": "Close"
     }
   }

@@ -666,6 +666,10 @@
       "saveFirst": "Önce yazıyı kaydedin; ardından diğer dillerde yazılabilir.",
       "linkedHelp": "Tarih, ana dildeki tarihtir: farklı dillerdeki metinleri tek bir yazı olarak birbirine bağlayan, aynı dosya adıdır. Buradaki kısa isim yalnızca bu dildeki adreste kullanılır; boş bırakılırsa ana dildeki kısa isim geçerli olur."
     },
+    "changelog": {
+      "title": "Yenilikler",
+      "help": "Yazılımın her sürümünün getirdikleri, en yenisi en üstte. Maddeler İngilizcedir."
+    },
     "backup": {
       "title": "Yedek",
       "help": "Tüm yazıları, sayfaları, görselleri ve ayarları bir ZIP dosyası olarak indirir. Dosyayı kendi bilgisayarınızda saklayın: böylece GitHub’a erişiminizi kaybetseniz bile blogunuz kaybolmaz.",
@@ -768,6 +772,8 @@
       "log": "Barındırma günlüğü",
       "reload": "Yeniden yükle",
       "goOn": "Çalışmaya devam et",
+      "show": "İlerlemeyi göster",
+      "last": "geçen sefer {time}",
       "close": "Kapat"
     }
   }
