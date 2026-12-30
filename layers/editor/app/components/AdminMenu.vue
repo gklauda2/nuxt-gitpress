@@ -10,7 +10,7 @@ const collapsed = defineModel<boolean>('collapsed', { required: true })
 const route = useRoute()
 const { t } = useI18n()
 const publicAddress = await usePublicAddress()
-const themes = useRuntimeConfig().public.themes as ThemeChoice[]
+const { themes, editor } = useRuntimeConfig().public as { themes: ThemeChoice[], editor: { softwareVersion?: string } }
 
 // Posts and pages each have a list and an editor screen under different paths.
 function isActive(...prefixes: string[]): boolean {
@@ -122,12 +122,16 @@ const links = computed<NavigationMenuItem[]>(() => {
     :ui="{ footer: 'flex-col items-stretch border-t border-default' }"
   >
     <template #header="{ collapsed: narrow }">
-      <!-- The name of the software; the menu itself is named for screen
-           readers by its label. Collapsed, there is only room for the button
-           that brings it all back. -->
+      <!-- The name of the software and the version that runs; the menu itself
+           is named for screen readers by its label. Collapsed, there is only
+           room for the button that brings it all back. -->
       <template v-if="!narrow">
         <GitpressLogo class="size-6 shrink-0" />
         <span class="truncate font-semibold text-highlighted"><span class="font-normal text-muted">nuxt-</span>gitpress</span>
+        <span
+          v-if="editor.softwareVersion"
+          class="shrink-0 text-xs text-muted tabular-nums"
+        >{{ editor.softwareVersion }}</span>
       </template>
       <UDashboardSidebarCollapse :class="narrow ? 'mx-auto' : 'ms-auto'" />
     </template>
