@@ -2,6 +2,12 @@
 
 What changes with each version of nuxt-gitpress, the newest first.
 
+## 0.20.0 (2026-12-30)
+
+- On a phone the lists of posts and pages no longer scroll sideways
+- The release notes are in the menu of the account
+- A new theme can be made with the help of an AI chat, without any code
+
 ## 0.19.0 (2026-12-30)
 
 - An image can have a caption
