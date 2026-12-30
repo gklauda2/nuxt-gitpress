@@ -2,6 +2,17 @@
 
 What changes with each version of nuxt-gitpress, the newest first.
 
+## 0.18.0 (2026-12-30)
+
+- The short addresses of WordPress lead to the post: `/123/` and `/?p=123`
+- When the host refuses to publish, the administration says why
+- The thumbnail of a post shows in its details, and fields say what they are for
+- Several images of a text open as a slideshow
+- The width of the picture on a post is a setting
+- The visual editor no longer drops what it cannot show
+- An image in a text can be placed left, centered or right, and given a width
+- Tables can be written and changed in the visual editor
+
 ## 0.17.0 (2026-12-30)
 
 - The settings of the feed show only what can be decided: its icon
