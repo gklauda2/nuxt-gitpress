@@ -24,6 +24,11 @@ function entry(label: string, icon: string, to: string, active: boolean): Naviga
   return { label, icon, to, active, 'aria-label': label }
 }
 
+// Only the areas have icons, as in WordPress: that tells them from their screens.
+function screen(label: string, to: string, active: boolean): NavigationMenuItem {
+  return { label, to, active, 'aria-label': label }
+}
+
 // An area with screens of its own is a link to the first of them. As in
 // WordPress they show only below the area one is in, so the menu stays short.
 interface Area { name: string, label: string, icon: string, screens: NavigationMenuItem[] }
@@ -33,8 +38,8 @@ const groups = computed<Area[]>(() => [
     label: t('editor.common.posts'),
     icon: 'i-lucide-file-text',
     screens: [
-      entry(t('editor.common.allPosts'), 'i-lucide-list', '/', route.path.replace(/\/$/, '') === '' || isActive('/post')),
-      entry(t('editor.common.categories'), 'i-lucide-folder-tree', '/categories', isActive('/categories'))
+      screen(t('editor.common.allPosts'), '/', route.path.replace(/\/$/, '') === '' || isActive('/post')),
+      screen(t('editor.common.categories'), '/categories', isActive('/categories'))
     ]
   },
   {
@@ -43,9 +48,9 @@ const groups = computed<Area[]>(() => [
     icon: 'i-lucide-paintbrush',
     screens: [
       // Only where there is a choice: a blog with one theme has nothing to pick.
-      ...(themes.length > 1 ? [entry(t('editor.common.themes'), 'i-lucide-palette', '/themes', isActive('/themes'))] : []),
-      entry(t('editor.settings.menu.title'), 'i-lucide-menu', '/menu', isActive('/menu')),
-      entry(t('editor.common.sidebar'), 'i-lucide-panel-right', '/sidebar', isActive('/sidebar'))
+      ...(themes.length > 1 ? [screen(t('editor.common.themes'), '/themes', isActive('/themes'))] : []),
+      screen(t('editor.settings.menu.title'), '/menu', isActive('/menu')),
+      screen(t('editor.common.sidebar'), '/sidebar', isActive('/sidebar'))
     ]
   },
   {
@@ -53,9 +58,9 @@ const groups = computed<Area[]>(() => [
     label: t('editor.common.settings'),
     icon: 'i-lucide-settings',
     screens: [
-      entry(t('editor.settings.general'), 'i-lucide-sliders-horizontal', '/settings', route.path.replace(/\/$/, '') === '/settings'),
-      entry(t('editor.settings.languages.title'), 'i-lucide-languages', '/settings/languages', isActive('/settings/languages')),
-      entry(t('editor.settings.channels.title'), 'i-lucide-share-2', '/settings/channels', isActive('/settings/channels'))
+      screen(t('editor.settings.general'), '/settings', route.path.replace(/\/$/, '') === '/settings'),
+      screen(t('editor.settings.languages.title'), '/settings/languages', isActive('/settings/languages')),
+      screen(t('editor.settings.channels.title'), '/settings/channels', isActive('/settings/channels'))
     ]
   },
   {
@@ -63,8 +68,8 @@ const groups = computed<Area[]>(() => [
     label: t('editor.common.tools'),
     icon: 'i-lucide-wrench',
     screens: [
-      entry(t('editor.import.title'), 'i-lucide-import', '/import', isActive('/import')),
-      entry(t('editor.backup.title'), 'i-lucide-archive', '/backup', isActive('/backup'))
+      screen(t('editor.import.title'), '/import', isActive('/import')),
+      screen(t('editor.backup.title'), '/backup', isActive('/backup'))
     ]
   }
 ])
@@ -145,7 +150,7 @@ function areasFor(narrow: boolean): NavigationMenuItem[] {
         'ui': { childLabel: 'text-sm font-bold text-highlighted' },
         'children': screens.map(screen => ({
           ...screen,
-          class: screen.active ? 'text-primary [&_[data-slot=childLinkIcon]]:text-primary' : undefined,
+          class: screen.active ? 'text-primary' : undefined,
           onSelect: () => {
             flyout.value = undefined
           }
