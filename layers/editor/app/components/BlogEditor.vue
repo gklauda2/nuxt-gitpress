@@ -78,19 +78,48 @@ function insertPicked(item: MediaItem) {
 }
 
 function insertImage(item: MediaItem, alt: string) {
-  pickerEditor.value?.chain().focus().setImage({ src: item.url, alt }).run()
+  const editor = pickerEditor.value
+  // Another file in place of the selected image: its width, place and link stay.
+  if (editor?.isActive('image')) editor.chain().focus().updateAttributes('image', { src: item.url, alt, title: null }).run()
+  else editor?.chain().focus().setImage({ src: item.url, alt }).run()
 }
 
-const toolbarItems = computed(() => [
+// With an image selected the bar has the tools for that image: letters and
+// paragraphs have nothing to do with it.
+const imageSelected = computed(() => {
+  const editor = field.value?.editor
+  return !!editor?.isActive('image') && !isAudioAddress(String(editor.getAttributes('image').src ?? ''))
+})
+
+const history = computed(() => [{
+  kind: 'undo',
+  icon: 'i-lucide-undo',
+  tooltip: { text: t('editor.toolbar.undo') }
+}, {
+  kind: 'redo',
+  icon: 'i-lucide-redo',
+  tooltip: { text: t('editor.toolbar.redo') }
+}] satisfies EditorToolbarItem[])
+
+const toolbarItems = computed(() => imageSelected.value ? imageItems.value : textItems.value)
+
+const imageItems = computed(() => [
+  history.value,
   [{
-    kind: 'undo',
-    icon: 'i-lucide-undo',
-    tooltip: { text: t('editor.toolbar.undo') }
+    slot: 'link' as const,
+    icon: 'i-lucide-link'
   }, {
-    kind: 'redo',
-    icon: 'i-lucide-redo',
-    tooltip: { text: t('editor.toolbar.redo') }
+    slot: 'image' as const,
+    icon: 'i-lucide-image'
   }],
+  [{
+    slot: 'imageTools' as const,
+    icon: 'i-lucide-move-horizontal'
+  }]
+] satisfies EditorToolbarItem[][])
+
+const textItems = computed(() => [
+  history.value,
   // Buttons of their own instead of a menu, whose sign on plain text was a T
   // that nobody looks behind for a heading. A second click makes it text again.
   [{
@@ -226,6 +255,10 @@ function showBubble({ editor, state }: { editor: { isEditable: boolean }, state:
             @click="pickImage(editor)"
           />
         </UTooltip>
+      </template>
+
+      <template #imageTools>
+        <EditorImageTools :editor="editor" />
       </template>
 
       <template #readMore>

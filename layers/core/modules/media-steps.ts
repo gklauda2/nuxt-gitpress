@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { imageSize } from 'image-size'
 import { defineNuxtModule } from 'nuxt/kit'
+import { placeImage, widthLimit, type ImagePlace } from '../shared/utils/imagePlace'
 
 // Smaller versions of an image may lie next to it in the public folder:
 // `photo.480.avif` next to `photo.avif`, or next to an original kept in its
@@ -18,6 +19,10 @@ import { defineNuxtModule } from 'nuxt/kit'
 // - every image gets `width` and `height`, also one without steps, the
 //   thumbnail and the header image: the page then keeps the room free and
 //   does not jump while the images load.
+//
+// What the text says about the place and the width of an image
+// (`{width=300 align=left}`) becomes its style; `width` and `height` are
+// always those of the file.
 //
 // How wide an image is shown depends on the theme: the text column, the
 // sidebar and the thumbnail have their widths from its CSS. A theme with
@@ -156,9 +161,21 @@ export default defineNuxtModule<MediaStepsOptions>({
     const srcsetOf = (steps: Steps) => steps.versions.map(version => `${version.address.replaceAll(' ', '%20')} ${version.width}w`).join(', ')
 
     /** `column` is the width the image has next to the sidebar; below the breakpoint it fills the screen. */
-    function sizesFor(steps: Steps, column: string): string {
-      const widest = steps.versions[steps.versions.length - 1]!.width
+    function sizesFor(steps: Steps, column: string, limit = Infinity): string {
+      const widest = Math.min(steps.versions[steps.versions.length - 1]!.width, limit)
       return `(min-width: ${options.breakpoint}) min(${widest}px, ${column}), min(${widest}px, 100vw)`
+    }
+
+    // Text and excerpt share their images: what the text says about one is read once.
+    const places = new WeakMap<Record<string, unknown>, ImagePlace>()
+
+    function placeOf(props: Record<string, unknown>): ImagePlace {
+      let place = places.get(props)
+      if (!place) {
+        place = placeImage(props, measure(String(props.src))?.width)
+        places.set(props, place)
+      }
+      return place
     }
 
     /** Adds the steps to every image below `nodes`; returns whether anything changed. */
@@ -168,6 +185,8 @@ export default defineNuxtModule<MediaStepsOptions>({
         if (!isElement(node)) continue
         const [tag, props] = node
         if (tag === 'img' && typeof props.src === 'string') {
+          const place = placeOf(props)
+          if (place.width || place.align) changed = true
           const steps = stepsOf(props.src)
           if (!steps) {
             const size = measure(props.src)
@@ -180,7 +199,7 @@ export default defineNuxtModule<MediaStepsOptions>({
           }
           props.src = steps.shown
           props.srcset = srcsetOf(steps)
-          props.sizes = sizesFor(steps, column)
+          props.sizes = sizesFor(steps, column, widthLimit(place))
           if (steps.width && steps.height) {
             props.width = steps.width
             props.height = steps.height

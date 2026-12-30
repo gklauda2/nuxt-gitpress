@@ -85,3 +85,13 @@ html:root.dark:not([data-blog-preview]) {
 body:has(.publish-progress) [data-slot="viewport"].fixed.bottom-4 {
   bottom: calc(var(--publish-progress, 3.5rem) + 1.75rem);
 }
+
+/* A paragraph with nothing but images the text flows around takes no line of
+   its own, as on the site; and the text ends below the last of them. */
+.ProseMirror p.only-floating {
+  height: 0;
+}
+
+.ProseMirror {
+  display: flow-root;
+}

@@ -48,7 +48,7 @@ const hasBody = computed(() => (props.box.body?.value?.length ?? 0) > 0)
         />
         <div
           v-if="hasBody"
-          class="prose-body prose-compact"
+          class="prose-body prose-compact flow-root"
         >
           <ContentRenderer
             :value="box"

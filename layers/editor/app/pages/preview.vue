@@ -34,6 +34,14 @@ type Shown
 
 const shown = shallowRef<Shown>()
 
+/** What the build does with the images of a text (modules/media-steps.ts), short of their smaller versions. */
+function placeImages(parent?: { children?: unknown[] }) {
+  for (const node of (parent?.children ?? []) as Array<{ tag?: string, props?: Record<string, unknown>, children?: unknown[] }>) {
+    if (node.tag === 'img' && node.props) placeImage(node.props)
+    placeImages(node)
+  }
+}
+
 // Counts the jobs so that a slow older run does not overwrite a newer one.
 let renderRun = 0
 
@@ -50,6 +58,8 @@ async function render(message: PreviewUpdateMessage) {
     return
   }
   if (run !== renderRun) return
+  placeImages(parsed.body)
+  placeImages(parsed.excerpt)
 
   if (message.kind === 'page') {
     shown.value = {

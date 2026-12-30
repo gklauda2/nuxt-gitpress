@@ -22,7 +22,8 @@ defineProps<{
     <h1 :class="blog.ui.article.title">
       {{ page.title }}
     </h1>
-    <div :class="blog.ui.article.body">
+    <!-- An image the text flows around ends with the text. -->
+    <div :class="['flow-root', blog.ui.article.body]">
       <ContentRenderer
         :value="page"
         :prose="false"
