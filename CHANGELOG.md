@@ -2,6 +2,13 @@
 
 What changes with each version of nuxt-gitpress, the newest first.
 
+## 0.17.0 (2026-12-30)
+
+- The settings of the feed show only what can be decided: its icon
+- Collapsed, the menu shows the areas only, their screens beside them
+- In the menu only the areas have icons, their screens are plain text
+- A new theme shows the posts as tiles: Baskerville
+
 ## 0.16.0 (2026-12-30)
 
 - Readers can follow a blog with a feed (RSS), one in every language
