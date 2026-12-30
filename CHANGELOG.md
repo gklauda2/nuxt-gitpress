@@ -2,6 +2,13 @@
 
 What changes with each version of nuxt-gitpress, the newest first.
 
+## 0.16.0 (2026-12-30)
+
+- Readers can follow a blog with a feed (RSS), one in every language
+- AI agents get the pages of a blog as Markdown
+- What a new version brings is shown in the administration itself
+- A draft marked as `draft: "yes"` by hand leaves no text on the public site
+
 ## 0.15.0 (2026-12-30)
 
 - The administration speaks Traditional Chinese
