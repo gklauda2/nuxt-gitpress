@@ -2,6 +2,13 @@
 
 What changes with each version of nuxt-gitpress, the newest first.
 
+## 0.19.0 (2026-12-30)
+
+- An image can have a caption
+- A published change no longer stays offline when many drafts were saved after it
+- Save draft, Publish and Update replace the switch "Draft"
+- The owner decides whether everyone who writes may publish
+
 ## 0.18.0 (2026-12-30)
 
 - The short addresses of WordPress lead to the post: `/123/` and `/?p=123`
