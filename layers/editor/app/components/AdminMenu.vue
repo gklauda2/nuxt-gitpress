@@ -84,7 +84,8 @@ function areasFor(narrow: boolean): NavigationMenuItem[] {
     ...posts!,
     entry(t('editor.common.mediaLibrary'), 'i-lucide-images', '/media', isActive('/media')),
     entry(t('editor.common.pages'), 'i-lucide-files', '/pages', isActive('/pages', '/page')),
-    ...others.flat()
+    ...others.flat(),
+    entry(t('editor.changelog.title'), 'i-lucide-megaphone', '/changelog', isActive('/changelog'))
   ]
 }
 
@@ -116,7 +117,7 @@ const links = computed<NavigationMenuItem[]>(() => {
   <UDashboardSidebar
     v-model:collapsed="collapsed"
     collapsible
-    :default-size="15"
+    :default-size="16"
     :collapsed-size="4"
     :menu="{ title: t('editor.menu.label'), description: t('editor.menu.description') }"
     :ui="{ footer: 'flex-col items-stretch border-t border-default' }"
@@ -128,10 +129,15 @@ const links = computed<NavigationMenuItem[]>(() => {
       <template v-if="!narrow">
         <GitpressLogo class="size-6 shrink-0" />
         <span class="truncate font-semibold text-highlighted"><span class="font-normal text-muted">nuxt-</span>gitpress</span>
-        <span
+        <UBadge
           v-if="editor.softwareVersion"
-          class="shrink-0 text-xs text-muted tabular-nums"
-        >{{ editor.softwareVersion }}</span>
+          color="neutral"
+          variant="subtle"
+          size="sm"
+          class="shrink-0 rounded-full tabular-nums"
+        >
+          {{ editor.softwareVersion }}
+        </UBadge>
       </template>
       <UDashboardSidebarCollapse :class="narrow ? 'mx-auto' : 'ms-auto'" />
     </template>
