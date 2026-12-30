@@ -27,6 +27,8 @@ useHead({
   link: () => canonical.value ? [{ rel: 'canonical', key: 'canonical', href: canonical.value }] : []
 })
 
+useMarkdownPage(() => inSite(data.value ? postPath(data.value.post) : '/'))
+
 useTranslations(() => data.value?.translations ?? {}, () => data.value ? postPath(data.value.post) : '/')
 
 useSeoMeta({

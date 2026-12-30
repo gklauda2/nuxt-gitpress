@@ -36,6 +36,9 @@ const { data: page } = await useAsyncData(`page-${language}-${props.slug}`, asyn
   return { ...found, translations }
 })
 
+const inSite = useSitePath()
+useMarkdownPage(() => inSite(`/${props.slug}/`))
+
 useTranslations(() => page.value?.translations ?? {}, () => `/${props.slug}/`)
 
 if (!page.value) {

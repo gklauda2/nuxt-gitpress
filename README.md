@@ -269,7 +269,7 @@ Every box is a file. `order` sets the sequence, `visible: false` hides the box, 
 |---|---|
 | `content` | free-form box: the Markdown text of the file |
 | `embed` | video or recording from `url`, with the text of the file below it. The player loads only after a click. |
-| `channels` | icon bar of the channels from `settings.yml` |
+| `channels` | icon bar of the channels from `settings.yml`, with one for the feed at the end (see [Feeds](#feeds)) |
 | `search` | button that opens the search window |
 | `recent` | the most recent posts |
 | `categories` | categories with their post count |
@@ -374,7 +374,7 @@ A new category is added at the top level. A category leaves the tree only while 
 
 ### Settings
 
-Four screens are forms for `content/settings.yml`; each reads the file when it opens and changes only its own part. `/settings` has the title, address of the site, tagline, header image, icon and the picture for sharing (all from the media library), posts per page and footer, `/settings/languages` the languages of the blog and its texts in each, `/menu` the main menu (rows of label and target; the labels of the other languages move along with their row) and `/settings/channels` the channels (rows of label, icon and target; the icon field shows the icon for the Iconify name typed). Rows can be added, removed and moved.
+Four screens are forms for `content/settings.yml`; each reads the file when it opens and changes only its own part. `/settings` has the title, address of the site, tagline, header image, icon and the picture for sharing (all from the media library), posts per page and footer, `/settings/languages` the languages of the blog and its texts in each, `/menu` the main menu (rows of label and target; the labels of the other languages move along with their row) and `/settings/channels` the channels (rows of label, icon and target; the icon field shows the icon for the Iconify name typed), with the address of the feed and a switch for its icon. Rows can be added, removed and moved.
 
 The icon is what the browser shows in the tab and in bookmarks (`siteIconLinks` in `shared/utils/media.ts`); it applies to the site and to the editor. A square SVG works best. A PNG is offered as the icon for a home screen too, but has to be uploaded with “Do not convert the full-size image to AVIF” switched on, otherwise it becomes an AVIF, which Safari does not show as an icon.
 
@@ -475,7 +475,7 @@ A page `admin` of the blog would be hidden by that; the editor refuses the name 
 
 Not built yet: a trash for deleted posts and pages.
 
-**New version of the software:** the administration notices it (`useSoftwareUpdate`). Its build notes the name and version of the package it used, and the browser of a signed-in editor asks the npm registry for the newest published version, at most every half hour. If that one is newer, a notice names it, links the [release notes](CHANGELOG.md) and offers a button. The version that runs stands beside the logo. The button raises the version in the `package.json` of the blog, a commit like any other save, and the host then builds the public site and the administration with it. The lockfile of the blog is not touched by that commit: `npm install` at the host follows the `package.json`, and the next `npm install` on your own machine brings the lockfile along. A checkout of the software under development has nothing to compare and shows no notice. So far untested against a real host and a published package.
+**New version of the software:** the administration notices it (`useSoftwareUpdate`). Its build notes the name and version of the package it used, and the browser of a signed-in editor asks the npm registry for the newest published version, at most every half hour. If that one is newer, a notice names it, offers a button, and shows on request what the versions in between brought: a dialog fetches the [release notes](CHANGELOG.md) from the repository of the software when it opens (`SoftwareNews.vue`). The version that runs stands beside the logo. The button raises the version in the `package.json` of the blog, a commit like any other save, and the host then builds the public site and the administration with it. The lockfile of the blog is not touched by that commit: `npm install` at the host follows the `package.json`, and the next `npm install` on your own machine brings the lockfile along. A checkout of the software under development has nothing to compare and shows no notice. So far untested against a real host and a published package.
 
 Taken over from the wiki project are the list rule (`tiptap-extensions/orderedList.ts`: only digits open a numbered list, otherwise an abbreviation such as "e.g." at the start of a paragraph would become a list) and the link dialog.
 
@@ -514,6 +514,26 @@ On a post and on a page a click on an image opens it in full size in a layer ove
 - Without a configured repository the media library shows only a notice.
 
 The grid (`components/MasonryGrid.vue`) puts every entry into the column that is currently the shortest. GitHub's file tree does not know the aspect ratios; the media library reads them from the loaded images and then redistributes.
+
+## Feeds
+
+The build writes a feed (RSS 2.0) with the full text of the 20 newest posts: `/feed.xml`, and one per language in a blog with several (`/de/feed.xml`). Every page names the feed of its language in its head, which is where feed readers look for it. Like the pages, a feed names no authors.
+
+- An icon that leads to the feed stands behind the channels of the site, wherever the theme shows them, unless one of the channels leads to it already. The blog can hide it under **Settings › Channels**, or with `feedIcon: false` in `settings.yml`; the feed exists either way, and its address is fixed.
+- A feed needs full addresses: `url` in the settings, or the address Vercel gives the project. Without either there is none.
+- In a blog in one project at Vercel, the addresses WordPress has for its feeds (`/feed/`) lead to the new one, so that a blog that moved here keeps its subscribers.
+- A file of the same name in `public/` takes the place of the feed.
+
+The text comes from the tree Nuxt Content keeps of a post (`shared/utils/feed.ts`): addresses become full ones, recordings stay playable, a player of another site becomes a link, and scripts and styles are left out.
+
+## Markdown for AI agents
+
+A program that reads a page on behalf of someone needs the text and none of what a page has around it. The build therefore writes every post and every page a second time as Markdown (`modules/markdown-pages.ts`): `/12/my-post/` is also `/12/my-post.md`, with title, description, date, address, categories and tags in its head. `/index.md` (`/de.md` for another language) lists all pages and posts of the language.
+
+- In a blog in one project at Vercel, a page answers under its own address with the Markdown if the request asks for it (`Accept: text/markdown`), as Claude Code and other agents do. No function runs for that: it is a rule in front of the plain files (`scripts/one-project.mjs`). Categories, tags and the search have no Markdown and answer with the page.
+- Everywhere else, the page names the file in its head (`<link rel="alternate" type="text/markdown">`).
+- Comments of the authors (`<!-- … -->`) are left out, as on the site, and drafts have no file. What stands in the YAML head of a component stays as it is written, notes behind a `#` included.
+- In one project at Vercel, search engines are told not to list the files, so that no text is found twice. Another host needs `X-Robots-Tag: noindex` for `*.md`.
 
 ## What a page loads from elsewhere
 

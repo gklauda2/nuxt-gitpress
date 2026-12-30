@@ -20,6 +20,7 @@ if (props.page > pageCount(list.value.total, settings.value.postsPerPage)) {
 // The home page exists in every language of the blog.
 if (props.page === 1) {
   useTranslations(() => Object.fromEntries(blogLanguages.map(code => [code, '/'])), () => '/')
+  useMarkdownPage(() => inSite('/'))
 }
 
 const pageTitle = props.page > 1 ? `${t('list.pageTitle', { page: props.page })} – ${settings.value.title}` : settings.value.title

@@ -39,6 +39,30 @@ const CONTENT_FILES = ['content', 'public']
 
 const escapeRegExp = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
+/**
+ * A program that reads a page for someone (an AI agent) asks for Markdown,
+ * and gets it under the address of the page: the build of the public site
+ * writes both (`layers/core/modules/markdown-pages.ts`). The names of files
+ * have a dot, the last part of the address of a page has none or a slash behind it.
+ */
+const PAGE = '^/(?!admin(?:/|$))((?:[^/]+/)*(?:[^/.]+|[^/]+(?=/$)))/?$'
+const WANTS_MARKDOWN = [{ type: 'header', key: 'accept', value: '.*text/markdown.*' }]
+const MARKDOWN_ROUTES = [
+  // What is kept of an answer on the way holds for this kind of request only.
+  { src: '^/$', headers: { Vary: 'Accept' }, continue: true },
+  { src: PAGE, headers: { Vary: 'Accept' }, continue: true },
+  // Search engines take the page, not the same text a second time.
+  { src: '^/(?!admin/|uploads/).+\\.md$', headers: { 'X-Robots-Tag': 'noindex' }, continue: true },
+  { src: '^/$', has: WANTS_MARKDOWN, dest: '/index.md', check: true },
+  { src: PAGE, has: WANTS_MARKDOWN, dest: '/$1.md', check: true }
+]
+
+/** After the search for files: a page without such a file (a category, the search) is served as it is. */
+const NO_MARKDOWN = { src: '^/(?!admin/|uploads/)(.+)\\.md$', has: WANTS_MARKDOWN, dest: '/$1/', check: true }
+
+/** Where WordPress has its feeds: whoever moved a blog here keeps the readers of them. */
+const OLD_FEEDS = { src: '^/((?:[a-z]{2,3}(?:-[a-z]{2,4})?/)?)feed(?:/(?:rss2?|atom))?/?$', status: 308, headers: { Location: '/$1feed.xml' } }
+
 function filesOf(path) {
   if (!existsSync(path)) return []
   try {
@@ -93,7 +117,10 @@ export function mergedConfig(config, shared = []) {
     ...config,
     routes: [
       { src: '^/admin$', status: 308, headers: { Location: ADMIN_BASE } },
+      ...MARKDOWN_ROUTES,
       ...routes,
+      NO_MARKDOWN,
+      OLD_FEEDS,
       { src: '^/.*$', status: 404, dest: '/404.html' }
     ]
   }
@@ -181,6 +208,7 @@ export function buildOneProject({ site, version, nuxi, env = process.env, log = 
   cpSync(kept, output, { recursive: true })
   const written = join(site, '.output', 'public')
   for (const name of readdirSync(written)) {
+    if (name.toLowerCase() === 'admin.md') continue
     if (name.toLowerCase() === 'admin') {
       log('[gitpress] The blog has a page under /admin/, where the administration is: it is left out.')
       continue
