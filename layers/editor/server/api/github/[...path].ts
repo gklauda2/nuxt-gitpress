@@ -1,6 +1,8 @@
 // Proxy to the GitHub API. The editor in the browser knows no token: it calls
 // this address, and the server attaches the token of the session. Reachable is
-// only what the editor needs, and only the configured repository.
+// only what the editor needs, and only the configured repository. Whose name a
+// commit bears is decided here as well (shared/utils/publishRights.ts).
+import { gitPerson, makesCommit, withPeople, writesRights } from '../../../shared/utils/publishRights'
 
 const PREFIX = '/api/github'
 
@@ -27,10 +29,9 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 400, statusMessage: 'Unreadable query' })
   }
 
-  // `..` would lead out of the repository path when fetching.
   const repoPath = `/repos/${repository}`
   const known = path === '/user' || path === '/graphql' || path === repoPath || path.startsWith(`${repoPath}/`)
-  if (!repository || !known || /\.\.|%2e|\\/i.test(path)) {
+  if (!repository || !known || leavesRepository(path)) {
     throw createError({ statusCode: 403, statusMessage: 'Not allowed' })
   }
 
@@ -38,6 +39,29 @@ export default defineEventHandler(async (event) => {
   if (method !== 'GET') requireOwnOrigin(event)
 
   const token = await freshAccessToken(event)
+
+  if (method !== 'GET') {
+    let decides: boolean
+    try {
+      decides = writesRights(path, body, publishingPath(event))
+    } catch {
+      throw createError({ statusCode: 400, statusMessage: 'Unreadable request' })
+    }
+    const commits = makesCommit(method, path)
+    // Most of what is posted only asks for something.
+    if (decides || commits) {
+      const login = String(((await requireUserSession(event)).user as { login?: string }).login ?? '')
+      const policy = await publishingPolicy(event, token)
+      const { limited, everyone, isOwner } = rightsOf(policy, login)
+      if (limited && !isOwner) {
+        if (decides) throw createError({ statusCode: 403, statusMessage: 'Not allowed' })
+        body = withPeople(body, everyone
+          ? { author: gitPerson(policy.owner.login, policy.owner.id), committer: await signedInPerson(event, token, login) }
+          : undefined)
+      }
+    }
+  }
+
   let response: Response
   try {
     response = await fetch(`${config.oauth.github.apiURL}${path}${url.search}`, {

@@ -195,6 +195,8 @@ Zapisanie w panelu administracyjnym jest commitem, a każdy commit, który zmien
 
 **Więcej piszących:** w repozytorium bloga „Settings” → „Collaborators” → „Add people”. Logują się własnym kontem GitHuba. Zmienna `NUXT_EDITOR_ALLOWED_USERS` (nazwy kont oddzielone przecinkami) dodatkowo zawęża dostęp.
 
+**Kto może publikować:** w bezpłatnym planie Vercel buduje blog z prywatnego repozytorium tylko wtedy, gdy zmiana pochodzi od właściciela projektu. Dlatego na początku publikować możesz tylko ty: pozostałe osoby zapisują szkice, a ty umieszczasz je w sieci. W „Ustawienia” → „Publikowanie” ty, i tylko ty, możesz pozwolić publikować wszystkim, którzy tu piszą. Wszystkie zmiany są wtedy zapisywane pod twoją nazwą; w repozytorium nadal zapisane jest, kto naprawdę je wprowadził. Kto ma prawo zapisu w repozytorium, może zmienić to ustawienie także bezpośrednio na GitHubie, zapraszaj więc tylko osoby, którym ufasz.
+
 **Pozostawanie zalogowanym:** klucz, który pieczętuje logowanie, tworzy budowanie i jest on przechowywany w pamięci podręcznej budowania Vercela. Jeśli Vercel opróżni tę pamięć, wszyscy muszą zalogować się jeszcze raz. Aby to wykluczyć, ustaw zmienną `NUXT_APP_SECRET` na losowy ciąg co najmniej 32 znaków, na przykład otrzymany poleceniem `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`. Jeśli repozytorium bloga jest publiczne, ustaw ją w każdym przypadku, tylko dla środowiska „Production”: w przeciwnym razie kod działający w budowaniu podglądu mógłby odczytać klucz z pamięci podręcznej. Nowa wartość wylogowuje wszystkich.
 
 ### Skrót dla części 6

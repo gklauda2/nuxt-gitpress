@@ -206,7 +206,8 @@
       "saveHints": {
         "noRepository": "No hay ningún repositorio configurado: el editor es de solo lectura.",
         "clean": "No hay cambios sin guardar",
-        "commit": "Escribir en el repositorio como commit"
+        "commit": "Escribir en el repositorio como commit",
+        "save": "Guardar en el repositorio"
       },
       "problems": {
         "title": "Falta el título.",
@@ -236,8 +237,7 @@
         "pickFromLibrary": "Elegir de la biblioteca de medios",
         "featuredImage": "Imagen para el carrusel",
         "featuredImageHelp": "Se muestra en el carrusel de la página de inicio mientras la entrada esté destacada.",
-        "draft": "Borrador",
-        "draftHelp": "Un borrador está guardado, pero no aparece en el sitio web."
+        "draft": "Borrador"
       },
       "text": {
         "label": "Texto",
@@ -491,6 +491,8 @@
       "imageRight": "Derecha, el texto rodea la imagen",
       "imageWidth": "Ancho máx.",
       "imageWidthHint": "La imagen no se muestra más ancha que esto. Vacío: tan ancha como quepa",
+      "imageCaption": "Leyenda",
+      "imageCaptionHint": "Aparece debajo de la imagen y en la vista ampliada, por ejemplo el nombre de quien hizo la foto",
       "readMore": "Límite del extracto: la página de inicio muestra la entrada hasta aquí",
       "link": "Enlace",
       "linkAddress": "Dirección del enlace",
@@ -638,7 +640,9 @@
       "mediaCleaned": "Archivos sin usar eliminados: {count}",
       "softwareUpdated": "Software de la administración actualizado",
       "importStarted": "Importación iniciada",
-      "imported": "Blog importado desde WordPress"
+      "imported": "Blog importado desde WordPress",
+      "publishingChanged": "Cambiado quién puede publicar",
+      "released": "Publicados los cambios de los demás"
     },
     "categories": {
       "tree": "Árbol de categorías",
@@ -806,6 +810,36 @@
       "show": "Mostrar el progreso",
       "last": "la última vez {time}",
       "close": "Cerrar"
+    },
+    "publishing": {
+      "title": "Publicación",
+      "saveDraft": "Guardar borrador",
+      "publish": "Publicar",
+      "update": "Actualizar",
+      "toDraft": "Cambiar a borrador",
+      "more": "Más opciones",
+      "publishHint": "Guardar y poner en el sitio",
+      "onlyOwner": "Aquí solo puede publicar la cuenta {owner}. Guarda tu borrador y avisa.",
+      "updateWaits": "Lo que guardes aquí tendrá efecto la próxima vez que se guarde algo desde la cuenta {owner}.",
+      "waits": "Tendrá efecto la próxima vez que se guarde algo desde la cuenta {owner}.",
+      "question": "¿Quién puede publicar?",
+      "onlyMe": "Solo yo",
+      "onlyName": "Solo {owner}",
+      "onlyMeHelp": "Las demás personas pueden guardar borradores, pero no publicarlos.",
+      "everyone": "Todas las personas que escriben aquí",
+      "everyoneHelp": "Lo que publiquen estará en línea al instante.",
+      "limit": "En su plan gratuito, Vercel solo vuelve a compilar un blog de un repositorio privado cuando el cambio viene del propietario del proyecto. Este ajuste decide qué significa eso para las demás personas que escriben aquí.",
+      "warning": "Todos los cambios se guardan a tu nombre",
+      "warningName": "Todos los cambios se guardan a nombre de la cuenta {owner}",
+      "warningHelp": "El plan gratuito de Vercel solo compila los cambios del propietario del proyecto. Este ajuste esquiva ese límite. En el repositorio sigue constando quién hizo realmente cada cambio.",
+      "readOnly": "Solo la cuenta {owner} puede cambiar este ajuste."
+    },
+    "waiting": {
+      "title": "Otras personas han cambiado cosas que aún no están en línea",
+      "more": "y {count} más | y {count} más",
+      "help": "Los borradores siguen siendo borradores. Lo próximo que guardes, sea lo que sea, también pondrá esto en línea.",
+      "published": "Publicado",
+      "failed": "No publicado"
     }
   }
 }

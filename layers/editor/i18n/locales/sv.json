@@ -206,7 +206,8 @@
       "saveHints": {
         "noRepository": "Inget repo är inställt: redigeraren är endast för visning.",
         "clean": "Inga osparade ändringar",
-        "commit": "Skriv till repot som en commit"
+        "commit": "Skriv till repot som en commit",
+        "save": "Spara till repot"
       },
       "problems": {
         "title": "Rubriken saknas.",
@@ -236,8 +237,7 @@
         "pickFromLibrary": "Välj från mediabiblioteket",
         "featuredImage": "Bild för bildspelet",
         "featuredImageHelp": "Visas i bildspelet på startsidan så länge inlägget är utvalt.",
-        "draft": "Utkast",
-        "draftHelp": "Ett utkast är sparat men visas inte på webbplatsen."
+        "draft": "Utkast"
       },
       "text": {
         "label": "Text",
@@ -491,6 +491,8 @@
       "imageRight": "Höger, texten flyter runt bilden",
       "imageWidth": "Maxbredd",
       "imageWidthHint": "Bilden visas inte bredare än så. Tomt: så bred som det finns plats för",
+      "imageCaption": "Bildtext",
+      "imageCaptionHint": "Visas under bilden och i den förstorade vyn, till exempel fotografens namn",
       "readMore": "Utdragets gräns: startsidan visar inlägget fram hit",
       "link": "Länk",
       "linkAddress": "Länkens adress",
@@ -638,7 +640,9 @@
       "mediaCleaned": "Oanvända filer borttagna: {count}",
       "softwareUpdated": "Administrationens programvara uppdaterad",
       "importStarted": "Importen startad",
-      "imported": "Blogg importerad från WordPress"
+      "imported": "Blogg importerad från WordPress",
+      "publishingChanged": "Ändrade vem som får publicera",
+      "released": "Publicerade andras ändringar"
     },
     "categories": {
       "tree": "Kategoriträd",
@@ -806,6 +810,36 @@
       "show": "Visa förloppet",
       "last": "förra gången {time}",
       "close": "Stäng"
+    },
+    "publishing": {
+      "title": "Publicering",
+      "saveDraft": "Spara utkast",
+      "publish": "Publicera",
+      "update": "Uppdatera",
+      "toDraft": "Byt tillbaka till utkast",
+      "more": "Fler alternativ",
+      "publishHint": "Spara och lägg ut på webbplatsen",
+      "onlyOwner": "Här kan bara kontot {owner} publicera. Spara ditt utkast och säg till.",
+      "updateWaits": "Det du sparar här börjar gälla nästa gång något sparas från kontot {owner}.",
+      "waits": "Det börjar gälla nästa gång något sparas från kontot {owner}.",
+      "question": "Vem får publicera?",
+      "onlyMe": "Bara jag",
+      "onlyName": "Bara {owner}",
+      "onlyMeHelp": "Alla andra kan spara utkast, men inte publicera dem.",
+      "everyone": "Alla som skriver här",
+      "everyoneHelp": "Det de publicerar kommer ut på nätet direkt.",
+      "limit": "I gratisnivån bygger Vercel bara om en blogg från ett privat repo när ändringen kommer från projektets ägare. Den här inställningen avgör vad det betyder för alla andra som skriver här.",
+      "warning": "Alla ändringar sparas under ditt namn",
+      "warningName": "Alla ändringar sparas under namnet för kontot {owner}",
+      "warningHelp": "Vercels gratisnivå bygger bara ändringar av projektets ägare. Den här inställningen kringgår den begränsningen. Vem som verkligen gjorde en ändring finns fortfarande noterat i repot.",
+      "readOnly": "Bara kontot {owner} kan ändra den här inställningen."
+    },
+    "waiting": {
+      "title": "Andra har ändrat något som inte är ute på nätet än",
+      "more": "och {count} till | och {count} till",
+      "help": "Utkast förblir utkast. Vad du än sparar härnäst, så läggs även de här ändringarna ut på nätet.",
+      "published": "Publicerat",
+      "failed": "Inte publicerat"
     }
   }
 }

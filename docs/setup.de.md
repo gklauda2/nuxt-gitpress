@@ -195,6 +195,8 @@ Speichern ist in der Verwaltung ein Commit, und jeder Commit, der etwas Sichtbar
 
 **Weitere Schreibende:** im Repository des Blogs „Settings“ → „Collaborators“ → „Add people“. Sie melden sich mit ihrem eigenen GitHub-Konto an. Die Variable `NUXT_EDITOR_ALLOWED_USERS` (Kontonamen, durch Kommas getrennt) schränkt den Zugang weiter ein.
 
+**Wer veröffentlichen darf:** Im kostenlosen Tarif baut Vercel einen Blog aus einem privaten Repository nur, wenn die Änderung vom Inhaber des Projekts kommt. Deshalb kannst zunächst nur du veröffentlichen: Die anderen speichern Entwürfe, und du stellst sie online. Unter „Einstellungen“ → „Veröffentlichen“ kannst du, und nur du, das Veröffentlichen allen erlauben, die hier schreiben. Alle Änderungen werden dann unter deinem Namen gespeichert; wer etwas wirklich geändert hat, bleibt im Repository vermerkt. Wer in das Repository schreiben darf, könnte diese Einstellung auch direkt bei GitHub ändern: Lade also nur Leute ein, denen du vertraust.
+
 **Angemeldet bleiben:** Den Schlüssel, der die Anmeldung versiegelt, erzeugt der Bau selbst und bewahrt ihn im Zwischenspeicher von Vercel auf. Leert Vercel diesen, müssen sich alle einmal neu anmelden. Wer das ausschließen will, setzt die Variable `NUXT_APP_SECRET` auf eine zufällige Zeichenfolge von mindestens 32 Zeichen, zum Beispiel aus `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`. Ist das Repository des Blogs öffentlich, setze sie auf jeden Fall, und zwar nur für die Umgebung „Production“: Code, der in einem Vorschau-Bau läuft, könnte den Schlüssel sonst aus dem Zwischenspeicher lesen. Ein neuer Wert meldet alle ab.
 
 ### Die Abkürzung für Teil 6

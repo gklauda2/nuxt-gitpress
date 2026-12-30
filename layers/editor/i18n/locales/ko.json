@@ -206,7 +206,8 @@
       "saveHints": {
         "noRepository": "저장소가 설정되지 않아 편집기는 보기 전용입니다.",
         "clean": "저장하지 않은 변경 사항이 없습니다",
-        "commit": "저장소에 커밋으로 기록"
+        "commit": "저장소에 커밋으로 기록",
+        "save": "저장소에 저장"
       },
       "problems": {
         "title": "제목이 없습니다.",
@@ -236,8 +237,7 @@
         "pickFromLibrary": "미디어 라이브러리에서 선택",
         "featuredImage": "슬라이더 이미지",
         "featuredImageHelp": "추천 글인 동안 홈 화면 슬라이더에 표시됩니다.",
-        "draft": "임시글",
-        "draftHelp": "임시글은 저장되지만 웹사이트에는 표시되지 않습니다."
+        "draft": "임시글"
       },
       "text": {
         "label": "본문",
@@ -491,6 +491,8 @@
       "imageRight": "오른쪽, 본문이 이미지를 감싸며 흐름",
       "imageWidth": "최대 너비",
       "imageWidthHint": "이미지는 이보다 넓게 표시되지 않습니다. 비워 두면 들어갈 수 있는 너비로 표시됩니다",
+      "imageCaption": "캡션",
+      "imageCaptionHint": "이미지 아래와 확대 보기에 표시됩니다. 예: 사진작가 이름",
       "readMore": "요약 경계: 홈 화면에는 여기까지 표시됩니다",
       "link": "링크",
       "linkAddress": "링크 주소",
@@ -638,7 +640,9 @@
       "mediaCleaned": "미사용 파일 제거: {count}",
       "softwareUpdated": "관리 화면 소프트웨어 업데이트",
       "importStarted": "가져오기 시작",
-      "imported": "WordPress에서 블로그 가져오기"
+      "imported": "WordPress에서 블로그 가져오기",
+      "publishingChanged": "게시 권한 변경",
+      "released": "다른 사람의 변경 사항 게시"
     },
     "categories": {
       "tree": "카테고리 트리",
@@ -806,6 +810,36 @@
       "show": "진행 상황 보기",
       "last": "지난번 소요 시간 {time}",
       "close": "닫기"
+    },
+    "publishing": {
+      "title": "게시",
+      "saveDraft": "임시글 저장",
+      "publish": "게시",
+      "update": "업데이트",
+      "toDraft": "임시글로 전환",
+      "more": "추가 옵션",
+      "publishHint": "저장하고 웹사이트에 게시",
+      "onlyOwner": "여기서는 {owner} 계정만 게시할 수 있습니다. 임시글을 저장하고 알려 주세요.",
+      "updateWaits": "여기에서 저장한 내용은 다음에 {owner} 계정으로 무엇이든 저장할 때 반영됩니다.",
+      "waits": "다음에 {owner} 계정으로 무엇이든 저장할 때 반영됩니다.",
+      "question": "누가 게시할 수 있나요?",
+      "onlyMe": "나만",
+      "onlyName": "{owner} 계정만",
+      "onlyMeHelp": "다른 사람은 모두 임시글을 저장할 수 있지만 게시할 수는 없습니다.",
+      "everyone": "여기에서 글을 쓰는 모든 사람",
+      "everyoneHelp": "이들이 게시한 내용은 바로 반영됩니다.",
+      "limit": "Vercel 무료 요금제에서는 변경 사항이 프로젝트 소유자의 것일 때만 비공개 저장소의 블로그를 다시 빌드합니다. 이 설정은 여기에서 글을 쓰는 다른 모든 사람에게 이것이 어떻게 적용되는지를 정합니다.",
+      "warning": "모든 변경 사항이 내 이름으로 저장됩니다",
+      "warningName": "모든 변경 사항이 {owner} 이름으로 저장됩니다",
+      "warningHelp": "Vercel 무료 요금제는 프로젝트 소유자의 변경 사항만 빌드합니다. 이 설정은 그 제한을 우회합니다. 실제로 변경한 사람은 저장소에 계속 기록됩니다.",
+      "readOnly": "이 설정은 {owner} 계정만 변경할 수 있습니다."
+    },
+    "waiting": {
+      "title": "다른 사람이 변경했지만 아직 게시되지 않은 내용이 있습니다",
+      "more": "외 {count}건 | 외 {count}건",
+      "help": "임시글은 임시글로 남습니다. 다음에 무엇을 저장하든 이 변경 사항도 함께 게시됩니다.",
+      "published": "게시했습니다",
+      "failed": "게시하지 못했습니다"
     }
   }
 }

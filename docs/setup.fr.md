@@ -195,6 +195,8 @@ Enregistrer dans l’administration, c’est faire un commit, et chaque commit q
 
 **Autres rédacteurs :** dans le dépôt du blog, « Settings » → « Collaborators » → « Add people ». Ils se connectent avec leur propre compte GitHub. La variable `NUXT_EDITOR_ALLOWED_USERS` (noms de compte, séparés par des virgules) restreint encore l’accès.
 
+**Qui peut publier :** avec l’offre gratuite, Vercel ne construit un blog issu d’un dépôt privé que si la modification vient du propriétaire du projet. C’est pourquoi, au début, il n’y a que vous qui puissiez publier : les autres enregistrent des brouillons, et c’est vous qui les mettez en ligne. Sous « Réglages » → « Publication », vous, et personne d’autre, pouvez autoriser toutes les personnes qui écrivent ici à publier. Toutes les modifications sont alors enregistrées sous votre nom ; le dépôt continue d’indiquer qui les a réellement faites. Quiconque a le droit d’écrire dans le dépôt pourrait aussi modifier ce réglage directement chez GitHub : n’invitez donc que des personnes en qui vous avez confiance.
+
 **Rester connecté :** la clé qui scelle la connexion est générée par la construction et conservée dans le cache de construction de Vercel. Si Vercel vide ce cache, tout le monde doit se reconnecter une fois. Pour l’éviter, définissez la variable `NUXT_APP_SECRET` avec une chaîne aléatoire d’au moins 32 caractères, obtenue par exemple avec `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`. Si le dépôt du blog est public, définissez-la dans tous les cas, uniquement pour l’environnement « Production » : sinon, du code exécuté dans une construction d’aperçu pourrait lire la clé dans le cache. Une nouvelle valeur déconnecte tout le monde.
 
 ### Le raccourci pour la partie 6

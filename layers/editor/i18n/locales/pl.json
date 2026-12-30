@@ -206,7 +206,8 @@
       "saveHints": {
         "noRepository": "Nie skonfigurowano repozytorium: edytor działa tylko w trybie podglądu.",
         "clean": "Brak niezapisanych zmian",
-        "commit": "Zapisz w repozytorium jako commit"
+        "commit": "Zapisz w repozytorium jako commit",
+        "save": "Zapisz w repozytorium"
       },
       "problems": {
         "title": "Brakuje tytułu.",
@@ -236,8 +237,7 @@
         "pickFromLibrary": "Wybierz z biblioteki mediów",
         "featuredImage": "Obrazek do slidera",
         "featuredImageHelp": "Wyświetlany w sliderze na stronie głównej, dopóki wpis jest wyróżniony.",
-        "draft": "Szkic",
-        "draftHelp": "Szkic jest zapisany, ale nie pojawia się w witrynie."
+        "draft": "Szkic"
       },
       "text": {
         "label": "Tekst",
@@ -491,6 +491,8 @@
       "imageRight": "Po prawej, tekst opływa obrazek",
       "imageWidth": "Maks. szerokość",
       "imageWidthHint": "Szerzej obrazek nie będzie wyświetlany. Puste: tak szeroki, jak się zmieści",
+      "imageCaption": "Podpis",
+      "imageCaptionHint": "Widoczny pod obrazkiem i w powiększeniu, na przykład imię i nazwisko autora zdjęcia",
       "readMore": "Granica zajawki: strona główna pokazuje wpis do tego miejsca",
       "link": "Odnośnik",
       "linkAddress": "Adres odnośnika",
@@ -638,7 +640,9 @@
       "mediaCleaned": "Usunięto nieużywane pliki: {count}",
       "softwareUpdated": "Zaktualizowano oprogramowanie panelu administracyjnego",
       "importStarted": "Rozpoczęto import",
-      "imported": "Zaimportowano blog z WordPressa"
+      "imported": "Zaimportowano blog z WordPressa",
+      "publishingChanged": "Zmieniono, kto może publikować",
+      "released": "Opublikowano zmiany innych osób"
     },
     "categories": {
       "tree": "Drzewo kategorii",
@@ -806,6 +810,36 @@
       "show": "Pokaż postęp",
       "last": "poprzednio {time}",
       "close": "Zamknij"
+    },
+    "publishing": {
+      "title": "Publikowanie",
+      "saveDraft": "Zapisz szkic",
+      "publish": "Opublikuj",
+      "update": "Zaktualizuj",
+      "toDraft": "Przełącz na szkic",
+      "more": "Więcej opcji",
+      "publishHint": "Zapisz i umieść w witrynie",
+      "onlyOwner": "Publikować można tu tylko z konta {owner}. Zapisz szkic i daj znać.",
+      "updateWaits": "To, co tu zapiszesz, zacznie obowiązywać przy następnym zapisaniu czegokolwiek z konta {owner}.",
+      "waits": "Zacznie to obowiązywać przy następnym zapisaniu czegokolwiek z konta {owner}.",
+      "question": "Kto może publikować?",
+      "onlyMe": "Tylko ja",
+      "onlyName": "Tylko {owner}",
+      "onlyMeHelp": "Wszystkie pozostałe osoby mogą zapisywać szkice, ale nie mogą ich publikować.",
+      "everyone": "Wszyscy, którzy tu piszą",
+      "everyoneHelp": "To, co opublikują, od razu trafia do sieci.",
+      "limit": "W bezpłatnym planie Vercel przebudowuje blog z prywatnego repozytorium tylko wtedy, gdy zmiana pochodzi od właściciela projektu. To ustawienie decyduje, co to oznacza dla wszystkich pozostałych, którzy tu piszą.",
+      "warning": "Wszystkie zmiany są zapisywane pod twoją nazwą",
+      "warningName": "Wszystkie zmiany są zapisywane pod nazwą konta {owner}",
+      "warningHelp": "Bezpłatny plan Vercel buduje tylko zmiany właściciela projektu. To ustawienie obchodzi to ograniczenie. W repozytorium nadal zapisane jest, kto naprawdę wprowadził zmianę.",
+      "readOnly": "To ustawienie można zmienić tylko z konta {owner}."
+    },
+    "waiting": {
+      "title": "Inne osoby zmieniły coś, czego nie ma jeszcze w sieci",
+      "more": "i jeszcze: {count} | i jeszcze: {count}",
+      "help": "Szkice pozostają szkicami. Cokolwiek zapiszesz następnym razem, opublikuje też te zmiany.",
+      "published": "Opublikowano",
+      "failed": "Nie opublikowano"
     }
   }
 }

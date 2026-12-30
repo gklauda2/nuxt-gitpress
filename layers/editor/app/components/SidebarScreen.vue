@@ -12,6 +12,7 @@ const props = defineProps<{
 
 const { t } = useI18n()
 const toast = useToast()
+const { afterSaving } = usePublishRights()
 // Where a box landed is only visible; the announcer says it to screen readers.
 const { polite: announce } = useAnnouncer()
 const { kinds, infoOf } = useSidebarKinds()
@@ -88,7 +89,7 @@ async function saveBox(entry: SidebarBoxEntry) {
     entry.stored = await store.saveBox(snapshot, entry.stored, stems)
     entry.draft.order = snapshot.order
     entry.saved = boxFingerprint(snapshot)
-    toast.add({ title: t('editor.sidebar.saved', { name: nameOf(entry) }), description: t('editor.post.savedDescription'), color: 'success', icon: 'i-lucide-check' })
+    toast.add({ title: t('editor.sidebar.saved', { name: nameOf(entry) }), description: afterSaving(), color: 'success', icon: 'i-lucide-check' })
   } catch (error) {
     errorToast(t('editor.post.notSaved'), error)
   } finally {
@@ -129,7 +130,7 @@ async function confirmDelete() {
     await store.deleteBox(entry.draft, entry.stored)
     deleteOpen.value = false
     // The toast is a live region: it also tells a screen reader that the box is gone.
-    toast.add({ title: t('editor.sidebar.deleted', { name: nameOf(entry) }), description: t('editor.post.savedDescription'), color: 'success', icon: 'i-lucide-check' })
+    toast.add({ title: t('editor.sidebar.deleted', { name: nameOf(entry) }), description: afterSaving(), color: 'success', icon: 'i-lucide-check' })
     await removeFromList(entry)
   } catch (error) {
     errorToast(t('editor.sidebar.deleteFailed'), error)
@@ -233,7 +234,7 @@ async function saveOrder() {
       entry.draft.order = order
       entry.stored = written.find(file => file.stem === entry.stored?.stem) ?? entry.stored
     }
-    toast.add({ title: t('editor.sidebar.orderSaved'), description: t('editor.post.savedDescription'), color: 'success', icon: 'i-lucide-check' })
+    toast.add({ title: t('editor.sidebar.orderSaved'), description: afterSaving(), color: 'success', icon: 'i-lucide-check' })
   } catch (error) {
     errorToast(t('editor.sidebar.orderNotSaved'), error)
   } finally {

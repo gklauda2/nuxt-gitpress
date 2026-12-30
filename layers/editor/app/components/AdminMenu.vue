@@ -9,6 +9,7 @@ const collapsed = defineModel<boolean>('collapsed', { required: true })
 
 const route = useRoute()
 const { t } = useI18n()
+const { rights } = usePublishRights()
 const publicAddress = await usePublicAddress()
 const { themes, editor } = useRuntimeConfig().public as { themes: ThemeChoice[], editor: { softwareVersion?: string } }
 
@@ -60,7 +61,9 @@ const groups = computed<Area[]>(() => [
     screens: [
       screen(t('editor.settings.general'), '/settings', route.path.replace(/\/$/, '') === '/settings'),
       screen(t('editor.settings.languages.title'), '/settings/languages', isActive('/settings/languages')),
-      screen(t('editor.settings.channels.title'), '/settings/channels', isActive('/settings/channels'))
+      screen(t('editor.settings.channels.title'), '/settings/channels', isActive('/settings/channels')),
+      // Only where the host makes a difference between the owner and the others.
+      ...(rights.value?.limited ? [screen(t('editor.publishing.title'), '/settings/publishing', isActive('/settings/publishing'))] : [])
     ]
   },
   {

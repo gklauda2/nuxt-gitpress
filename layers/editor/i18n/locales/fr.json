@@ -206,7 +206,8 @@
       "saveHints": {
         "noRepository": "Aucun dépôt configuré : l’éditeur est en lecture seule.",
         "clean": "Aucune modification non enregistrée",
-        "commit": "Écrire dans le dépôt sous forme de commit"
+        "commit": "Écrire dans le dépôt sous forme de commit",
+        "save": "Enregistrer dans le dépôt"
       },
       "problems": {
         "title": "Le titre est manquant.",
@@ -236,8 +237,7 @@
         "pickFromLibrary": "Choisir dans la médiathèque",
         "featuredImage": "Image pour le carrousel",
         "featuredImageHelp": "Affichée dans le carrousel de la page d’accueil tant que l’article est à la une.",
-        "draft": "Brouillon",
-        "draftHelp": "Un brouillon est enregistré mais n’apparaît pas sur le site."
+        "draft": "Brouillon"
       },
       "text": {
         "label": "Texte",
@@ -491,6 +491,8 @@
       "imageRight": "À droite, le texte entoure l’image",
       "imageWidth": "Largeur max.",
       "imageWidthHint": "L’image n’est pas affichée plus large que cela. Vide : aussi large que la place le permet",
+      "imageCaption": "Légende",
+      "imageCaptionHint": "S’affiche sous l’image et dans la vue agrandie, par exemple le nom du ou de la photographe",
       "readMore": "Limite de l’extrait : la page d’accueil affiche l’article jusqu’ici",
       "link": "Lien",
       "linkAddress": "Adresse du lien",
@@ -638,7 +640,9 @@
       "mediaCleaned": "Fichiers inutilisés supprimés : {count}",
       "softwareUpdated": "Logiciel de l’administration mis à jour",
       "importStarted": "Importation lancée",
-      "imported": "Blog importé depuis WordPress"
+      "imported": "Blog importé depuis WordPress",
+      "publishingChanged": "Droit de publication modifié",
+      "released": "Modifications des autres publiées"
     },
     "categories": {
       "tree": "Arborescence des catégories",
@@ -806,6 +810,36 @@
       "show": "Afficher la progression",
       "last": "la dernière fois {time}",
       "close": "Fermer"
+    },
+    "publishing": {
+      "title": "Publication",
+      "saveDraft": "Enregistrer le brouillon",
+      "publish": "Publier",
+      "update": "Mettre à jour",
+      "toDraft": "Repasser en brouillon",
+      "more": "Plus d’options",
+      "publishHint": "Enregistrer et mettre en ligne",
+      "onlyOwner": "Ici, seul le compte {owner} peut publier. Enregistrez votre brouillon et prévenez la personne concernée.",
+      "updateWaits": "Ce que vous enregistrez ici prendra effet dès le prochain enregistrement, quel qu’il soit, fait avec le compte {owner}.",
+      "waits": "La prise d’effet aura lieu dès le prochain enregistrement, quel qu’il soit, fait avec le compte {owner}.",
+      "question": "Qui peut publier ?",
+      "onlyMe": "Moi uniquement",
+      "onlyName": "Uniquement {owner}",
+      "onlyMeHelp": "Toutes les autres personnes peuvent enregistrer des brouillons, mais pas les publier.",
+      "everyone": "Toutes les personnes qui écrivent ici",
+      "everyoneHelp": "Ce qu’elles publient est mis en ligne immédiatement.",
+      "limit": "Avec son offre gratuite, Vercel ne reconstruit un blog issu d’un dépôt privé que si la modification vient du propriétaire du projet. Ce réglage détermine ce que cela signifie pour toutes les autres personnes qui écrivent ici.",
+      "warning": "Toutes les modifications sont enregistrées sous votre nom",
+      "warningName": "Toutes les modifications sont enregistrées sous le nom du compte {owner}",
+      "warningHelp": "L’offre gratuite de Vercel ne construit que les modifications du propriétaire du projet. Ce réglage contourne cette limite. L’auteur réel de chaque modification reste indiqué dans le dépôt.",
+      "readOnly": "Seul le compte {owner} peut modifier ce réglage."
+    },
+    "waiting": {
+      "title": "D’autres personnes ont fait des modifications qui ne sont pas encore en ligne",
+      "more": "et {count} de plus | et {count} de plus",
+      "help": "Les brouillons restent des brouillons. Votre prochain enregistrement, quel qu’il soit, mettra aussi ces changements en ligne.",
+      "published": "Publié",
+      "failed": "Non publié"
     }
   }
 }

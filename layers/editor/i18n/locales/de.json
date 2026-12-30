@@ -206,7 +206,8 @@
       "saveHints": {
         "noRepository": "Kein Repository eingestellt: Der Editor zeigt nur an.",
         "clean": "Keine ungespeicherten Änderungen",
-        "commit": "Als Commit ins Repository schreiben"
+        "commit": "Als Commit ins Repository schreiben",
+        "save": "Ins Repository speichern"
       },
       "problems": {
         "title": "Der Titel fehlt.",
@@ -236,8 +237,7 @@
         "pickFromLibrary": "Aus der Mediathek wählen",
         "featuredImage": "Bild für den Slider",
         "featuredImageHelp": "Erscheint im Slider der Startseite, solange der Beitrag hervorgehoben ist.",
-        "draft": "Entwurf",
-        "draftHelp": "Ein Entwurf ist gespeichert, erscheint aber nicht auf der Website."
+        "draft": "Entwurf"
       },
       "text": {
         "label": "Text",
@@ -491,6 +491,8 @@
       "imageRight": "Rechts, Text umfließt das Bild",
       "imageWidth": "Max. Breite",
       "imageWidthHint": "Breiter wird das Bild nicht gezeigt. Leer: so breit, wie es passt",
+      "imageCaption": "Bildunterschrift",
+      "imageCaptionHint": "Steht unter dem Bild und in der vergrößerten Ansicht, zum Beispiel der Name der Fotografin",
       "readMore": "Anriss-Grenze: Die Startseite zeigt den Beitrag bis hier",
       "link": "Link",
       "linkAddress": "Adresse des Links",
@@ -638,7 +640,9 @@
       "mediaCleaned": "Unverwendete Dateien entfernt: {count}",
       "softwareUpdated": "Software der Verwaltung aktualisiert",
       "importStarted": "Import gestartet",
-      "imported": "Blog aus WordPress importiert"
+      "imported": "Blog aus WordPress importiert",
+      "publishingChanged": "Geändert, wer veröffentlichen darf",
+      "released": "Änderungen der anderen veröffentlicht"
     },
     "categories": {
       "tree": "Kategorienbaum",
@@ -806,6 +810,36 @@
       "show": "Fortschritt anzeigen",
       "last": "zuletzt {time}",
       "close": "Schließen"
+    },
+    "publishing": {
+      "title": "Veröffentlichen",
+      "saveDraft": "Entwurf speichern",
+      "publish": "Veröffentlichen",
+      "update": "Aktualisieren",
+      "toDraft": "Auf Entwurf zurücksetzen",
+      "more": "Weitere Möglichkeiten",
+      "publishHint": "Speichern und auf die Website stellen",
+      "onlyOwner": "Veröffentlichen kann hier nur {owner}. Speichere deinen Entwurf und gib Bescheid.",
+      "updateWaits": "Was du hier speicherst, wird wirksam, sobald {owner} das nächste Mal etwas speichert.",
+      "waits": "Das wird wirksam, sobald {owner} das nächste Mal etwas speichert.",
+      "question": "Wer darf veröffentlichen?",
+      "onlyMe": "Nur ich",
+      "onlyName": "Nur {owner}",
+      "onlyMeHelp": "Alle anderen können Entwürfe speichern, aber nicht veröffentlichen.",
+      "everyone": "Alle, die hier schreiben",
+      "everyoneHelp": "Was sie veröffentlichen, geht sofort online.",
+      "limit": "Im kostenlosen Tarif baut Vercel einen Blog aus einem privaten Repository nur neu, wenn die Änderung vom Inhaber des Projekts kommt. Diese Einstellung legt fest, was das für alle anderen heißt, die mitschreiben.",
+      "warning": "Alle Änderungen werden unter deinem Namen gespeichert",
+      "warningName": "Alle Änderungen werden unter dem Namen von {owner} gespeichert",
+      "warningHelp": "Vercel baut im kostenlosen Tarif nur Änderungen des Projektinhabers. Diese Einstellung umgeht die Grenze. Wer etwas wirklich geändert hat, bleibt im Repository vermerkt.",
+      "readOnly": "Diese Einstellung kann nur {owner} ändern."
+    },
+    "waiting": {
+      "title": "Andere haben etwas geändert, das noch nicht online ist",
+      "more": "und {count} weitere | und {count} weitere",
+      "help": "Entwürfe bleiben Entwürfe. Auch was du als Nächstes speicherst, stellt das hier online.",
+      "published": "Veröffentlicht",
+      "failed": "Nicht veröffentlicht"
     }
   }
 }

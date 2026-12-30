@@ -195,6 +195,8 @@ Salvare nell’amministrazione è un commit, e ogni commit che cambia qualcosa d
 
 **Altri autori:** nel repository del blog, «Settings» → «Collaborators» → «Add people». Accedono con il proprio account GitHub. La variabile `NUXT_EDITOR_ALLOWED_USERS` (nomi degli account, separati da virgole) restringe ulteriormente l’accesso.
 
+**Chi può pubblicare:** nel piano gratuito, Vercel compila un blog da un repository privato solo se la modifica arriva dal proprietario del progetto. Per questo all’inizio puoi pubblicare solo tu: gli altri salvano bozze e sei tu a metterle online. In «Impostazioni» → «Pubblicazione» tu, e solo tu, puoi permettere di pubblicare a tutti quelli che scrivono qui. Tutte le modifiche vengono allora salvate a tuo nome; nel repository resta comunque registrato chi le ha fatte davvero. Chi può scrivere nel repository potrebbe cambiare questa impostazione anche direttamente su GitHub: invita quindi solo persone di cui ti fidi.
+
 **Restare connessi:** la chiave che sigilla l’accesso viene generata dalla build e conservata nella cache di build di Vercel. Se Vercel svuota quella cache, tutti devono accedere di nuovo una volta. Per escluderlo, imposta la variabile `NUXT_APP_SECRET` su una stringa casuale di almeno 32 caratteri, ottenuta per esempio con `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`. Se il repository del blog è pubblico, impostala in ogni caso, solo per l’ambiente «Production»: altrimenti il codice eseguito in una build di anteprima potrebbe leggere la chiave dalla cache. Un nuovo valore disconnette tutti.
 
 ### La scorciatoia per la parte 6

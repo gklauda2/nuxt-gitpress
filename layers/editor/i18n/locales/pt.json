@@ -206,7 +206,8 @@
       "saveHints": {
         "noRepository": "Nenhum repositório configurado: o editor é apenas de leitura.",
         "clean": "Sem alterações por guardar",
-        "commit": "Escrever no repositório como commit"
+        "commit": "Escrever no repositório como commit",
+        "save": "Guardar no repositório"
       },
       "problems": {
         "title": "Falta o título.",
@@ -236,8 +237,7 @@
         "pickFromLibrary": "Escolher da biblioteca multimédia",
         "featuredImage": "Imagem para o carrossel",
         "featuredImageHelp": "É mostrada no carrossel da página inicial enquanto o artigo estiver em destaque.",
-        "draft": "Rascunho",
-        "draftHelp": "Um rascunho fica guardado, mas não aparece no site."
+        "draft": "Rascunho"
       },
       "text": {
         "label": "Texto",
@@ -491,6 +491,8 @@
       "imageRight": "À direita, o texto contorna a imagem",
       "imageWidth": "Largura máx.",
       "imageWidthHint": "A imagem não é mostrada mais larga do que isto. Vazio: tão larga quanto couber",
+      "imageCaption": "Legenda",
+      "imageCaptionHint": "Aparece por baixo da imagem e na vista ampliada, por exemplo o nome de quem fez a fotografia",
       "readMore": "Limite do excerto: a página inicial mostra o artigo até aqui",
       "link": "Ligação",
       "linkAddress": "Endereço da ligação",
@@ -638,7 +640,9 @@
       "mediaCleaned": "Ficheiros não usados removidos: {count}",
       "softwareUpdated": "Software da administração atualizado",
       "importStarted": "Importação iniciada",
-      "imported": "Blog importado do WordPress"
+      "imported": "Blog importado do WordPress",
+      "publishingChanged": "Alterado quem pode publicar",
+      "released": "Publicadas as alterações dos outros"
     },
     "categories": {
       "tree": "Árvore de categorias",
@@ -806,6 +810,36 @@
       "show": "Mostrar o progresso",
       "last": "da última vez {time}",
       "close": "Fechar"
+    },
+    "publishing": {
+      "title": "Publicação",
+      "saveDraft": "Guardar rascunho",
+      "publish": "Publicar",
+      "update": "Atualizar",
+      "toDraft": "Voltar a rascunho",
+      "more": "Mais opções",
+      "publishHint": "Guardar e colocar no site",
+      "onlyOwner": "Aqui só a conta {owner} pode publicar. Guarde o seu rascunho e avise.",
+      "updateWaits": "O que guardar aqui produz efeito na próxima vez que se guardar alguma coisa pela conta {owner}.",
+      "waits": "Produz efeito na próxima vez que se guardar alguma coisa pela conta {owner}.",
+      "question": "Quem pode publicar?",
+      "onlyMe": "Só eu",
+      "onlyName": "Só {owner}",
+      "onlyMeHelp": "Todas as outras pessoas podem guardar rascunhos, mas não publicá-los.",
+      "everyone": "Todas as pessoas que escrevem aqui",
+      "everyoneHelp": "O que publicarem fica logo online.",
+      "limit": "No plano gratuito, a Vercel só volta a compilar um blog de um repositório privado quando a alteração vem do proprietário do projeto. Esta opção decide o que isso significa para todas as outras pessoas que escrevem aqui.",
+      "warning": "Todas as alterações são guardadas em seu nome",
+      "warningName": "Todas as alterações são guardadas em nome da conta {owner}",
+      "warningHelp": "O plano gratuito da Vercel só compila alterações do proprietário do projeto. Esta opção contorna esse limite. No repositório continua registado quem fez realmente cada alteração.",
+      "readOnly": "Só a conta {owner} pode alterar esta opção."
+    },
+    "waiting": {
+      "title": "Outras pessoas alteraram algo que ainda não está online",
+      "more": "e mais {count} | e mais {count}",
+      "help": "Os rascunhos continuam a ser rascunhos. O que guardar a seguir, seja o que for, também coloca estas alterações online.",
+      "published": "Publicado",
+      "failed": "Não publicado"
     }
   }
 }

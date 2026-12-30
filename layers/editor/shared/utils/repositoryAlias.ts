@@ -24,3 +24,12 @@ export function withRepository(path: string, body: string | undefined, repositor
   const [owner, name] = repository.split('/')
   return { path: resolved, body: JSON.stringify({ ...sent, variables: { ...sent.variables, owner, name } }) }
 }
+
+/**
+ * Whether a path would leave the repository when it is fetched: `..` between
+ * two slashes, however it is written. The dots of a comparison (`one...two`)
+ * and of a file name stay where they are.
+ */
+export function leavesRepository(path: string): boolean {
+  return /(?:^|\/)\.\.(?:\/|$)|\.\.%2f|%2f\.\.|%2e|\\/i.test(path)
+}

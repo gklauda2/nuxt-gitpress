@@ -63,6 +63,7 @@ export function useSoftwareUpdate() {
   const blogText = useBlogText()
   const toast = useToast()
   const publishDialog = usePublishDialog()
+  const { mayPublish, afterSaving } = usePublishRights()
 
   const name = String(config.softwareName ?? '')
   // The version whose news are shown (`SoftwareNews.vue`), or nothing.
@@ -79,7 +80,8 @@ export function useSoftwareUpdate() {
       manifest.dependencies[name] = `^${latest}`
       await client().putFile(target.value, path, `${JSON.stringify(manifest, null, 2)}\n`, blogText('editor.commit.softwareUpdated'), file.sha)
       store(STARTED_KEY, latest)
-      publishDialog.value = 'software'
+      if (mayPublish.value) publishDialog.value = 'software'
+      else toast.add({ title: t('editor.post.saved'), description: afterSaving(), color: 'success', icon: 'i-lucide-check' })
       return true
     }
     catch {

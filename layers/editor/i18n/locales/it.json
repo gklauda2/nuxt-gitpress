@@ -206,7 +206,8 @@
       "saveHints": {
         "noRepository": "Nessun repository configurato: l’editor è in sola lettura.",
         "clean": "Nessuna modifica non salvata",
-        "commit": "Scrivi nel repository come commit"
+        "commit": "Scrivi nel repository come commit",
+        "save": "Salva nel repository"
       },
       "problems": {
         "title": "Manca il titolo.",
@@ -236,8 +237,7 @@
         "pickFromLibrary": "Scegli dalla libreria media",
         "featuredImage": "Immagine per il carosello",
         "featuredImageHelp": "Mostrata nel carosello della pagina iniziale finché l’articolo è in primo piano.",
-        "draft": "Bozza",
-        "draftHelp": "Una bozza è salvata ma non compare sul sito."
+        "draft": "Bozza"
       },
       "text": {
         "label": "Testo",
@@ -491,6 +491,8 @@
       "imageRight": "A destra, il testo scorre attorno all’immagine",
       "imageWidth": "Largh. max.",
       "imageWidthHint": "L’immagine non viene mostrata più larga di così. Vuoto: larga quanto ci sta",
+      "imageCaption": "Didascalia",
+      "imageCaptionHint": "Compare sotto l’immagine e nella vista ingrandita, per esempio il nome di chi ha scattato la foto",
       "readMore": "Limite del riassunto: la pagina iniziale mostra l’articolo fino a qui",
       "link": "Link",
       "linkAddress": "Indirizzo del link",
@@ -638,7 +640,9 @@
       "mediaCleaned": "File inutilizzati rimossi: {count}",
       "softwareUpdated": "Software dell’amministrazione aggiornato",
       "importStarted": "Importazione avviata",
-      "imported": "Blog importato da WordPress"
+      "imported": "Blog importato da WordPress",
+      "publishingChanged": "Modificato chi può pubblicare",
+      "released": "Pubblicate le modifiche degli altri"
     },
     "categories": {
       "tree": "Albero delle categorie",
@@ -806,6 +810,36 @@
       "show": "Mostra l’avanzamento",
       "last": "l’ultima volta {time}",
       "close": "Chiudi"
+    },
+    "publishing": {
+      "title": "Pubblicazione",
+      "saveDraft": "Salva bozza",
+      "publish": "Pubblica",
+      "update": "Aggiorna",
+      "toDraft": "Riporta in bozza",
+      "more": "Altre opzioni",
+      "publishHint": "Salva e metti sul sito",
+      "onlyOwner": "Qui può pubblicare solo l’account {owner}. Salva la bozza e avvisa.",
+      "updateWaits": "Ciò che salvi qui avrà effetto la prossima volta che si salverà qualcosa dall’account {owner}.",
+      "waits": "Avrà effetto la prossima volta che si salverà qualcosa dall’account {owner}.",
+      "question": "Chi può pubblicare?",
+      "onlyMe": "Solo io",
+      "onlyName": "Solo {owner}",
+      "onlyMeHelp": "Tutti gli altri possono salvare bozze, ma non pubblicarle.",
+      "everyone": "Tutti quelli che scrivono qui",
+      "everyoneHelp": "Quello che pubblicano va subito online.",
+      "limit": "Nel piano gratuito, Vercel ricompila un blog da un repository privato solo se la modifica arriva dal proprietario del progetto. Questa impostazione decide che cosa significa per tutti gli altri che scrivono qui.",
+      "warning": "Tutte le modifiche vengono salvate a tuo nome",
+      "warningName": "Tutte le modifiche vengono salvate a nome dell’account {owner}",
+      "warningHelp": "Il piano gratuito di Vercel compila solo le modifiche del proprietario del progetto. Questa impostazione aggira il limite. Nel repository resta comunque registrato chi ha fatto davvero ogni modifica.",
+      "readOnly": "Solo l’account {owner} può cambiare questa impostazione."
+    },
+    "waiting": {
+      "title": "Altri hanno fatto modifiche che non sono ancora online",
+      "more": "e {count} in più | e {count} in più",
+      "help": "Le bozze restano bozze. La prossima cosa che salvi, qualunque sia, metterà online anche queste modifiche.",
+      "published": "Pubblicato",
+      "failed": "Non pubblicato"
     }
   }
 }

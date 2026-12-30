@@ -195,6 +195,8 @@ Uložení v administraci je commit a každý commit, který mění něco viditel
 
 **Další pisatelé:** v repozitáři blogu „Settings“ → „Collaborators“ → „Add people“. Přihlašují se vlastním účtem GitHubu. Proměnná `NUXT_EDITOR_ALLOWED_USERS` (názvy účtů oddělené čárkami) přístup dále zužuje.
 
+**Kdo smí zveřejňovat:** v bezplatném tarifu Vercel sestaví blog ze soukromého repozitáře jen tehdy, když změna pochází od vlastníka projektu. Proto můžeš zpočátku zveřejňovat jen ty: ostatní ukládají koncepty a ty je dáváš online. V „Nastavení“ → „Zveřejňování“ můžeš ty, a jen ty, povolit zveřejňování všem, kdo sem píší. Všechny změny se pak ukládají pod tvým jménem; kdo je skutečně udělal, zůstává zaznamenáno v repozitáři. Kdo smí do repozitáře zapisovat, mohl by toto nastavení změnit i přímo na GitHubu, proto zvi jen lidi, kterým důvěřuješ.
+
 **Trvalé přihlášení:** klíč, který pečetí přihlášení, vytvoří sestavení a uchovává se v mezipaměti sestavení Vercelu. Pokud Vercel tuto mezipaměť vyprázdní, všichni se musí přihlásit ještě jednou. Chceš-li to vyloučit, nastav proměnnou `NUXT_APP_SECRET` na náhodný řetězec o nejméně 32 znacích, například z příkazu `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`. Je-li repozitář blogu veřejný, nastav ji v každém případě, a to jen pro prostředí „Production“: kód spuštěný v náhledovém sestavení by jinak mohl klíč z mezipaměti přečíst. Nová hodnota všechny odhlásí.
 
 ### Zkratka pro část 6

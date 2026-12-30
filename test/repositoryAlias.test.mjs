@@ -1,7 +1,7 @@
 // node --test test/
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { REPOSITORY_ALIAS, withRepository } from '../layers/editor/shared/utils/repositoryAlias.ts'
+import { leavesRepository, REPOSITORY_ALIAS, withRepository } from '../layers/editor/shared/utils/repositoryAlias.ts'
 
 const REPO = 'someone/blog'
 
@@ -35,4 +35,9 @@ test('an unreadable query is refused', () => {
 test('the body of a writing call is not touched', () => {
   const sent = JSON.stringify({ message: 'm', content: 'abc', owner: 'x' })
   assert.equal(withRepository(`/repos/${REPOSITORY_ALIAS}/contents/a.md`, sent, REPO).body, sent)
+})
+
+test('no path leads out of the repository', () => {
+  for (const path of ['/repos/someone/blog/../other', '/repos/someone/blog/..', '/repos/someone/blog/%2e%2e/other', '/repos/someone/blog/.%2E/x', '/repos/someone/blog\\..\\x', '/repos/someone/blog/..%2F..%2Fx', '/repos/someone/blog/contents/a%2F..%2Fx.json']) assert.ok(leavesRepository(path), path)
+  for (const path of ['/repos/someone/blog/compare/abc...def', '/repos/someone/blog/contents/a..b.md']) assert.ok(!leavesRepository(path), path)
 })

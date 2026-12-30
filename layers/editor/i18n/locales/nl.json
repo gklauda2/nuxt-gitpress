@@ -206,7 +206,8 @@
       "saveHints": {
         "noRepository": "Geen repository ingesteld: de editor is alleen om te bekijken.",
         "clean": "Geen niet-opgeslagen wijzigingen",
-        "commit": "Als commit naar de repository schrijven"
+        "commit": "Als commit naar de repository schrijven",
+        "save": "In de repository opslaan"
       },
       "problems": {
         "title": "De titel ontbreekt.",
@@ -236,8 +237,7 @@
         "pickFromLibrary": "Kiezen uit de mediabibliotheek",
         "featuredImage": "Afbeelding voor de slider",
         "featuredImageHelp": "Verschijnt in de slider op de startpagina zolang het bericht is uitgelicht.",
-        "draft": "Concept",
-        "draftHelp": "Een concept is opgeslagen, maar verschijnt niet op de website."
+        "draft": "Concept"
       },
       "text": {
         "label": "Tekst",
@@ -491,6 +491,8 @@
       "imageRight": "Rechts, tekst loopt om de afbeelding heen",
       "imageWidth": "Max. breedte",
       "imageWidthHint": "Breder wordt de afbeelding niet getoond. Leeg: zo breed als past",
+      "imageCaption": "Bijschrift",
+      "imageCaptionHint": "Staat onder de afbeelding en in de vergrote weergave, bijvoorbeeld de naam van de fotograaf",
       "readMore": "Grens van de samenvatting: de startpagina toont het bericht tot hier",
       "link": "Link",
       "linkAddress": "Adres van de link",
@@ -638,7 +640,9 @@
       "mediaCleaned": "Ongebruikte bestanden verwijderd: {count}",
       "softwareUpdated": "Software van het beheer bijgewerkt",
       "importStarted": "Import gestart",
-      "imported": "Blog uit WordPress geïmporteerd"
+      "imported": "Blog uit WordPress geïmporteerd",
+      "publishingChanged": "Gewijzigd wie mag publiceren",
+      "released": "Wijzigingen van anderen gepubliceerd"
     },
     "categories": {
       "tree": "Categorieboom",
@@ -806,6 +810,36 @@
       "show": "Voortgang tonen",
       "last": "vorige keer {time}",
       "close": "Sluiten"
+    },
+    "publishing": {
+      "title": "Publiceren",
+      "saveDraft": "Concept opslaan",
+      "publish": "Publiceren",
+      "update": "Bijwerken",
+      "toDraft": "Terugzetten naar concept",
+      "more": "Meer mogelijkheden",
+      "publishHint": "Opslaan en op de site zetten",
+      "onlyOwner": "Hier kan alleen het account {owner} publiceren. Sla je concept op en laat het weten.",
+      "updateWaits": "Wat je hier opslaat, wordt van kracht zodra er vanuit het account {owner} weer iets wordt opgeslagen.",
+      "waits": "Dit wordt van kracht zodra er vanuit het account {owner} weer iets wordt opgeslagen.",
+      "question": "Wie mag publiceren?",
+      "onlyMe": "Alleen ik",
+      "onlyName": "Alleen {owner}",
+      "onlyMeHelp": "Alle anderen kunnen concepten opslaan, maar niet publiceren.",
+      "everyone": "Iedereen die hier schrijft",
+      "everyoneHelp": "Wat zij publiceren, staat meteen online.",
+      "limit": "In het gratis abonnement bouwt Vercel een blog uit een privérepository alleen opnieuw als de wijziging van de eigenaar van het project komt. Deze instelling bepaalt wat dat betekent voor alle anderen die hier schrijven.",
+      "warning": "Alle wijzigingen worden onder jouw naam opgeslagen",
+      "warningName": "Alle wijzigingen worden onder de naam van het account {owner} opgeslagen",
+      "warningHelp": "Het gratis abonnement van Vercel bouwt alleen wijzigingen van de eigenaar van het project. Deze instelling omzeilt die beperking. Wie een wijziging echt heeft gemaakt, blijft in de repository vastgelegd.",
+      "readOnly": "Deze instelling kan alleen met het account {owner} worden gewijzigd."
+    },
+    "waiting": {
+      "title": "Anderen hebben iets gewijzigd dat nog niet online staat",
+      "more": "en nog {count} | en nog {count}",
+      "help": "Concepten blijven concepten. Alles wat je hierna opslaat, zet ook deze wijzigingen online.",
+      "published": "Gepubliceerd",
+      "failed": "Niet gepubliceerd"
     }
   }
 }

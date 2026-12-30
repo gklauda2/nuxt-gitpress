@@ -13,6 +13,7 @@ const READY_MS = 10 * 1000
 const { t } = useI18n()
 const { target, client, signedIn } = useEditorSession()
 const committed = useCommitted()
+const { mayPublish } = usePublishRights()
 const dialog = usePublishDialog()
 
 // Kept over a reload: a build takes longer than some people wait.
@@ -83,6 +84,8 @@ function again() {
 }
 
 watch(committed, (sha) => {
+  // The host builds it with the next change of the owner, not now.
+  if (!mayPublish.value) return
   tracker.value = followCommit(tracker.value, sha, Date.now())
   if (tracker.value.commits.length) again()
 })

@@ -195,6 +195,8 @@ Yönetim panelinde her kaydetme bir commit’tir ve görünür bir şeyi değiş
 
 **Daha fazla yazar:** blogun deposunda “Settings” → “Collaborators” → “Add people”. Kendi GitHub hesaplarıyla giriş yaparlar. `NUXT_EDITOR_ALLOWED_USERS` değişkeni (virgülle ayrılmış hesap adları) erişimi daha da daraltır.
 
+**Kimler yayımlayabilir:** Vercel’in ücretsiz planı, özel bir depodaki blogu yalnızca değişiklik proje sahibinden geldiğinde derler. Bu yüzden başlangıçta yalnızca siz yayımlayabilirsiniz: diğerleri taslak kaydeder, siz de bunları yayına alırsınız. “Ayarlar” → “Yayımlama” altında siz, ve yalnızca siz, burada yazan herkesin yayımlamasına izin verebilirsiniz. O zaman tüm değişiklikler sizin adınıza kaydedilir; bunları gerçekte kimin yaptığı depoda kayıtlı kalmaya devam eder. Depoya yazabilen herkes bu ayarı doğrudan GitHub’da da değiştirebilir, bu yüzden yalnızca güvendiğiniz kişileri davet edin.
+
 **Oturumun açık kalması:** oturum bilgisini şifreleyen anahtarı derleme üretir ve Vercel’in derleme önbelleğinde saklar. Vercel bu önbelleği boşaltırsa herkesin bir kez daha giriş yapması gerekir. Bunu önlemek için `NUXT_APP_SECRET` değişkenine en az 32 karakterlik rastgele bir dize atayın; örneğin `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"` komutuyla üretebilirsiniz. Blogun deposu herkese açıksa bunu mutlaka ve yalnızca “Production” ortamı için yapın: aksi halde bir önizleme derlemesinde çalışan kod anahtarı önbellekten okuyabilir. Yeni bir değer herkesin oturumunu kapatır.
 
 ### 6. bölüm için kestirme yol

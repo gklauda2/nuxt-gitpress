@@ -206,7 +206,8 @@
       "saveHints": {
         "noRepository": "No repository configured: the editor is view only.",
         "clean": "No unsaved changes",
-        "commit": "Write to the repository as a commit"
+        "commit": "Write to the repository as a commit",
+        "save": "Save to the repository"
       },
       "problems": {
         "title": "The title is missing.",
@@ -236,8 +237,7 @@
         "pickFromLibrary": "Choose from the media library",
         "featuredImage": "Image for the slider",
         "featuredImageHelp": "Shown in the slider on the home page while the post is featured.",
-        "draft": "Draft",
-        "draftHelp": "A draft is saved but does not appear on the website."
+        "draft": "Draft"
       },
       "text": {
         "label": "Text",
@@ -491,6 +491,8 @@
       "imageRight": "Right, text flows around",
       "imageWidth": "Max. width",
       "imageWidthHint": "The image is shown no wider than this. Empty: as wide as it fits",
+      "imageCaption": "Caption",
+      "imageCaptionHint": "Shown below the image and in the enlarged view, for example the name of the photographer",
       "readMore": "Excerpt boundary: the home page shows the post up to here",
       "link": "Link",
       "linkAddress": "Address of the link",
@@ -638,7 +640,9 @@
       "mediaCleaned": "Removed unused files: {count}",
       "softwareUpdated": "Updated the software of the administration",
       "importStarted": "Import started",
-      "imported": "Blog imported from WordPress"
+      "imported": "Blog imported from WordPress",
+      "publishingChanged": "Changed who may publish",
+      "released": "Published the changes of others"
     },
     "categories": {
       "tree": "Tree of the categories",
@@ -806,6 +810,36 @@
       "show": "Show the progress",
       "last": "last time {time}",
       "close": "Close"
+    },
+    "publishing": {
+      "title": "Publishing",
+      "saveDraft": "Save draft",
+      "publish": "Publish",
+      "update": "Update",
+      "toDraft": "Switch back to draft",
+      "more": "More options",
+      "publishHint": "Save and put on the website",
+      "onlyOwner": "Only {owner} can publish here. Save your draft and let them know.",
+      "updateWaits": "What you save here takes effect the next time {owner} saves something.",
+      "waits": "This takes effect the next time {owner} saves something.",
+      "question": "Who may publish?",
+      "onlyMe": "Only me",
+      "onlyName": "Only {owner}",
+      "onlyMeHelp": "Everyone else can save drafts, but not publish them.",
+      "everyone": "Everyone who writes here",
+      "everyoneHelp": "What they publish goes online right away.",
+      "limit": "In its free plan, Vercel rebuilds a blog from a private repository only when the change comes from the owner of the project. This setting decides what that means for everyone else who writes here.",
+      "warning": "All changes are saved under your name",
+      "warningName": "All changes are saved under the name of {owner}",
+      "warningHelp": "Vercel’s free plan builds only changes by the owner of the project. This setting gets around that limit. Who really made a change is still recorded in the repository.",
+      "readOnly": "Only {owner} can change this setting."
+    },
+    "waiting": {
+      "title": "Others changed something that is not online yet",
+      "more": "and {count} more | and {count} more",
+      "help": "Drafts stay drafts. Whatever you save next also puts this online.",
+      "published": "Published",
+      "failed": "Not published"
     }
   }
 }

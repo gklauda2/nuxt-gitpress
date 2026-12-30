@@ -429,6 +429,38 @@ export function createGithubClient(apiUrl: string, messages: GithubClientMessage
       return commit.sha
     },
 
+    /**
+     * What others than the owner changed on the site since the owner's last
+     * commit: until the next one of theirs the host does not build it. Drafts
+     * and new uploads do not count, they are not on the site.
+     */
+    async waitingChanges(target: GithubTarget, owner: string, publicPath: string): Promise<WaitingChange[]> {
+      const repo = `/repos/${target.repository}`
+      const commits = await request<Array<{ sha: string, author?: { login?: string } | null, commit: { message: string, author?: { name?: string } | null } }>>(
+        'GET', `${repo}/commits?sha=${encodeURIComponent(target.branch)}&per_page=50`
+      )
+      const { waiting, since } = commitsOfOthers(commits.map(({ sha, author, commit }) => ({
+        sha, message: commit.message, login: author?.login, name: commit.author?.name ?? ''
+      })), owner)
+      const head = waiting[0]?.sha
+      if (!head || !since || head === since) return []
+
+      const { files } = await request<{ files?: ChangedFile[] }>('GET', `${repo}/compare/${since}...${head}`)
+      // GitHub names no more than 300 files.
+      if ((files?.length ?? 0) >= 300) return waiting
+      const texts: string[] = []
+      for (const file of files ?? []) {
+        const shows = changeShows(file, publicPath)
+        if (shows === 'yes') return waiting
+        if (shows === 'unless-draft') texts.push(file.filename)
+      }
+      for (let index = 0; index < texts.length; index += 10) {
+        const found = await Promise.all(texts.slice(index, index + 10).map(path => this.getFile(target, path)))
+        if (found.some(file => file && !pageDraftFromFile('', file.text).isDraft)) return waiting
+      }
+      return []
+    },
+
     /** The commit a branch points to; nothing if there is no such branch. */
     async branchHead(target: GithubTarget, branch: string): Promise<string | undefined> {
       try {

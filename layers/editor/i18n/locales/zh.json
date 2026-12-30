@@ -206,7 +206,8 @@
       "saveHints": {
         "noRepository": "未配置仓库：编辑器仅供查看。",
         "clean": "没有未保存的更改",
-        "commit": "作为一次提交写入仓库"
+        "commit": "作为一次提交写入仓库",
+        "save": "保存到仓库"
       },
       "problems": {
         "title": "缺少标题。",
@@ -236,8 +237,7 @@
         "pickFromLibrary": "从媒体库中选择",
         "featuredImage": "轮播图片",
         "featuredImageHelp": "文章设为精选时，显示在首页轮播中。",
-        "draft": "草稿",
-        "draftHelp": "草稿会保存，但不会出现在网站上。"
+        "draft": "草稿"
       },
       "text": {
         "label": "正文",
@@ -491,6 +491,8 @@
       "imageRight": "居右，文字环绕图片",
       "imageWidth": "最大宽度",
       "imageWidthHint": "图片显示宽度不会超过此值。留空：按可用空间显示",
+      "imageCaption": "说明文字",
+      "imageCaptionHint": "显示在图片下方和放大视图中，例如摄影者的姓名",
       "readMore": "摘要分界：首页只显示到此处",
       "link": "链接",
       "linkAddress": "链接网址",
@@ -638,7 +640,9 @@
       "mediaCleaned": "移除未使用的文件：{count}",
       "softwareUpdated": "更新管理后台软件",
       "importStarted": "开始导入",
-      "imported": "从 WordPress 导入博客"
+      "imported": "从 WordPress 导入博客",
+      "publishingChanged": "修改可发布的人",
+      "released": "发布其他人的更改"
     },
     "categories": {
       "tree": "分类层级",
@@ -806,6 +810,36 @@
       "show": "显示进度",
       "last": "上次用时 {time}",
       "close": "关闭"
+    },
+    "publishing": {
+      "title": "发布",
+      "saveDraft": "保存草稿",
+      "publish": "发布",
+      "update": "更新",
+      "toDraft": "切换为草稿",
+      "more": "更多选项",
+      "publishHint": "保存并发布到网站",
+      "onlyOwner": "这里只有 {owner} 可以发布。请保存草稿并告知对方。",
+      "updateWaits": "你在这里保存的内容，将在 {owner} 下次保存任何内容时生效。",
+      "waits": "将在 {owner} 下次保存任何内容时生效。",
+      "question": "谁可以发布？",
+      "onlyMe": "仅我自己",
+      "onlyName": "仅 {owner}",
+      "onlyMeHelp": "其他人可以保存草稿，但不能发布。",
+      "everyone": "所有在此写作的人",
+      "everyoneHelp": "他们发布的内容会立即上线。",
+      "limit": "在免费方案中，只有当更改来自项目所有者时，Vercel 才会重新构建私有仓库中的博客。此设置决定这一点对其他在此写作的人意味着什么。",
+      "warning": "所有更改都以你的名义保存",
+      "warningName": "所有更改都以 {owner} 的名义保存",
+      "warningHelp": "Vercel 的免费方案只构建项目所有者所做的更改。此设置可绕过这一限制。实际由谁做出更改，仍会记录在仓库中。",
+      "readOnly": "只有 {owner} 可以更改此设置。"
+    },
+    "waiting": {
+      "title": "其他人做了一些尚未上线的更改",
+      "more": "另有 {count} 项 | 另有 {count} 项",
+      "help": "草稿仍是草稿。你下次无论保存什么，这些更改也会一并上线。",
+      "published": "已发布",
+      "failed": "未能发布"
     }
   }
 }

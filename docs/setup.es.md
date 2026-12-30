@@ -195,6 +195,8 @@ Guardar en la administración es un commit, y cada commit que cambia algo visibl
 
 **Más personas que escriben:** en el repositorio del blog, «Settings» → «Collaborators» → «Add people». Inician sesión con su propia cuenta de GitHub. La variable `NUXT_EDITOR_ALLOWED_USERS` (nombres de cuenta, separados por comas) restringe aún más el acceso.
 
+**Quién puede publicar:** en el plan gratuito, Vercel solo compila un blog de un repositorio privado cuando el cambio viene del propietario del proyecto. Por eso al principio solo puedes publicar tú: las demás personas guardan borradores y tú los pones en línea. En «Ajustes» → «Publicación» tú, y solo tú, puedes permitir que publiquen todas las personas que escriben aquí. Entonces todos los cambios se guardan a tu nombre; en el repositorio sigue constando quién los hizo realmente. Quien pueda escribir en el repositorio también podría cambiar este ajuste directamente en GitHub, así que invita solo a personas de confianza.
+
 **Mantener la sesión:** la clave que sella el inicio de sesión la genera la compilación y se conserva en la caché de compilación de Vercel. Si Vercel vacía esa caché, todos tienen que volver a iniciar sesión una vez. Para evitarlo, asigna a la variable `NUXT_APP_SECRET` una cadena aleatoria de al menos 32 caracteres, por ejemplo la que da `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`. Si el repositorio del blog es público, defínela en cualquier caso, solo para el entorno «Production»: de lo contrario, el código que se ejecuta en una compilación de vista previa podría leer la clave de la caché. Un valor nuevo cierra la sesión de todos.
 
 ### El atajo para la parte 6

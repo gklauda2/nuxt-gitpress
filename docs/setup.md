@@ -195,6 +195,8 @@ Saving in the administration is a commit, and every commit that changes somethin
 
 **More writers:** in the repository of the blog, "Settings" → "Collaborators" → "Add people". They sign in with their own GitHub account. The variable `NUXT_EDITOR_ALLOWED_USERS` (account names, separated by commas) narrows access further.
 
+**Who may publish:** the free plan of Vercel builds a blog from a private repository only when the change comes from the owner of the project. That is why at first only you can publish: the others save drafts, and you put them online. Under "Settings" → "Publishing" you, and only you, can let everyone who writes here publish. All changes are then saved under your name; who really made them is still recorded in the repository. Whoever may write to the repository could also change this setting directly at GitHub, so invite only people you trust.
+
 **Staying signed in:** the key that seals the sign-in is made up by the build and kept in Vercel's build cache. If Vercel empties that cache, everyone has to sign in once more. To rule that out, set the variable `NUXT_APP_SECRET` to a random string of at least 32 characters, for example from `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`. If the repository of the blog is public, set it in any case, for the environment "Production" only: code that runs in a preview build could otherwise read the key from the cache. A new value signs everyone out.
 
 ### The shortcut for part 6

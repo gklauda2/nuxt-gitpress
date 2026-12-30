@@ -197,6 +197,8 @@ Salvar na administração é um commit, e cada commit que muda algo visível pub
 
 **Mais pessoas escrevendo:** no repositório do blog, “Settings” → “Collaborators” → “Add people”. Elas fazem login com a própria conta do GitHub. A variável `NUXT_EDITOR_ALLOWED_USERS` (nomes de conta separados por vírgulas) restringe ainda mais o acesso.
 
+**Quem pode publicar:** no plano gratuito, a Vercel só gera um blog de um repositório privado quando a alteração vem do proprietário do projeto. Por isso, no começo só você pode publicar: as outras pessoas salvam rascunhos, e você os coloca no ar. Em “Configurações” → “Publicação”, você, e somente você, pode permitir que todas as pessoas que escrevem aqui publiquem. Todas as alterações passam então a ser salvas no seu nome; no repositório continua registrado quem realmente as fez. Quem pode gravar no repositório também poderia mudar essa configuração diretamente no GitHub, por isso convide apenas pessoas de confiança.
+
 **Continuar conectado:** a chave que sela o login é gerada pelo build e guardada no cache de build da Vercel. Se a Vercel esvaziar esse cache, todos precisam fazer login mais uma vez. Para evitar isso, defina a variável `NUXT_APP_SECRET` com uma sequência aleatória de pelo menos 32 caracteres, por exemplo a gerada por `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`. Se o repositório do blog for público, defina-a de qualquer forma, somente para o ambiente “Production”: caso contrário, um código executado em um build de preview poderia ler a chave no cache. Um novo valor desconecta todo mundo.
 
 ### O atalho para a parte 6

@@ -338,7 +338,7 @@ The screen for a post has two columns:
 - **On the left** are the details of the post and the text, either visually or as Markdown source. Both views share the same text.
 - **On the right** is the preview: an iframe on `/preview` that receives the current state as a message and shows it in the layout of the site, as a post page or as an entry of the list. The iframe always has the chosen width (phone 375, tablet 768, desktop 1100 pixels) and is scaled down as a whole when space is short. Only this way do the breakpoints of the theme apply as on the real device.
 - The border between the columns can be dragged (minimum width 420 pixels per column); the browser remembers the split. Below a window width of 1024 pixels there is only one column with a switch.
-- **In the header**, next to Save, are the star and the pin again. Here they change the draft and are written with the next Save. The field for the slider image is in the details and only shown while the post is featured; a featured post without one gets a note in the header but can be saved.
+- **In the header**, next to Save, are the star and the pin again. Here they are written with the next save. The field for the slider image is in the details and only shown while the post is featured; a featured post without one gets a note in the header but can be saved.
 - The scissors in the toolbar set the excerpt marker. In the file this is `<!--more-->`.
 
 ### Pages
@@ -358,7 +358,18 @@ Below the details of a post or page, "Versions" unfolds its history, the newest 
 
 ### Drafts
 
-The details of a post and of a page have a switch “Draft”. A draft is a file in the repository like any other, with `draft: true`; the lists of the administration mark it. The public site leaves it out where it reads its index of posts, so no list, neighbour link, sidebar box or search knows it, and its address answers with 404. Nor is its text in the data of the build: the public site keeps of a draft only what places it (file, number, date), without title, description, text, pictures, categories and tags. The administration is built with everything, and hands the data of its build only to someone signed in.
+A new post or page is a draft until “Publish” is chosen; “Save draft” keeps it one. What is online has “Update” instead, and next to it the way back to a draft. A draft is a file in the repository like any other, with `draft: true`; the lists of the administration mark it. The public site leaves it out where it reads its index of posts, so no list, neighbour link, sidebar box or search knows it, and its address answers with 404. Nor is its text in the data of the build: the public site keeps of a draft only what places it (file, number, date), without title, description, text, pictures, categories and tags. The administration is built with everything, and hands the data of its build only to someone signed in.
+
+### Who may publish
+
+On its free plan, Vercel builds a private repository only for commits whose author is the owner of the project. So that nobody wonders why a post does not appear, the administration knows this limit: it applies on Vercel, to a private repository that belongs to an account and not to an organization, and nowhere else is any of this shown.
+
+- **Only the owner** (the default): the others save drafts, and “Publish” is greyed out for them with a note. What they change on texts that are already online waits as well. The list of posts shows the owner what waits; “Publish” there writes the time into the file named below, a commit of the owner with which Vercel builds everything saved so far. Any other commit of the owner does the same. Drafts stay drafts.
+- **Everyone who writes here:** the server names the owner as the author of every commit and the account that really saved as the committer. Commits made by other means, for example at GitHub, are not covered.
+
+The choice is under “Settings” → “Publishing” and in the file `publishing.json` next to the folder of the content. Only the owner of the repository can change it in the administration. It is no protection against people with write access, who can change the file at GitHub or through the interface of Git.
+
+A paid plan of Vercel does not have this limit, but the administration cannot see the plan: there, set `NUXT_EDITOR_ON_VERCEL` to `false`, and everything about it disappears.
 
 ### Categories
 
@@ -498,6 +509,7 @@ On a post and on a page a click on an image opens it in full size in a layer ove
 - **Size:** every image of the site gets `width` and `height`, also one without narrower versions, the thumbnail and the header image (`headerImageWidth`, `imageWidth` and so on, filled while reading). The page keeps the room free and does not jump while images load.
 - **Images in the editor:** an image is an inline node there, as in Markdown, and a lone image stays inside its paragraph (`tiptap-extensions/paragraph.ts`). As a block, which is what the editor's image is out of the box, an image inside a line of text makes the paragraph invalid: the image vanishes at the next keystroke and undo does not bring it back.
 - **Place and width:** `![description](address){width=300 align=left}` shows an image no wider than 300 pixels, with the text flowing around it. `align` is `left`, `center` or `right`; each of the two also stands alone, and an image the text flows around is 300 pixels wide if nothing else is said. Where hardly any room is left beside it, as on a phone, the text goes below the image. In the visual editor the toolbar shows both while an image is selected. The rule is in `shared/utils/imagePlace.ts` and serves the site, the preview and the editor.
+- **Caption:** `{caption="Photo: Ann Example"}` puts a line below the image. It is as wide as the image, moves with it when text flows around, and is shown in the enlarged view as well. In a feed it stands below the image in small print. Quotation marks and braces in it are written as `&quot;`, `&#123;` and `&#125;`; the visual editor does that by itself.
 - **Picture of a post:** its width on the post itself is up to the theme, unless `postImageWidth` in `settings.yml` names one in pixels; the text then flows around it. `postImageWidth: 0` leaves the picture out there. Lists of posts are not affected.
 - **Linked images:** `[![alt](image)](address)` keeps its link in the visual editor; select the image to change it with the link button.
 - **Tables:** the table button inserts one, and inside a table it opens the menu for rows and columns (`tiptap-extensions/table.ts`). A cell is one line in Markdown, so Enter makes a line break in it, and a cell cannot span several columns. `layers/core` gives tables space and lines; a theme may say more under `.prose-body`.

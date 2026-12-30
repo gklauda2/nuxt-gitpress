@@ -206,7 +206,8 @@
       "saveHints": {
         "noRepository": "Není nastaven žádný repozitář: editor slouží pouze k prohlížení.",
         "clean": "Žádné neuložené změny",
-        "commit": "Zapsat do repozitáře jako commit"
+        "commit": "Zapsat do repozitáře jako commit",
+        "save": "Uložit do repozitáře"
       },
       "problems": {
         "title": "Chybí název.",
@@ -236,8 +237,7 @@
         "pickFromLibrary": "Vybrat z knihovny médií",
         "featuredImage": "Obrázek pro slider",
         "featuredImageHelp": "Zobrazuje se ve slideru na úvodní stránce, dokud je příspěvek zvýrazněný.",
-        "draft": "Koncept",
-        "draftHelp": "Koncept je uložen, ale na webu se nezobrazuje."
+        "draft": "Koncept"
       },
       "text": {
         "label": "Text",
@@ -491,6 +491,8 @@
       "imageRight": "Vpravo, text obrázek obtéká",
       "imageWidth": "Max. šířka",
       "imageWidthHint": "Šířeji se obrázek nezobrazí. Prázdné: tak široký, jak se vejde",
+      "imageCaption": "Popisek",
+      "imageCaptionHint": "Zobrazuje se pod obrázkem a ve zvětšeném zobrazení, například jméno toho, kdo fotil",
       "readMore": "Hranice úryvku: úvodní stránka zobrazí příspěvek až sem",
       "link": "Odkaz",
       "linkAddress": "Adresa odkazu",
@@ -638,7 +640,9 @@
       "mediaCleaned": "Odstraněny nepoužité soubory: {count}",
       "softwareUpdated": "Software administrace aktualizován",
       "importStarted": "Import spuštěn",
-      "imported": "Blog importován z WordPressu"
+      "imported": "Blog importován z WordPressu",
+      "publishingChanged": "Změněno, kdo smí zveřejňovat",
+      "released": "Zveřejněny změny ostatních"
     },
     "categories": {
       "tree": "Strom kategorií",
@@ -806,6 +810,36 @@
       "show": "Zobrazit průběh",
       "last": "minule {time}",
       "close": "Zavřít"
+    },
+    "publishing": {
+      "title": "Zveřejňování",
+      "saveDraft": "Uložit koncept",
+      "publish": "Zveřejnit",
+      "update": "Aktualizovat",
+      "toDraft": "Přepnout zpět na koncept",
+      "more": "Další možnosti",
+      "publishHint": "Uložit a umístit na web",
+      "onlyOwner": "Zveřejňovat se tu dá jen z účtu {owner}. Uložte koncept a dejte vědět.",
+      "updateWaits": "Co tu uložíte, se projeví, jakmile se z účtu {owner} příště něco uloží.",
+      "waits": "Projeví se to, jakmile se z účtu {owner} příště něco uloží.",
+      "question": "Kdo smí zveřejňovat?",
+      "onlyMe": "Jen já",
+      "onlyName": "Jen {owner}",
+      "onlyMeHelp": "Všichni ostatní mohou koncepty ukládat, ale ne zveřejňovat.",
+      "everyone": "Všichni, kdo sem píší",
+      "everyoneHelp": "Co zveřejní, je hned online.",
+      "limit": "V bezplatném tarifu Vercel znovu sestaví blog ze soukromého repozitáře jen tehdy, když změna pochází od vlastníka projektu. Toto nastavení určuje, co to znamená pro všechny ostatní, kdo sem píší.",
+      "warning": "Všechny změny se ukládají pod vaším jménem",
+      "warningName": "Všechny změny se ukládají pod jménem účtu {owner}",
+      "warningHelp": "Bezplatný tarif Vercelu sestavuje jen změny od vlastníka projektu. Toto nastavení toto omezení obchází. Kdo změnu skutečně udělal, zůstává zaznamenáno v repozitáři.",
+      "readOnly": "Toto nastavení lze změnit jen z účtu {owner}."
+    },
+    "waiting": {
+      "title": "Ostatní změnili něco, co ještě není online",
+      "more": "a další: {count} | a další: {count}",
+      "help": "Koncepty zůstávají koncepty. Cokoli příště uložíte, dostane online i tyto změny.",
+      "published": "Zveřejněno",
+      "failed": "Nezveřejněno"
     }
   }
 }

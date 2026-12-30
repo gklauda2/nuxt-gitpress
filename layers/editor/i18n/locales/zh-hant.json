@@ -206,7 +206,8 @@
       "saveHints": {
         "noRepository": "尚未設定儲存庫：編輯器僅供檢視。",
         "clean": "沒有未儲存的變更",
-        "commit": "以一次提交寫入儲存庫"
+        "commit": "以一次提交寫入儲存庫",
+        "save": "儲存到儲存庫"
       },
       "problems": {
         "title": "缺少標題。",
@@ -236,8 +237,7 @@
         "pickFromLibrary": "從媒體庫中選取",
         "featuredImage": "輪播圖片",
         "featuredImageHelp": "文章設為精選時，會顯示在首頁的輪播中。",
-        "draft": "草稿",
-        "draftHelp": "草稿會儲存，但不會出現在網站上。"
+        "draft": "草稿"
       },
       "text": {
         "label": "內文",
@@ -491,6 +491,8 @@
       "imageRight": "靠右，文字環繞圖片",
       "imageWidth": "最大寬度",
       "imageWidthHint": "圖片顯示寬度不會超過此值。留空：依可用空間顯示",
+      "imageCaption": "圖片說明",
+      "imageCaptionHint": "顯示在圖片下方和放大檢視中，例如攝影者的姓名",
       "readMore": "摘要分界：首頁只顯示文章到此處為止",
       "link": "連結",
       "linkAddress": "連結網址",
@@ -638,7 +640,9 @@
       "mediaCleaned": "移除未使用的檔案：{count}",
       "softwareUpdated": "更新管理後台的軟體",
       "importStarted": "開始匯入",
-      "imported": "從 WordPress 匯入網誌"
+      "imported": "從 WordPress 匯入網誌",
+      "publishingChanged": "修改可發佈的人",
+      "released": "發佈其他人的變更"
     },
     "categories": {
       "tree": "分類階層",
@@ -806,6 +810,36 @@
       "show": "顯示進度",
       "last": "上次耗時 {time}",
       "close": "關閉"
+    },
+    "publishing": {
+      "title": "發佈",
+      "saveDraft": "儲存草稿",
+      "publish": "發佈",
+      "update": "更新",
+      "toDraft": "切換為草稿",
+      "more": "更多選項",
+      "publishHint": "儲存並發佈到網站",
+      "onlyOwner": "這裡只有 {owner} 可以發佈。請儲存草稿並告知對方。",
+      "updateWaits": "您在這裡儲存的內容，會在 {owner} 下次儲存任何內容時生效。",
+      "waits": "會在 {owner} 下次儲存任何內容時生效。",
+      "question": "誰可以發佈？",
+      "onlyMe": "只有我",
+      "onlyName": "只有 {owner}",
+      "onlyMeHelp": "其他人可以儲存草稿，但無法發佈。",
+      "everyone": "所有在此寫作的人",
+      "everyoneHelp": "他們發佈的內容會立即上線。",
+      "limit": "在免費方案中，只有當變更來自專案擁有者時，Vercel 才會重新建置私人儲存庫中的網誌。此設定決定這一點對其他在此寫作的人代表什麼。",
+      "warning": "所有變更都以您的名義儲存",
+      "warningName": "所有變更都以 {owner} 的名義儲存",
+      "warningHelp": "Vercel 的免費方案只建置專案擁有者所做的變更。此設定可以繞過這項限制。實際由誰做出變更，仍會記錄在儲存庫中。",
+      "readOnly": "只有 {owner} 可以變更此設定。"
+    },
+    "waiting": {
+      "title": "其他人做了一些尚未上線的變更",
+      "more": "另有 {count} 項 | 另有 {count} 項",
+      "help": "草稿仍是草稿。您下次無論儲存什麼，這些變更也會一併上線。",
+      "published": "已發佈",
+      "failed": "未能發佈"
     }
   }
 }

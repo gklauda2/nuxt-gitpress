@@ -206,7 +206,8 @@
       "saveHints": {
         "noRepository": "リポジトリが設定されていないため、エディターは閲覧専用です。",
         "clean": "未保存の変更はありません",
-        "commit": "コミットとしてリポジトリに書き込みます"
+        "commit": "コミットとしてリポジトリに書き込みます",
+        "save": "リポジトリに保存します"
       },
       "problems": {
         "title": "タイトルがありません。",
@@ -236,8 +237,7 @@
         "pickFromLibrary": "メディアライブラリから選択",
         "featuredImage": "スライダー用の画像",
         "featuredImageHelp": "投稿が注目に設定されている間、トップページのスライダーに表示されます。",
-        "draft": "下書き",
-        "draftHelp": "下書きは保存されますが、サイトには表示されません。"
+        "draft": "下書き"
       },
       "text": {
         "label": "本文",
@@ -491,6 +491,8 @@
       "imageRight": "右寄せ（本文が画像の周りに回り込み）",
       "imageWidth": "最大幅",
       "imageWidthHint": "画像はこの幅より大きく表示されません。空欄の場合は、収まる幅で表示されます",
+      "imageCaption": "キャプション",
+      "imageCaptionHint": "画像の下と拡大表示に出ます。たとえば撮影者の名前です",
       "readMore": "「続きを読む」の区切り: トップページにはここまで表示されます",
       "link": "リンク",
       "linkAddress": "リンクの URL",
@@ -638,7 +640,9 @@
       "mediaCleaned": "未使用ファイルを削除: {count} 個",
       "softwareUpdated": "管理画面のソフトウェアを更新",
       "importStarted": "インポートを開始",
-      "imported": "WordPress からブログをインポート"
+      "imported": "WordPress からブログをインポート",
+      "publishingChanged": "公開できるユーザーを変更",
+      "released": "他の人の変更を公開"
     },
     "categories": {
       "tree": "カテゴリーの階層",
@@ -806,6 +810,36 @@
       "show": "進行状況を表示",
       "last": "前回の所要時間 {time}",
       "close": "閉じる"
+    },
+    "publishing": {
+      "title": "公開",
+      "saveDraft": "下書き保存",
+      "publish": "公開",
+      "update": "更新",
+      "toDraft": "下書きへ切り替え",
+      "more": "その他の操作",
+      "publishHint": "保存してサイトに公開します",
+      "onlyOwner": "ここで公開できるのは {owner} だけです。下書きを保存して、知らせてください。",
+      "updateWaits": "ここで保存した内容は、次に {owner} が何かを保存したときに反映されます。",
+      "waits": "次に {owner} が何かを保存したときに反映されます。",
+      "question": "誰が公開できますか？",
+      "onlyMe": "自分のみ",
+      "onlyName": "{owner} のみ",
+      "onlyMeHelp": "ほかの人は下書きを保存できますが、公開はできません。",
+      "everyone": "ここで執筆する全員",
+      "everyoneHelp": "公開した内容はすぐに反映されます。",
+      "limit": "Vercel の無料プランでは、非公開リポジトリのブログは、プロジェクトの所有者による変更の場合にのみ再ビルドされます。この設定は、ほかに執筆する人にとってそれがどう扱われるかを決めます。",
+      "warning": "すべての変更はあなたの名前で保存されます",
+      "warningName": "すべての変更は {owner} の名前で保存されます",
+      "warningHelp": "Vercel の無料プランは、プロジェクトの所有者による変更しかビルドしません。この設定はその制限を回避します。実際に変更した人は、引き続きリポジトリに記録されます。",
+      "readOnly": "この設定を変更できるのは {owner} だけです。"
+    },
+    "waiting": {
+      "title": "まだ公開されていない、他の人による変更があります",
+      "more": "ほか {count} 件 | ほか {count} 件",
+      "help": "下書きは下書きのままです。次に何かを保存すると、これらの変更も公開されます。",
+      "published": "公開しました",
+      "failed": "公開できませんでした"
     }
   }
 }

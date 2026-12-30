@@ -41,13 +41,15 @@ const chosen = computed({
 
 // Another look changes the whole blog: here one waits for it.
 const publishDialog = usePublishDialog()
+const { mayPublish } = usePublishRights()
 const { dirty, saving, saveHint, saveDisabled, save } = useDraftSession({
   draft,
   canSave: store.canSave,
   problem: () => undefined,
   async save(snapshot) {
     stored.value = await store.saveSettings(snapshot, stored.value)
-    publishDialog.value = 'look'
+    // Without the owner there is no build to wait for.
+    if (mayPublish.value) publishDialog.value = 'look'
   }
 })
 </script>
@@ -69,7 +71,7 @@ const { dirty, saving, saveHint, saveDisabled, save } = useDraftSession({
             size="sm"
             :loading="saving"
             :disabled="saveDisabled"
-            @click="save"
+            @click="save()"
           >
             {{ t('editor.common.save') }}
           </UButton>

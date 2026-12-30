@@ -195,6 +195,8 @@ Opslaan in de beheeromgeving is een commit, en elke commit die iets zichtbaars v
 
 **Meer schrijvers:** in de repository van het blog “Settings” → “Collaborators” → “Add people”. Ze melden zich aan met hun eigen GitHub-account. De variabele `NUXT_EDITOR_ALLOWED_USERS` (accountnamen, gescheiden door komma's) beperkt de toegang verder.
 
+**Wie mag publiceren:** in het gratis abonnement bouwt Vercel een blog uit een privérepository alleen als de wijziging van de eigenaar van het project komt. Daarom kun jij in het begin als enige publiceren: de anderen slaan concepten op en jij zet ze online. Onder “Instellingen” → “Publiceren” kun jij, en alleen jij, iedereen die hier schrijft laten publiceren. Alle wijzigingen worden dan onder jouw naam opgeslagen; wie ze echt heeft gemaakt, blijft in de repository vastgelegd. Wie naar de repository mag schrijven, kan deze instelling ook rechtstreeks bij GitHub wijzigen, dus nodig alleen mensen uit die je vertrouwt.
+
 **Aangemeld blijven:** de sleutel die de aanmelding verzegelt, wordt door de build zelf gemaakt en in de buildcache van Vercel bewaard. Maakt Vercel die cache leeg, dan moet iedereen zich nog een keer aanmelden. Wil je dat uitsluiten, geef dan de variabele `NUXT_APP_SECRET` een willekeurige tekenreeks van minstens 32 tekens, bijvoorbeeld uit `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`. Is de repository van het blog openbaar, stel de variabele dan in elk geval in, alleen voor de omgeving “Production”: code die in een voorbeeldbuild draait, zou de sleutel anders uit de cache kunnen lezen. Een nieuwe waarde meldt iedereen af.
 
 ### De kortere weg voor deel 6

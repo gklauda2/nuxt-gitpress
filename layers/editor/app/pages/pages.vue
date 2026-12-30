@@ -10,6 +10,7 @@ const { direction } = useEditingLanguage()
 const publicAddress = await usePublicAddress()
 const language = useInterfaceLanguage()
 const toast = useToast()
+const { afterSaving } = usePublishRights()
 
 const store = usePageStore()
 const { data: loaded, status, error } = useLazyAsyncData('admin-pages', () => store.listPages())
@@ -53,7 +54,7 @@ async function confirmDelete() {
     pages.value = pages.value.filter(entry => entry.stem !== page.stem)
     deleteOpen.value = false
     // The toast is a live region: it also tells a screen reader that the page is gone.
-    toast.add({ title: t('editor.pages.deleted', { title: nameOf(page) }), description: t(page.isDraft ? 'editor.post.savedDraft' : 'editor.post.savedDescription'), color: 'success', icon: 'i-lucide-check' })
+    toast.add({ title: t('editor.pages.deleted', { title: nameOf(page) }), description: afterSaving(!page.isDraft), color: 'success', icon: 'i-lucide-check' })
     // The row with the focus is gone: go on at the one that took its place.
     await nextTick()
     focusAfterRemoval(table.value, '[data-row-link]', index, document.getElementById('admin-new-page'))

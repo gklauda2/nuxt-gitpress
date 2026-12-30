@@ -195,6 +195,8 @@ Att spara i administrationen är en commit, och varje commit som ändrar något 
 
 **Fler skribenter:** i bloggens repo, ”Settings” → ”Collaborators” → ”Add people”. De loggar in med sitt eget GitHub-konto. Variabeln `NUXT_EDITOR_ALLOWED_USERS` (kontonamn, åtskilda med kommatecken) begränsar åtkomsten ytterligare.
 
+**Vem som får publicera:** i gratisnivån bygger Vercel en blogg från ett privat repo bara när ändringen kommer från projektets ägare. Därför kan till en början bara du publicera: de andra sparar utkast och du lägger ut dem. Under ”Inställningar” → ”Publicering” kan du, och bara du, låta alla som skriver här publicera. Då sparas alla ändringar under ditt namn; vem som verkligen gjorde dem finns fortfarande noterat i repot. Den som får skriva till repot kan också ändra den här inställningen direkt hos GitHub, så bjud bara in personer du litar på.
+
 **Förbli inloggad:** nyckeln som förseglar inloggningen skapas av bygget och sparas i Vercels byggcache. Om Vercel tömmer den cachen måste alla logga in en gång till. För att utesluta det sätter du variabeln `NUXT_APP_SECRET` till en slumpmässig sträng på minst 32 tecken, till exempel från `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`. Om bloggens repo är publikt ska du alltid ange den, och bara för miljön ”Production”: kod som körs i ett förhandsbygge skulle annars kunna läsa nyckeln ur cachen. Ett nytt värde loggar ut alla.
 
 ### Genvägen för del 6

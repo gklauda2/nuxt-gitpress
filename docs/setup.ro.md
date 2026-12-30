@@ -197,6 +197,8 @@ Fiecare salvare în administrare este un commit, iar fiecare commit care schimb�
 
 **Mai mulți autori:** în repository-ul blogului, „Settings” → „Collaborators” → „Add people”. Se autentifică cu propriul cont GitHub. Variabila `NUXT_EDITOR_ALLOWED_USERS` (nume de conturi, separate prin virgule) restrânge și mai mult accesul.
 
+**Cine poate publica:** în planul gratuit, Vercel construiește un blog dintr-un repository privat doar când modificarea vine de la proprietarul proiectului. De aceea, la început poți publica doar tu: ceilalți salvează ciorne, iar tu le pui online. La „Setări” → „Publicare” tu, și numai tu, poți permite publicarea tuturor celor care scriu aici. Toate modificările sunt atunci salvate pe numele tău; în repository rămâne consemnat cine le-a făcut de fapt. Cine poate scrie în repository ar putea schimba această setare și direct pe GitHub, așa că invită doar persoane în care ai încredere.
+
 **Rămâi autentificat:** cheia care sigilează autentificarea este generată la build și păstrată în cache-ul de build de la Vercel. Dacă Vercel golește acest cache, toată lumea trebuie să se autentifice din nou. Ca să eviți asta, setează variabila `NUXT_APP_SECRET` la un șir aleatoriu de cel puțin 32 de caractere, obținut de exemplu cu `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`. Dacă repository-ul blogului este public, seteaz-o neapărat, doar pentru mediul „Production”: altfel, codul care rulează într-un build de previzualizare ar putea citi cheia din cache. O valoare nouă deconectează pe toată lumea.
 
 ### Scurtătura pentru partea 6

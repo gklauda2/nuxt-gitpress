@@ -93,7 +93,7 @@ onMounted(() => {
             size="sm"
             :loading="saving"
             :disabled="saveDisabled"
-            @click="save"
+            @click="save()"
           >
             {{ t('editor.common.save') }}
           </UButton>
@@ -109,7 +109,7 @@ onMounted(() => {
       :state="draft"
       :validate="validate"
       class="grid max-w-3xl gap-4"
-      @submit="save"
+      @submit="save()"
     >
       <slot
         :draft="draft"

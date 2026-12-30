@@ -206,7 +206,8 @@
       "saveHints": {
         "noRepository": "Yapılandırılmış bir depo yok: düzenleyici salt okunur.",
         "clean": "Kaydedilmemiş değişiklik yok",
-        "commit": "Depoya bir commit olarak yaz"
+        "commit": "Depoya bir commit olarak yaz",
+        "save": "Depoya kaydet"
       },
       "problems": {
         "title": "Başlık eksik.",
@@ -236,8 +237,7 @@
         "pickFromLibrary": "Ortam kütüphanesinden seç",
         "featuredImage": "Kaydırıcı görseli",
         "featuredImageHelp": "Yazı öne çıkarıldığı sürece ana sayfadaki kaydırıcıda gösterilir.",
-        "draft": "Taslak",
-        "draftHelp": "Taslak kaydedilir ama web sitesinde görünmez."
+        "draft": "Taslak"
       },
       "text": {
         "label": "Metin",
@@ -491,6 +491,8 @@
       "imageRight": "Sağda, metin görselin etrafından akar",
       "imageWidth": "Maks. genişlik",
       "imageWidthHint": "Görsel bundan daha geniş gösterilmez. Boş: sığdığı kadar geniş",
+      "imageCaption": "Altyazı",
+      "imageCaptionHint": "Görselin altında ve büyütülmüş görünümde gösterilir, örneğin fotoğrafçının adı",
       "readMore": "Özet sınırı: ana sayfa yazıyı buraya kadar gösterir",
       "link": "Bağlantı",
       "linkAddress": "Bağlantının adresi",
@@ -638,7 +640,9 @@
       "mediaCleaned": "Kaldırılan kullanılmayan dosya sayısı: {count}",
       "softwareUpdated": "Yönetim panelinin yazılımı güncellendi",
       "importStarted": "İçe aktarma başlatıldı",
-      "imported": "Blog WordPress’ten içe aktarıldı"
+      "imported": "Blog WordPress’ten içe aktarıldı",
+      "publishingChanged": "Kimlerin yayımlayabileceği değiştirildi",
+      "released": "Diğerlerinin değişiklikleri yayımlandı"
     },
     "categories": {
       "tree": "Kategori ağacı",
@@ -806,6 +810,36 @@
       "show": "İlerlemeyi göster",
       "last": "geçen sefer {time}",
       "close": "Kapat"
+    },
+    "publishing": {
+      "title": "Yayımlama",
+      "saveDraft": "Taslağı kaydet",
+      "publish": "Yayımla",
+      "update": "Güncelle",
+      "toDraft": "Taslağa geri döndür",
+      "more": "Diğer seçenekler",
+      "publishHint": "Kaydet ve web sitesine koy",
+      "onlyOwner": "Burada yalnızca {owner} hesabı yayımlayabilir. Taslağınızı kaydedip haber verin.",
+      "updateWaits": "Burada kaydettikleriniz, {owner} hesabından bir dahaki sefere herhangi bir şey kaydedildiğinde geçerli olur.",
+      "waits": "{owner} hesabından bir dahaki sefere herhangi bir şey kaydedildiğinde geçerli olur.",
+      "question": "Kimler yayımlayabilir?",
+      "onlyMe": "Yalnızca ben",
+      "onlyName": "Yalnızca {owner}",
+      "onlyMeHelp": "Diğer herkes taslak kaydedebilir, ancak yayımlayamaz.",
+      "everyone": "Burada yazan herkes",
+      "everyoneHelp": "Yayımladıkları hemen yayına girer.",
+      "limit": "Vercel, ücretsiz planında özel bir depodaki blogu yalnızca değişiklik proje sahibinden geldiğinde yeniden derler. Bu ayar, bunun burada yazan diğer herkes için ne anlama geleceğini belirler.",
+      "warning": "Tüm değişiklikler sizin adınıza kaydedilir",
+      "warningName": "Tüm değişiklikler {owner} adına kaydedilir",
+      "warningHelp": "Vercel’in ücretsiz planı yalnızca proje sahibinin yaptığı değişiklikleri derler. Bu ayar bu sınırlamayı aşar. Bir değişikliği gerçekte kimin yaptığı depoda kayıtlı kalmaya devam eder.",
+      "readOnly": "Bu ayarı yalnızca {owner} hesabı değiştirebilir."
+    },
+    "waiting": {
+      "title": "Diğerleri henüz yayında olmayan değişiklikler yaptı",
+      "more": "ve {count} tane daha | ve {count} tane daha",
+      "help": "Taslaklar taslak olarak kalır. Bundan sonra ne kaydederseniz kaydedin, bu değişiklikler de yayına girer.",
+      "published": "Yayımlandı",
+      "failed": "Yayımlanmadı"
     }
   }
 }

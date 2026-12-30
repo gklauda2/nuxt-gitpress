@@ -206,7 +206,8 @@
       "saveHints": {
         "noRepository": "Niciun repository configurat: editorul permite doar vizualizarea.",
         "clean": "Nicio modificare nesalvată",
-        "commit": "Scrie în repository ca un commit"
+        "commit": "Scrie în repository ca un commit",
+        "save": "Salvează în repository"
       },
       "problems": {
         "title": "Lipsește titlul.",
@@ -236,8 +237,7 @@
         "pickFromLibrary": "Alege din biblioteca media",
         "featuredImage": "Imagine pentru carusel",
         "featuredImageHelp": "Apare în caruselul de pe prima pagină cât timp articolul este evidențiat.",
-        "draft": "Ciornă",
-        "draftHelp": "O ciornă se salvează, dar nu apare pe site."
+        "draft": "Ciornă"
       },
       "text": {
         "label": "Text",
@@ -491,6 +491,8 @@
       "imageRight": "La dreapta, textul înconjoară imaginea",
       "imageWidth": "Lățime max.",
       "imageWidthHint": "Imaginea nu este afișată mai lată de atât. Gol: atât de lată cât încape",
+      "imageCaption": "Legendă",
+      "imageCaptionHint": "Apare sub imagine și în vizualizarea mărită, de exemplu numele persoanei care a făcut fotografia",
       "readMore": "Limita rezumatului: prima pagină arată articolul până aici",
       "link": "Legătură",
       "linkAddress": "Adresa legăturii",
@@ -638,7 +640,9 @@
       "mediaCleaned": "Fișiere nefolosite eliminate: {count}",
       "softwareUpdated": "Software-ul administrării a fost actualizat",
       "importStarted": "Import pornit",
-      "imported": "Blog importat din WordPress"
+      "imported": "Blog importat din WordPress",
+      "publishingChanged": "S-a schimbat cine poate publica",
+      "released": "Au fost publicate modificările celorlalți"
     },
     "categories": {
       "tree": "Arborele categoriilor",
@@ -806,6 +810,36 @@
       "show": "Arată progresul",
       "last": "data trecută {time}",
       "close": "Închide"
+    },
+    "publishing": {
+      "title": "Publicare",
+      "saveDraft": "Salvează ciorna",
+      "publish": "Publică",
+      "update": "Actualizează",
+      "toDraft": "Treci înapoi la ciornă",
+      "more": "Mai multe opțiuni",
+      "publishHint": "Salvează și pune pe site",
+      "onlyOwner": "Aici poate publica doar contul {owner}. Salvează ciorna și anunță.",
+      "updateWaits": "Ce salvezi aici intră în vigoare data viitoare când se salvează ceva din contul {owner}.",
+      "waits": "Intră în vigoare data viitoare când se salvează ceva din contul {owner}.",
+      "question": "Cine poate publica?",
+      "onlyMe": "Doar eu",
+      "onlyName": "Doar {owner}",
+      "onlyMeHelp": "Toți ceilalți pot salva ciorne, dar nu le pot publica.",
+      "everyone": "Toți cei care scriu aici",
+      "everyoneHelp": "Ce publică ei ajunge imediat online.",
+      "limit": "În planul gratuit, Vercel reconstruiește un blog dintr-un repository privat doar când modificarea vine de la proprietarul proiectului. Această setare stabilește ce înseamnă asta pentru toți ceilalți care scriu aici.",
+      "warning": "Toate modificările sunt salvate pe numele tău",
+      "warningName": "Toate modificările sunt salvate pe numele contului {owner}",
+      "warningHelp": "Planul gratuit Vercel construiește doar modificările proprietarului proiectului. Această setare ocolește limita. În repository rămâne consemnat cine a făcut de fapt fiecare modificare.",
+      "readOnly": "Doar contul {owner} poate schimba această setare."
+    },
+    "waiting": {
+      "title": "Alte persoane au făcut modificări care nu sunt încă online",
+      "more": "și altele: {count} | și altele: {count}",
+      "help": "Ciornele rămân ciorne. Orice salvezi data viitoare pune online și aceste modificări.",
+      "published": "Publicat",
+      "failed": "Nepublicat"
     }
   }
 }

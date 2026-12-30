@@ -133,6 +133,9 @@ export default defineNuxtConfig({
       // An App that serves every blog that wants it: its client ID and name.
       // A new blog can then choose between this one and one of its own.
       sharedApp: { clientId: '', name: '' },
+      // Vercel makes a difference between the owner of a blog and the others
+      // who write (shared/utils/publishRights.ts). NUXT_EDITOR_ON_VERCEL
+      onVercel: !!process.env.VERCEL,
       // Only a test changes these addresses.
       deviceURL: 'https://github.com/login/device/code',
       githubURL: 'https://github.com'

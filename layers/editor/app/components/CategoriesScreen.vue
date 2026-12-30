@@ -11,6 +11,7 @@ const props = defineProps<{
 
 const { t, locale } = useI18n()
 const toast = useToast()
+const { afterSaving } = usePublishRights()
 // Where a category landed is only visible; the announcer says it to screen readers.
 const { polite: announce } = useAnnouncer()
 
@@ -190,7 +191,7 @@ async function save() {
     stored.value = await store.saveCategories(snapshot, stored.value)
     // The posts may have arrived in the meantime.
     savedEntries.value = completed(snapshot)
-    toast.add({ title: t('editor.categories.saved'), description: t('editor.post.savedDescription'), color: 'success', icon: 'i-lucide-check' })
+    toast.add({ title: t('editor.categories.saved'), description: afterSaving(), color: 'success', icon: 'i-lucide-check' })
   } catch (error) {
     errorToast(t('editor.categories.notSaved'), error)
   } finally {
