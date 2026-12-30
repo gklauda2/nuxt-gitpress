@@ -30,45 +30,51 @@ export function useDraftSession<T>(options: {
   const toast = useToast()
   const readOnlyHint = useReadOnlyHint()
   const { demo } = useEditorSession()
+  const { afterSaving, mayPublish } = usePublishRights()
 
   // Unsaved is whatever differs from the state last loaded or saved.
   const savedState = ref(JSON.stringify(options.draft.value))
   const dirty = computed(() => JSON.stringify(options.draft.value) !== savedState.value)
   const saving = ref(false)
 
+  // What stands in the way of writing at all, whether something changed or not.
+  const blocked = computed(() => (!options.canSave.value && !demo) || Boolean(options.problem()))
+  const blockedHint = computed(() => (!demo && readOnlyHint.value) || options.problem() || undefined)
   const saveHint = computed(() => {
-    if (!demo && readOnlyHint.value) return readOnlyHint.value
-    const problem = options.problem()
-    if (problem) return problem
+    if (blockedHint.value) return blockedHint.value
     if (!dirty.value) return t('editor.post.saveHints.clean')
     if (demo) return t('editor.demo.hint')
-    return t('editor.post.saveHints.commit')
+    return t(mayPublish.value ? 'editor.post.saveHints.commit' : 'editor.post.saveHints.save')
   })
-  const saveDisabled = computed(() => (!options.canSave.value && !demo) || Boolean(options.problem()) || !dirty.value)
+  const saveDisabled = computed(() => blocked.value || !dirty.value)
 
   const publishDialog = usePublishDialog()
 
-  async function save() {
-    if (saving.value || saveDisabled.value) return
+  /** `change` is what this save decides besides: it can be all there is to save. */
+  async function save(change?: Partial<T>) {
+    if (saving.value || blocked.value || (!change && !dirty.value)) return
     // The button works as it would, up to the point where something is written.
     if (demo) {
       toast.add({ id: 'demo', title: t('editor.demo.notSaved'), description: t('editor.demo.hint'), color: 'info', icon: 'i-lucide-flask-conical' })
       return
     }
+    // A click on Publish alone does not settle a copy nobody has looked at.
+    const settlesCopy = !unanswered || dirty.value
     saving.value = true
     // What is typed while saving counts as unsaved again afterwards.
-    const snapshot: T = JSON.parse(JSON.stringify(options.draft.value))
+    const snapshot: T = { ...JSON.parse(JSON.stringify(options.draft.value)), ...change }
     const rebuilds = options.visible?.(snapshot, JSON.parse(savedState.value)) ?? true
     try {
       await options.save(snapshot)
+      if (change) Object.assign(options.draft.value as object, change)
       savedState.value = JSON.stringify(snapshot)
       // What was saved needs no copy. The name may have changed with the save
       // (a new slug), so the copy goes by the name it was written under.
       // An older copy that still waited for an answer is settled with it.
-      forgetCopy()
-      if (dirty.value) keep()
+      if (settlesCopy) forgetCopy()
+      if (settlesCopy && dirty.value) keep()
       // Where a dialog follows the change, it says this itself.
-      if (publishDialog.value === undefined) toast.add({ id: 'saved', title: t('editor.post.saved'), description: t(rebuilds ? 'editor.post.savedDescription' : 'editor.post.savedDraft'), color: 'success', icon: 'i-lucide-check' })
+      if (publishDialog.value === undefined) toast.add({ id: 'saved', title: t('editor.post.saved'), description: afterSaving(rebuilds), color: 'success', icon: 'i-lucide-check' })
     } catch (error) {
       toast.add({
         title: t('editor.post.notSaved'),
@@ -106,6 +112,9 @@ export function useDraftSession<T>(options: {
   const keptUnder = new Set<string>()
   // As long as an older copy waits for an answer, it is not written over.
   let offered = false
+  // The same copy also after its notice was swiped away, until something else
+  // takes its place.
+  let unanswered = false
 
   function keep() {
     const storage = browserDraftStorage()
@@ -113,6 +122,7 @@ export function useDraftSession<T>(options: {
     if (!storage || !key) return
     // Remembered also when writing fails: an older copy may still lie there.
     keptUnder.add(key)
+    unanswered = false
     writeLocalDraft(storage, key, options.draft.value, Date.now(), options.baseVersion?.() ?? '')
   }
 
@@ -122,6 +132,7 @@ export function useDraftSession<T>(options: {
     keptUnder.clear()
     if (offered) toast.remove(OFFER_ID)
     offered = false
+    unanswered = false
   }
 
   // What cannot be saved is not kept either.
@@ -136,6 +147,7 @@ export function useDraftSession<T>(options: {
 
       keptUnder.add(key)
       offered = true
+      unanswered = true
       const date = new Date(entry.savedAt).toLocaleString(locale.value)
       // A copy of an older version would undo what was saved since.
       const outdated = entry.base !== (options.baseVersion?.() ?? '')
@@ -161,6 +173,7 @@ export function useDraftSession<T>(options: {
             touch()
             options.draft.value = options.adoptCopy ? options.adoptCopy(entry.draft) : entry.draft
             offered = false
+            unanswered = false
             toast.remove(OFFER_ID)
           }
         }, {
@@ -180,7 +193,7 @@ export function useDraftSession<T>(options: {
     watchDebounced(() => JSON.stringify(options.draft.value), () => {
       if (offered) return
       if (dirty.value) keep()
-      else if (keptUnder.size) forgetCopy()
+      else if (keptUnder.size && !unanswered) forgetCopy()
     }, { debounce: 800 })
   }
 
@@ -206,5 +219,5 @@ export function useDraftSession<T>(options: {
     if (to.fullPath !== from.fullPath && wouldLose() && !window.confirm(t('editor.post.confirmLeave'))) return false
   })
 
-  return { dirty, saving, saveHint, saveDisabled, save }
+  return { dirty, saving, saveHint, saveDisabled, blocked, blockedHint, save }
 }

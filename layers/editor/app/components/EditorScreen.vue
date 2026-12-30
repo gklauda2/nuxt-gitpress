@@ -1,21 +1,30 @@
 <script setup lang="ts">
 import type { SplitterItem } from '@nuxt/ui'
 import { useMediaQuery } from '@vueuse/core'
+import type { PublishActions } from '../composables/usePublishActions'
 
 // The screen on which a post or a page is edited: a header with the title
-// and Save, below it two columns (form and text on the left, preview on the
-// right) that can be resized against each other.
-defineProps<{
+// and the buttons that save and publish, below it two columns (form and text on
+// the left, preview on the right) that can be resized against each other.
+const props = defineProps<{
   title: string
   dirty: boolean
   saving: boolean
   // Why Save is switched off, or what it does.
   saveHint: string
   saveDisabled: boolean
+  publish: PublishActions
 }>()
+
+// Other buttons take the place of the one that was pressed.
+watch(() => props.publish.online, () => {
+  if (!document.activeElement || document.activeElement === document.body) focusScreen()
+}, { flush: 'post' })
 
 const emit = defineEmits<{
   save: []
+  publish: []
+  unpublish: []
 }>()
 
 defineSlots<{
@@ -72,19 +81,65 @@ onMounted(() => {
 
     <template #actions>
       <slot name="actions" />
-      <UTooltip :text="saveHint">
-        <span>
+      <!-- As in WordPress: a draft is saved or published, what is online is
+           updated or taken back. -->
+      <template v-if="!publish.online">
+        <UTooltip :text="saveHint">
+          <span>
+            <!-- Narrow headers only have room for the icon. -->
+            <UButton
+              icon="i-lucide-save"
+              size="sm"
+              color="neutral"
+              variant="outline"
+              :loading="saving"
+              :disabled="saveDisabled || saving"
+              @click="emit('save')"
+            >
+              <span class="sr-only xl:not-sr-only">{{ t('editor.publishing.saveDraft') }}</span>
+            </UButton>
+          </span>
+        </UTooltip>
+        <UTooltip :text="publish.publishHint">
+          <span>
+            <UButton
+              icon="i-lucide-send"
+              size="sm"
+              :disabled="publish.publishDisabled || saving"
+              @click="emit('publish')"
+            >
+              {{ t('editor.publishing.publish') }}
+            </UButton>
+          </span>
+        </UTooltip>
+      </template>
+      <UFieldGroup
+        v-else
+        size="sm"
+      >
+        <UTooltip :text="saveHint">
+          <span>
+            <UButton
+              icon="i-lucide-save"
+              class="rounded-e-none"
+              :loading="saving"
+              :disabled="saveDisabled || saving"
+              @click="emit('save')"
+            >
+              {{ t('editor.publishing.update') }}
+            </UButton>
+          </span>
+        </UTooltip>
+        <UDropdownMenu
+          :items="[{ label: t('editor.publishing.toDraft'), icon: 'i-lucide-undo-2', disabled: saving || publish.unpublishDisabled, onSelect: () => emit('unpublish') }]"
+          :content="{ align: 'end' }"
+        >
           <UButton
-            icon="i-lucide-save"
-            size="sm"
-            :loading="saving"
-            :disabled="saveDisabled"
-            @click="emit('save')"
-          >
-            {{ t('editor.common.save') }}
-          </UButton>
-        </span>
-      </UTooltip>
+            icon="i-lucide-chevron-down"
+            :aria-label="t('editor.publishing.more')"
+          />
+        </UDropdownMenu>
+      </UFieldGroup>
     </template>
 
     <template
@@ -112,6 +167,15 @@ onMounted(() => {
         </UFieldGroup>
       </UDashboardToolbar>
     </template>
+
+    <UAlert
+      v-if="publish.notice"
+      color="info"
+      variant="subtle"
+      icon="i-lucide-info"
+      :title="publish.notice"
+      class="shrink-0 rounded-none"
+    />
 
     <USplitter
       v-if="isWide && inDocument"

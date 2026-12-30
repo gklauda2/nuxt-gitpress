@@ -22,7 +22,7 @@ const stemParam = String(route.params.stem)
 const isNew = stemParam === 'new'
 
 const draft = ref<PostDraft>(
-  props.loaded.post?.draft ?? props.loaded.original ?? emptyDraft(props.loaded.nextPostId, new Date().toISOString().slice(0, 10))
+  props.loaded.post?.draft ?? { ...props.loaded.original ?? emptyDraft(props.loaded.nextPostId, new Date().toISOString().slice(0, 10)), isDraft: true }
 )
 // The version the draft is based on; `null` as long as the post is new.
 const stored = ref<StoredPost | null>(props.loaded.post?.stored ?? null)
@@ -35,15 +35,16 @@ const problemTexts = computed<Record<DraftProblem, string>>(() => ({
 }))
 const problem = computed(() => draftProblem(draft.value))
 
-const { dirty, saving, saveHint, saveDisabled, save } = useDraftSession({
+const session = useDraftSession({
   draft,
   canSave: store.canSave,
   problem: () => problem.value && problemTexts.value[problem.value],
   visible: (snapshot, before) => !snapshot.isDraft || (Boolean(stored.value) && !before.isDraft),
   storageKey: () => localDraftKey('post', editing.code, stored.value?.stem ?? stemParam),
   baseVersion: () => stored.value?.sha ?? '',
-  // A new post keeps the number that is free now: the one in the copy may be taken since.
-  adoptCopy: kept => (stored.value ? kept : { ...kept, postId: draft.value.postId }),
+  // A new post keeps the number that is free now: the one in the copy may be
+  // taken since. Whether it is online is not for a copy to say.
+  adoptCopy: kept => ({ ...kept, isDraft: draft.value.isDraft, ...(stored.value ? {} : { postId: draft.value.postId }) }),
   async save(snapshot) {
     const before = stored.value?.stem
     const result = await store.savePost(snapshot, stored.value)
@@ -53,6 +54,8 @@ const { dirty, saving, saveHint, saveDisabled, save } = useDraftSession({
     if (stemChanged) window.history.replaceState(window.history.state, '', router.resolve({ path: `/post/${result.stem}`, query: editing.queryOf(editing.code) }).href)
   }
 })
+const { dirty, saving, saveHint, saveDisabled, save } = session
+const { actions, publish, unpublish } = usePublishActions({ draft, stored, session })
 
 // Earlier versions: listed below the details, opened in place of the preview.
 const versions = useVersions({ dir: POSTS_DIR, draft, stored, dirty, read: draftFromFile, restored: restoredPost })
@@ -76,7 +79,10 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: titleForLabels.value })
     :saving="saving"
     :save-hint="saveHint"
     :save-disabled="saveDisabled"
-    @save="save"
+    :publish="actions"
+    @save="save()"
+    @publish="publish"
+    @unpublish="unpublish"
   >
     <template #actions>
       <LanguageTabs

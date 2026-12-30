@@ -120,14 +120,6 @@ watch(() => props.problem, (problem) => {
               class="w-full"
             />
           </UFormField>
-
-          <UFormField
-            :label="t('editor.post.fields.draft')"
-            :help="t('editor.post.fields.draftHelp')"
-            class="sm:col-span-2"
-          >
-            <USwitch v-model="draft.isDraft" />
-          </UFormField>
         </div>
       </template>
     </UCollapsible>

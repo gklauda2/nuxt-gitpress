@@ -23,7 +23,7 @@ const { t } = useI18n()
 const stemParam = String(route.params.stem)
 const isNew = stemParam === 'new'
 
-const draft = ref<PageDraft>(props.loaded.page?.draft ?? { ...emptyPageDraft(), slug: props.loaded.fresh ? stemParam : '' })
+const draft = ref<PageDraft>(props.loaded.page?.draft ?? { ...emptyPageDraft(), slug: props.loaded.fresh ? stemParam : '', isDraft: true })
 // The version the draft is based on; `null` as long as the page is new.
 const stored = ref<StoredFile | null>(props.loaded.page?.stored ?? null)
 
@@ -38,13 +38,14 @@ const problemTexts = computed<Record<PageDraftProblem, string>>(() => ({
   taken: t('editor.page.problems.taken')
 }))
 
-const { dirty, saving, saveHint, saveDisabled, save } = useDraftSession({
+const session = useDraftSession({
   draft,
   canSave: store.canSave,
   problem: () => problem.value && problemTexts.value[problem.value],
   visible: (snapshot, before) => !snapshot.isDraft || (Boolean(stored.value) && !before.isDraft),
   storageKey: () => localDraftKey('page', editing.code, stored.value?.stem ?? stemParam),
   baseVersion: () => stored.value?.sha ?? '',
+  adoptCopy: kept => ({ ...kept, isDraft: draft.value.isDraft }),
   async save(snapshot) {
     // A changed slug moves the file: the store creates the new one and removes the old one.
     const before = stored.value?.stem
@@ -55,6 +56,8 @@ const { dirty, saving, saveHint, saveDisabled, save } = useDraftSession({
     if (stemChanged) window.history.replaceState(window.history.state, '', router.resolve({ path: `/page/${result.stem}`, query: editing.queryOf(editing.code) }).href)
   }
 })
+const { dirty, saving, saveHint, saveDisabled, save } = session
+const { actions, publish, unpublish } = usePublishActions({ draft, stored, session })
 
 // Earlier versions: listed below the details, opened in place of the preview.
 const versions = useVersions({ dir: PAGES_DIR, draft, stored, dirty, read: pageDraftFromFile, restored: restoredPage })
@@ -77,7 +80,10 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: titleForLabels.value })
     :saving="saving"
     :save-hint="saveHint"
     :save-disabled="saveDisabled"
-    @save="save"
+    :publish="actions"
+    @save="save()"
+    @publish="publish"
+    @unpublish="unpublish"
   >
     <template #actions>
       <LanguageTabs

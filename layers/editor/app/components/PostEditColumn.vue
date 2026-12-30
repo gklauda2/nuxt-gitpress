@@ -148,14 +148,6 @@ const { categories, tags, loading, failed, load } = useTermOptions(detailsOpen)
             />
           </UFormField>
 
-          <UFormField
-            :label="t('editor.post.fields.draft')"
-            :help="t('editor.post.fields.draftHelp')"
-            class="sm:col-span-2"
-          >
-            <USwitch v-model="draft.isDraft" />
-          </UFormField>
-
           <TermField
             v-model="draft.categories"
             :label="t('editor.post.fields.categories')"
