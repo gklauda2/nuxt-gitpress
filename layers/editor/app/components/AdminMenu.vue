@@ -74,29 +74,100 @@ const groups = computed<Area[]>(() => [
 const wide = useMediaQuery('(min-width: 1024px)')
 const opened = computed(() => groups.value.filter(({ screens }) => !wide.value || screens.some(({ active }) => active)).map(({ name }) => name))
 
+// Collapsed, only the areas are left, as in WordPress: the screens of one stand
+// in a small window beside its icon. The mouse opens it by pointing. A key or a
+// finger cannot point: there the window opens with the first screen, by the
+// same press.
+const flyout = ref<string>()
+let byPointing = false
+let pointedAt: string | undefined
+let closing: ReturnType<typeof setTimeout> | undefined
+
+// Closing waits a moment, so that the mouse gets across the gap to the window.
+function stayOpen() {
+  clearTimeout(closing)
+}
+function closeSoon() {
+  stayOpen()
+  closing = setTimeout(() => {
+    if (byPointing) flyout.value = undefined
+  }, 250)
+}
+function point(event: PointerEvent) {
+  if (!collapsed.value || event.pointerType !== 'mouse') return
+  const area = event.type === 'pointerleave' ? undefined : (event.target as Element).closest<HTMLElement>('[data-area]')?.dataset.area
+  if (area === pointedAt) return
+  pointedAt = area
+  if (!area) return closeSoon()
+  stayOpen()
+  byPointing = true
+  flyout.value = area
+}
+onBeforeUnmount(stayOpen)
+
+function flyoutFor({ name, label }: Area): NavigationMenuItem['popover'] {
+  // Pointing moves no focus, neither into the window nor back: somebody may be
+  // writing.
+  const keepFocus = (event: Event) => {
+    if (byPointing) event.preventDefault()
+  }
+  return {
+    'mode': 'click',
+    'open': flyout.value === name,
+    'onUpdate:open': (open: boolean) => {
+      if (open) byPointing = false
+      flyout.value = open ? name : undefined
+    },
+    'content': {
+      'side': 'right',
+      'align': 'start',
+      'aria-label': label,
+      'onPointerenter': stayOpen,
+      'onPointerleave': closeSoon,
+      'onOpenAutoFocus': keepFocus,
+      'onCloseAutoFocus': keepFocus
+    }
+  } as NavigationMenuItem['popover']
+}
+
 function areasFor(narrow: boolean): NavigationMenuItem[] {
-  const [posts, ...others] = groups.value.map(({ name, label, icon, screens }) => {
-    const area = { ...entry(label, icon, String(screens[0]!.to), false), value: name, class: screens.some(({ active }) => active) ? 'text-highlighted' : undefined }
-    // Collapsed to icons there is no room for a second level: the screens follow their area.
-    return narrow ? [area, ...(opened.value.includes(name) ? screens : [])] : [{ ...area, children: screens }]
+  const [posts, ...others] = groups.value.map((group) => {
+    const { name, label, icon, screens } = group
+    const inside = screens.some(({ active }) => active)
+    const area = { ...entry(label, icon, String(screens[0]!.to), narrow && inside), value: name }
+    if (narrow) {
+      return {
+        ...area,
+        'data-area': name,
+        // Nuxt UI says this of a link, but not of one with a window.
+        'aria-current': inside ? 'true' as const : undefined,
+        'popover': flyoutFor(group),
+        'ui': { childLabel: 'text-sm font-bold text-highlighted' },
+        'children': screens.map(screen => ({
+          ...screen,
+          class: screen.active ? 'text-primary [&_[data-slot=childLinkIcon]]:text-primary' : undefined,
+          onSelect: () => {
+            flyout.value = undefined
+          }
+        }))
+      }
+    }
+    // The area one is in lies open, and its first screen has an entry of its
+    // own: it is the heading of its screens and nothing to click.
+    return {
+      ...area,
+      children: screens,
+      ...(inside ? { disabled: true, class: 'cursor-default font-bold text-highlighted opacity-100', ui: { linkLeadingIcon: 'text-highlighted' } } : {})
+    }
   })
   return [
-    ...posts!,
+    posts!,
     entry(t('editor.common.mediaLibrary'), 'i-lucide-images', '/media', isActive('/media')),
     entry(t('editor.common.pages'), 'i-lucide-files', '/pages', isActive('/pages', '/page')),
-    ...others.flat(),
+    ...others,
     entry(t('editor.changelog.title'), 'i-lucide-megaphone', '/changelog', isActive('/changelog'))
   ]
 }
-
-// Collapsed, entries come and go around the one just used, and the focus would
-// end up on a neighbour or nowhere: it goes to the screen that was opened.
-watch(() => route.path, async () => {
-  const menu = collapsed.value ? document.activeElement?.closest('nav') : undefined
-  if (!menu) return
-  await nextTick()
-  menu.querySelector<HTMLElement>('a[aria-current="page"]')?.focus()
-})
 
 // The way to the blog: the public site, which is another instance.
 const links = computed<NavigationMenuItem[]>(() => {
@@ -151,6 +222,8 @@ const links = computed<NavigationMenuItem[]>(() => {
         tooltip
         :ui="{ linkTrailing: 'hidden' }"
         :aria-label="t('editor.menu.label')"
+        @pointerover="point"
+        @pointerleave="point"
       />
     </template>
 
