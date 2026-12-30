@@ -150,7 +150,7 @@ Everything that editors change lives under `content/` of the site:
 
 | Path | Content |
 |---|---|
-| `settings.yml` | title, header image, icon, menu, channels, posts per page |
+| `settings.yml` | title, header image, icon, menu, channels, posts per page, width of the picture on a post |
 | `posts/YYYY-MM-DD-slug.md` | posts |
 | `pages/slug.md` | static pages, reachable under `/slug` |
 | `sidebar/NN-name.md` | boxes of the sidebar |
@@ -376,7 +376,7 @@ A new category is added at the top level. A category leaves the tree only while 
 
 ### Settings
 
-Four screens are forms for `content/settings.yml`; each reads the file when it opens and changes only its own part. `/settings` has the title, address of the site, tagline, header image, icon and the picture for sharing (all from the media library), posts per page and footer, `/settings/languages` the languages of the blog and its texts in each, `/menu` the main menu (rows of label and target; the labels of the other languages move along with their row) and `/settings/channels` the channels (rows of label, icon and target; the icon field shows the icon for the Iconify name typed) and a switch for the icon of the feed. Rows can be added, removed and moved.
+Four screens are forms for `content/settings.yml`; each reads the file when it opens and changes only its own part. `/settings` has the title, address of the site, tagline, header image, icon and the picture for sharing (all from the media library), posts per page, the width of the picture on a post and the footer, `/settings/languages` the languages of the blog and its texts in each, `/menu` the main menu (rows of label and target; the labels of the other languages move along with their row) and `/settings/channels` the channels (rows of label, icon and target; the icon field shows the icon for the Iconify name typed) and a switch for the icon of the feed. Rows can be added, removed and moved.
 
 The icon is what the browser shows in the tab and in bookmarks (`siteIconLinks` in `shared/utils/media.ts`); it applies to the site and to the editor. A square SVG works best. A PNG is offered as the icon for a home screen too, but has to be uploaded with “Do not convert the full-size image to AVIF” switched on, otherwise it becomes an AVIF, which Safari does not show as an icon.
 
@@ -497,6 +497,7 @@ On a post and on a page a click on an image opens it in full size in a layer ove
 - **Layout:** `sizes` tells the browser how wide an image is shown, and that depends on the theme: an image in a text is as wide as the text column, one in a sidebar box as wide as the sidebar. A theme with other widths sets them in its `nuxt.config.ts`: `mediaSteps: { column: '46rem', sidebar: '16rem', thumb: '9rem', breakpoint: '48rem' }`. With wrong values the browser loads wider files than it shows.
 - **Size:** every image of the site gets `width` and `height`, also one without narrower versions, the thumbnail and the header image (`headerImageWidth`, `imageWidth` and so on, filled while reading). The page keeps the room free and does not jump while images load.
 - **Images in the editor:** an image is an inline node there, as in Markdown, and a lone image stays inside its paragraph (`tiptap-extensions/paragraph.ts`). As a block, which is what the editor's image is out of the box, an image inside a line of text makes the paragraph invalid: the image vanishes at the next keystroke and undo does not bring it back.
+- **Picture of a post:** its width on the post itself is up to the theme, unless `postImageWidth` in `settings.yml` names one in pixels; the text then flows around it. `postImageWidth: 0` leaves the picture out there. Lists of posts are not affected.
 - **First image:** the first image of the first post on a page is loaded at once and before the others (`fetchpriority="high"`); all other images load when they come near the screen.
 - **Scripts start late:** a page of the static build is complete without its scripts. `server/plugins/late-scripts.ts` takes the script of the app out of the written HTML and starts it when the page has loaded and the browser is idle, or at the first touch, key or click. Until then links work the plain way; a click on the search in that first moment only starts the scripts. Pages rendered on request (development server, administration) are left alone. The plugin rewrites what Nuxt writes into the page (`<script type="module" src>` and the preload of the page data): after a larger update of Nuxt, check that a built page still contains the loader instead of the script tag. The script files are also not announced as preloads (`build:manifest` in `layers/core/nuxt.config.ts`).
 - The preview of the editor parses the text in the browser and shows the full images.

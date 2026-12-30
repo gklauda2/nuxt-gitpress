@@ -11,7 +11,7 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: title.value }), robots:
   <SettingsScreen
     v-slot="{ draft, mainDirection }"
     :title="title"
-    :fields="['title', 'tagline', 'url', 'headerImage', 'icon', 'shareImage', 'postsPerPage', 'footer']"
+    :fields="['title', 'tagline', 'url', 'headerImage', 'icon', 'shareImage', 'postsPerPage', 'postImageWidth', 'footer']"
   >
     <UFormField
       name="title"
@@ -87,6 +87,21 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: title.value }), robots:
         :step="1"
         class="w-32"
       />
+    </UFormField>
+
+    <UFormField
+      name="postImageWidth"
+      :label="t('editor.settings.fields.postImageWidth')"
+      :help="t('editor.settings.fields.postImageWidthHelp')"
+    >
+      <div class="flex items-center gap-2">
+        <PixelInput
+          v-model="draft.postImageWidth"
+          :placeholder="t('editor.settings.fields.postImageWidthTheme')"
+          class="w-32"
+        />
+        <span class="text-muted">px</span>
+      </div>
     </UFormField>
 
     <UFormField

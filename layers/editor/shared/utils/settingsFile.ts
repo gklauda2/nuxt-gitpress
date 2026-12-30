@@ -45,6 +45,8 @@ export interface SettingsDraft {
   // Picture a shared link to the blog is shown with; empty for the header image or the icon.
   shareImage: string
   postsPerPage: number
+  // Width of the picture of a post on the post itself; nothing leaves it to the theme, 0 hides it.
+  postImageWidth?: number
   footer: string
   menu: MenuEntry[]
   channels: ChannelEntry[]
@@ -177,6 +179,7 @@ export function settingsDraftFromData(data: Record<string, unknown>): SettingsDr
     icon: asText(data.icon),
     shareImage: asText(data.shareImage),
     postsPerPage: Number(data.postsPerPage) || DEFAULT_POSTS_PER_PAGE,
+    ...(/^\d+$/.test(String(data.postImageWidth)) ? { postImageWidth: Number(data.postImageWidth) } : {}),
     footer: asText(data.footer),
     menu,
     channels: asRows(data.channels).map(row => ({ label: asText(row.label), icon: asText(row.icon), to: asText(row.to) })),
@@ -221,6 +224,8 @@ export function serializeSettings(draft: SettingsDraft, existingRaw = ''): strin
   setOptional('icon', draft.icon)
   setOptional('shareImage', draft.shareImage)
   set('postsPerPage', draft.postsPerPage)
+  if (typeof draft.postImageWidth === 'number') set('postImageWidth', draft.postImageWidth)
+  else doc.delete('postImageWidth')
   // Rows are compared without foreign keys of a row: only a real change
   // rewrites the list.
   if (!same(settingsDraftFromData(current).menu, draft.menu)) doc.set('menu', draft.menu)

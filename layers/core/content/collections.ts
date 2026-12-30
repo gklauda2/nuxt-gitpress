@@ -136,6 +136,9 @@ export function defineBlogCollections() {
         // Address of the icon the browser shows in the tab (favicon).
         icon: z.string().optional(),
         postsPerPage: z.number().default(10),
+        // Width of the picture of a post on the post itself, in pixels; the text
+        // flows around it. 0 does not show it, nothing leaves it to the theme.
+        postImageWidth: z.number().min(0).optional(),
         // How addresses are built (see `shared/utils/permalinks.ts`). Read while
         // the site is put together (`modules/permalinks.ts`), not by the pages.
         permalinks: z.object({

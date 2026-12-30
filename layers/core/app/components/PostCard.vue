@@ -32,7 +32,19 @@ const hasMore = computed(() => !props.full && !!props.post.excerpt)
 // title and picture lead to the top of the post.
 const moreTo = computed(() => `${to.value}#more-${props.post.postId}`)
 
-const imageSizes = computed(() => props.full ? blog.postImageSizes.post : blog.postImageSizes.list)
+// The width the settings give the picture on the post itself.
+const { data: settings } = useNuxtData<{ postImageWidth?: number }>('blog-settings')
+const ownWidth = computed(() => props.full ? settings.value?.postImageWidth ?? undefined : undefined)
+const ownStyle = computed(() => {
+  if (!ownWidth.value) return undefined
+  const width = Math.min(ownWidth.value, props.post.imageWidth || ownWidth.value)
+  return { float: 'inline-start', width: `min(100%, ${width}px)`, maxWidth: '100%', marginBlock: '0.35rem 0.75rem', marginInline: `0 ${floatMargin(width)}` } as const
+})
+
+const imageSizes = computed(() => {
+  if (ownWidth.value) return `min(100vw, ${ownWidth.value}px)`
+  return props.full ? blog.postImageSizes.post : blog.postImageSizes.list
+})
 
 // In a list the picture leads to the post, like the title, and stays out of
 // the way of keyboard and screen reader, which have that title already. On
@@ -76,7 +88,7 @@ const imageSizes = computed(() => props.full ? blog.postImageSizes.post : blog.p
     <template #description>
       <component
         :is="full ? ImageZoomLink : NuxtLink"
-        v-if="post.image"
+        v-if="post.image && ownWidth !== 0"
         v-bind="full ? { src: post.image, width: post.imageWidth } : { 'to': to, 'tabindex': -1, 'aria-hidden': true }"
       >
         <img
@@ -88,6 +100,7 @@ const imageSizes = computed(() => props.full ? blog.postImageSizes.post : blog.p
           :height="post.imageHeight"
           :loading="lead || full ? 'eager' : 'lazy'"
           :class="blog.ui.post.image"
+          :style="ownStyle"
         >
       </component>
       <ContentRenderer

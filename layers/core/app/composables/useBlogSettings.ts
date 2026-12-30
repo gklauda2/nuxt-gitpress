@@ -34,6 +34,7 @@ export async function useBlogSettings() {
       headerImageHeight: data.value?.headerImageHeight,
       icon: data.value?.icon,
       postsPerPage: data.value?.postsPerPage ?? 10,
+      postImageWidth: data.value?.postImageWidth,
       menu: own?.menu ?? data.value?.menu ?? [],
       channels: showFeed ? [...channels, { label: $i18n.t('nav.feed'), icon: 'i-lucide-rss', to: feed }] : channels,
       footer: own?.footer ?? data.value?.footer
