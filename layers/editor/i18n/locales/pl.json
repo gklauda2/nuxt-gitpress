@@ -244,7 +244,9 @@
         "visual": "Wizualny",
         "source": "Źródło",
         "sourceLabel": "Źródło w formacie Markdown",
-        "placeholder": "Napisz tekst …"
+        "placeholder": "Napisz tekst …",
+        "unsuited": "Ten tekst można edytować tylko w źródle",
+        "unsuitedHint": "Zawiera coś, czego edytor wizualny nie potrafi pokazać, na przykład HTML, i co przepadłoby przy zapisie. Jak to wygląda, pokazuje podgląd."
       },
       "draftBadge": "Szkic"
     },

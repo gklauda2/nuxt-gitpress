@@ -244,7 +244,9 @@
         "visual": "Visuel",
         "source": "Code source",
         "sourceLabel": "Code source Markdown",
-        "placeholder": "Écrire le texte…"
+        "placeholder": "Écrire le texte…",
+        "unsuited": "Ce texte ne peut être modifié qu’en code source",
+        "unsuitedHint": "Il contient un élément que l’éditeur visuel ne peut pas afficher, du HTML par exemple, et qui serait perdu à l’enregistrement. L’aperçu montre le rendu."
       },
       "draftBadge": "Brouillon"
     },

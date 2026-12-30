@@ -244,7 +244,9 @@
         "visual": "Görsel",
         "source": "Kaynak",
         "sourceLabel": "Markdown kaynağı",
-        "placeholder": "Metninizi yazın …"
+        "placeholder": "Metninizi yazın …",
+        "unsuited": "Bu metin yalnızca kaynak olarak düzenlenebilir",
+        "unsuitedHint": "Görsel düzenleyicinin gösteremediği ve kaydederken kaybolacak bir şey içeriyor, örneğin HTML. Nasıl göründüğünü önizleme gösterir."
       },
       "draftBadge": "Taslak"
     },

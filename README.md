@@ -207,7 +207,7 @@ The answer opens with a click.
 ::
 ```
 
-A component begins with two colons and its name and ends with two colons; one inside another has a colon more. The [documentation of Nuxt UI](https://ui.nuxt.com/docs/typography) lists them all with their options. The preview of the editor shows them as the site does. The visual editor has no buttons for them yet: it shows the lines with the colons as text and leaves them as they are.
+A component begins with two colons and its name and ends with two colons; one inside another has a colon more. The [documentation of Nuxt UI](https://ui.nuxt.com/docs/typography) lists them all with their options. The preview of the editor shows them as the site does. The visual editor has no buttons for them yet: a text with components opens as source.
 
 ### Addresses
 
@@ -498,6 +498,8 @@ On a post and on a page a click on an image opens it in full size in a layer ove
 - **Size:** every image of the site gets `width` and `height`, also one without narrower versions, the thumbnail and the header image (`headerImageWidth`, `imageWidth` and so on, filled while reading). The page keeps the room free and does not jump while images load.
 - **Images in the editor:** an image is an inline node there, as in Markdown, and a lone image stays inside its paragraph (`tiptap-extensions/paragraph.ts`). As a block, which is what the editor's image is out of the box, an image inside a line of text makes the paragraph invalid: the image vanishes at the next keystroke and undo does not bring it back.
 - **Picture of a post:** its width on the post itself is up to the theme, unless `postImageWidth` in `settings.yml` names one in pixels; the text then flows around it. `postImageWidth: 0` leaves the picture out there. Lists of posts are not affected.
+- **Linked images:** `[![alt](image)](address)` keeps its link in the visual editor; select the image to change it with the link button.
+- **Texts the visual editor cannot hold:** HTML, components, footnotes and task lists have no place in it and would be deleted with the first change. Before anyone can type, the text is therefore written once by the editor, and both versions are read with the parser of the site and compared (`shared/utils/textLoss.ts`). If anything is missing, the text opens as source, with a notice.
 - **First image:** the first image of the first post on a page is loaded at once and before the others (`fetchpriority="high"`); all other images load when they come near the screen.
 - **Scripts start late:** a page of the static build is complete without its scripts. `server/plugins/late-scripts.ts` takes the script of the app out of the written HTML and starts it when the page has loaded and the browser is idle, or at the first touch, key or click. Until then links work the plain way; a click on the search in that first moment only starts the scripts. Pages rendered on request (development server, administration) are left alone. The plugin rewrites what Nuxt writes into the page (`<script type="module" src>` and the preload of the page data): after a larger update of Nuxt, check that a built page still contains the loader instead of the script tag. The script files are also not announced as preloads (`build:manifest` in `layers/core/nuxt.config.ts`).
 - The preview of the editor parses the text in the browser and shows the full images.

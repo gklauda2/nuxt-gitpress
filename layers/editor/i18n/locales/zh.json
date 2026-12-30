@@ -244,7 +244,9 @@
         "visual": "可视化",
         "source": "源代码",
         "sourceLabel": "Markdown 源代码",
-        "placeholder": "撰写正文……"
+        "placeholder": "撰写正文……",
+        "unsuited": "这段正文只能以源代码编辑",
+        "unsuitedHint": "其中包含可视化编辑器无法显示的内容（例如 HTML），保存时会丢失。实际外观请看预览。"
       },
       "draftBadge": "草稿"
     },

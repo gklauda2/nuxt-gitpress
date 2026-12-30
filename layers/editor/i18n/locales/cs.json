@@ -244,7 +244,9 @@
         "visual": "Vizuální",
         "source": "Zdroj",
         "sourceLabel": "Zdrojový text v Markdownu",
-        "placeholder": "Napište text …"
+        "placeholder": "Napište text …",
+        "unsuited": "Tento text lze upravovat jen ve zdrojovém textu",
+        "unsuitedHint": "Obsahuje něco, co vizuální editor neumí zobrazit, například HTML, a co by se při ukládání ztratilo. Jak vypadá, ukazuje náhled."
       },
       "draftBadge": "Koncept"
     },

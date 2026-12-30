@@ -244,7 +244,9 @@
         "visual": "ビジュアル",
         "source": "ソース",
         "sourceLabel": "Markdown ソース",
-        "placeholder": "本文を入力…"
+        "placeholder": "本文を入力…",
+        "unsuited": "この本文はソースでのみ編集できます",
+        "unsuitedHint": "HTML など、ビジュアルエディターで表示できず、保存すると失われる内容が含まれています。見た目はプレビューで確認できます。"
       },
       "draftBadge": "下書き"
     },

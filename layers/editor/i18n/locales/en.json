@@ -244,7 +244,9 @@
         "visual": "Visual",
         "source": "Source",
         "sourceLabel": "Markdown source",
-        "placeholder": "Write text …"
+        "placeholder": "Write text …",
+        "unsuited": "This text can only be edited as source",
+        "unsuitedHint": "It contains something the visual editor cannot show, HTML for example, and would lose on saving. The preview shows how it looks."
       },
       "draftBadge": "Draft"
     },

@@ -1,4 +1,8 @@
+import { Extension } from '@tiptap/core'
 import Image from '@tiptap/extension-image'
+import { Plugin } from '@tiptap/pm/state'
+import { Decoration, DecorationSet } from '@tiptap/pm/view'
+import { imagePlace, imageStyle, type ImagePlace } from '../../../core/shared/utils/imagePlace'
 
 export interface MediaImageOptions {
   /** Whether the image stands inside a line of text (the option of the standard extension). */
@@ -7,8 +11,38 @@ export interface MediaImageOptions {
   resolveUrl: (url: string) => Promise<string | undefined>
 }
 
-// Image in the post text. Schema and Markdown stay those of the standard
-// extension; only the rendering is custom: if an image does not load (freshly
+// `![alt](image "title"){width=300 align=left}` and
+// `[![alt](image "title")](address "title")`. What is written in another way
+// (an address in angle brackets or with brackets of its own, say) is left to
+// the check in `textLoss.ts`.
+const TITLE = String.raw`(?:[ \t]+"((?:[^"\\]|\\.)*)")?`
+const ADDRESS = String.raw`((?:[^\s()<>]|\([^\s()<>]*\))+)`
+const IMAGE = String.raw`!\[((?:[^\[\]\\]|\\.|\[(?:[^\[\]\\]|\\.)*\])*)\]\(${ADDRESS}${TITLE}\)`
+// Everything in the braces belongs to the image, also what the editor has no
+// button for: a class, a width in per cent.
+const PLACE = String.raw`\{([^{}\n]*)\}`
+const LINKED_IMAGE = new RegExp(String.raw`^\[${IMAGE}(?:${PLACE})?\]\(${ADDRESS}${TITLE}\)`)
+const PLACED_IMAGE = new RegExp(`^${IMAGE}(?:${PLACE})?`)
+
+const KNOWN = /(?<=^|\s)(?:width=(["']?)\d+\1|align=(["']?)(?:left|center|right)\2)(?=\s|$)/g
+
+/** What stands in the braces: `width=300 align=left` and, word for word, the rest. */
+function placeFrom(text = ''): ImagePlace & { others: string | null } {
+  const known = [...text.matchAll(KNOWN)].map(([entry]) => entry.replace(/["']/g, '').split('='))
+  const place = imagePlace(Object.fromEntries(known))
+  const others = text.replace(KNOWN, (entry) => (entry.startsWith('width') && !place.width ? entry : '')).trim().replace(/\s+/g, ' ')
+  return { ...place, others: others || null }
+}
+
+const unescaped = (text?: string) => text?.replace(/\\([!-/:-@[-`{-~])/g, '$1') ?? null
+
+interface LinkedImage {
+  image: { alt: string | null, src: string, title: string | null, others: string | null } & ImagePlace
+  link?: { href: string, title: string | null }
+}
+
+// Image in the post text. The schema is that of the standard
+// extension; the rendering is custom: if an image does not load (freshly
 // uploaded, site not rebuilt yet), it fetches it from the repository.
 //
 // That only works in a custom rendering with `ignoreMutation`: if the `src` of
@@ -21,6 +55,70 @@ export const mediaImage = Image.extend<MediaImageOptions>({
       inline: true,
       resolveUrl: async () => undefined
     } as ReturnType<NonNullable<typeof this.parent>> & MediaImageOptions
+  },
+
+  // Where the image stands and its largest width in pixels. An image that is
+  // pasted from a page does not bring those it has there.
+  addAttributes() {
+    return {
+      ...this.parent?.(),
+      width: {
+        default: null,
+        parseHTML: element => Number(element.getAttribute('data-max-width')) || null,
+        renderHTML: ({ width }) => width ? { 'data-max-width': width } : {}
+      },
+      align: {
+        default: null,
+        parseHTML: element => imagePlace({ align: element.getAttribute('data-align') }).align ?? null,
+        renderHTML: ({ align }) => align ? { 'data-align': align } : {}
+      },
+      // What else the braces behind the image say, as it stands in the file.
+      others: {
+        default: null,
+        parseHTML: element => element.getAttribute('data-others'),
+        renderHTML: ({ others }) => others ? { 'data-others': others } : {}
+      }
+    }
+  },
+
+  // The counterpart of `linkedImage` below.
+  renderMarkdown(node, helpers, context) {
+    const alt = String(node.attrs?.alt ?? '').replace(/[[\]]|\\(?=[!-/:-@[-`{-~]|$)/g, '\\$&')
+    const plain = Image.config.renderMarkdown!.call(this as never, { ...node, attrs: { ...node.attrs, alt } }, helpers, context)
+    const known = Object.entries(imagePlace(node.attrs ?? {})).map(([name, value]) => `${name}=${value}`)
+    // Of two entries with one name the site takes the last.
+    let others = String(node.attrs?.others ?? '')
+    for (const name of Object.keys(imagePlace(node.attrs ?? {}))) others = others.replace(new RegExp(`(^|\\s)${name}=(?:"[^"]*"|'[^']*'|\\S+)`, 'g'), '')
+    const place = [...known, others.trim()].filter(Boolean).join(' ')
+    const image = place ? `${plain}{${place}}` : plain
+    const link = (node.marks ?? []).find(mark => mark.type === 'link')?.attrs
+    if (!link?.href) return image
+    const title = String(link.title ?? '').replace(/["\\]/g, '\\$&')
+    return title ? `[${image}](${link.href} "${title}")` : `[${image}](${link.href})`
+  },
+
+  // Marks a paragraph with nothing but images the text flows around: on the
+  // site it takes no line of its own (editor.css).
+  addProseMirrorPlugins() {
+    return [...(this.parent?.() ?? []), new Plugin({
+      props: {
+        decorations({ doc }) {
+          const found: Decoration[] = []
+          doc.descendants((node, position) => {
+            if (!node.isTextblock) return true
+            let floating = node.type.name === 'paragraph'
+            let images = 0
+            node.forEach((child) => {
+              if (child.type.name === 'image') images++
+              floating &&= child.isText ? !child.text?.trim() : ['left', 'right'].includes(child.attrs.align)
+            })
+            if (floating && images) found.push(Decoration.node(position, position + node.nodeSize, { class: 'only-floating' }))
+            return false
+          })
+          return DecorationSet.create(doc, found)
+        }
+      }
+    })]
   },
 
   addNodeView() {
@@ -48,6 +146,7 @@ export const mediaImage = Image.extend<MediaImageOptions>({
         dom.alt = typeof attrs.alt === 'string' ? attrs.alt : ''
         if (typeof attrs.title === 'string' && attrs.title) dom.title = attrs.title
         else dom.removeAttribute('title')
+        dom.style.cssText = imageStyle(imagePlace(attrs))
 
         const src = typeof attrs.src === 'string' ? attrs.src : ''
         if (src !== shown) {
@@ -70,12 +169,45 @@ export const mediaImage = Image.extend<MediaImageOptions>({
       return {
         dom,
         update: (updated) => {
-          if (updated.type !== node.type) return false
+          // An audio file in place of the image is drawn anew, as a player.
+          if (updated.type !== node.type || isAudioAddress(String(updated.attrs.src ?? ''))) return false
           apply(updated.attrs)
           return true
         },
         ignoreMutation: () => true
       }
     }
+  }
+})
+
+// An image with its place and width, and an image inside a link,
+// `[![alt](image)](address)`: the link is a mark on the image, as on text. Out
+// of the box the reader puts marks on text only, so the image would stay and
+// its link would be gone. An extension of its own, because each can read only
+// one kind of Markdown.
+export const linkedImage = Extension.create({
+  name: 'linkedImage',
+
+  markdownTokenizer: {
+    name: 'linkedImage',
+    level: 'inline',
+    start: src => src.search(/\[?!\[/),
+    tokenize(src) {
+      const match = LINKED_IMAGE.exec(src) ?? PLACED_IMAGE.exec(src)
+      if (!match) return undefined
+      const [raw, alt, imageSrc, imageTitle, place, href, linkTitle] = match
+      return {
+        type: 'linkedImage',
+        raw,
+        image: { alt: unescaped(alt), src: imageSrc, title: unescaped(imageTitle), ...placeFrom(place) },
+        link: href ? { href, title: unescaped(linkTitle) } : undefined
+      }
+    }
+  },
+
+  parseMarkdown(token, helpers) {
+    const { image, link } = token as unknown as LinkedImage
+    const node = helpers.createNode('image', image)
+    return link ? { ...node, marks: [{ type: 'link', attrs: link }] } : node
   }
 })

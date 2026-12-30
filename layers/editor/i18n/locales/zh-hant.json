@@ -244,7 +244,9 @@
         "visual": "視覺化",
         "source": "原始碼",
         "sourceLabel": "Markdown 原始碼",
-        "placeholder": "撰寫內文……"
+        "placeholder": "撰寫內文……",
+        "unsuited": "這段內文只能以原始碼編輯",
+        "unsuitedHint": "其中包含視覺化編輯器無法顯示的內容（例如 HTML），儲存時會遺失。實際外觀請看預覽。"
       },
       "draftBadge": "草稿"
     },

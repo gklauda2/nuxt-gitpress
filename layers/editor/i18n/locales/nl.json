@@ -244,7 +244,9 @@
         "visual": "Visueel",
         "source": "Broncode",
         "sourceLabel": "Markdown-broncode",
-        "placeholder": "Tekst schrijven …"
+        "placeholder": "Tekst schrijven …",
+        "unsuited": "Deze tekst kan alleen als broncode worden bewerkt",
+        "unsuitedHint": "Hij bevat iets wat de visuele editor niet kan tonen, bijvoorbeeld HTML, en wat bij het opslaan verloren zou gaan. Het voorbeeld laat zien hoe het eruitziet."
       },
       "draftBadge": "Concept"
     },

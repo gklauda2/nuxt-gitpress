@@ -23,10 +23,11 @@ export const numericOrderedList = OrderedList.extend({
   markdownTokenizer: {
     name: base.name,
     level: base.level,
-    start: (src) => {
-      const match = src.match(NUMERIC_ORDERED_LINE)
-      return match ? (match.index ?? -1) : -1
-    },
+    // Asked in the middle of a paragraph, where a list might begin. For the
+    // same reason as above the answer is never: "23. May" is asked as "3. May"
+    // and "(1) source" as "1) source", and would lose what stands before. A
+    // list right below a line of text is found all the same, by marked itself.
+    start: () => -1,
     tokenize: (src, tokens, lexer) => {
       const lineEnd = src.indexOf('\n')
       const firstLine = lineEnd === -1 ? src : src.slice(0, lineEnd)

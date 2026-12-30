@@ -244,7 +244,9 @@
         "visual": "Visuell",
         "source": "Quelltext",
         "sourceLabel": "Markdown-Quelltext",
-        "placeholder": "Text schreiben …"
+        "placeholder": "Text schreiben …",
+        "unsuited": "Dieser Text lässt sich nur im Quelltext bearbeiten",
+        "unsuitedHint": "Er enthält etwas, das der visuelle Editor nicht darstellen kann, zum Beispiel HTML, und das beim Speichern verloren ginge. Wie es aussieht, zeigt die Vorschau."
       },
       "draftBadge": "Entwurf"
     },

@@ -244,7 +244,9 @@
         "visual": "Vizual",
         "source": "Sursă",
         "sourceLabel": "Sursă Markdown",
-        "placeholder": "Scrie textul…"
+        "placeholder": "Scrie textul…",
+        "unsuited": "Acest text poate fi editat doar ca sursă",
+        "unsuitedHint": "Conține ceva ce editorul vizual nu poate afișa, de exemplu HTML, și care s-ar pierde la salvare. Previzualizarea arată cum apare."
       },
       "draftBadge": "Ciornă"
     },

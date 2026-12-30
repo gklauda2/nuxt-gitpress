@@ -12,9 +12,41 @@ const props = defineProps<{
   excerptMarker?: boolean
 }>()
 
+// The text holds something this editor would lose (see `textLoss.ts`).
+const emit = defineEmits<{ unsuited: [] }>()
+
 const { t } = useI18n()
 const { extensions, starterKit } = useBlogEditorExtensions()
 const { direction, textLanguage } = useEditingLanguage()
+
+// Before anyone can type, the text is compared with what the editor would write
+// for it: the first change replaces the whole text by that. Until then nothing
+// it writes is taken over, because it does so by itself when it starts: it adds
+// an empty line to a text that ends in a list or a table.
+const field = useTemplateRef<{ editor?: Editor }>('field')
+const checked = ref(false)
+const text = computed({
+  get: () => model.value,
+  set: (written) => {
+    if (checked.value) model.value = written
+  }
+})
+onMounted(async () => {
+  const editor = field.value?.editor
+  if (!editor || await losesText(model.value, () => editor.getMarkdown(), () => editor.state.doc.textContent)) return emit('unsuited')
+  if (!editor.isInitialized) await new Promise<unknown>(resolve => editor.on('create', resolve))
+  checked.value = true
+})
+
+// A table cannot hold a rule: it would be torn in two.
+const handlers = {
+  horizontalRule: {
+    canExecute: (editor: Editor) => !editor.isActive('table') && editor.can().setHorizontalRule(),
+    execute: (editor: Editor) => editor.chain().focus().setHorizontalRule(),
+    isActive: (editor: Editor) => editor.isActive('horizontalRule'),
+    isDisabled: undefined
+  }
+}
 
 // Insert an image from the media library at the cursor.
 const pickerOpen = ref(false)
@@ -158,8 +190,11 @@ function showBubble({ editor, state }: { editor: { isEditable: boolean }, state:
 
 <template>
   <UEditor
+    ref="field"
     v-slot="{ editor }"
-    v-model="model"
+    v-model="text"
+    :handlers="handlers"
+    :class="{ invisible: !checked }"
     content-type="markdown"
     :dir="direction"
     :lang="textLanguage"

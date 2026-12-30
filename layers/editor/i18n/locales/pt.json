@@ -244,7 +244,9 @@
         "visual": "Visual",
         "source": "Código",
         "sourceLabel": "Código-fonte Markdown",
-        "placeholder": "Escreva o texto…"
+        "placeholder": "Escreva o texto…",
+        "unsuited": "Este texto só pode ser editado como código",
+        "unsuitedHint": "Contém algo que o editor visual não consegue mostrar, HTML por exemplo, e que se perderia ao guardar. A pré-visualização mostra o aspeto."
       },
       "draftBadge": "Rascunho"
     },
