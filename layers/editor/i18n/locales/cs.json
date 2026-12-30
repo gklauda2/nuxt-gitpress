@@ -418,8 +418,6 @@
         "feed": {
           "title": "Zdroj RSS",
           "help": "Pomocí zdroje RSS mohou čtenáři odebírat blog ve čtečce. Software ho vytváří sám, čtečky ho najdou automaticky a jeho adresa je pevně daná.",
-          "address": "Adresa zdroje RSS",
-          "addressIn": "Adresa zdroje RSS ({language})",
           "icon": "Zobrazit ikonu zdroje RSS vedle kanálů"
         }
       },

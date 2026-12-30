@@ -418,8 +418,6 @@
         "feed": {
           "title": "RSS akışı",
           "help": "Okurlar bir akış (RSS) ile bloga akış okuyucularından abone olur. Yazılım akışı kendisi oluşturur, akış okuyucuları onu kendiliğinden bulur ve adresi sabittir.",
-          "address": "Akışın adresi",
-          "addressIn": "Akışın adresi ({language})",
           "icon": "Kanalların yanında akış için bir simge göster"
         }
       },

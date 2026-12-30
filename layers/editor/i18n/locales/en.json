@@ -418,8 +418,6 @@
         "feed": {
           "title": "Feed",
           "help": "Readers subscribe to the blog with a feed (RSS) in a feed reader. The software creates it, feed readers find it by themselves, and its address is fixed.",
-          "address": "Address of the feed",
-          "addressIn": "Address of the feed ({language})",
           "icon": "Show an icon for the feed next to the channels"
         }
       },

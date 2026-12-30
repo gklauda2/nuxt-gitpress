@@ -418,8 +418,6 @@
         "feed": {
           "title": "Flux RSS",
           "help": "Avec un flux (RSS), les lecteurs s’abonnent au blog dans un lecteur de flux. Le logiciel le crée lui-même, les lecteurs de flux le trouvent tout seuls et son adresse est fixe.",
-          "address": "Adresse du flux",
-          "addressIn": "Adresse du flux ({language})",
           "icon": "Afficher une icône pour le flux à côté des canaux"
         }
       },

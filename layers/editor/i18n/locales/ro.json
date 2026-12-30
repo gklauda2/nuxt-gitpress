@@ -418,8 +418,6 @@
         "feed": {
           "title": "Flux RSS",
           "help": "Cu un flux (RSS), cititorii se abonează la blog într-un cititor de fluxuri. Software-ul îl creează singur, cititoarele de fluxuri îl găsesc automat, iar adresa lui este fixă.",
-          "address": "Adresa fluxului",
-          "addressIn": "Adresa fluxului ({language})",
           "icon": "Arată un icon pentru flux lângă canale"
         }
       },

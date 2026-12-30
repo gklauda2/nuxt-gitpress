@@ -418,8 +418,6 @@
         "feed": {
           "title": "Kanał RSS",
           "help": "Dzięki kanałowi RSS czytelnicy subskrybują blog w czytniku kanałów. Oprogramowanie tworzy go samo, czytniki znajdują go automatycznie, a jego adres jest stały.",
-          "address": "Adres kanału RSS",
-          "addressIn": "Adres kanału RSS ({language})",
           "icon": "Pokazuj ikonę kanału RSS obok pozostałych kanałów"
         }
       },

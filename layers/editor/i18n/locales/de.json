@@ -418,8 +418,6 @@
         "feed": {
           "title": "Feed",
           "help": "Mit einem Feed (RSS) abonnieren Leser den Blog in einem Feedreader. Die Software erzeugt ihn selbst, Feedreader finden ihn von allein, und seine Adresse steht fest.",
-          "address": "Adresse des Feeds",
-          "addressIn": "Adresse des Feeds ({language})",
           "icon": "Neben den Kanälen ein Symbol für den Feed anzeigen"
         }
       },

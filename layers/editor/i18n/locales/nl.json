@@ -418,8 +418,6 @@
         "feed": {
           "title": "Feed",
           "help": "Met een feed (RSS) abonneren lezers zich in een feedlezer op het blog. De software maakt de feed zelf, feedlezers vinden hem vanzelf en het adres staat vast.",
-          "address": "Adres van de feed",
-          "addressIn": "Adres van de feed ({language})",
           "icon": "Een pictogram voor de feed naast de kanalen tonen"
         }
       },

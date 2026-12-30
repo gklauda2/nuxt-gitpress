@@ -418,8 +418,6 @@
         "feed": {
           "title": "RSS-flöde",
           "help": "Med ett flöde (RSS) prenumererar läsare på bloggen i en flödesläsare. Programvaran skapar det själv, flödesläsare hittar det av sig själva och adressen är fast.",
-          "address": "Flödets adress",
-          "addressIn": "Flödets adress ({language})",
           "icon": "Visa en ikon för flödet bredvid kanalerna"
         }
       },

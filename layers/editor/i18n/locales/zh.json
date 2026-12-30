@@ -418,8 +418,6 @@
         "feed": {
           "title": "Feed",
           "help": "读者可以通过 Feed（RSS）在阅读器中订阅博客。Feed 由软件自动生成，阅读器会自动找到它，其地址固定不变。",
-          "address": "Feed 地址",
-          "addressIn": "Feed 地址（{language}）",
           "icon": "在频道旁显示 Feed 图标"
         }
       },

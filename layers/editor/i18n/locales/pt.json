@@ -418,8 +418,6 @@
         "feed": {
           "title": "Feed",
           "help": "Com um feed (RSS), os leitores subscrevem o blog num leitor de feeds. O software cria-o automaticamente, os leitores de feeds encontram-no sozinhos e o endereço é fixo.",
-          "address": "Endereço do feed",
-          "addressIn": "Endereço do feed ({language})",
           "icon": "Mostrar um ícone para o feed junto aos canais"
         }
       },
