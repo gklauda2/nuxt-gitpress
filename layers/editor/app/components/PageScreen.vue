@@ -56,6 +56,10 @@ const { dirty, saving, saveHint, saveDisabled, save } = useDraftSession({
   }
 })
 
+// Earlier versions: listed below the details, opened in place of the preview.
+const versions = useVersions({ dir: PAGES_DIR, draft, stored, dirty, read: pageDraftFromFile, restored: restoredPage })
+const { pane, openVersion, closeVersion, restoreVersion } = useVersionPane(versions)
+
 // In which other languages the page exists: asked for after the screen is there.
 const { data: translations } = useLazyAsyncData(`admin-page-languages-${editing.code}-${stemParam}`, () => isNew || !editing.multilingual ? Promise.resolve([] as string[]) : store.translationsOf(stemParam), { default: () => [] as string[], server: false })
 const existing = computed(() => [...translations.value, ...(stored.value ? [editing.code] : [])])
@@ -67,6 +71,7 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: titleForLabels.value })
 
 <template>
   <EditorScreen
+    v-model:pane="pane"
     :title="titleForLabels"
     :dirty="dirty"
     :saving="saving"
@@ -90,11 +95,27 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: titleForLabels.value })
         :is-new="!stored"
         :linked="!editing.isMain"
         :problem="dirty ? problem : undefined"
-      />
+      >
+        <VersionList
+          v-if="stored"
+          :versions="versions"
+          @show="openVersion"
+        />
+      </PageEditColumn>
     </template>
 
     <template #preview="{ inert }">
+      <VersionColumn
+        v-if="versions.selected"
+        :versions="versions"
+        kind="page"
+        :inert="inert"
+        @close="closeVersion"
+        @restore="restoreVersion"
+      />
+      <!-- Kept while a version is open: the page in it need not load again. -->
       <PreviewColumn
+        v-show="!versions.selected"
         :subject="{ kind: 'page', draft }"
         :inert="inert"
       />

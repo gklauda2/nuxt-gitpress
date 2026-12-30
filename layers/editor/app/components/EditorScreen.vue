@@ -33,7 +33,7 @@ const { direction } = useEditingLanguage()
 // From this window width on both columns stand side by side and can be
 // resized against each other; below it only one fits, with a switch above it.
 const isWide = useMediaQuery('(min-width: 64rem)')
-const pane = ref<'edit' | 'preview'>('edit')
+const pane = defineModel<'edit' | 'preview'>('pane', { default: 'edit' })
 
 // Minimum width per column in pixels: on the left the form stays readable in
 // two columns, on the right the phone preview (375 px plus padding) fits

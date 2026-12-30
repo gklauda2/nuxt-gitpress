@@ -96,7 +96,8 @@ export function useDraftSession<T>(options: {
     touched = true
     stopBaseline()
   }
-  for (const name of ['keydown', 'pointerdown', 'beforeinput', 'paste', 'drop'] as const) {
+  // A screen reader or voice control clicks without a key or a pointer.
+  for (const name of ['keydown', 'pointerdown', 'click', 'beforeinput', 'paste', 'drop'] as const) {
     useEventListener(window, name, touch, { capture: true, passive: true })
   }
 

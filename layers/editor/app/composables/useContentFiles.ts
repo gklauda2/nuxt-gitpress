@@ -13,6 +13,26 @@ export interface StoredFile {
 /** A file of the content folder as a list names it: without its content. */
 export type FileName = Pick<StoredFile, 'stem' | 'sha'>
 
+/** One version of a file: the state one commit left it in. */
+export interface FileVersion extends FileName {
+  // The commit
+  id: string
+  date: string
+  message: string
+}
+
+/** Where the list of versions goes on: under which name, seen from which commit, after which entry. */
+export interface VersionCursor {
+  stem: string
+  from?: string
+  after?: string
+}
+
+const VERSIONS_PER_PAGE = 20
+// A rename made in the editor moves a file in every language, no more. A
+// commit over many files is an import, and asking what it contains is slow.
+const RENAME_MAX_FILES = 80
+
 /** What `write` needs besides the content: the commit messages and the texts of its own errors. */
 export interface FileWriteTexts {
   // Commit message for a new file
@@ -103,6 +123,31 @@ export function useContentFiles(dir: string, language?: string) {
   }
 
   /**
+   * The versions of a file, the newest first, some at a time. `next` says
+   * where the list goes on; it follows the file through a rename.
+   */
+  async function versions(cursor: VersionCursor): Promise<{ versions: FileVersion[], next?: VersionCursor }> {
+    return await guard(async () => {
+      const api = client()
+      const path = filePath(cursor.stem)
+      const page = await api.listFileCommits(target.value, path, cursor.from ?? target.value.branch, VERSIONS_PER_PAGE, cursor.after)
+      // Where the file was missing for a while, what lies before is another
+      // stretch of its history, or another file of that name.
+      const gap = page.commits.findIndex(commit => !commit.sha)
+      const commits = gap < 0 ? page.commits : page.commits.slice(0, gap)
+      const found = commits.map(commit => ({ id: commit.oid, date: commit.date, message: commit.message, stem: cursor.stem, sha: commit.sha ?? '' }))
+      if (gap < 0 && page.after) return { versions: found, next: { ...cursor, after: page.after } }
+
+      const first = commits.at(-1)
+      if (!first || (first.files ?? Infinity) > RENAME_MAX_FILES) return { versions: found }
+      const origin = await api.getCommitFiles(target.value, first.oid)
+      const before = previousPath(origin.files, path)
+      if (!before || !origin.parent) return { versions: found }
+      return { versions: found, next: { stem: before.slice(root.length + 1, -3), from: origin.parent } }
+    })
+  }
+
+  /**
    * What a rename changes in this folder: the file under its new name, and
    * the old one gone. For a commit that moves the same file in several
    * languages at once. Throws `exists` if the new name is taken.
@@ -162,5 +207,5 @@ export function useContentFiles(dir: string, language?: string) {
     await guard(() => client().deleteFile(target.value, filePath(stored.stem), message, stored.sha))
   }
 
-  return { canSave, filePath, list, names, read, load, moves, write, update, remove, guard }
+  return { canSave, filePath, list, names, read, load, versions, moves, write, update, remove, guard }
 }

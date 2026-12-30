@@ -20,6 +20,18 @@ export interface GithubTarget {
   branch: string
 }
 
+/** One commit in the history of a file. */
+export interface GithubFileCommit {
+  oid: string
+  date: string
+  // First line of the commit message
+  message: string
+  // Checksum of the file since this commit; `null` where the commit took it out.
+  sha: string | null
+  // How many files the commit changed; unknown for some very large ones.
+  files?: number
+}
+
 /** Texts for the errors the client raises itself, in the language of the interface. */
 export interface GithubClientMessages {
   unreachable: string
@@ -125,7 +137,7 @@ export function createGithubClient(apiUrl: string, messages: GithubClientMessage
     return (response.status === 204 ? undefined : await response.json()) as T
   }
 
-  async function query<T>(text: string, variables: Record<string, string>): Promise<T | undefined> {
+  async function query<T>(text: string, variables: Record<string, string | undefined>): Promise<T | undefined> {
     const result = await request<{ data?: T, errors?: Array<{ message: string }> }>('POST', '/graphql', { query: text, variables })
     if (result.errors?.length) throw new GithubError(400, result.errors[0]?.message ?? messages.queryFailed)
     return result.data
@@ -220,6 +232,49 @@ export function createGithubClient(apiUrl: string, messages: GithubClientMessage
         if (error instanceof GithubError && error.status === 404) return null
         throw error
       }
+    },
+
+    /**
+     * The commits that changed a file, the newest first, seen from `from` (the
+     * branch or a commit). GitHub follows the name only: a rename ends the list.
+     */
+    async listFileCommits(target: GithubTarget, path: string, from: string, limit: number, after?: string): Promise<{ commits: GithubFileCommit[], after?: string }> {
+      const [owner, name] = target.repository.split('/')
+      const data = await query<{ repository?: { object?: { history?: {
+        nodes: Array<{ oid: string, committedDate: string, messageHeadline: string, changedFilesIfAvailable?: number | null, file?: { oid: string } | null }>
+        pageInfo: { hasNextPage: boolean, endCursor?: string | null }
+      } } | null } }>(
+        `query($owner: String!, $name: String!, $from: String!, $path: String!, $after: String) {
+          repository(owner: $owner, name: $name) {
+            object(expression: $from) {
+              ... on Commit {
+                history(first: ${limit}, path: $path, after: $after) {
+                  nodes { oid committedDate messageHeadline changedFilesIfAvailable file(path: $path) { oid } }
+                  pageInfo { hasNextPage endCursor }
+                }
+              }
+            }
+          }
+        }`,
+        { owner: owner ?? '', name: name ?? '', from, path, after }
+      )
+      const history = data?.repository?.object?.history
+      return {
+        commits: (history?.nodes ?? []).map(node => ({
+          oid: node.oid,
+          date: node.committedDate,
+          message: node.messageHeadline,
+          sha: node.file?.oid ?? null,
+          files: node.changedFilesIfAvailable ?? undefined
+        })),
+        after: history?.pageInfo.hasNextPage ? history.pageInfo.endCursor ?? undefined : undefined
+      }
+    },
+
+    /** The files a commit changed, and the commit before it. */
+    async getCommitFiles(target: GithubTarget, oid: string): Promise<{ parent?: string, files: CommitFile[] }> {
+      const commit = await request<{ parents: Array<{ sha: string }>, files?: CommitFile[] }>('GET', `/repos/${target.repository}/commits/${encodeURIComponent(oid)}`)
+      return { parent: commit.parents[0]?.sha, files: commit.files ?? [] }
     },
 
     /** Creates a file (without `sha`) or replaces exactly the version with this checksum. */

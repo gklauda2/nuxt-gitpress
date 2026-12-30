@@ -16,6 +16,11 @@ const props = defineProps<{
   problem?: DraftProblem
 }>()
 
+defineSlots<{
+  // Between the details and the text.
+  default?: () => unknown
+}>()
+
 const { t } = useI18n()
 // Texts of the blog run in the direction of their language, not of the interface.
 const { direction } = useEditingLanguage()
@@ -172,6 +177,8 @@ const { categories, tags, loading, failed, load } = useTermOptions(detailsOpen)
         </div>
       </template>
     </UCollapsible>
+
+    <slot />
 
     <MarkdownField
       v-model="draft.markdown"
