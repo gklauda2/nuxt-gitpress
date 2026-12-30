@@ -271,6 +271,31 @@
         "exists": "Já existe uma página com este slug."
       }
     },
+    "versions": {
+      "section": "Versões",
+      "unavailable": "Cada vez que guarda é criada uma versão. Sem um repositório ligado não há nenhuma para consultar.",
+      "none": "Ainda não há versões",
+      "failed": "Não foi possível carregar as versões.",
+      "current": "Atual",
+      "older": "Mostrar versões mais antigas",
+      "heading": "Versão de {date}",
+      "previous": "Versão mais antiga",
+      "next": "Versão mais recente",
+      "close": "Fechar a versão",
+      "changes": "Alterações",
+      "first": "Esta é a primeira versão.",
+      "noChanges": "Nem o texto nem os detalhes foram alterados.",
+      "removed": "Removido",
+      "added": "Adicionado",
+      "unchanged": "Mostrar o excerto sem alterações",
+      "featured": "Em destaque",
+      "pinned": "Fixo",
+      "restoreHint": "Passar esta versão para o editor",
+      "same": "O editor já contém esta versão.",
+      "confirmRestore": "Existem alterações não guardadas. Substituí-las por esta versão?",
+      "restored": "A versão de {date} está no editor",
+      "restoredHint": "Ainda nada foi guardado. O endereço, a data e o estado de rascunho ficam como estão."
+    },
     "sidebar": {
       "area": "Barra lateral",
       "areaHelp": "Os widgets pela ordem em que aparecem no blog. Para mover um widget, arraste-o pela pega ou utilize as setas; a nova ordem só se aplica depois de guardada.",
@@ -629,9 +654,10 @@
       "removed": "«{name}» removida. A árvore ainda não está guardada."
     },
     "update": {
-      "title": "Está disponível uma nova versão do software",
+      "title": "Está disponível a versão {version} do software",
       "description": "A administração ainda usa a anterior. A atualização é guardada como um commit e reconstrói-a; demora alguns minutos e até lá pode continuar a trabalhar.",
       "action": "Atualizar a administração",
+      "whatsNew": "O que há de novo?",
       "failed": "Não foi possível iniciar a reconstrução",
       "failedHint": "Tente novamente ou volte a implementar a administração no seu alojamento."
     },

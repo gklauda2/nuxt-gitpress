@@ -271,6 +271,31 @@
         "exists": "Já existe uma página com este slug."
       }
     },
+    "versions": {
+      "section": "Versões",
+      "unavailable": "Cada salvamento gera uma versão. Sem um repositório conectado, não há nenhuma para consultar.",
+      "none": "Ainda não há versões",
+      "failed": "Não foi possível carregar as versões.",
+      "current": "Atual",
+      "older": "Mostrar versões mais antigas",
+      "heading": "Versão de {date}",
+      "previous": "Versão mais antiga",
+      "next": "Versão mais nova",
+      "close": "Fechar versão",
+      "changes": "Alterações",
+      "first": "Esta é a primeira versão.",
+      "noChanges": "Nem o texto nem os detalhes mudaram.",
+      "removed": "Removido",
+      "added": "Adicionado",
+      "unchanged": "Mostrar trecho sem alterações",
+      "featured": "Em destaque",
+      "pinned": "Fixo",
+      "restoreHint": "Trazer esta versão para o editor",
+      "same": "O editor já contém esta versão.",
+      "confirmRestore": "Há alterações não salvas. Substituí-las por esta versão?",
+      "restored": "A versão de {date} está no editor",
+      "restoredHint": "Nada foi salvo ainda. O endereço, a data e o status de rascunho continuam como estão."
+    },
     "sidebar": {
       "area": "Barra lateral",
       "areaHelp": "Os widgets na ordem em que aparecem no blog. Para mover um widget, arraste-o pela alça ou use as setas; a nova ordem só vale depois de salva.",
@@ -629,9 +654,10 @@
       "removed": "“{name}” removida. A árvore ainda não foi salva."
     },
     "update": {
-      "title": "Há uma nova versão do software disponível",
+      "title": "A versão {version} do software está disponível",
       "description": "A administração ainda usa a anterior. A atualização é salva como um commit e gera a administração novamente; isso leva alguns minutos e, até lá, você pode continuar trabalhando.",
       "action": "Atualizar a administração",
+      "whatsNew": "O que há de novo?",
       "failed": "Não foi possível iniciar a atualização",
       "failedHint": "Tente novamente ou refaça o deploy da administração na sua hospedagem."
     },

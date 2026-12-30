@@ -271,6 +271,31 @@
         "exists": "Există deja o pagină cu acest descriptor."
       }
     },
+    "versions": {
+      "section": "Versiuni",
+      "unavailable": "Fiecare salvare creează o versiune. Fără un repository conectat nu există niciuna de consultat.",
+      "none": "Nu există încă versiuni",
+      "failed": "Versiunile nu au putut fi încărcate.",
+      "current": "Actuală",
+      "older": "Arată versiunile mai vechi",
+      "heading": "Versiunea din {date}",
+      "previous": "Versiunea mai veche",
+      "next": "Versiunea mai nouă",
+      "close": "Închide versiunea",
+      "changes": "Modificări",
+      "first": "Aceasta este prima versiune.",
+      "noChanges": "Nici textul, nici detaliile nu s-au schimbat.",
+      "removed": "Eliminat",
+      "added": "Adăugat",
+      "unchanged": "Arată pasajul neschimbat",
+      "featured": "Evidențiat",
+      "pinned": "Fixat",
+      "restoreHint": "Adu această versiune în editor",
+      "same": "Editorul conține deja această versiune.",
+      "confirmRestore": "Există modificări nesalvate. Le înlocuiești cu această versiune?",
+      "restored": "Versiunea din {date} este în editor",
+      "restoredHint": "Nimic nu este salvat încă. Adresa, data și starea de ciornă rămân așa cum sunt."
+    },
     "sidebar": {
       "area": "Bară laterală",
       "areaHelp": "Casetele, în ordinea în care apar pe blog. Trage o casetă de mâner sau folosește săgețile ca să o muți; noua ordine se aplică după salvare.",
@@ -629,9 +654,10 @@
       "removed": "„{name}” a fost eliminată. Arborele nu este salvat încă."
     },
     "update": {
-      "title": "Este disponibilă o versiune nouă a software-ului",
+      "title": "Este disponibilă versiunea {version} a software-ului",
       "description": "Administrarea rulează încă versiunea anterioară. Actualizarea se salvează ca un commit și reconstruiește administrarea; durează câteva minute, iar între timp poți lucra în continuare.",
       "action": "Actualizează administrarea",
+      "whatsNew": "Ce e nou?",
       "failed": "Reconstruirea nu a putut fi pornită",
       "failedHint": "Încearcă din nou sau publică din nou administrarea la furnizorul de găzduire."
     },

@@ -4,16 +4,22 @@ import { createResolver } from 'nuxt/kit'
 
 const { resolve } = createResolver(import.meta.url)
 
-// The software this instance is built from, where it is installed as a
-// package: its name and version. The administration compares the version
-// with the newest published one and offers to update (`useSoftwareUpdate`).
-// A checkout of the software under development has nothing to compare.
-function softwarePackage(): { name: string, version: string } {
-  const none = { name: '', version: '' }
-  if (!/[\\/]node_modules[\\/]/.test(resolve('.'))) return none
+// The software this instance is built from. The administration shows the
+// version beside the logo, compares it with the newest published one and
+// offers to update (`useSoftwareUpdate`). Without a name it does not ask: a
+// checkout of the software under development has nothing to compare.
+function softwarePackage(): { name: string, version: string, releaseNotes: string } {
+  const none = { name: '', version: '', releaseNotes: '' }
+  const installed = /[\\/]node_modules[\\/]/.test(resolve('.'))
   try {
-    const manifest = JSON.parse(readFileSync(resolve('../../package.json'), 'utf8')) as { name?: string, version?: string }
-    return { name: manifest.name ?? '', version: manifest.version ?? '' }
+    const manifest = JSON.parse(readFileSync(resolve('../../package.json'), 'utf8')) as { name?: string, version?: string, repository?: { url?: string } }
+    // Where the changes of every version are listed, for the notice about a new one.
+    const repository = /https:\/\/github\.com\/[\w.-]+\/[\w-]+/.exec(manifest.repository?.url ?? '')?.[0]
+    return {
+      name: installed ? manifest.name ?? '' : '',
+      version: manifest.version ?? '',
+      releaseNotes: repository ? `${repository}/blob/main/CHANGELOG.md` : ''
+    }
   }
   catch {
     return none
@@ -160,7 +166,8 @@ export default defineNuxtConfig({
         sameHost: oneProject,
         // Filled in while building, see `softwarePackage` above.
         softwareName: software.name,
-        softwareVersion: software.version
+        softwareVersion: software.version,
+        releaseNotes: software.releaseNotes
       }
     }
   },

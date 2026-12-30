@@ -271,6 +271,31 @@
         "exists": "A page with this slug already exists."
       }
     },
+    "versions": {
+      "section": "Versions",
+      "unavailable": "Every save becomes a version. Without a connected repository there are none to look back at.",
+      "none": "No versions yet",
+      "failed": "The versions could not be loaded.",
+      "current": "Current",
+      "older": "Show older versions",
+      "heading": "Version from {date}",
+      "previous": "Older version",
+      "next": "Newer version",
+      "close": "Close version",
+      "changes": "Changes",
+      "first": "This is the first version.",
+      "noChanges": "Neither the text nor the details changed.",
+      "removed": "Removed",
+      "added": "Added",
+      "unchanged": "Show unchanged passage",
+      "featured": "Featured",
+      "pinned": "Pinned",
+      "restoreHint": "Put this version into the editor",
+      "same": "The editor already holds this version.",
+      "confirmRestore": "There are unsaved changes. Replace them with this version?",
+      "restored": "The version from {date} is in the editor",
+      "restoredHint": "Nothing is saved yet. Address, date and draft status stay as they are."
+    },
     "sidebar": {
       "area": "Sidebar",
       "areaHelp": "The boxes as they follow one another on the blog. Drag a box by its handle or use the arrows to move it; the new order applies once it is saved.",
@@ -629,9 +654,10 @@
       "removed": "“{name}” removed. The tree is not saved yet."
     },
     "update": {
-      "title": "A new version of the software is available",
+      "title": "Version {version} of the software is available",
       "description": "The administration still runs the previous one. The update is saved as a commit and rebuilds it; that takes a few minutes, and until then you can keep working.",
       "action": "Update the administration",
+      "whatsNew": "What is new?",
       "failed": "The rebuild could not be started",
       "failedHint": "Try again, or redeploy the administration at your host."
     },

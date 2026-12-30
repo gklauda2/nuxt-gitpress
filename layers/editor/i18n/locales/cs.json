@@ -271,6 +271,31 @@
         "exists": "Stránka s tímto názvem v URL už existuje."
       }
     },
+    "versions": {
+      "section": "Verze",
+      "unavailable": "Z každého uložení vznikne verze. Bez připojeného repozitáře není do čeho nahlížet.",
+      "none": "Zatím žádné verze",
+      "failed": "Verze se nepodařilo načíst.",
+      "current": "Aktuální",
+      "older": "Zobrazit starší verze",
+      "heading": "Verze z {date}",
+      "previous": "Starší verze",
+      "next": "Novější verze",
+      "close": "Zavřít verzi",
+      "changes": "Změny",
+      "first": "Toto je první verze.",
+      "noChanges": "Text ani údaje se nezměnily.",
+      "removed": "Odebráno",
+      "added": "Přidáno",
+      "unchanged": "Zobrazit nezměněný úsek",
+      "featured": "Zvýrazněný",
+      "pinned": "Připnutý",
+      "restoreHint": "Načíst tuto verzi do editoru",
+      "same": "Tato verze už v editoru je.",
+      "confirmRestore": "Máte neuložené změny. Nahradit je touto verzí?",
+      "restored": "Verze z {date} je v editoru",
+      "restoredHint": "Zatím není nic uloženo. Adresa, datum a stav konceptu zůstávají beze změny."
+    },
     "sidebar": {
       "area": "Postranní panel",
       "areaHelp": "Widgety v pořadí, v jakém následují na blogu. Widget přesunete tažením za úchyt nebo pomocí šipek; nové pořadí platí až po uložení.",
@@ -629,9 +654,10 @@
       "removed": "„{name}“ odebrána. Strom ještě není uložen."
     },
     "update": {
-      "title": "Je k dispozici nová verze softwaru",
+      "title": "Je k dispozici verze {version} softwaru",
       "description": "Administrace zatím běží na předchozí. Aktualizace se uloží jako commit a znovu ji sestaví; trvá to několik minut a do té doby můžete pracovat dál.",
       "action": "Aktualizovat administraci",
+      "whatsNew": "Co je nového?",
       "failed": "Nové sestavení se nepodařilo spustit",
       "failedHint": "Zkuste to znovu nebo spusťte u svého hostingu nové nasazení administrace."
     },

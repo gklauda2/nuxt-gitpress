@@ -271,6 +271,31 @@
         "exists": "Bu kısa isimle bir sayfa zaten var."
       }
     },
+    "versions": {
+      "section": "Sürümler",
+      "unavailable": "Her kaydetme bir sürüm oluşturur. Bağlı bir depo olmadan geriye dönüp bakılacak sürüm yoktur.",
+      "none": "Henüz sürüm yok",
+      "failed": "Sürümler yüklenemedi.",
+      "current": "Güncel",
+      "older": "Daha eski sürümleri göster",
+      "heading": "{date} tarihli sürüm",
+      "previous": "Daha eski sürüm",
+      "next": "Daha yeni sürüm",
+      "close": "Sürümü kapat",
+      "changes": "Değişiklikler",
+      "first": "Bu ilk sürüm.",
+      "noChanges": "Ne metin ne de ayrıntılar değişti.",
+      "removed": "Çıkarılan",
+      "added": "Eklenen",
+      "unchanged": "Değişmeyen bölümü göster",
+      "featured": "Öne çıkan",
+      "pinned": "Sabitlenmiş",
+      "restoreHint": "Bu sürümü düzenleyiciye aktar",
+      "same": "Düzenleyicide zaten bu sürüm var.",
+      "confirmRestore": "Kaydedilmemiş değişiklikler var. Bu sürümle değiştirilsin mi?",
+      "restored": "{date} tarihli sürüm düzenleyiciye aktarıldı",
+      "restoredHint": "Henüz hiçbir şey kaydedilmedi. Adres, tarih ve taslak durumu olduğu gibi kalır."
+    },
     "sidebar": {
       "area": "Kenar çubuğu",
       "areaHelp": "Kutular blogda göründükleri sırayla listelenir. Bir kutuyu taşımak için tutamacından sürükleyin veya okları kullanın; yeni sıra kaydedildiğinde geçerli olur.",
@@ -629,9 +654,10 @@
       "removed": "“{name}” kaldırıldı. Ağaç henüz kaydedilmedi."
     },
     "update": {
-      "title": "Yazılımın yeni bir sürümü mevcut",
+      "title": "Yazılımın {version} sürümü mevcut",
       "description": "Yönetim paneli hâlâ önceki sürümle çalışıyor. Güncelleme bir commit olarak kaydedilir ve paneli yeniden derler; bu birkaç dakika sürer, bu sırada çalışmaya devam edebilirsiniz.",
       "action": "Yönetim panelini güncelle",
+      "whatsNew": "Yenilikler neler?",
       "failed": "Yeniden derleme başlatılamadı",
       "failedHint": "Yeniden deneyin ya da barındırma sağlayıcınızdan yönetim panelini yeniden dağıtın."
     },

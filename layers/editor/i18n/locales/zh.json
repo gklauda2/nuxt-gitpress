@@ -271,6 +271,31 @@
         "exists": "已存在使用此别名的页面。"
       }
     },
+    "versions": {
+      "section": "版本",
+      "unavailable": "每次保存都会生成一个版本。未连接仓库时，没有可查看的历史版本。",
+      "none": "还没有版本",
+      "failed": "无法加载版本。",
+      "current": "当前",
+      "older": "显示更早的版本",
+      "heading": "{date} 的版本",
+      "previous": "更早的版本",
+      "next": "较新的版本",
+      "close": "关闭版本",
+      "changes": "更改内容",
+      "first": "这是第一个版本。",
+      "noChanges": "文字和设置均无更改。",
+      "removed": "删除",
+      "added": "新增",
+      "unchanged": "显示未更改的段落",
+      "featured": "精选",
+      "pinned": "置顶",
+      "restoreHint": "将此版本载入编辑器",
+      "same": "编辑器中已经是此版本。",
+      "confirmRestore": "有尚未保存的更改。要用此版本替换吗？",
+      "restored": "{date} 的版本已载入编辑器",
+      "restoredHint": "尚未保存任何内容。网址、日期和草稿状态保持不变。"
+    },
     "sidebar": {
       "area": "侧边栏",
       "areaHelp": "各区块按它们在博客上的顺序排列。拖动区块的手柄或使用箭头移动它；保存后新顺序生效。",
@@ -629,9 +654,10 @@
       "removed": "“{name}”已移除。层级尚未保存。"
     },
     "update": {
-      "title": "软件有新版本可用",
+      "title": "软件版本 {version} 已可用",
       "description": "管理后台仍在运行旧版本。更新会作为一次提交保存并重新构建管理后台；这需要几分钟，期间你可以继续工作。",
       "action": "更新管理后台",
+      "whatsNew": "有哪些新内容？",
       "failed": "无法启动重新构建",
       "failedHint": "请重试，或在你的托管服务上重新部署管理后台。"
     },

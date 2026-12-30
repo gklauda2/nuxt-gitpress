@@ -271,6 +271,31 @@
         "exists": "Det finns redan en sida med den här sluggen."
       }
     },
+    "versions": {
+      "section": "Versioner",
+      "unavailable": "Varje sparning ger en version. Utan ett anslutet repo finns det inga att titta tillbaka på.",
+      "none": "Inga versioner ännu",
+      "failed": "Det gick inte att läsa in versionerna.",
+      "current": "Aktuell",
+      "older": "Visa äldre versioner",
+      "heading": "Version från {date}",
+      "previous": "Äldre version",
+      "next": "Nyare version",
+      "close": "Stäng versionen",
+      "changes": "Ändringar",
+      "first": "Det här är den första versionen.",
+      "noChanges": "Varken texten eller detaljerna har ändrats.",
+      "removed": "Borttaget",
+      "added": "Tillagt",
+      "unchanged": "Visa oförändrat avsnitt",
+      "featured": "Utvalt",
+      "pinned": "Klistrat",
+      "restoreHint": "Hämta in den här versionen i redigeraren",
+      "same": "Redigeraren innehåller redan den här versionen.",
+      "confirmRestore": "Det finns osparade ändringar. Vill du ersätta dem med den här versionen?",
+      "restored": "Versionen från {date} finns nu i redigeraren",
+      "restoredHint": "Inget är sparat ännu. Adress, datum och utkaststatus förblir som de är."
+    },
     "sidebar": {
       "area": "Sidofält",
       "areaHelp": "Widgetarna i den ordning de visas på bloggen. Dra en widget i handtaget eller använd pilarna för att flytta den; den nya ordningen gäller först när den har sparats.",
@@ -629,9 +654,10 @@
       "removed": "”{name}” har tagits bort. Trädet är inte sparat ännu."
     },
     "update": {
-      "title": "En ny version av programvaran finns tillgänglig",
+      "title": "Version {version} av programvaran finns tillgänglig",
       "description": "Administrationen kör fortfarande den förra. Uppdateringen sparas som en commit och bygger om den; det tar några minuter och under tiden kan du fortsätta arbeta.",
       "action": "Uppdatera administrationen",
+      "whatsNew": "Vad är nytt?",
       "failed": "Det gick inte att starta ombyggnaden",
       "failedHint": "Försök igen eller starta en ny driftsättning av administrationen hos din värd."
     },

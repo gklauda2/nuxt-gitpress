@@ -48,7 +48,8 @@
     "template",
     "sites/demo/content",
     "sites/demo/public",
-    "docs"
+    "docs",
+    "CHANGELOG.md"
   ],
   "scripts": {
     "dev": "node bin/gitpress.mjs dev --admin --dir sites/demo",
@@ -56,7 +57,8 @@
     "generate": "node bin/gitpress.mjs generate --dir sites/demo",
     "build:admin": "node bin/gitpress.mjs build --admin --dir sites/demo",
     "typecheck": "node bin/gitpress.mjs typecheck --admin --dir sites/demo",
-    "test": "node --test \"test/*.test.mjs\""
+    "test": "node --test \"test/*.test.mjs\"",
+    "release": "node scripts/release.mjs"
   },
   "dependencies": {
     "@iconify-json/lucide": "^1.2.51",
@@ -73,6 +75,7 @@
     "@tiptap/pm": "^3.35.3",
     "@tiptap/vue-3": "^3.35.3",
     "@vueuse/core": "^14.4.0",
+    "diff": "^10.0.1",
     "entities": "^7.0.1",
     "fast-xml-parser": "^5.12.2",
     "hast-util-from-parse5": "^8.0.4",

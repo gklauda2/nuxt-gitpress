@@ -271,6 +271,31 @@
         "exists": "Strona z tą uproszczoną nazwą już istnieje."
       }
     },
+    "versions": {
+      "section": "Wersje",
+      "unavailable": "Każdy zapis tworzy wersję. Bez podłączonego repozytorium nie ma żadnych do przejrzenia.",
+      "none": "Nie ma jeszcze wersji",
+      "failed": "Nie udało się wczytać wersji.",
+      "current": "Aktualna",
+      "older": "Pokaż starsze wersje",
+      "heading": "Wersja z {date}",
+      "previous": "Starsza wersja",
+      "next": "Nowsza wersja",
+      "close": "Zamknij wersję",
+      "changes": "Zmiany",
+      "first": "To jest pierwsza wersja.",
+      "noChanges": "Ani tekst, ani szczegóły się nie zmieniły.",
+      "removed": "Usunięto",
+      "added": "Dodano",
+      "unchanged": "Pokaż niezmieniony fragment",
+      "featured": "Wyróżniony",
+      "pinned": "Przypięty",
+      "restoreHint": "Wstaw tę wersję do edytora",
+      "same": "Edytor zawiera już tę wersję.",
+      "confirmRestore": "Są niezapisane zmiany. Zastąpić je tą wersją?",
+      "restored": "Wersja z {date} jest w edytorze",
+      "restoredHint": "Nic nie zostało jeszcze zapisane. Adres, data i status szkicu pozostają bez zmian."
+    },
     "sidebar": {
       "area": "Panel boczny",
       "areaHelp": "Widgety w kolejności, w jakiej pojawiają się na blogu. Aby przenieść widget, przeciągnij go za uchwyt albo użyj strzałek; nowa kolejność obowiązuje dopiero po zapisaniu.",
@@ -629,9 +654,10 @@
       "removed": "Usunięto „{name}”. Drzewo nie jest jeszcze zapisane."
     },
     "update": {
-      "title": "Dostępna jest nowa wersja oprogramowania",
+      "title": "Dostępna jest wersja {version} oprogramowania",
       "description": "Panel administracyjny działa jeszcze na poprzedniej. Aktualizacja zostanie zapisana jako commit i zbuduje go od nowa; trwa to kilka minut, a do tego czasu możesz dalej pracować.",
       "action": "Zaktualizuj panel administracyjny",
+      "whatsNew": "Co nowego?",
       "failed": "Nie udało się uruchomić ponownego budowania",
       "failedHint": "Spróbuj ponownie albo uruchom ponowne wdrożenie panelu administracyjnego u swojego hostingodawcy."
     },

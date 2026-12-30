@@ -271,6 +271,31 @@
         "exists": "Ya existe una página con este slug."
       }
     },
+    "versions": {
+      "section": "Versiones",
+      "unavailable": "Cada vez que se guarda se crea una versión. Sin un repositorio conectado no hay ninguna que consultar.",
+      "none": "Todavía no hay versiones",
+      "failed": "No se han podido cargar las versiones.",
+      "current": "Actual",
+      "older": "Mostrar versiones anteriores",
+      "heading": "Versión del {date}",
+      "previous": "Versión anterior",
+      "next": "Versión siguiente",
+      "close": "Cerrar la versión",
+      "changes": "Cambios",
+      "first": "Esta es la primera versión.",
+      "noChanges": "No han cambiado ni el texto ni los datos.",
+      "removed": "Eliminado",
+      "added": "Añadido",
+      "unchanged": "Mostrar el fragmento sin cambios",
+      "featured": "Destacada",
+      "pinned": "Fija",
+      "restoreHint": "Llevar esta versión al editor",
+      "same": "El editor ya contiene esta versión.",
+      "confirmRestore": "Hay cambios sin guardar. ¿Sustituirlos por esta versión?",
+      "restored": "La versión del {date} está en el editor",
+      "restoredHint": "Todavía no se ha guardado nada. La dirección, la fecha y el estado de borrador se quedan como están."
+    },
     "sidebar": {
       "area": "Barra lateral",
       "areaHelp": "Los widgets en el orden en que aparecen en el blog. Para mover un widget, arrástralo por el tirador o usa las flechas; el nuevo orden solo se aplica una vez guardado.",
@@ -629,9 +654,10 @@
       "removed": "«{name}» quitada. El árbol aún no está guardado."
     },
     "update": {
-      "title": "Hay una nueva versión del software",
+      "title": "Ya está disponible la versión {version} del software",
       "description": "La administración sigue usando la anterior. La actualización se guarda como un commit y la reconstruye; tarda unos minutos y mientras tanto puedes seguir trabajando.",
       "action": "Actualizar la administración",
+      "whatsNew": "¿Qué hay de nuevo?",
       "failed": "No se pudo iniciar la reconstrucción",
       "failedHint": "Inténtalo de nuevo o vuelve a desplegar la administración en tu proveedor."
     },

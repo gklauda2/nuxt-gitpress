@@ -271,6 +271,31 @@
         "exists": "Er bestaat al een pagina met deze slug."
       }
     },
+    "versions": {
+      "section": "Versies",
+      "unavailable": "Elke keer opslaan levert een versie op. Zonder gekoppelde repository zijn er geen om op terug te kijken.",
+      "none": "Nog geen versies",
+      "failed": "De versies konden niet worden geladen.",
+      "current": "Huidig",
+      "older": "Oudere versies tonen",
+      "heading": "Versie van {date}",
+      "previous": "Oudere versie",
+      "next": "Nieuwere versie",
+      "close": "Versie sluiten",
+      "changes": "Wijzigingen",
+      "first": "Dit is de eerste versie.",
+      "noChanges": "De tekst en de gegevens zijn niet gewijzigd.",
+      "removed": "Verwijderd",
+      "added": "Toegevoegd",
+      "unchanged": "Ongewijzigd gedeelte tonen",
+      "featured": "Uitgelicht",
+      "pinned": "Vastgezet",
+      "restoreHint": "Deze versie in de editor zetten",
+      "same": "De editor bevat deze versie al.",
+      "confirmRestore": "Er zijn niet-opgeslagen wijzigingen. Vervangen door deze versie?",
+      "restored": "De versie van {date} staat in de editor",
+      "restoredHint": "Er is nog niets opgeslagen. Adres, datum en conceptstatus blijven zoals ze zijn."
+    },
     "sidebar": {
       "area": "Zijbalk",
       "areaHelp": "De widgets in de volgorde waarin ze op het blog staan. Versleep een widget aan de greep of gebruik de pijlen om hem te verplaatsen; de nieuwe volgorde geldt pas nadat ze is opgeslagen.",
@@ -629,9 +654,10 @@
       "removed": "“{name}” verwijderd. De boom is nog niet opgeslagen."
     },
     "update": {
-      "title": "Er is een nieuwe versie van de software beschikbaar",
+      "title": "Versie {version} van de software is beschikbaar",
       "description": "Het beheer draait nog op de vorige. De update wordt als commit opgeslagen en bouwt het opnieuw; dat duurt een paar minuten en tot die tijd kun je doorwerken.",
       "action": "Beheer bijwerken",
+      "whatsNew": "Wat is er nieuw?",
       "failed": "Het opnieuw bouwen kon niet worden gestart",
       "failedHint": "Probeer het opnieuw of start bij je host een nieuwe deployment van het beheer."
     },

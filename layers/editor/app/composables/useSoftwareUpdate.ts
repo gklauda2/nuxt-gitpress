@@ -75,6 +75,7 @@ export function useSoftwareUpdate() {
   const publishDialog = usePublishDialog()
 
   const name = String(config.softwareName ?? '')
+  const releaseNotes = String(config.releaseNotes ?? '')
   // The file lies next to the content folder, at the root of the blog.
   const path = [...String(config.contentPath).split('/').slice(0, -1), 'package.json'].join('/')
 
@@ -110,12 +111,15 @@ export function useSoftwareUpdate() {
     if (!latest || !isNewerVersion(latest, current) || read<string>(STARTED_KEY) === latest) return
 
     toast.add({
-      title: t('editor.update.title'),
+      title: t('editor.update.title', { version: latest }),
       description: t('editor.update.description'),
       icon: 'i-lucide-refresh-cw',
       color: 'info',
       duration: 0,
-      actions: [{ label: t('editor.update.action'), onClick: () => void update(latest) }]
+      actions: [
+        { label: t('editor.update.action'), onClick: () => void update(latest) },
+        ...(releaseNotes ? [{ label: t('editor.update.whatsNew'), color: 'neutral' as const, variant: 'outline' as const, to: releaseNotes, target: '_blank', closeOnClick: false }] : [])
+      ]
     })
   }
 

@@ -271,6 +271,31 @@
         "exists": "Esiste già una pagina con questo slug."
       }
     },
+    "versions": {
+      "section": "Versioni",
+      "unavailable": "Ogni salvataggio crea una versione. Senza un repository collegato non ce ne sono da consultare.",
+      "none": "Ancora nessuna versione",
+      "failed": "Non è stato possibile caricare le versioni.",
+      "current": "Attuale",
+      "older": "Mostra le versioni precedenti",
+      "heading": "Versione del {date}",
+      "previous": "Versione precedente",
+      "next": "Versione successiva",
+      "close": "Chiudi la versione",
+      "changes": "Modifiche",
+      "first": "Questa è la prima versione.",
+      "noChanges": "Non sono cambiati né il testo né i dettagli.",
+      "removed": "Rimosso",
+      "added": "Aggiunto",
+      "unchanged": "Mostra il passaggio invariato",
+      "featured": "In primo piano",
+      "pinned": "Fissato in alto",
+      "restoreHint": "Porta questa versione nell’editor",
+      "same": "L’editor contiene già questa versione.",
+      "confirmRestore": "Ci sono modifiche non salvate. Sostituirle con questa versione?",
+      "restored": "La versione del {date} è nell’editor",
+      "restoredHint": "Non è ancora stato salvato nulla. Indirizzo, data e stato di bozza restano come sono."
+    },
     "sidebar": {
       "area": "Barra laterale",
       "areaHelp": "I widget nell’ordine in cui compaiono sul blog. Per spostare un widget trascinalo dalla maniglia o usa le frecce; il nuovo ordine vale solo dopo il salvataggio.",
@@ -629,9 +654,10 @@
       "removed": "«{name}» rimossa. L’albero non è ancora salvato."
     },
     "update": {
-      "title": "È disponibile una nuova versione del software",
+      "title": "È disponibile la versione {version} del software",
       "description": "L’amministrazione usa ancora la precedente. L’aggiornamento viene salvato come commit e la ricostruisce; richiede alcuni minuti e nel frattempo puoi continuare a lavorare.",
       "action": "Aggiorna l’amministrazione",
+      "whatsNew": "Cosa c’è di nuovo?",
       "failed": "Non è stato possibile avviare la ricostruzione",
       "failedHint": "Riprova, oppure avvia un nuovo deploy dell’amministrazione presso il tuo host."
     },

@@ -12,16 +12,8 @@ const { t, locale, localeCodes, setLocale } = useI18n()
 // The sign-in page stands alone; everything else gets the menu.
 const hasMenu = computed(() => route.path.replace(/\/$/, '') !== '/login')
 
-// Whoever is signed in learns when the software has moved on.
 const { signedIn } = useEditorSession()
 const { check: checkSoftware } = useSoftwareUpdate()
-if (import.meta.client) {
-  const stop = watch(signedIn, (value) => {
-    if (!value) return
-    void checkSoftware()
-    nextTick(() => stop())
-  }, { immediate: true })
-}
 
 // What the sign-in has found: the access of a new blog could not be saved to
 // it, or everyone can read the key of the access.
@@ -62,6 +54,16 @@ if (import.meta.client) {
   const spoken = administrationLanguages(localeCodes.value, addedLanguages)
   const wanted = matchBrowserLocale(navigator.languages, spoken) ?? (spoken.includes(locale.value) ? undefined : 'en')
   if (wanted && wanted !== locale.value) await setLocale(wanted)
+}
+
+// Whoever is signed in learns when the software has moved on. Last, so that the
+// notice is in the language chosen above.
+if (import.meta.client) {
+  const stop = watch(signedIn, (value) => {
+    if (!value) return
+    void checkSoftware()
+    nextTick(() => stop())
+  }, { immediate: true })
 }
 </script>
 
