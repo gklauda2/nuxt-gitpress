@@ -110,6 +110,15 @@ function point(event: PointerEvent) {
 }
 onBeforeUnmount(stayOpen)
 
+// Expanding takes the windows away without closing them: the next time the menu
+// collapses, one would stand open by itself, and pointing at its area do nothing.
+watch(collapsed, () => {
+  stayOpen()
+  flyout.value = undefined
+  pointedAt = undefined
+  byPointing = false
+})
+
 function flyoutFor({ name, label }: Area): NavigationMenuItem['popover'] {
   // Pointing moves no focus, neither into the window nor back: somebody may be
   // writing.
