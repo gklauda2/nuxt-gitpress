@@ -21,6 +21,13 @@
     text-align: left;
   }
 
+  /* At the same size Arabic letters come out smaller than Latin ones, and the
+     dots that tell them apart become tiny. Sizes are given in `rem`, so a
+     larger root lets the text grow, and boxes and spaces with it. */
+  html:lang(ar, fa, ur, ckb, ps, sd, ug) {
+    font-size: 115%;
+  }
+
   /* Arabic letters join: space between them tears a word apart, and the
      script has no slanted form. A theme written for Latin letters need not
      know this, so it applies whatever the theme says. Emphasis is shown by
