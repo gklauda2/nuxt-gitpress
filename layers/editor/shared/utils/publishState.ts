@@ -58,6 +58,11 @@ export function clockTime(seconds: number): string {
   return `${Math.floor(whole / 60)}:${String(whole % 60).padStart(2, '0')}`
 }
 
+/** What the host says about a build that failed, for example that the author of the change has no access. */
+export function failureReason(statuses: CommitStatus[]): string | undefined {
+  return statuses.find(status => (status.state === 'failure' || status.state === 'error') && !SKIPPED.test(status.description ?? ''))?.description?.trim() || undefined
+}
+
 /** Where the host shows the build, with its log. */
 export function buildAddress(statuses: CommitStatus[]): string | undefined {
   const wanted = statuses.find(status => status.state !== 'success' && status.target_url) ?? statuses.find(status => status.target_url)

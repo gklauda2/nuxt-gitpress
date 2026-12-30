@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { buildAddress, buildSeconds, clockTime, publishState } from '../layers/editor/shared/utils/publishState.ts'
+import { buildAddress, buildSeconds, clockTime, failureReason, publishState } from '../layers/editor/shared/utils/publishState.ts'
 
 const done = { state: 'success', description: 'Deployment has completed' }
 const running = { state: 'pending', description: 'Vercel is deploying your app' }
@@ -56,4 +56,11 @@ test('seconds are written as on a clock', () => {
   assert.equal(clockTime(175.9), '2:55')
   assert.equal(clockTime(3600), '60:00')
   assert.equal(clockTime(-3), '0:00')
+})
+
+test('a failure says why, in the words of the host', () => {
+  assert.equal(failureReason([{ state: 'success', description: 'Deployment has completed' }, { state: 'failure', description: ' No access ' }]), 'No access')
+  assert.equal(failureReason([{ state: 'error', description: 'Canceled by a newer one' }, { state: 'failure', description: 'No access' }]), 'No access')
+  assert.equal(failureReason([{ state: 'error', description: null }]), undefined)
+  assert.equal(failureReason([{ state: 'success', description: 'Deployment has completed' }]), undefined)
 })

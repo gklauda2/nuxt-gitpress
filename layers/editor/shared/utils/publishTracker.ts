@@ -19,6 +19,8 @@ export interface FollowedCommit {
 export interface PublishOutcome {
   state: 'ready' | 'failed' | 'silent' | 'forbidden'
   address?: string
+  /** Why it failed, in the words of the host. */
+  reason?: string
   // Whoever was to see it has seen it; the dialog may still show it while closing
   closed?: boolean
 }
@@ -106,7 +108,7 @@ export function endWithoutWord(tracker: PublishTracker, state: 'silent' | 'forbi
 }
 
 /** What the host reported about a commit. */
-export function reportCommit(tracker: PublishTracker, sha: string, report: { state: PublishState, address?: string }, now: number, dialogOpen: boolean): PublishTracker {
+export function reportCommit(tracker: PublishTracker, sha: string, report: { state: PublishState, address?: string, reason?: string }, now: number, dialogOpen: boolean): PublishTracker {
   const at = tracker.commits.findIndex(commit => commit.sha === sha)
   const commit = tracker.commits[at]
   if (!commit) return tracker
@@ -123,7 +125,7 @@ export function reportCommit(tracker: PublishTracker, sha: string, report: { sta
 
   // This build contains everything the older ones would have brought. Newer
   // ones go on: whether they are drafts, which build nothing, shows later.
-  const outcome: PublishOutcome = { state: report.state, address: report.address }
+  const outcome: PublishOutcome = { state: report.state, address: report.address, ...(report.state === 'failed' && report.reason ? { reason: report.reason } : {}) }
   if (report.state === 'ready' && commit.dismissed && !dialogOpen) outcome.closed = true
   return { ...tracker, commits: tracker.commits.slice(at + 1), outcome }
 }

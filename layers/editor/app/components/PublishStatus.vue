@@ -70,7 +70,7 @@ async function ask() {
           return
         }
       }
-      tracker.value = reportCommit(tracker.value, sha, { state: publishState(statuses), address: buildAddress(statuses) }, Date.now(), open.value)
+      tracker.value = reportCommit(tracker.value, sha, { state: publishState(statuses), address: buildAddress(statuses), reason: failureReason(statuses) }, Date.now(), open.value)
     }
   } finally {
     asking = false
@@ -206,6 +206,15 @@ const reload = () => window.location.reload()
           >{{ elapsed }}</span>
         </li>
       </ol>
+      <!-- In the words of the host, which are English. -->
+      <p
+        v-if="outcome?.reason"
+        lang="en"
+        dir="ltr"
+        class="mt-4 rounded-md bg-elevated px-3 py-2 text-sm wrap-anywhere"
+      >
+        {{ outcome.reason }}
+      </p>
       <!-- Said aloud when it changes; the running time is not. -->
       <p
         class="sr-only"
