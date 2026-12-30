@@ -17,7 +17,8 @@
   "nav": {
     "label": "Hlavní nabídka",
     "menu": "Nabídka",
-    "skipToContent": "Přejít k obsahu"
+    "skipToContent": "Přejít k obsahu",
+    "feed": "Zdroj RSS"
   },
   "pager": {
     "label": "Sousední příspěvky"

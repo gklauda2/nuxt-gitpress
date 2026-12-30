@@ -17,7 +17,8 @@
   "nav": {
     "label": "Glavni meni",
     "menu": "Meni",
-    "skipToContent": "Preskoči na vsebino"
+    "skipToContent": "Preskoči na vsebino",
+    "feed": "Vir RSS"
   },
   "pager": {
     "label": "Sosednji prispevki"

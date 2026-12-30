@@ -17,7 +17,8 @@
   "nav": {
     "label": "Päävalikko",
     "menu": "Valikko",
-    "skipToContent": "Siirry sisältöön"
+    "skipToContent": "Siirry sisältöön",
+    "feed": "RSS-syöte"
   },
   "pager": {
     "label": "Viereiset artikkelit"

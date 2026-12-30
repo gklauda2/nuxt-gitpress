@@ -17,7 +17,8 @@
   "nav": {
     "label": "مرکزی مینو",
     "menu": "مینو",
-    "skipToContent": "مواد پر جائیں"
+    "skipToContent": "مواد پر جائیں",
+    "feed": "RSS فیڈ"
   },
   "pager": {
     "label": "ملحقہ تحریریں"

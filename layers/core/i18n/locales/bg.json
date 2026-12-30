@@ -17,7 +17,8 @@
   "nav": {
     "label": "Главно меню",
     "menu": "Меню",
-    "skipToContent": "Към съдържанието"
+    "skipToContent": "Към съдържанието",
+    "feed": "RSS емисия"
   },
   "pager": {
     "label": "Съседни публикации"

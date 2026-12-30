@@ -17,7 +17,8 @@
   "nav": {
     "label": "Hlavné menu",
     "menu": "Menu",
-    "skipToContent": "Preskočiť na obsah"
+    "skipToContent": "Preskočiť na obsah",
+    "feed": "RSS kanál"
   },
   "pager": {
     "label": "Susedné články"

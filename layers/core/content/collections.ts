@@ -150,6 +150,9 @@ export function defineBlogCollections() {
           icon: z.string(),
           to: z.string()
         })).default([]),
+        // Whether an icon that leads to the feed stands behind the channels.
+        // The feed itself exists either way.
+        feedIcon: z.boolean().default(true),
         footer: z.string().optional()
       })
     })

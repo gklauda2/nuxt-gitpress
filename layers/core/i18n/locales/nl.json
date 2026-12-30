@@ -17,7 +17,8 @@
   "nav": {
     "label": "Hoofdmenu",
     "menu": "Menu",
-    "skipToContent": "Naar de inhoud"
+    "skipToContent": "Naar de inhoud",
+    "feed": "RSS-feed"
   },
   "pager": {
     "label": "Aangrenzende berichten"

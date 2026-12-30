@@ -15,7 +15,7 @@ defineProps<{
         :href="channel.to"
         :aria-label="channel.label"
         :title="channel.label"
-        rel="noopener me"
+        :rel="isFilePath(channel.to) ? undefined : 'noopener me'"
         :class="blog.ui.channels.link"
       >
         <UIcon

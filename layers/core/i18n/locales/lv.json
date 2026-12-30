@@ -17,7 +17,8 @@
   "nav": {
     "label": "Galvenā izvēlne",
     "menu": "Izvēlne",
-    "skipToContent": "Pāriet uz saturu"
+    "skipToContent": "Pāriet uz saturu",
+    "feed": "RSS plūsma"
   },
   "pager": {
     "label": "Blakus esošie raksti"

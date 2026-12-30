@@ -1,5 +1,6 @@
 import { permalinks } from '#build/permalinks.mjs'
 import { addressPart } from '../../../../languages.mjs'
+import { sitePath } from './filePath'
 import { buildPermalink } from './permalinks'
 
 export interface PostRef {
@@ -27,20 +28,6 @@ export function postSlug(stem: string): string {
  */
 export function postPath(post: PostRef): string {
   return buildPermalink(permalinks.post, post)
-}
-
-/**
- * An address inside the site in its one form, with the closing slash:
- * `/about` → `/about/`, `/about#team` → `/about/#team`. Addresses of other
- * sites and of files (`/feed.xml`) stay as they are. A file is what ends in
- * a dot and an extension with a letter in it: `/12/release-2.0` is a page.
- */
-export function sitePath(to: string): string {
-  if (!to.startsWith('/') || to.startsWith('//')) return to
-  const cut = to.search(/[?#]/)
-  const path = cut === -1 ? to : to.slice(0, cut)
-  if (path.endsWith('/') || /\.[a-z0-9]*[a-z][a-z0-9]*$/i.test(path)) return to
-  return `${path}/${to.slice(path.length)}`
 }
 
 /**

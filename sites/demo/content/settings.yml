@@ -26,7 +26,4 @@ channels:
   - label: Telegram
     icon: i-simple-icons-telegram
     to: https://example.org/telegram
-  - label: RSS feed
-    icon: i-lucide-rss
-    to: https://example.org/feed
 footer: Example Blog

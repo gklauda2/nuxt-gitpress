@@ -17,7 +17,8 @@
   "nav": {
     "label": "Meniu principal",
     "menu": "Meniu",
-    "skipToContent": "Sari la conținut"
+    "skipToContent": "Sari la conținut",
+    "feed": "Flux RSS"
   },
   "pager": {
     "label": "Articole învecinate"

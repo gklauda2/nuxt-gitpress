@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { addTemplate, addTypeTemplate, createResolver, defineNuxtModule, useLogger } from 'nuxt/kit'
-import { parse } from 'yaml'
+import { readYaml } from '../build/readYaml'
 import { permalinkRoute, redirectTarget, resolvePermalinks, sharesPageRoute } from '../shared/utils/permalinks'
 
 // The addresses of a blog are its own: `settings.yml` says how the address of
@@ -26,21 +26,13 @@ interface Redirect {
 }
 
 /** A YAML file of the content folder; nothing if it is missing or cannot be read. */
-function readYaml(file: string): unknown {
-  if (!existsSync(file)) return undefined
-  try {
-    return parse(readFileSync(file, 'utf8').replace(/^\uFEFF/, ''))
-  }
-  catch {
-    return undefined
-  }
-}
+const readYamlFile = (file: string) => (existsSync(file) ? readYaml(readFileSync(file, 'utf8')) : undefined)
 
 /** An address of this site: starts with one slash, no line breaks, no wildcards of the router. */
 const isPath = (value: unknown): value is string => typeof value === 'string' && /^\/(?!\/)[^\s*:]*$/.test(value)
 
 function readRedirects(file: string): Redirect[] {
-  const data = readYaml(file) as { redirects?: unknown } | undefined
+  const data = readYamlFile(file)
   if (!Array.isArray(data?.redirects)) return []
   const seen = new Set<string>()
   const redirects: Redirect[] = []
@@ -63,7 +55,7 @@ export default defineNuxtModule({
     const { resolve } = createResolver(import.meta.url)
     const contentDir = join(nuxt.options.rootDir, 'content')
 
-    const settings = readYaml(join(contentDir, 'settings.yml')) as { permalinks?: unknown } | undefined
+    const settings = readYamlFile(join(contentDir, 'settings.yml'))
     const { permalinks, problems } = resolvePermalinks(settings?.permalinks)
     for (const problem of problems) logger.warn(`settings.yml: ${problem}`)
 

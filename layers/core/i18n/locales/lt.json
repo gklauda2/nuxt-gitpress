@@ -17,7 +17,8 @@
   "nav": {
     "label": "Pagrindinis meniu",
     "menu": "Meniu",
-    "skipToContent": "Pereiti prie turinio"
+    "skipToContent": "Pereiti prie turinio",
+    "feed": "RSS kanalas"
   },
   "pager": {
     "label": "Gretimi įrašai"

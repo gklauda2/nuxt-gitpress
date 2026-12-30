@@ -195,3 +195,15 @@ test('a main language the file did not name keeps its texts as well', () => {
   assert.equal(again.title, 'My blog')
   assert.equal(again.translations.de.title, 'Mein Blog')
 })
+
+test('only a hidden icon of the feed is written down', () => {
+  const draft = settingsDraftFromYaml(RAW)
+  assert.equal(draft.feedIcon, true)
+  draft.feedIcon = false
+  const saved = serializeSettings(draft, RAW)
+  assert.match(saved, /^feedIcon: false$/m)
+  const again = settingsDraftFromYaml(saved)
+  assert.equal(again.feedIcon, false)
+  again.feedIcon = true
+  assert.equal(serializeSettings(again, saved), RAW)
+})

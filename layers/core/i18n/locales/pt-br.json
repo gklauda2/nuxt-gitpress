@@ -17,7 +17,8 @@
   "nav": {
     "label": "Menu principal",
     "menu": "Menu",
-    "skipToContent": "Pular para o conteúdo"
+    "skipToContent": "Pular para o conteúdo",
+    "feed": "Feed RSS"
   },
   "pager": {
     "label": "Posts anterior e seguinte"

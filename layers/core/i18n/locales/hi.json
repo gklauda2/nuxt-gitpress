@@ -17,7 +17,8 @@
   "nav": {
     "label": "मुख्य मेनू",
     "menu": "मेनू",
-    "skipToContent": "सामग्री पर जाएँ"
+    "skipToContent": "सामग्री पर जाएँ",
+    "feed": "RSS फ़ीड"
   },
   "pager": {
     "label": "पिछली और अगली पोस्ट"

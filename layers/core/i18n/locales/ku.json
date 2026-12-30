@@ -17,7 +17,8 @@
   "nav": {
     "label": "Menuya sereke",
     "menu": "Menu",
-    "skipToContent": "Derbasî naverokê bibe"
+    "skipToContent": "Derbasî naverokê bibe",
+    "feed": "Feeda RSS"
   },
   "pager": {
     "label": "Nivîsên cîran"

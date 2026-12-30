@@ -17,7 +17,8 @@
   "nav": {
     "label": "Peamenüü",
     "menu": "Menüü",
-    "skipToContent": "Liigu sisu juurde"
+    "skipToContent": "Liigu sisu juurde",
+    "feed": "RSS-voog"
   },
   "pager": {
     "label": "Külgnevad postitused"

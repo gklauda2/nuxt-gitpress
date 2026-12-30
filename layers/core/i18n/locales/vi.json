@@ -17,7 +17,8 @@
   "nav": {
     "label": "Trình đơn chính",
     "menu": "Trình đơn",
-    "skipToContent": "Chuyển đến nội dung"
+    "skipToContent": "Chuyển đến nội dung",
+    "feed": "Nguồn cấp RSS"
   },
   "pager": {
     "label": "Bài viết liền kề"

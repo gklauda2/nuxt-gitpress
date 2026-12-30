@@ -17,7 +17,8 @@
   "nav": {
     "label": "Hovedmeny",
     "menu": "Meny",
-    "skipToContent": "Hopp til innholdet"
+    "skipToContent": "Hopp til innholdet",
+    "feed": "RSS-strøm"
   },
   "pager": {
     "label": "Tilstøtende innlegg"

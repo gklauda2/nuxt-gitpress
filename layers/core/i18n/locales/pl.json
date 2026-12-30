@@ -17,7 +17,8 @@
   "nav": {
     "label": "Menu główne",
     "menu": "Menu",
-    "skipToContent": "Przejdź do treści"
+    "skipToContent": "Przejdź do treści",
+    "feed": "Kanał RSS"
   },
   "pager": {
     "label": "Sąsiednie wpisy"

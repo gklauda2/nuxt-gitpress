@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { hasFeed } from '#build/blog-feed.mjs'
 import { shareSite, shareSiteLarge } from '#build/share-images.mjs'
 import type { ViewedImage } from '../utils/imageViewer'
 
@@ -16,6 +17,12 @@ const canonical = computed(() => canonicalUrl(settings.value.url, route.path))
 useHead({
   link: () => canonical.value ? [{ rel: 'canonical', key: 'canonical', href: canonical.value }] : []
 })
+// Readers of feeds find the feed of the blog by this line in the head of any page.
+if (hasFeed) {
+  useHead({
+    link: () => [{ rel: 'alternate', key: 'feed', type: 'application/rss+xml', title: settings.value.title, href: feedPath(contentLanguage.value) }]
+  })
+}
 // What a messenger or a social network shows for a shared link. A post
 // replaces title, description and picture with its own. Title, description
 // and language are said outright, also for the home page and the lists:

@@ -17,7 +17,8 @@
   "nav": {
     "label": "Huvudmeny",
     "menu": "Meny",
-    "skipToContent": "Hoppa till innehållet"
+    "skipToContent": "Hoppa till innehållet",
+    "feed": "RSS-flöde"
   },
   "pager": {
     "label": "Närliggande inlägg"

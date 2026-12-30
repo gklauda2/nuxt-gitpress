@@ -3,10 +3,17 @@
 definePageMeta({ layout: 'admin' })
 
 const { t } = useI18n()
+const languageName = useLanguageName()
 
 const channelName = (row: ChannelEntry, index: number) => row.label
   ? t('editor.settings.channels.rowNamed', { position: index + 1, label: row.label })
   : t('editor.settings.channels.row', { position: index + 1 })
+
+// One feed per language; the address follows from the language and is not up for change.
+const feedAddresses = (draft: SettingsDraft) => {
+  const base = siteBase(draft.url) ?? ''
+  return [draft.languages[0] ?? '', ...draft.languages.slice(1)].map((code, at) => ({ code, address: `${base}${feedPath(at ? code : '')}` }))
+}
 
 const title = computed(() => `${t('editor.common.settings')} › ${t('editor.settings.channels.title')}`)
 useSeoMeta({ title: () => t('editor.pageTitle', { title: title.value }), robots: 'noindex' })
@@ -16,7 +23,7 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: title.value }), robots:
   <SettingsScreen
     v-slot="{ draft, mainDirection }"
     :title="title"
-    :fields="['channels']"
+    :fields="['channels', 'feedIcon']"
   >
     <p class="text-muted">
       {{ t('editor.settings.channels.help') }}
@@ -82,5 +89,39 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: title.value }), robots:
     <p class="text-muted">
       {{ t('editor.settings.channels.iconHelp') }}
     </p>
+
+    <section
+      aria-labelledby="feed-title"
+      class="space-y-3 border-t border-default pt-6"
+    >
+      <h2
+        id="feed-title"
+        class="font-semibold text-highlighted"
+      >
+        {{ t('editor.settings.channels.feed.title') }}
+      </h2>
+      <p class="text-muted">
+        {{ t('editor.settings.channels.feed.help') }}
+      </p>
+      <UFormField name="feedIcon">
+        <USwitch
+          v-model="draft.feedIcon"
+          :label="t('editor.settings.channels.feed.icon')"
+        />
+      </UFormField>
+      <UFormField
+        v-for="feed in feedAddresses(draft)"
+        :key="feed.address"
+        :label="draft.languages.length > 1 ? t('editor.settings.channels.feed.addressIn', { language: languageName(feed.code) }) : t('editor.settings.channels.feed.address')"
+      >
+        <UInput
+          :model-value="feed.address"
+          dir="ltr"
+          readonly
+          icon="i-lucide-rss"
+          class="w-full"
+        />
+      </UFormField>
+    </section>
   </SettingsScreen>
 </template>

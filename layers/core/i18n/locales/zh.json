@@ -17,7 +17,8 @@
   "nav": {
     "label": "主菜单",
     "menu": "菜单",
-    "skipToContent": "跳至内容"
+    "skipToContent": "跳至内容",
+    "feed": "RSS Feed"
   },
   "pager": {
     "label": "相邻文章"

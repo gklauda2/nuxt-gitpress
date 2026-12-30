@@ -48,6 +48,8 @@ export interface SettingsDraft {
   footer: string
   menu: MenuEntry[]
   channels: ChannelEntry[]
+  // Whether an icon for the feed of the blog stands behind the channels.
+  feedIcon: boolean
   // The languages the blog is written in, the main one first. A blog with
   // one language has it here if its settings name it, and none otherwise.
   languages: string[]
@@ -177,7 +179,8 @@ export function settingsDraftFromData(data: Record<string, unknown>): SettingsDr
     postsPerPage: Number(data.postsPerPage) || DEFAULT_POSTS_PER_PAGE,
     footer: asText(data.footer),
     menu,
-    channels: asRows(data.channels).map(row => ({ label: asText(row.label), icon: asText(row.icon), to: asText(row.to) }))
+    channels: asRows(data.channels).map(row => ({ label: asText(row.label), icon: asText(row.icon), to: asText(row.to) })),
+    feedIcon: data.feedIcon !== false
   }
 }
 
@@ -222,6 +225,11 @@ export function serializeSettings(draft: SettingsDraft, existingRaw = ''): strin
   // rewrites the list.
   if (!same(settingsDraftFromData(current).menu, draft.menu)) doc.set('menu', draft.menu)
   if (!same(settingsDraftFromData(current).channels, draft.channels)) doc.set('channels', draft.channels)
+  // Shown unless the file says otherwise.
+  if (settingsDraftFromData(current).feedIcon !== draft.feedIcon) {
+    if (draft.feedIcon) doc.delete('feedIcon')
+    else doc.set('feedIcon', false)
+  }
   setOptional('footer', draft.footer)
 
   // The list names the main language first, so `language` is only needed

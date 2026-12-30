@@ -17,7 +17,8 @@
   "nav": {
     "label": "주 메뉴",
     "menu": "메뉴",
-    "skipToContent": "콘텐츠로 건너뛰기"
+    "skipToContent": "콘텐츠로 건너뛰기",
+    "feed": "RSS 피드"
   },
   "pager": {
     "label": "이전 글과 다음 글"

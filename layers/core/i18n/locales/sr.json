@@ -17,7 +17,8 @@
   "nav": {
     "label": "Главни мени",
     "menu": "Мени",
-    "skipToContent": "Пређи на садржај"
+    "skipToContent": "Пређи на садржај",
+    "feed": "RSS фид"
   },
   "pager": {
     "label": "Суседни чланци"
