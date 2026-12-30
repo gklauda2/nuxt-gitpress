@@ -277,7 +277,6 @@
       "none": "Nog geen versies",
       "failed": "De versies konden niet worden geladen.",
       "current": "Huidig",
-      "older": "Oudere versies tonen",
       "heading": "Versie van {date}",
       "previous": "Oudere versie",
       "next": "Nieuwere versie",

@@ -277,7 +277,6 @@
       "none": "还没有版本",
       "failed": "无法加载版本。",
       "current": "当前",
-      "older": "显示更早的版本",
       "heading": "{date} 的版本",
       "previous": "更早的版本",
       "next": "较新的版本",

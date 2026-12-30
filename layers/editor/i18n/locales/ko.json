@@ -277,7 +277,6 @@
       "none": "아직 버전이 없습니다",
       "failed": "버전을 불러오지 못했습니다.",
       "current": "현재",
-      "older": "이전 버전 더 보기",
       "heading": "{date} 버전",
       "previous": "이전 버전",
       "next": "다음 버전",

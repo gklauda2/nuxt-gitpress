@@ -277,7 +277,6 @@
       "none": "Henüz sürüm yok",
       "failed": "Sürümler yüklenemedi.",
       "current": "Güncel",
-      "older": "Daha eski sürümleri göster",
       "heading": "{date} tarihli sürüm",
       "previous": "Daha eski sürüm",
       "next": "Daha yeni sürüm",

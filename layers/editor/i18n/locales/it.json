@@ -277,7 +277,6 @@
       "none": "Ancora nessuna versione",
       "failed": "Non è stato possibile caricare le versioni.",
       "current": "Attuale",
-      "older": "Mostra le versioni precedenti",
       "heading": "Versione del {date}",
       "previous": "Versione precedente",
       "next": "Versione successiva",

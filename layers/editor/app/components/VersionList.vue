@@ -1,9 +1,10 @@
 <script setup lang="ts">
+import { useInfiniteScroll } from '@vueuse/core'
 import type { Versions } from '../composables/useVersions'
 
 // Below the details of a post or page: its earlier versions, the newest
 // first. A click opens one next to the editor, in place of the preview.
-defineProps<{
+const props = defineProps<{
   versions: Versions
 }>()
 
@@ -13,6 +14,24 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useI18n()
+
+// The list scrolls within itself and fetches further versions well before its
+// end is reached, so that somebody going through it by keyboard does not leave
+// it at the last one; also at once if the first ones do not fill it. After a
+// failure it waits for the button.
+const list = ref<HTMLElement>()
+useInfiniteScroll(list, async () => {
+  await props.versions.loadMore()
+}, { distance: 320, canLoadMore: () => props.versions.more && !props.versions.moreFailed })
+
+// The button is gone once it has worked: the focus goes back to where the list
+// ended until then.
+async function retry() {
+  const last = props.versions.entries.at(-1)
+  if (!await props.versions.loadMore()) return
+  await nextTick()
+  if (last && document.activeElement === document.body) document.getElementById(`version-${last.id}`)?.focus()
+}
 </script>
 
 <template>
@@ -33,7 +52,13 @@ const { t } = useI18n()
     </UButton>
 
     <template #content>
-      <div class="px-4 pb-4">
+      <div class="relative px-4 pb-4">
+        <p
+          class="sr-only"
+          role="status"
+        >
+          {{ versions.loadingMore ? t('editor.common.loading') : '' }}
+        </p>
         <p
           v-if="!versions.available"
           class="text-sm text-muted"
@@ -41,21 +66,7 @@ const { t } = useI18n()
           {{ t('editor.versions.unavailable') }}
         </p>
 
-        <div
-          v-else-if="versions.status === 'loading' || versions.status === 'idle'"
-          role="status"
-        >
-          <span class="sr-only">{{ t('editor.common.loading') }}</span>
-          <div
-            v-for="row in 3"
-            :key="row"
-            class="flex h-13 flex-col justify-center gap-2 px-2.5"
-            aria-hidden="true"
-          >
-            <USkeleton class="h-3.5 w-36 motion-reduce:animate-none" />
-            <USkeleton class="h-3 w-56 motion-reduce:animate-none" />
-          </div>
-        </div>
+        <VersionRowsLoading v-else-if="versions.status === 'loading' || versions.status === 'idle'" />
 
         <div
           v-else-if="versions.status === 'failed'"
@@ -80,7 +91,12 @@ const { t } = useI18n()
           >
             {{ t('editor.versions.none') }}
           </p>
-          <div class="max-h-80 overflow-y-auto">
+          <!-- High enough for six and a half entries: the one cut off says that
+               the list goes on. -->
+          <div
+            ref="list"
+            class="max-h-84 overflow-y-auto"
+          >
             <ul>
               <li
                 v-for="(entry, index) in versions.entries"
@@ -113,24 +129,27 @@ const { t } = useI18n()
                 </button>
               </li>
             </ul>
-            <p
+            <div
               v-if="versions.moreFailed"
               role="alert"
-              class="px-2.5 pt-2 text-sm"
+              class="flex flex-wrap items-center gap-3 px-2.5 py-2 text-sm"
             >
               {{ t('editor.versions.failed') }}
-            </p>
-            <UButton
-              v-if="versions.more"
-              size="xs"
-              color="neutral"
-              variant="outline"
-              class="mx-2.5 my-2"
-              :loading="versions.loadingMore"
-              @click="versions.loadMore()"
-            >
-              {{ t('editor.versions.older') }}
-            </UButton>
+              <UButton
+                size="xs"
+                color="neutral"
+                variant="outline"
+                icon="i-lucide-rotate-cw"
+                :ui="{ leadingIcon: versions.loadingMore ? 'motion-safe:animate-spin' : '' }"
+                @click="retry"
+              >
+                {{ t('editor.common.retry') }}
+              </UButton>
+            </div>
+            <VersionRowsLoading
+              v-else-if="versions.more"
+              aria-hidden="true"
+            />
           </div>
         </template>
       </div>

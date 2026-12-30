@@ -277,7 +277,6 @@
       "none": "Inga versioner ännu",
       "failed": "Det gick inte att läsa in versionerna.",
       "current": "Aktuell",
-      "older": "Visa äldre versioner",
       "heading": "Version från {date}",
       "previous": "Äldre version",
       "next": "Nyare version",

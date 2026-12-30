@@ -277,7 +277,6 @@
       "none": "Zatím žádné verze",
       "failed": "Verze se nepodařilo načíst.",
       "current": "Aktuální",
-      "older": "Zobrazit starší verze",
       "heading": "Verze z {date}",
       "previous": "Starší verze",
       "next": "Novější verze",

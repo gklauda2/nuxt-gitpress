@@ -113,13 +113,13 @@ export function useVersions<T extends object>(options: {
     if (!cursor) return false
     const run = listRun
     loadingMore.value = true
-    moreFailed.value = false
     try {
       const page = await files.versions(cursor)
       if (run !== listRun) return false
       const known = new Set(entries.value.map(entry => entry.id))
       entries.value = [...entries.value, ...page.versions.filter(entry => !known.has(entry.id))]
       next.value = page.next
+      moreFailed.value = false
       return true
     }
     catch {

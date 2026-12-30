@@ -347,7 +347,7 @@ The screen for a post has two columns:
 
 ### Versions
 
-Below the details of a post or page, "Versions" unfolds its history, the newest first: every save is a commit, so the repository has every state, and nothing is stored on top of that. The list is read when it is unfolded, twenty versions at a time, and follows the file through a new date or slug. It shows when and what, not who.
+Below the details of a post or page, "Versions" unfolds its history, the newest first: every save is a commit, so the repository has every state, and nothing is stored on top of that. The list is read when it is unfolded, twenty versions at a time and the next ones while scrolling, and follows the file through a new date or slug. It shows when and what, not who.
 
 - A click opens a version in place of the preview. **Changes** compares it with the one before: words that went are struck through, words that came underlined, long passages without a change are folded, and changed details are listed above the text. **Preview** shows the post as it was.
 - **Restore** puts the text and details of the version into the editor. Nothing is written until Save, which makes it a further version, so the way back stays open. Number, date, address, draft, star and pin stay as they are today: they say where a post stands and whether it is online, and another date would break links.

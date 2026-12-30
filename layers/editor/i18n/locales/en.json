@@ -277,7 +277,6 @@
       "none": "No versions yet",
       "failed": "The versions could not be loaded.",
       "current": "Current",
-      "older": "Show older versions",
       "heading": "Version from {date}",
       "previous": "Older version",
       "next": "Newer version",
