@@ -2,6 +2,13 @@
 
 What changes with each version of nuxt-gitpress, the newest first.
 
+## 0.14.0 (2026-12-30)
+
+- Arabic script is fifteen percent larger
+- The version of the software stands beside its logo
+- The notice about a new version says which one, and what is new
+- Earlier versions of a post or page can be compared and restored
+
 ## 0.13.0 (2026-12-30)
 
 - A blog can be written in any language
