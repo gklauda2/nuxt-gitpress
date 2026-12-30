@@ -35,6 +35,8 @@ const LOCALES = [
   { code: 'he', language: 'he-IL', name: 'עברית', file: 'he.json' },
   { code: 'ja', language: 'ja-JP', name: '日本語', file: 'ja.json' },
   { code: 'zh', language: 'zh-CN', name: '简体中文', file: 'zh.json' },
+  // Without a country: Taiwan, Hong Kong and Macau read it.
+  { code: 'zh-hant', language: 'zh-Hant', name: '繁體中文', file: 'zh-hant.json' },
   { code: 'ko', language: 'ko-KR', name: '한국어', file: 'ko.json' },
   { code: 'ru', language: 'ru-RU', name: 'Русский', file: 'ru.json' },
   { code: 'uk', language: 'uk-UA', name: 'Українська', file: 'uk.json' },

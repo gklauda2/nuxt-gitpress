@@ -10,7 +10,7 @@
 import { LANGUAGE_NAMES } from './languageNames.mjs'
 
 /** The languages the whole interface is translated into, the administration included. */
-export const INTERFACE_LANGUAGES = ['en', 'de', 'fr', 'it', 'es', 'nl', 'pl', 'pt', 'sv', 'cs', 'ar', 'tr', 'ro', 'he', 'ja', 'zh', 'ko', 'ru', 'uk', 'pt-br']
+export const INTERFACE_LANGUAGES = ['en', 'de', 'fr', 'it', 'es', 'nl', 'pl', 'pt', 'sv', 'cs', 'ar', 'tr', 'ro', 'he', 'ja', 'zh', 'zh-hant', 'ko', 'ru', 'uk', 'pt-br']
 
 /**
  * Further languages the texts of the public pages exist in ("Read more",
@@ -19,7 +19,7 @@ export const INTERFACE_LANGUAGES = ['en', 'de', 'fr', 'it', 'es', 'nl', 'pl', 'p
  */
 export const FURTHER_PUBLIC_LANGUAGES = [
   'bg', 'bn', 'ca', 'da', 'el', 'et', 'fa', 'fi', 'hi', 'hr', 'hu', 'id', 'ku', 'lt', 'lv',
-  'nb', 'sk', 'sl', 'sq', 'sr', 'th', 'ur', 'vi', 'zh-hant'
+  'nb', 'sk', 'sl', 'sq', 'sr', 'th', 'ur', 'vi'
 ]
 
 /** Whether a blog can be written in the language. */

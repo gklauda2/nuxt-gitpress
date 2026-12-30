@@ -2,7 +2,7 @@
 
 아무것도 없는 상태에서 자체 관리 화면을 갖춘 블로그를 운영하기까지의 과정입니다.
 
-다른 언어: [English](setup.md) · [Deutsch](setup.de.md) · [Français](setup.fr.md) · [Italiano](setup.it.md) · [Español](setup.es.md) · [Nederlands](setup.nl.md) · [Polski](setup.pl.md) · [Português](setup.pt.md) · [Português (Brasil)](setup.pt-br.md) · [Svenska](setup.sv.md) · [Čeština](setup.cs.md) · [العربية](setup.ar.md) · [Türkçe](setup.tr.md) · [Română](setup.ro.md) · [עברית](setup.he.md) · [日本語](setup.ja.md) · [简体中文](setup.zh.md) · [Русский](setup.ru.md) · [Українська](setup.uk.md). 영어판과 독일어판은 제작자가 관리합니다. 다른 언어판은 기계 번역이며 아직 원어민의 검토를 거치지 않았습니다. 내용이 다르면 영어 파일이 우선합니다.
+다른 언어: [English](setup.md) · [Deutsch](setup.de.md) · [Français](setup.fr.md) · [Italiano](setup.it.md) · [Español](setup.es.md) · [Nederlands](setup.nl.md) · [Polski](setup.pl.md) · [Português](setup.pt.md) · [Português (Brasil)](setup.pt-br.md) · [Svenska](setup.sv.md) · [Čeština](setup.cs.md) · [العربية](setup.ar.md) · [Türkçe](setup.tr.md) · [Română](setup.ro.md) · [עברית](setup.he.md) · [日本語](setup.ja.md) · [简体中文](setup.zh.md) · [繁體中文](setup.zh-hant.md) · [Русский](setup.ru.md) · [Українська](setup.uk.md). 영어판과 독일어판은 제작자가 관리합니다. 다른 언어판은 기계 번역이며 아직 원어민의 검토를 거치지 않았습니다. 내용이 다르면 영어 파일이 우선합니다.
 
 마치면 다음을 갖게 됩니다.
 

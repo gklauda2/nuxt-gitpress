@@ -1,0 +1,780 @@
+{
+  "editor": {
+    "pageTitle": "{title} – 編輯器",
+    "common": {
+      "posts": "文章",
+      "allPosts": "全部文章",
+      "newPost": "新增文章",
+      "mediaLibrary": "媒體庫",
+      "pages": "頁面",
+      "sidebar": "側邊欄",
+      "design": "外觀",
+      "themes": "佈景主題",
+      "settings": "設定",
+      "tools": "工具",
+      "actions": "操作",
+      "edit": "編輯",
+      "preview": "預覽",
+      "save": "儲存",
+      "delete": "刪除",
+      "cancel": "取消",
+      "unknownError": "不明的錯誤",
+      "categories": "分類",
+      "loading": "載入中……",
+      "retry": "重試"
+    },
+    "menu": {
+      "label": "管理選單",
+      "description": "管理後台、網誌及帳號的各個區域。",
+      "linksLabel": "網誌",
+      "viewBlog": "檢視網誌",
+      "viewBlogNewTab": "檢視網誌（在新分頁中開啟）"
+    },
+    "account": {
+      "readOnly": "僅供檢視",
+      "readOnlyHint": "尚未設定儲存庫（NUXT_EDITOR_REPOSITORY）：無法儲存變更。",
+      "signOut": "登出",
+      "menu": "帳號",
+      "menuOf": "{name} 的帳號選單",
+      "light": "淺色",
+      "dark": "深色",
+      "system": "跟隨系統"
+    },
+    "demo": {
+      "title": "展示版",
+      "hint": "這是展示版：您可以隨意嘗試。任何內容都不會儲存，重新整理頁面即可回復原狀。",
+      "notSaved": "未儲存任何內容"
+    },
+    "login": {
+      "title": "登入",
+      "intro": "編輯器會將文章和圖片儲存到 GitHub 儲存庫。凡是擁有該儲存庫寫入權限的人都可以登入。",
+      "signIn": "使用 GitHub 登入",
+      "note": "登入資訊只保留在本編輯器的伺服器上，瀏覽器不會取得存取權杖。",
+      "errors": {
+        "account": "這個 GitHub 帳號無權使用編輯器。",
+        "permission": "這個 GitHub 帳號無權寫入網誌的儲存庫，或是尚未為該儲存庫安裝 GitHub App。",
+        "setup": "尚未完成登入設定：伺服器上缺少 GitHub App 的用戶端 ID。",
+        "repository": "管理後台不知道要儲存到哪個儲存庫。請在您的主機服務上設定變數 NUXT_EDITOR_REPOSITORY，然後重新建置。",
+        "login": "使用 GitHub 登入失敗。請再試一次。",
+        "app": "GitHub 沒有傳回新的存取憑證。請重新建立一次。",
+        "permissionOf": "您目前在 GitHub 上登入的帳號是「{account}」。這個帳號無法存取您網誌的儲存庫。可能是尚未為存取憑證選取您的網誌，也可能是網誌屬於另一個 GitHub 帳號：若是後者，請在 GitHub 上切換帳號後再試一次。",
+        "owner": "存取憑證是在 GitHub 帳號「{account}」中建立的，但您的網誌屬於另一個帳號，因此無法運作。請在 GitHub 上切換帳號，然後重新建立存取憑證。剛才建立的那一個可以在那裡刪除。"
+      },
+      "device": {
+        "enter": "請在 GitHub 上輸入這組代碼以登入：",
+        "copy": "複製代碼",
+        "copied": "已複製",
+        "open": "開啟 GitHub",
+        "waiting": "GitHub 收到代碼後，這個視窗會自動繼續。",
+        "warning": "只輸入您自己剛剛在這裡取得的代碼。",
+        "place": "GitHub 也會顯示要求來自哪個地點。那是您網誌伺服器的所在地，而不是您本人的位置。",
+        "expired": "代碼已失效。請重新取得。",
+        "denied": "已在 GitHub 上取消登入。",
+        "access": "您已登入。現在請讓存取憑證可以存取您的網誌。",
+        "install": "在 GitHub 上授予存取權",
+        "again": "我已授予存取權",
+        "stillNoAccess": "GitHub 仍然顯示沒有網誌儲存庫的寫入權限。您在那裡登入的帳號是「{account}」。網誌是否屬於另一個帳號？"
+      },
+      "setup": {
+        "title": "設定管理後台",
+        "intro": "只需設定一次，花幾分鐘即可完成。之後直接登入就行。",
+        "steps": {
+          "app": "存取憑證",
+          "code": "登入",
+          "access": "您的網誌"
+        },
+        "which": "您想使用哪一種？",
+        "shared": {
+          "title": "套件作者的存取憑證",
+          "lead": "使用它代表您信任 nuxt-gitpress 的作者：您等於讓一位私人取得您網誌內容的存取權。只有在您本人認識作者時才應該這麼做。",
+          "easier": "不需要在 GitHub 上建立任何東西",
+          "support": "作者可以查看您的網誌並協助您",
+          "dependent": "您並非完全自主：作者在技術上可以讀取並修改您授權的儲存庫。沒有這個存取憑證，任何人都無法登入，而作者隨時可以終止它。",
+          "trust": "我本人認識 nuxt-gitpress 的作者，並且信任作者。",
+          "button": "使用作者的存取憑證"
+        },
+        "own": {
+          "title": "自己的存取憑證",
+          "independent": "完全自主：只屬於您一個人",
+          "private": "其他人無法透過它存取您的網誌",
+          "more": "需要在 GitHub 上多點幾下，會逐一說明",
+          "button": "建立我自己的存取憑證"
+        },
+        "later": "之後可以再變更。",
+        "create": "請在 GitHub 上登入網誌所屬的帳號。那裡的欄位都已填好：向下捲動，按下綠色按鈕「Create GitHub App for …」。按鈕文字的結尾是您的帳號名稱，因為這個存取憑證是您的。接著會帶您回到這裡。",
+        "switch": "在能夠用代碼登入之前，還有一個核取方塊要勾選，而且只有存取憑證的擁有者能勾選。",
+        "openSwitch": "在 GitHub 上開啟該頁面",
+        "switched": "已勾選核取方塊",
+        "switchWaiting": "當您回到這個視窗時，它會自動繼續。",
+        "stillOff": "GitHub 顯示核取方塊尚未勾選。您按下「Save changes」了嗎？",
+        "startOver": "從頭開始",
+        "unfinished": "您已登入，但存取憑證無法儲存到您的網誌。登出後再登入即可重試；否則下次登入時會從頭開始。",
+        "brings": "優點",
+        "costs": "缺點",
+        "why": "管理後台會將您的文字儲存到 GitHub，因此需要那裡的存取憑證，GitHub 稱之為「GitHub App」。",
+        "install": "存取憑證已建立。現在請讓它可以存取您的網誌。",
+        "openInstall": "在 GitHub 上選取網誌",
+        "installed": "已選取完成，登入",
+        "private": {
+          "title": "所有人都看得到您的草稿",
+          "why": "您網誌的儲存庫在 GitHub 上是公開的。必須先改為私人，才能繼續設定。網誌本身仍然所有人都看得到。",
+          "how": "開啟儲存庫的設定，捲到最下方的「Change repository visibility」，按下「Change visibility」，選擇「Change to private」並確認。",
+          "open": "在 GitHub 上開啟設定",
+          "done": "現在已改為私人",
+          "still": "GitHub 仍然顯示該儲存庫是公開的。"
+        },
+        "installOnly": "選取「Only select repositories」，不要選「All repositories」",
+        "installPick": "從下方清單中選取您網誌的儲存庫",
+        "installPress": "按下綠色按鈕「Install」",
+        "switchTick": "勾選「Enable Device Flow」",
+        "switchSave": "按下下方的綠色按鈕「Save changes」",
+        "clicks": "在 GitHub 上要點選什麼",
+        "installClicks": "在 GitHub 上要點選什麼（僅限這一個網誌）",
+        "installSign": "按下「Authorize」確認登入",
+        "progress": "第 {step} 步，共 {total} 步"
+      },
+      "moved": {
+        "title": "您的網誌換了新網址",
+        "text": "GitHub 還不知道這個網址。請在那裡將 {address} 新增為「Callback URL」並儲存，然後在這裡登入。"
+      },
+      "public": {
+        "title": "您的存取金鑰已經公開",
+        "text": "所有人都能讀取您網誌的儲存庫，而金鑰就在裡面。請在 GitHub 上將儲存庫改回私人。這段期間可能已經有人複製了金鑰：因此也請刪除您網誌的 GitHub App，以及那裡的 github-app.json 檔案。之後管理後台會引導您建立新的存取憑證。"
+      }
+    },
+    "errors": {
+      "sessionExpired": "工作階段已過期。請重新登入；在此之前，您的變更會保留在這個視窗中。",
+      "conflict": "這個檔案在此期間已在別處被修改。請重新整理以查看目前的版本。",
+      "forbidden": "這個 GitHub 帳號無權寫入該儲存庫。",
+      "github": "GitHub 回報錯誤（{status}）：{message}"
+    },
+    "rows": {
+      "edit": "編輯「{name}」",
+      "view": "在網誌上檢視「{name}」（在新分頁中開啟）",
+      "viewHint": "在網誌上檢視（新分頁）",
+      "delete": "刪除「{name}」"
+    },
+    "flags": {
+      "featuredLabel": "精選：「{title}」",
+      "pinnedLabel": "置頂：「{title}」",
+      "feature": "設為精選：在首頁頂端的輪播中顯示這篇文章",
+      "unfeature": "已精選：文章顯示在首頁的輪播中。點選即可移出。",
+      "pin": "置頂：讓文章固定在清單最上方",
+      "unpin": "已置頂：文章固定在清單最上方。點選即可取消。",
+      "featuredOn": "「{title}」已設為精選",
+      "featuredOff": "「{title}」已取消精選",
+      "pinnedOn": "「{title}」已置頂",
+      "pinnedOff": "「{title}」已取消置頂",
+      "noSliderImage": "沒有輪播圖片",
+      "noSliderImageHint": "文章已設為精選，但沒有輪播圖片。請在「文章設定」中指定。"
+    },
+    "posts": {
+      "caption": "全部文章，由新到舊",
+      "search": "搜尋文章",
+      "searchHint": "搜尋所有文章的全文，包含草稿。",
+      "searchPublished": "已發佈",
+      "searchDrafts": "草稿與新文章",
+      "columns": {
+        "flags": "精選與置頂"
+      },
+      "loading": "正在載入文章……",
+      "loadFailed": "無法載入文章",
+      "empty": "還沒有文章。",
+      "noMatch": "沒有符合搜尋條件的文章。",
+      "noCategories": "未分類",
+      "confirmDeleteTitle": "刪除文章？",
+      "confirmDelete": "「{title}」會從儲存庫和網誌中移除。這個操作無法在這裡復原。",
+      "deleted": "已刪除文章「{title}」",
+      "deleteFailed": "無法刪除文章"
+    },
+    "post": {
+      "notLoadable": "無法載入文章",
+      "notFound": "找不到文章",
+      "unsaved": "未儲存",
+      "saved": "已儲存",
+      "savedDescription": "網站正在重新建置。",
+      "savedDraft": "這是草稿：網站維持原狀。",
+      "notSaved": "未儲存",
+      "confirmLeave": "有尚未儲存的變更。仍要離開嗎？",
+      "restore": {
+        "title": "發現未儲存的變更",
+        "description": "來自 {date}，保存在這個瀏覽器中。",
+        "outdated": "來自 {date}，保存在這個瀏覽器中。已儲存的版本在那之後有過變更：還原會用這份較舊的文字取代它。",
+        "restore": "還原",
+        "discard": "捨棄"
+      },
+      "saveHints": {
+        "noRepository": "尚未設定儲存庫：編輯器僅供檢視。",
+        "clean": "沒有未儲存的變更",
+        "commit": "以一次提交寫入儲存庫"
+      },
+      "problems": {
+        "title": "缺少標題。",
+        "date": "缺少日期。",
+        "slug": "代稱只能包含小寫字母、數字和連字號。",
+        "postId": "缺少文章編號。"
+      },
+      "errors": {
+        "exists": "已經有日期和代稱相同的文章。"
+      },
+      "fields": {
+        "section": "文章設定",
+        "title": "標題",
+        "date": "日期",
+        "slug": "代稱",
+        "slugByHand": "標題中沒有 a 到 z 的字母。請自行輸入一個用於網址的簡短名稱。",
+        "description": "簡短說明",
+        "categories": "分類",
+        "tags": "標籤",
+        "termsPlaceholder": "搜尋或新增",
+        "termCreate": "新增「{name}」",
+        "termChosen": "已經選取「{name}」",
+        "termsFailed": "無法載入網誌現有的項目。您仍然可以直接輸入名稱。",
+        "image": "預覽圖片",
+        "pickFromLibrary": "從媒體庫中選取",
+        "featuredImage": "輪播圖片",
+        "featuredImageHelp": "文章設為精選時，會顯示在首頁的輪播中。",
+        "draft": "草稿",
+        "draftHelp": "草稿會儲存，但不會出現在網站上。"
+      },
+      "text": {
+        "label": "內文",
+        "visual": "視覺化",
+        "source": "原始碼",
+        "sourceLabel": "Markdown 原始碼",
+        "placeholder": "撰寫內文……"
+      },
+      "draftBadge": "草稿"
+    },
+    "pages": {
+      "new": "新增頁面",
+      "caption": "全部頁面，依標題排序",
+      "address": "網址",
+      "loadFailed": "無法載入頁面",
+      "empty": "還沒有頁面。",
+      "confirmDeleteTitle": "刪除頁面？",
+      "confirmDelete": "「{title}」會從儲存庫和網誌中移除。指向它的連結（包括選單中的連結）將會失效。這個操作無法在這裡復原。",
+      "deleted": "已刪除頁面「{title}」",
+      "deleteFailed": "無法刪除頁面"
+    },
+    "page": {
+      "section": "頁面設定",
+      "notLoadable": "無法載入頁面",
+      "notFound": "找不到頁面",
+      "slugHelp": "變更代稱會改變頁面的網址。指向舊網址的連結（包括選單中的連結）不會自動調整。",
+      "problems": {
+        "slug": "代稱只能包含小寫字母、數字和連字號。",
+        "reserved": "「{slug}」是網站本身使用的網址。請選擇其他代稱。",
+        "taken": "已有其他頁面使用這個代稱。"
+      },
+      "errors": {
+        "exists": "已經有使用這個代稱的頁面。"
+      }
+    },
+    "versions": {
+      "section": "版本",
+      "unavailable": "每次儲存都會產生一個版本。未連接儲存庫時，沒有可回顧的舊版本。",
+      "none": "還沒有版本",
+      "failed": "無法載入版本。",
+      "current": "目前版本",
+      "heading": "{date} 的版本",
+      "previous": "較舊的版本",
+      "next": "較新的版本",
+      "close": "關閉版本",
+      "changes": "變更內容",
+      "first": "這是第一個版本。",
+      "noChanges": "內文和設定都沒有變更。",
+      "removed": "已刪除",
+      "added": "已新增",
+      "unchanged": "顯示未變更的段落",
+      "featured": "精選",
+      "pinned": "置頂",
+      "restoreHint": "將這個版本載入編輯器",
+      "same": "編輯器中已經是這個版本。",
+      "confirmRestore": "有尚未儲存的變更。要用這個版本取代嗎？",
+      "restored": "{date} 的版本已載入編輯器",
+      "restoredHint": "尚未儲存任何內容。網址、日期和草稿狀態維持不變。"
+    },
+    "sidebar": {
+      "area": "側邊欄",
+      "areaHelp": "各區塊依照在網誌上的順序排列。拖曳區塊的控點或使用箭頭來移動；儲存後新順序才會生效。",
+      "available": "可用區塊",
+      "availableHelp": "新區塊會放在側邊欄的最後，並開啟供您編輯。",
+      "add": "新增",
+      "addLabel": "新增區塊「{name}」",
+      "addHint": "新增到側邊欄最後",
+      "added": "區塊「{name}」已新增到第 {position} 個位置，尚未儲存。",
+      "empty": "側邊欄中還沒有區塊。請從可用區塊中新增。",
+      "loadFailed": "無法載入區塊",
+      "hidden": "已隱藏",
+      "notSavedYet": "尚未儲存",
+      "dragHint": "拖曳以移動",
+      "moveUp": "上移",
+      "moveDown": "下移",
+      "moveUpLabel": "上移「{name}」",
+      "moveDownLabel": "下移「{name}」",
+      "moved": "「{name}」已移到第 {position} 個位置（共 {total} 個）。順序尚未儲存。",
+      "orderUnsaved": "順序未儲存",
+      "saveOrder": "儲存順序",
+      "resetOrder": "重設順序",
+      "orderClean": "順序沒有變更",
+      "orderCommit": "以一次提交將新順序寫入儲存庫",
+      "orderSaved": "順序已儲存",
+      "orderNotSaved": "順序未儲存",
+      "orderReset": "順序已恢復為上次儲存的狀態。",
+      "saved": "區塊「{name}」已儲存",
+      "done": "完成",
+      "discard": "捨棄",
+      "discardHint": "移除這個區塊；它尚未儲存",
+      "discarded": "已捨棄區塊「{name}」。",
+      "deleteHint": "從側邊欄移除這個區塊",
+      "confirmDeleteTitle": "刪除區塊？",
+      "confirmDelete": "「{name}」會從儲存庫和網誌的側邊欄中移除。這個操作無法在這裡復原。",
+      "deleted": "已刪除區塊「{name}」",
+      "deleteFailed": "無法刪除區塊",
+      "fields": {
+        "heading": "標題",
+        "headingHelp": "區塊的標題列。留空則不顯示。",
+        "url": "影片或錄音的網址",
+        "urlPlayer": "以 {provider} 播放器顯示，點選後才載入。",
+        "urlLinkOnly": "{provider} 無法嵌入；區塊會改為連結到該網址。",
+        "visible": "顯示",
+        "visibleDescription": "關閉後，區塊仍保留在儲存庫中，但不會顯示在網誌上。"
+      },
+      "problems": {
+        "url": "網址必須以 http:// 或 https:// 開頭。"
+      },
+      "kinds": {
+        "content": {
+          "label": "自訂內容",
+          "description": "您自己的文字、圖片和連結。"
+        },
+        "embed": {
+          "label": "影片或音訊",
+          "description": "影片或錄音的播放器，下方附文字。"
+        },
+        "channels": {
+          "label": "頻道",
+          "description": "設定中各個頻道的圖示。"
+        },
+        "search": {
+          "label": "搜尋",
+          "description": "用來搜尋文章的搜尋欄位。"
+        },
+        "recent": {
+          "label": "近期文章",
+          "description": "最新文章的連結。"
+        },
+        "categories": {
+          "label": "分類",
+          "description": "所有分類及其文章數量。"
+        },
+        "languages": {
+          "label": "語言",
+          "description": "連往網誌其他語言版本的連結"
+        }
+      }
+    },
+    "settings": {
+      "notLoadable": "無法載入設定",
+      "general": "一般",
+      "fields": {
+        "title": "網誌標題",
+        "url": "網站網址",
+        "urlHelp": "網誌發佈的網址，例如 https://example.org。設定後每個頁面都會標示自己的標準網址。",
+        "tagline": "網站說明",
+        "taglineHelp": "搭配標題的一句簡短文字。",
+        "themeHelp": "建置網誌所用的外觀。網站重新建置後，變更才會顯示。",
+        "themeOwn": "網誌自己的佈景主題",
+        "headerImage": "頁首圖片",
+        "siteIcon": "網站圖示",
+        "siteIconHelp": "顯示在瀏覽器分頁和書籤中的小圖片。應為正方形，最好使用 SVG。如果使用 PNG，上傳時請開啟「不要將原尺寸圖片轉換為 AVIF」：否則它會變成 AVIF，而並非每個瀏覽器都能將其顯示為圖示。",
+        "shareImage": "分享用圖片",
+        "shareImageHelp": "在通訊軟體或社群網路分享網誌連結時顯示。最佳尺寸為 1200 × 630 像素。未指定時會使用頁首圖片或網站圖示。有自己圖片的文章會顯示自己的圖片。",
+        "postsPerPage": "每頁文章數",
+        "postsPerPageHelp": "首頁和之後每個清單頁面顯示的文章數量。",
+        "footer": "頁尾",
+        "footerHelp": "每個頁面底部的文字。",
+        "label": "名稱",
+        "icon": "圖示",
+        "target": "目標"
+      },
+      "menu": {
+        "title": "選單",
+        "help": "主選單的項目，依顯示順序排列。目標可以是網誌內的位址（例如 /about），也可以是完整網址。",
+        "add": "新增選單項目",
+        "empty": "選單中沒有項目。",
+        "row": "選單項目 {position}",
+        "rowNamed": "選單項目 {position}：{label}"
+      },
+      "channels": {
+        "title": "頻道",
+        "help": "還可以在哪些地方找到這個網誌。側邊欄的「頻道」區塊會以圖示顯示它們。",
+        "add": "新增頻道",
+        "empty": "還沒有頻道。",
+        "row": "頻道 {position}",
+        "rowNamed": "頻道 {position}：{label}",
+        "iconHelp": "圖示使用 Iconify 名稱，例如 i-simple-icons-mastodon 或 i-lucide-rss。一旦辨識出名稱，欄位就會顯示該圖示。"
+      },
+      "problems": {
+        "required": "此欄位為必填。",
+        "postsPerPage": "請輸入 1 以上的整數。",
+        "icon": "圖示名稱的格式類似 i-simple-icons-mastodon。",
+        "url": "網址的格式類似 https://example.org，不含路徑。",
+        "summary": "還有一個欄位需要處理。 | 還有 {count} 個欄位需要處理。"
+      },
+      "languages": {
+        "title": "語言",
+        "help": "網誌可以用多種語言撰寫。主要語言沿用網誌現有的網址和檔案；其他每種語言的網址會加上前置字串（/en/…），並有自己的資料夾。使用編輯器中的語言分頁，即可撰寫文章的其他語言版本。",
+        "languages": "網誌語言",
+        "main": "主要語言",
+        "mainHelp": "管理後台的文章清單和搜尋會顯示這個語言。之後變更主要語言不會移動任何檔案：原主要語言的文字必須手動搬移。",
+        "afterBuild": "下次建置完成後，即可在管理後台使用新語言。",
+        "texts": "其他語言的文字",
+        "menuLabel": "選單項目「{label}」",
+        "add": "新增語言",
+        "change": "選擇其他語言",
+        "makeMain": "設為主要語言",
+        "actions": "{language}的操作",
+        "editTexts": "文字",
+        "editTextsLabel": "{language}文字",
+        "search": "搜尋語言",
+        "noMatch": "找不到任何語言。",
+        "englishTexts": "網誌中少數的固定文字（例如「閱讀全文」）在這個語言中會以英文顯示。",
+        "removedHelp": "已移除語言的文字仍保留在儲存庫中，只是不再顯示於網誌上。",
+        "added": "已新增語言：{language}。",
+        "nowMain": "目前的主要語言是：{language}。",
+        "changeHelp": "現有的文章和頁面維持不變，之後會視為這個語言的文字。"
+      }
+    },
+    "rowList": {
+      "moveUp": "上移",
+      "moveDown": "下移",
+      "remove": "移除",
+      "moveUpLabel": "上移 {name}",
+      "moveDownLabel": "下移 {name}",
+      "removeLabel": "移除 {name}",
+      "added": "已在第 {position} 個位置新增項目。",
+      "removed": "已移除 {name}。",
+      "moved": "{name} 已移到第 {position} 個位置（共 {total} 個）。"
+    },
+    "toolbar": {
+      "undo": "復原",
+      "redo": "重做",
+      "heading": "標題",
+      "subheading": "子標題",
+      "bold": "粗體",
+      "italic": "斜體",
+      "strike": "刪除線",
+      "code": "程式碼",
+      "codeBlock": "程式碼區塊",
+      "bulletList": "項目符號清單",
+      "orderedList": "編號清單",
+      "blockquote": "引言",
+      "horizontalRule": "分隔線",
+      "image": "從媒體庫插入圖片",
+      "readMore": "摘要分界：首頁只顯示文章到此處為止",
+      "link": "連結",
+      "linkAddress": "連結網址",
+      "linkPlaceholder": "貼上網址……",
+      "setLink": "設定連結",
+      "removeLink": "移除連結"
+    },
+    "readMore": {
+      "marker": "以下為「閱讀全文」的內容"
+    },
+    "typography": {
+      "openDoubleQuote": "「",
+      "closeDoubleQuote": "」",
+      "openSingleQuote": "『",
+      "closeSingleQuote": "』",
+      "emDash": "——"
+    },
+    "preview": {
+      "postPage": "文章頁面",
+      "inList": "清單中",
+      "noExcerptMarker": "若沒有「閱讀全文」標記，清單會顯示完整內文。可用工具列中的剪刀按鈕插入標記。",
+      "deviceWidth": "{label}（{width} 像素）",
+      "frameTitle": "文章預覽",
+      "pageFrameTitle": "頁面預覽",
+      "untitled": "未命名",
+      "waiting": "預覽正在等待編輯器。",
+      "devices": {
+        "phone": "手機",
+        "tablet": "平板電腦",
+        "desktop": "桌上型電腦"
+      }
+    },
+    "media": {
+      "allMonths": "所有月份",
+      "search": "搜尋……",
+      "searchLabel": "搜尋圖片",
+      "month": "月份",
+      "reload": "重新整理",
+      "upload": "上傳",
+      "keepOriginal": "不要將原尺寸圖片轉換為 AVIF",
+      "keepOriginalHelp": "依原樣儲存檔案；頁面使用的較小版本仍會照常產生。僅適用於需要以原格式下載的檔案，例如列印範本。",
+      "kind": {
+        "label": "類型",
+        "all": "全部",
+        "images": "圖片",
+        "files": "檔案"
+      },
+      "uploading": "正在上傳（{current}/{total}）",
+      "uploaded": "圖片已上傳 | 已上傳 {count} 張圖片",
+      "uploadFailed": "上傳失敗",
+      "dropHere": "拖放到此處即可上傳",
+      "needsRepository": "媒體庫需要儲存庫",
+      "needsRepositoryDescription": "如果沒有設定儲存庫（NUXT_EDITOR_REPOSITORY）並登入，媒體庫就沒有可讀取或寫入的地方。",
+      "loadFailed": "無法載入圖片",
+      "noMatch": "沒有符合搜尋條件的圖片。",
+      "showMore": "顯示更多",
+      "shownCount": "已顯示 {shown} 個檔案，共 {total} 個",
+      "empty": "還沒有圖片。將檔案拖到這裡即可上傳。",
+      "details": "圖片詳細資料",
+      "enlarge": "放大顯示圖片",
+      "previous": "上一張圖片",
+      "next": "下一張圖片",
+      "pickHint": "選取檔案即可查看詳細資料。按兩下可放大顯示圖片。",
+      "url": "網址",
+      "copyUrl": "複製網址",
+      "urlCopied": "已複製網址",
+      "select": "使用",
+      "whereUsed": "用在哪裡？",
+      "usedIn": "使用位置",
+      "unused": "沒有任何地方使用",
+      "usageFailed": "無法判斷使用情況",
+      "askDelete": "刪除……",
+      "confirmDelete": "要永久刪除這張圖片嗎？",
+      "confirmDeleteUsed": "這張圖片仍有一處在使用。刪除後該處會缺少圖片。 | 這張圖片仍有 {count} 處在使用。刪除後這些地方會缺少圖片。",
+      "deleted": "圖片已刪除",
+      "deleteFailed": "刪除失敗",
+      "picker": {
+        "title": "選擇圖片",
+        "description": "點選一張圖片後使用，或上傳新圖片。"
+      },
+      "errors": {
+        "format": "{name}：媒體庫不接受這種格式。",
+        "tooLarge": "{name}：檔案大小為 {size}，超過上限（最大 {max}）。",
+        "convert": "無法在這個瀏覽器中轉換圖片。"
+      },
+      "cleanup": {
+        "start": "尋找未使用的檔案",
+        "title": "一個未使用的檔案 | {count} 個未使用的檔案",
+        "none": "找不到未使用的檔案。",
+        "help": "沒有任何文章、頁面、側邊欄區塊或設定引用這些檔案。只會檢查上傳的檔案，每次最多 {limit} 個。要保留的檔案請取消勾選。",
+        "more": "還有更多：處理完這些後會顯示下一批。",
+        "pick": "移除 {name}",
+        "remove": "移除這個檔案 | 移除 {count} 個檔案",
+        "confirm": "要永久移除這個檔案嗎？ | 要永久移除 {count} 個檔案嗎？",
+        "removed": "檔案已移除 | 已移除 {count} 個檔案",
+        "stillUsed": "有一個檔案現在已在使用中，因此保留下來。 | 有 {count} 個檔案現在已在使用中，因此保留下來。",
+        "skip": "全部保留，顯示下一批",
+        "close": "完成",
+        "failed": "尋找未使用的檔案失敗"
+      }
+    },
+    "imageAlt": {
+      "title": "描述圖片",
+      "description": "螢幕閱讀器會朗讀這段描述；圖片無法載入時也會顯示。",
+      "label": "描述",
+      "help": "只有純裝飾用的圖片才應留空。",
+      "insert": "插入圖片"
+    },
+    "github": {
+      "unreachable": "無法連線到 GitHub。",
+      "queryFailed": "查詢失敗"
+    },
+    "commit": {
+      "postCreated": "新增文章「{title}」",
+      "postChanged": "修改文章「{title}」",
+      "postDeleted": "刪除文章「{title}」",
+      "postFeatured": "將文章「{title}」設為精選",
+      "postUnfeatured": "文章「{title}」取消精選",
+      "postPinned": "置頂文章「{title}」",
+      "postUnpinned": "文章「{title}」取消置頂",
+      "pageCreated": "新增頁面「{title}」",
+      "pageChanged": "修改頁面「{title}」",
+      "pageDeleted": "刪除頁面「{title}」",
+      "boxCreated": "新增側邊欄區塊「{name}」",
+      "boxChanged": "修改側邊欄區塊「{name}」",
+      "boxDeleted": "刪除側邊欄區塊「{name}」",
+      "sidebarReordered": "調整側邊欄區塊順序",
+      "settingsChanged": "修改設定",
+      "imageUploaded": "上傳圖片 {name}",
+      "imageDeleted": "刪除圖片 {name}",
+      "fileUploaded": "上傳檔案 {name}",
+      "fileDeleted": "刪除檔案 {name}",
+      "categoriesChanged": "修改分類階層",
+      "mediaCleaned": "移除未使用的檔案：{count}",
+      "softwareUpdated": "更新管理後台的軟體",
+      "importStarted": "開始匯入",
+      "imported": "從 WordPress 匯入網誌"
+    },
+    "categories": {
+      "tree": "分類階層",
+      "treeHelp": "將分類拖到另一個分類上，即可成為其子分類；拖到邊緣則放在它旁邊。每一列的按鈕可以逐步完成同樣的操作。儲存後階層才會生效。在網誌上，分類頁面也會顯示其子分類中的文章。",
+      "empty": "還沒有分類。",
+      "loadFailed": "無法載入分類",
+      "posts": "文章：{count}",
+      "levelTop": "最上層",
+      "levelBelow": "第 {level} 層，位於「{parent}」之下",
+      "shift": {
+        "up": "上移",
+        "down": "下移",
+        "out": "提升一層",
+        "in": "歸入上方分類"
+      },
+      "shiftLabel": {
+        "up": "上移「{name}」",
+        "down": "下移「{name}」",
+        "out": "將「{name}」提升一層",
+        "in": "將「{name}」歸入它上方的分類"
+      },
+      "movedTop": "「{name}」現在位於最上層，第 {position} 個位置（共 {total} 個）。階層尚未儲存。",
+      "movedBelow": "「{name}」現在位於「{parent}」之下，第 {position} 個位置（共 {total} 個）。階層尚未儲存。",
+      "unsaved": "階層未儲存",
+      "save": "儲存階層",
+      "reset": "重設",
+      "clean": "階層沒有變更",
+      "commitHint": "以一次提交將階層寫入儲存庫",
+      "saved": "分類已儲存",
+      "notSaved": "分類未儲存",
+      "resetDone": "階層已恢復為上次儲存的狀態。",
+      "new": "新增分類",
+      "name": "名稱",
+      "newHelp": "新分類會放在最上層的最後。文章的分類請在文章編輯器中指定。",
+      "taken": "已經有同名的分類。",
+      "add": "新增",
+      "added": "已新增分類「{name}」。階層尚未儲存。",
+      "remove": "從階層中移除",
+      "removeLabel": "從階層中移除「{name}」",
+      "removeBlocked": "仍有文章使用這個分類（{count} 篇），因此它會留在階層中。",
+      "removed": "已移除「{name}」。階層尚未儲存。"
+    },
+    "update": {
+      "title": "軟體版本 {version} 已推出",
+      "description": "管理後台目前仍在執行舊版本。更新會以一次提交儲存，並重新建置管理後台；這需要幾分鐘，期間您可以繼續工作。",
+      "action": "更新管理後台",
+      "whatsNew": "有哪些新功能？",
+      "failed": "無法開始重新建置",
+      "failedHint": "請再試一次，或在您的主機服務上重新部署管理後台。"
+    },
+    "languages": {
+      "label": "網誌語言",
+      "write": "以{language}撰寫",
+      "saveFirst": "請先儲存文章，之後才能以其他語言撰寫。",
+      "linkedHelp": "日期沿用主要語言版本：相同的檔案名稱讓它們成為同一篇文字的多種語言版本。這裡的代稱只用於這個語言版本的網址；留空則使用主要語言的代稱。"
+    },
+    "changelog": {
+      "title": "更新紀錄",
+      "help": "軟體每個版本帶來的內容，最新的排在最前面。各條目以英文撰寫。"
+    },
+    "backup": {
+      "title": "備份",
+      "help": "將所有文章、頁面、圖片和設定打包成 ZIP 檔案下載。請保存在自己的電腦上：有了它，即使無法再存取 GitHub，您的網誌也不會遺失。",
+      "button": "下載備份",
+      "failed": "GitHub 沒有提供備份。請再試一次。"
+    },
+    "import": {
+      "title": "匯入網誌",
+      "intro": "把舊的 WordPress 網誌搬過來：包括文章、頁面、分類、標籤和圖片，並盡可能沿用原本的網址。",
+      "how": {
+        "title": "如何取得檔案",
+        "export": "在舊網誌的管理後台開啟「工具」→「匯出」，選擇「全部內容」並下載檔案。",
+        "online": "匯入完成前請讓舊網誌保持上線：檔案中只有文字，圖片要從舊網誌抓取。"
+      },
+      "choose": {
+        "label": "匯出檔案",
+        "drop": "將檔案拖到這裡，或點選以選擇",
+        "hint": "副檔名為 .xml 的檔案；如果 WordPress 將網誌分割，可能會有多個。檔案會先在您的電腦上讀取。",
+        "reading": "正在讀取檔案……"
+      },
+      "errors": {
+        "zip": "這是 ZIP 檔案。請先解壓縮，再選擇其中的 .xml 檔案。",
+        "blogger": "這是 Blogger 的匯出檔案。目前只能匯入 WordPress 網誌。",
+        "foreign": "這不是 WordPress 的匯出檔案。",
+        "incomplete": "檔案結尾不完整。請重新匯出網誌；如果仍然不行，請分別匯出文章、頁面和媒體，並在這裡選取所有檔案。",
+        "mixed": "這些檔案來自不同的網誌。請一次匯入一個網誌。",
+        "empty": "檔案中沒有任何文章或頁面。",
+        "public": "所有人都能在 GitHub 上讀取這個網誌的儲存庫，也就看得到舊網誌的草稿。請先將儲存庫改為私人。",
+        "rights": "GitHub 不允許管理後台啟動匯入。網誌的 GitHub App 需要「Contents」和「Workflows」的寫入權限。",
+        "start": "無法啟動匯入。請再試一次。"
+      },
+      "found": {
+        "title": "檔案內容",
+        "blog": "舊網誌",
+        "posts": "文章",
+        "pages": "頁面",
+        "drafts": "其中的草稿",
+        "files": "圖片與檔案"
+      },
+      "notes": {
+        "title": "注意事項",
+        "addresses": "這個網誌會沿用舊網址的格式。如果您已經在這裡發佈過文章，它們的網址也會跟著改變。",
+        "existing": "這裡原有的內容不會被覆寫。",
+        "locked": "有密碼保護的文章會變成草稿，因為這個網誌無法要求輸入密碼：{count}",
+        "comments": "不會匯入留言、使用者和選單。",
+        "images": "圖片會轉換為 AVIF，可節省大量空間。"
+      },
+      "start": "開始匯入",
+      "other": "選擇其他檔案",
+      "running": {
+        "title": "正在匯入",
+        "waiting": "GitHub 正在準備……",
+        "late": "GitHub 尚未開始。如果一直沒有動靜，請到那裡確認 Actions 是否已開啟，以及是否還有剩餘的分鐘數。",
+        "reading": "正在讀取匯出檔案……",
+        "files": "圖片與檔案：{done}/{of}",
+        "texts": "正在寫入文章和頁面……",
+        "leave": "您可以關閉這個視窗，匯入會在 GitHub 上繼續進行。全部完成之前，您的網誌維持原狀。",
+        "cancel": "取消匯入",
+        "log": "在 GitHub 上查看"
+      },
+      "done": {
+        "title": "您的舊網誌已經搬過來了",
+        "counts": "新文章：{posts}，新頁面：{pages}，圖片與檔案：{files}",
+        "missing": "無法匯入的檔案：{missing}。報告中列有清單。",
+        "skipped": "這裡原本就有、維持原狀的文章和頁面：{skipped}。報告中列有清單。",
+        "hint": "網誌正在重新建置。關閉舊網誌之前，請先檢查一下文章。",
+        "report": "開啟報告",
+        "posts": "前往文章"
+      },
+      "failed": {
+        "title": "匯入已停止",
+        "offline": "舊網誌沒有回應。請確認它能否開啟，然後繼續。",
+        "time": "GitHub 允許單次執行的時間已用完。請繼續：已匯入的內容會保留。",
+        "size": "圖片和檔案超過了單一 GitHub 儲存庫能容納的量（超過 4.5 GB）。",
+        "stuck": "匯入沒有任何進展。請按「繼續」再試一次。",
+        "error": "發生問題。GitHub 上的報告會說明原因；已匯入的內容會保留。",
+        "unchanged": "您的網誌沒有任何變動。",
+        "again": "繼續",
+        "discard": "放棄匯入"
+      }
+    },
+    "publish": {
+      "building": "您的網誌正在重新建置",
+      "buildingHint": "通常需要一到三分鐘。期間您可以繼續工作。",
+      "ready": "您的變更已上線",
+      "readyHint": "現在所有人都能看到最新內容。",
+      "reloadHint": "重新整理此頁面即可使用新版本。請先儲存您的工作。",
+      "failed": "重新建置未成功",
+      "failedHint": "您的變更已儲存，但網誌仍顯示先前的狀態。原因請見主機服務的記錄。",
+      "saved": "您的變更已儲存",
+      "silent": "主機服務不會回報進度。通常幾分鐘後所有人就能看到變更。",
+      "forbidden": "幾分鐘後所有人就能看到。若要讓這個視窗告知何時上線，您在 GitHub 上的存取憑證需要「Commit statuses: Read-only」權限。",
+      "steps": {
+        "saved": "已儲存",
+        "building": "網誌建置中",
+        "built": "網誌建置完成",
+        "online": "已上線"
+      },
+      "view": "檢視網誌",
+      "log": "主機服務記錄",
+      "reload": "重新整理",
+      "goOn": "繼續工作",
+      "show": "顯示進度",
+      "last": "上次耗時 {time}",
+      "close": "關閉"
+    }
+  }
+}

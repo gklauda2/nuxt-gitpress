@@ -87,6 +87,7 @@ export default defineNuxtConfig({
       { code: 'he', file: 'he.json' },
       { code: 'ja', file: 'ja.json' },
       { code: 'zh', file: 'zh.json' },
+      { code: 'zh-hant', file: 'zh-hant.json' },
       { code: 'ko', file: 'ko.json' },
       { code: 'ru', file: 'ru.json' },
       { code: 'uk', file: 'uk.json' },
