@@ -496,7 +496,18 @@
       "linkAddress": "Dirección del enlace",
       "linkPlaceholder": "Pega la dirección…",
       "setLink": "Insertar enlace",
-      "removeLink": "Quitar enlace"
+      "removeLink": "Quitar enlace",
+      "table": {
+        "insert": "Insertar tabla",
+        "edit": "Editar tabla",
+        "rowBefore": "Insertar fila encima",
+        "rowAfter": "Insertar fila debajo",
+        "columnBefore": "Insertar columna antes",
+        "columnAfter": "Insertar columna después",
+        "deleteRow": "Eliminar fila",
+        "deleteColumn": "Eliminar columna",
+        "deleteTable": "Eliminar tabla"
+      }
     },
     "readMore": {
       "marker": "Seguir leyendo desde aquí"

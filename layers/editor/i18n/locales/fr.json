@@ -496,7 +496,18 @@
       "linkAddress": "Adresse du lien",
       "linkPlaceholder": "Coller l’adresse…",
       "setLink": "Insérer le lien",
-      "removeLink": "Retirer le lien"
+      "removeLink": "Retirer le lien",
+      "table": {
+        "insert": "Insérer un tableau",
+        "edit": "Modifier le tableau",
+        "rowBefore": "Insérer une ligne au-dessus",
+        "rowAfter": "Insérer une ligne en dessous",
+        "columnBefore": "Insérer une colonne avant",
+        "columnAfter": "Insérer une colonne après",
+        "deleteRow": "Supprimer la ligne",
+        "deleteColumn": "Supprimer la colonne",
+        "deleteTable": "Supprimer le tableau"
+      }
     },
     "readMore": {
       "marker": "Lire la suite à partir d’ici"

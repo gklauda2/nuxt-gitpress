@@ -181,6 +181,9 @@ const textItems = computed(() => [
   }, {
     slot: 'image' as const,
     icon: 'i-lucide-image'
+  }, {
+    slot: 'table' as const,
+    icon: 'i-lucide-table'
   }, ...(props.excerptMarker
     ? [{
         slot: 'readMore' as const,
@@ -261,6 +264,10 @@ function showBubble({ editor, state }: { editor: { isEditable: boolean }, state:
         <EditorImageTools :editor="editor" />
       </template>
 
+      <template #table>
+        <EditorTableMenu :editor="editor" />
+      </template>
+
       <template #readMore>
         <UTooltip :text="t('editor.toolbar.readMore')">
           <UButton
@@ -268,7 +275,7 @@ function showBubble({ editor, state }: { editor: { isEditable: boolean }, state:
             color="neutral"
             variant="ghost"
             size="sm"
-            :disabled="editor.isActive('readMore')"
+            :disabled="editor.isActive('readMore') || editor.isActive('table')"
             :aria-label="t('editor.toolbar.readMore')"
             @click="editor.chain().focus().insertReadMore().run()"
           />

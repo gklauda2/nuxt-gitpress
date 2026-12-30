@@ -496,7 +496,18 @@
       "linkAddress": "وجهة الرابط",
       "linkPlaceholder": "الصق الرابط …",
       "setLink": "تعيين الرابط",
-      "removeLink": "إزالة الرابط"
+      "removeLink": "إزالة الرابط",
+      "table": {
+        "insert": "إدراج جدول",
+        "edit": "تحرير الجدول",
+        "rowBefore": "إدراج صف أعلاه",
+        "rowAfter": "إدراج صف أدناه",
+        "columnBefore": "إدراج عمود قبله",
+        "columnAfter": "إدراج عمود بعده",
+        "deleteRow": "حذف الصف",
+        "deleteColumn": "حذف العمود",
+        "deleteTable": "حذف الجدول"
+      }
     },
     "readMore": {
       "marker": "متابعة القراءة من هنا"

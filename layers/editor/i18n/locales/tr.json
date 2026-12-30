@@ -496,7 +496,18 @@
       "linkAddress": "Bağlantının adresi",
       "linkPlaceholder": "Adresi yapıştırın …",
       "setLink": "Bağlantı ekle",
-      "removeLink": "Bağlantıyı kaldır"
+      "removeLink": "Bağlantıyı kaldır",
+      "table": {
+        "insert": "Tablo ekle",
+        "edit": "Tabloyu düzenle",
+        "rowBefore": "Üste satır ekle",
+        "rowAfter": "Alta satır ekle",
+        "columnBefore": "Öncesine sütun ekle",
+        "columnAfter": "Sonrasına sütun ekle",
+        "deleteRow": "Satırı sil",
+        "deleteColumn": "Sütunu sil",
+        "deleteTable": "Tabloyu sil"
+      }
     },
     "readMore": {
       "marker": "Devamı buradan sonra"

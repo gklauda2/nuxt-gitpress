@@ -496,7 +496,18 @@
       "linkAddress": "링크 주소",
       "linkPlaceholder": "주소 붙여넣기 …",
       "setLink": "링크 설정",
-      "removeLink": "링크 제거"
+      "removeLink": "링크 제거",
+      "table": {
+        "insert": "표 삽입",
+        "edit": "표 편집",
+        "rowBefore": "위에 행 삽입",
+        "rowAfter": "아래에 행 삽입",
+        "columnBefore": "앞에 열 삽입",
+        "columnAfter": "뒤에 열 삽입",
+        "deleteRow": "행 삭제",
+        "deleteColumn": "열 삭제",
+        "deleteTable": "표 삭제"
+      }
     },
     "readMore": {
       "marker": "여기부터 더 읽기"

@@ -496,7 +496,18 @@
       "linkAddress": "Adres van de link",
       "linkPlaceholder": "Adres plakken …",
       "setLink": "Link instellen",
-      "removeLink": "Link verwijderen"
+      "removeLink": "Link verwijderen",
+      "table": {
+        "insert": "Tabel invoegen",
+        "edit": "Tabel bewerken",
+        "rowBefore": "Rij erboven invoegen",
+        "rowAfter": "Rij eronder invoegen",
+        "columnBefore": "Kolom ervoor invoegen",
+        "columnAfter": "Kolom erna invoegen",
+        "deleteRow": "Rij verwijderen",
+        "deleteColumn": "Kolom verwijderen",
+        "deleteTable": "Tabel verwijderen"
+      }
     },
     "readMore": {
       "marker": "Lees verder vanaf hier"

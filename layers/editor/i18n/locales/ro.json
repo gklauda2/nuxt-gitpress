@@ -496,7 +496,18 @@
       "linkAddress": "Adresa legăturii",
       "linkPlaceholder": "Lipește adresa…",
       "setLink": "Inserează legătura",
-      "removeLink": "Elimină legătura"
+      "removeLink": "Elimină legătura",
+      "table": {
+        "insert": "Inserează tabel",
+        "edit": "Editează tabelul",
+        "rowBefore": "Inserează rând deasupra",
+        "rowAfter": "Inserează rând dedesubt",
+        "columnBefore": "Inserează coloană înainte",
+        "columnAfter": "Inserează coloană după",
+        "deleteRow": "Șterge rândul",
+        "deleteColumn": "Șterge coloana",
+        "deleteTable": "Șterge tabelul"
+      }
     },
     "readMore": {
       "marker": "Citește mai departe de aici"

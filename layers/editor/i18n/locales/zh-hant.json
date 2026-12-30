@@ -496,7 +496,18 @@
       "linkAddress": "連結網址",
       "linkPlaceholder": "貼上網址……",
       "setLink": "設定連結",
-      "removeLink": "移除連結"
+      "removeLink": "移除連結",
+      "table": {
+        "insert": "插入表格",
+        "edit": "編輯表格",
+        "rowBefore": "在上方插入列",
+        "rowAfter": "在下方插入列",
+        "columnBefore": "在前面插入欄",
+        "columnAfter": "在後面插入欄",
+        "deleteRow": "刪除列",
+        "deleteColumn": "刪除欄",
+        "deleteTable": "刪除表格"
+      }
     },
     "readMore": {
       "marker": "以下為「閱讀全文」的內容"

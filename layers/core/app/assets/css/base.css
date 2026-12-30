@@ -27,6 +27,32 @@
     overflow-wrap: anywhere;
   }
 
+  /* Tables in a text: space between the columns and a line below each row, so
+     that they can be read in a theme that says nothing about them. */
+  .prose-body table {
+    margin-block: 1rem;
+  }
+
+  .prose-body :is(th, td) {
+    border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+    padding: 0.5em 0.9em;
+    text-align: start;
+    vertical-align: top;
+  }
+
+  .prose-body :is(th, td):first-child {
+    padding-inline-start: 0;
+  }
+
+  .prose-body :is(th, td):last-child {
+    padding-inline-end: 0;
+  }
+
+  /* Markdown has no table without a head; an empty one is not shown. */
+  .prose-body thead:not(:has(th:not(:empty))) {
+    display: none;
+  }
+
   /* Code is written from left to right in every language. */
   :where([dir='rtl']) :where(pre, code, kbd, samp) {
     direction: ltr;

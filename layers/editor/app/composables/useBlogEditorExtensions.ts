@@ -7,6 +7,7 @@ import { linkedImage, mediaImage } from '../tiptap-extensions/mediaImage'
 import { numericOrderedList } from '../tiptap-extensions/orderedList'
 import { imageParagraph } from '../tiptap-extensions/paragraph'
 import { readMore } from '../tiptap-extensions/readMore'
+import { tableExtensions } from '../tiptap-extensions/table'
 
 /** Extensions of the post editor: deliberately only what a blog post needs. */
 export function useBlogEditorExtensions() {
@@ -29,6 +30,7 @@ export function useBlogEditorExtensions() {
     imageParagraph,
     plainHeading,
     lineEnd,
+    ...tableExtensions,
     readMore.configure({ label: t('editor.readMore.marker'), language: locale.value }),
     // Replaces the image extension of UEditor (switched off there with `:image="false"`).
     // Inline, as Markdown has it: an image may stand inside a line of text. As

@@ -496,7 +496,18 @@
       "linkAddress": "Indirizzo del link",
       "linkPlaceholder": "Incolla l’indirizzo…",
       "setLink": "Inserisci link",
-      "removeLink": "Rimuovi link"
+      "removeLink": "Rimuovi link",
+      "table": {
+        "insert": "Inserisci tabella",
+        "edit": "Modifica tabella",
+        "rowBefore": "Inserisci riga sopra",
+        "rowAfter": "Inserisci riga sotto",
+        "columnBefore": "Inserisci colonna prima",
+        "columnAfter": "Inserisci colonna dopo",
+        "deleteRow": "Elimina riga",
+        "deleteColumn": "Elimina colonna",
+        "deleteTable": "Elimina tabella"
+      }
     },
     "readMore": {
       "marker": "Continua a leggere da qui"

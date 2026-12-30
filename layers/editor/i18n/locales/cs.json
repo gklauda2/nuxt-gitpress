@@ -496,7 +496,18 @@
       "linkAddress": "Adresa odkazu",
       "linkPlaceholder": "Vložte adresu …",
       "setLink": "Vložit odkaz",
-      "removeLink": "Odebrat odkaz"
+      "removeLink": "Odebrat odkaz",
+      "table": {
+        "insert": "Vložit tabulku",
+        "edit": "Upravit tabulku",
+        "rowBefore": "Vložit řádek nad",
+        "rowAfter": "Vložit řádek pod",
+        "columnBefore": "Vložit sloupec před",
+        "columnAfter": "Vložit sloupec za",
+        "deleteRow": "Smazat řádek",
+        "deleteColumn": "Smazat sloupec",
+        "deleteTable": "Smazat tabulku"
+      }
     },
     "readMore": {
       "marker": "Číst dál odtud"

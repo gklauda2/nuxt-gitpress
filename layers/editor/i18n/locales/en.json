@@ -496,7 +496,18 @@
       "linkAddress": "Address of the link",
       "linkPlaceholder": "Paste address …",
       "setLink": "Set link",
-      "removeLink": "Remove link"
+      "removeLink": "Remove link",
+      "table": {
+        "insert": "Insert table",
+        "edit": "Edit table",
+        "rowBefore": "Insert row above",
+        "rowAfter": "Insert row below",
+        "columnBefore": "Insert column before",
+        "columnAfter": "Insert column after",
+        "deleteRow": "Delete row",
+        "deleteColumn": "Delete column",
+        "deleteTable": "Delete table"
+      }
     },
     "readMore": {
       "marker": "Read more from here"

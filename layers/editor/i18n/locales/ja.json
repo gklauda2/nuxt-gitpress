@@ -496,7 +496,18 @@
       "linkAddress": "リンクの URL",
       "linkPlaceholder": "URL を貼り付け…",
       "setLink": "リンクを設定",
-      "removeLink": "リンクを解除"
+      "removeLink": "リンクを解除",
+      "table": {
+        "insert": "表を挿入",
+        "edit": "表を編集",
+        "rowBefore": "上に行を挿入",
+        "rowAfter": "下に行を挿入",
+        "columnBefore": "前に列を挿入",
+        "columnAfter": "後に列を挿入",
+        "deleteRow": "行を削除",
+        "deleteColumn": "列を削除",
+        "deleteTable": "表を削除"
+      }
     },
     "readMore": {
       "marker": "ここから「続きを読む」"

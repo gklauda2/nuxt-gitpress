@@ -496,7 +496,18 @@
       "linkAddress": "Adresse des Links",
       "linkPlaceholder": "Adresse einfügen …",
       "setLink": "Link setzen",
-      "removeLink": "Link entfernen"
+      "removeLink": "Link entfernen",
+      "table": {
+        "insert": "Tabelle einfügen",
+        "edit": "Tabelle bearbeiten",
+        "rowBefore": "Zeile darüber einfügen",
+        "rowAfter": "Zeile darunter einfügen",
+        "columnBefore": "Spalte davor einfügen",
+        "columnAfter": "Spalte danach einfügen",
+        "deleteRow": "Zeile löschen",
+        "deleteColumn": "Spalte löschen",
+        "deleteTable": "Tabelle löschen"
+      }
     },
     "readMore": {
       "marker": "Weiterlesen ab hier"

@@ -496,7 +496,18 @@
       "linkAddress": "כתובת הקישור",
       "linkPlaceholder": "הדבקת כתובת …",
       "setLink": "הוספת קישור",
-      "removeLink": "הסרת קישור"
+      "removeLink": "הסרת קישור",
+      "table": {
+        "insert": "הוספת טבלה",
+        "edit": "עריכת טבלה",
+        "rowBefore": "הוספת שורה מעל",
+        "rowAfter": "הוספת שורה מתחת",
+        "columnBefore": "הוספת עמודה לפני",
+        "columnAfter": "הוספת עמודה אחרי",
+        "deleteRow": "מחיקת שורה",
+        "deleteColumn": "מחיקת עמודה",
+        "deleteTable": "מחיקת טבלה"
+      }
     },
     "readMore": {
       "marker": "מכאן והלאה: המשך קריאה"

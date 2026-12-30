@@ -68,6 +68,39 @@ html:root.dark:not([data-blog-preview]) {
   border-color: var(--ui-primary);
 }
 
+/* Tables in the visual editor. A wide one scrolls in itself. */
+.ProseMirror .tableWrapper {
+  margin: 1rem 0;
+  overflow-x: auto;
+}
+
+.ProseMirror table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.ProseMirror :is(th, td) {
+  position: relative;
+  min-width: 5rem;
+  border: 1px solid var(--ui-border-accented);
+  padding: 0.375rem 0.625rem;
+  text-align: start;
+  vertical-align: top;
+}
+
+.ProseMirror th {
+  background: var(--ui-bg-elevated);
+  font-weight: 600;
+}
+
+.ProseMirror :is(th, td) p {
+  margin: 0;
+}
+
+.ProseMirror .selectedCell {
+  background: color-mix(in oklab, var(--ui-primary) 15%, transparent);
+}
+
 /* Icons that show a direction of reading turn with it. The arrows of Nuxt UI
    do so on their own. The numbered list stays: its digits would be mirrored. */
 [dir='rtl'] .iconify:is(
