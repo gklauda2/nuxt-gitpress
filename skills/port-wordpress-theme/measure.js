@@ -4,15 +4,15 @@
 (() => {
   // The first selector that finds something visible names the part.
   const PARTS = {
-    page: ['body'],
-    frame: ['#page', '.wp-site-blocks', '.site', '#__nuxt > div > div', '#__nuxt'],
+    page: ['#__nuxt > div', 'body'],
+    frame: ['#page', '.wp-site-blocks', '.site', '#wrapper', '#__nuxt > div > div', '#__nuxt'],
     header: ['#masthead', '.site-header', '#header', 'body header:not(article header)'],
     siteName: ['.site-title a', '.site-title', '#site-title a', '.header_title a', '.wp-block-site-title a', 'header a[href="/"]:not(nav a) span', 'header a[href="/"]:not(nav a)'],
     tagline: ['.site-description', '.wp-block-site-tagline', '#site-description', '.header_desc', 'header a[href="/"]:not(nav a) span + span'],
     menuLink: ['header nav a', '#site-navigation a', '#access a', '#header-menu a', '.main-navigation a'],
     menuButton: ['.menu-toggle', '.wp-block-navigation__responsive-container-open', 'header button[aria-expanded]', 'header button'],
     content: ['main', '#primary:not(.widget-area)', '#content'],
-    post: ['main article', 'article', '.wp-block-post'],
+    post: ['main article', 'article', '.hentry', '.wp-block-post'],
     postTitle: ['.entry-title a', '.entry-title', '.wp-block-post-title a', '.wp-block-post-title', 'main article h1 a', 'main article h1', 'main article h2 a', 'main article h2'],
     postDate: ['.entry-date', '.posted-on', '.wp-block-post-date', 'main article time'],
     terms: ['.cat-links a', '.taxonomy-category a', 'main article a[rel~="tag"]', 'main article a[href*="/category/"]'],
@@ -28,9 +28,9 @@
     quote: ['.entry-content blockquote', '.wp-block-post-content blockquote', 'main article .prose-body blockquote'],
     sidebar: ['#secondary', 'aside', '.widget-area', '#sidebar', '.sidebar'],
     sidebarTitle: ['.widget-title', '.widget h3', '#secondary h2', 'aside h2', 'aside h3'],
-    sidebarLink: ['.widget li a', '#secondary a', 'aside li a'],
+    sidebarLink: ['.widget li a', '#secondary a', 'aside li a', '.widget-area li a'],
     neighbours: ['.post-navigation', '.nav-single', '.wp-block-post-navigation-link', 'main nav:not(:has([data-slot="list"]))'],
-    pagination: ['.pagination', '.nav-links', '.wp-block-query-pagination', 'main [data-slot="list"]'],
+    pagination: ['.pagination', '.nav-links:not(.post-navigation *)', '.wp-block-query-pagination', 'main [data-slot="list"]'],
     footer: ['#colophon', '.site-footer', 'footer']
   }
 
@@ -38,6 +38,8 @@
   const BOXES = ['page', 'frame', 'header', 'content', 'post', 'postImage', 'sidebar', 'neighbours', 'pagination']
   // Not every match is the part that is meant.
   const FITS = {
+    // The name can be a picture; its link has no text then.
+    siteName: element => element.textContent.trim() !== '',
     postText: element => element.textContent.trim().length > 80,
     postLink: element => element.closest('p').textContent.trim().length > 80,
     sidebarLink: element => element.textContent.trim() !== '',
@@ -112,7 +114,7 @@
   for (const [name, selectors] of Object.entries(PARTS)) {
     for (const selector of selectors) {
       const found = [...document.querySelectorAll(selector)].filter(visible)
-      const element = found.find(FITS[name] ?? (() => true)) ?? (name === 'footer' ? undefined : found[0])
+      const element = found.find(FITS[name] ?? (() => true)) ?? (['footer', 'siteName'].includes(name) ? undefined : found[0])
       if (!element) continue
       parts[name] = { selector, ...measure(element, BOXES.includes(name)) }
       break

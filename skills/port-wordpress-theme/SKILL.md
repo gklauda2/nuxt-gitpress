@@ -44,7 +44,7 @@ Read, in this order:
 
 1. `<package>/README.md`, the sections “Themes” and “Creating a theme”.
 2. The theme that comes closest, both files completely. By structure: `twenty-twenty-four` one bar with name and menu, no boxes; `twenty-twelve` white sheet, name above the menu; `graphene` cards on a patterned page; `hiero` dark band, condensed headings; `mh-magazine` dark, picture beside the text; `baskerville` tiles in columns, name on the header image, sidebar at the end.
-3. In `<package>/layers/editor/assets/theme-prompt.md` the sections “The parts in `ui`”, “Rules for classes” and “Rules for readable pages”. That text is meant for an AI that answers in JSON. The rules about classes hold here just the same; the JSON does not concern you.
+3. In `<package>/layers/editor/assets/theme-prompt.md` the sections “The parts in `ui`”, “Rules for classes” and “Rules for readable pages”. That text is meant for an AI that answers in JSON. The rules about classes hold here just the same; the JSON does not concern you. Where that text calls something impossible or forbidden and this file shows how it is done, this file is right: you write files, that AI does not.
 
 ## 4. Set the theme up
 
@@ -86,9 +86,9 @@ Classes reach further than one thinks:
 - **Name on the left, menu on the right:** `header.root` as `flex flex-wrap justify-between`, `headerImage` with `basis-full`.
 - **Only on the post itself, not in a list:** `in-data-pagefind-body:` before the class, on `post.root` itself `data-pagefind-body:`.
 - **Parts without a name of their own**, such as the numbers of the pagination: `[&_[data-slot=item]]:…` on the part around them.
-- **Large pictures:** if they are wider or narrower than in the theme you started from, adjust `blog.postImageSizes` (README), or the browser loads the wrong size.
+- **Large pictures:** if they are wider or narrower than in the theme you started from, adjust `blog.postImageSizes` (README), or the browser loads the wrong size. For images in the text and in the sidebar it is `mediaSteps` in the `nuxt.config.ts` of the theme (README), as soon as the columns have other widths.
 
-Two things that are easy to miss. `before:hidden` on `menu.link` also removes the mark that shows where the keyboard is, so give the link a `focus-visible:outline-…`. And the colours of highlighted code are made for a dark ground: give `.prose-body pre` one (its comments stay a little pale even there), or let the code have the colour of the text (`.prose-body pre.shiki code span { color: inherit; }`).
+Two things that are easy to miss. `before:hidden` on `menu.link` also removes the mark that shows where the keyboard is, so give the link a `focus-visible:outline-…`. And the colours of highlighted code are made for a dark ground: let the code have the colour of the text (`.prose-body pre.shiki code span { color: inherit; }`, which most themes have already). If the original has coloured code on a dark ground, leave that rule out and check the parts of the code yourself, which `measure.js` does not do: comments stay below 4.5 : 1 on any ground, so they need a lighter colour.
 
 **A component of your own is the last resort**, for something no class can make, such as a word above the titles of the neighbouring posts. Do not change the order of parts that can be reached with the keyboard by classes alone if a component would do it properly. Copy the file from `<package>/layers/core/app/components/` to `themes/<name>/app/components/` under the same name and change as little as possible: that copy no longer receives improvements of the software. Keep its props, slots, texts from `t(…)`, `aria-…` attributes, `data-…` attributes and the links to skip or unfold things. Say at the top of the file why it exists, and tell the user.
 
@@ -112,6 +112,6 @@ Name the three most visible differences, fix them, look again. Stop when what re
 - **Other places:** a page, a category, the search, the slider if a post is featured, an image opened large (only one that is shown smaller than its file opens at all). The page for an unknown address cannot be changed by a theme. If the blog has a language written from right to left, that one as well; use `ms-`/`me-`/`ps-`/`pe-`/`start-`/`end-` instead of left and right.
 - **The build passes:** stop the server you started, then `npx gitpress generate` with the same `GITPRESS_THEME`. After it `npm run typecheck`, also with `GITPRESS_THEME`: in a blog it reports errors inside of `node_modules/nuxt-gitpress`, which are not yours; none may name a file in `themes/<name>`. Look once at the built site too (serve the folder that `generate` names): a wrong `@source` line shows only there.
 - **The picture for the choice:** `themes/<name>/screenshot.webp`, 800 × 600, of the home page in this look: a picture of the window at 1200 × 900, made smaller. `sharp` is installed with the software and writes WebP, from a script that lies in the folder of the blog.
-- **Nothing is left behind:** the sample post, pictures and measurements are gone from the blog.
+- **Nothing is left behind:** the sample post, pictures, measurements and scripts of your own are gone from the blog.
 
 Then tell the user plainly: what was taken over, what differs and why, which components of its own the theme has. The look becomes that of the blog with `theme: <name>` in `content/settings.yml` or under “Themes” in the administration; leave that step to the user, and commit only if they want it.
