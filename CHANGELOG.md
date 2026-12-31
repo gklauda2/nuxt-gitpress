@@ -2,6 +2,12 @@
 
 What changes with each version of nuxt-gitpress, the newest first.
 
+## 0.21.0 (2026-12-31)
+
+- Code, videos and the menu can be seen in all themes
+- A coding agent can port a WordPress theme to the blog
+- The Markdown source is shown in colour and can be searched
+
 ## 0.20.0 (2026-12-30)
 
 - On a phone the lists of posts and pages no longer scroll sideways
