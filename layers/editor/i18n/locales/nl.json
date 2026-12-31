@@ -246,7 +246,22 @@
         "sourceLabel": "Markdown-broncode",
         "placeholder": "Tekst schrijven …",
         "unsuited": "Deze tekst kan alleen als broncode worden bewerkt",
-        "unsuitedHint": "Hij bevat iets wat de visuele editor niet kan tonen, bijvoorbeeld HTML, en wat bij het opslaan verloren zou gaan. Het voorbeeld laat zien hoe het eruitziet."
+        "unsuitedHint": "Hij bevat iets wat de visuele editor niet kan tonen, bijvoorbeeld HTML, en wat bij het opslaan verloren zou gaan. Het voorbeeld laat zien hoe het eruitziet.",
+        "search": {
+          "find": "Zoeken",
+          "replaceWith": "Vervangen door",
+          "next": "Volgende",
+          "previous": "Vorige",
+          "replace": "Vervangen",
+          "replaceAll": "Alles vervangen",
+          "close": "Zoeken sluiten",
+          "current": "huidig resultaat",
+          "line": "op regel",
+          "replacedOne": "Vervangen op regel $",
+          "replacedAll": "$ keer vervangen",
+          "matchCase": "Hoofdlettergevoelig",
+          "deleted": "Selectie verwijderd"
+        }
       },
       "draftBadge": "Concept"
     },

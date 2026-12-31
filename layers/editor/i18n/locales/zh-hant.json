@@ -246,7 +246,22 @@
         "sourceLabel": "Markdown 原始碼",
         "placeholder": "撰寫內文……",
         "unsuited": "這段內文只能以原始碼編輯",
-        "unsuitedHint": "其中包含視覺化編輯器無法顯示的內容（例如 HTML），儲存時會遺失。實際外觀請看預覽。"
+        "unsuitedHint": "其中包含視覺化編輯器無法顯示的內容（例如 HTML），儲存時會遺失。實際外觀請看預覽。",
+        "search": {
+          "find": "尋找",
+          "replaceWith": "取代為",
+          "next": "下一個",
+          "previous": "上一個",
+          "replace": "取代",
+          "replaceAll": "全部取代",
+          "close": "關閉尋找",
+          "current": "目前相符項目",
+          "line": "所在行",
+          "replacedOne": "已在第 $ 行取代",
+          "replacedAll": "已取代 $ 處",
+          "matchCase": "區分大小寫",
+          "deleted": "已刪除選取內容"
+        }
       },
       "draftBadge": "草稿"
     },

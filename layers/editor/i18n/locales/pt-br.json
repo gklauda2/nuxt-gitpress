@@ -246,7 +246,22 @@
         "sourceLabel": "Código-fonte em Markdown",
         "placeholder": "Escreva o texto…",
         "unsuited": "Este texto só pode ser editado como código",
-        "unsuitedHint": "Ele contém algo que o editor visual não consegue mostrar, HTML por exemplo, e que se perderia ao salvar. A visualização mostra como fica."
+        "unsuitedHint": "Ele contém algo que o editor visual não consegue mostrar, HTML por exemplo, e que se perderia ao salvar. A visualização mostra como fica.",
+        "search": {
+          "find": "Localizar",
+          "replaceWith": "Substituir por",
+          "next": "Próximo",
+          "previous": "Anterior",
+          "replace": "Substituir",
+          "replaceAll": "Substituir tudo",
+          "close": "Fechar a busca",
+          "current": "resultado atual",
+          "line": "na linha",
+          "replacedOne": "Substituído na linha $",
+          "replacedAll": "Substituições: $",
+          "matchCase": "Diferenciar maiúsculas de minúsculas",
+          "deleted": "Seleção excluída"
+        }
       },
       "draftBadge": "Rascunho"
     },

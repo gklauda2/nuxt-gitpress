@@ -96,18 +96,12 @@ const ownText = computed({
       :excerpt-marker="excerptMarker"
       @unsuited="stepAside"
     />
-    <UTextarea
+    <LazyMarkdownSource
       v-else
       v-model="ownText"
-      autoresize
-      :rows="20"
-      variant="none"
-      spellcheck="false"
-      :dir="direction"
-      :lang="textLanguage"
-      :aria-label="t('editor.post.text.sourceLabel')"
-      class="w-full"
-      :ui="{ base: 'px-4 py-3 font-mono text-[13px] leading-relaxed' }"
+      :label="t('editor.post.text.sourceLabel')"
+      :direction="direction"
+      :language="textLanguage"
     />
   </div>
 </template>

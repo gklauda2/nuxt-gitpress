@@ -246,7 +246,22 @@
         "sourceLabel": "Sursă Markdown",
         "placeholder": "Scrie textul…",
         "unsuited": "Acest text poate fi editat doar ca sursă",
-        "unsuitedHint": "Conține ceva ce editorul vizual nu poate afișa, de exemplu HTML, și care s-ar pierde la salvare. Previzualizarea arată cum apare."
+        "unsuitedHint": "Conține ceva ce editorul vizual nu poate afișa, de exemplu HTML, și care s-ar pierde la salvare. Previzualizarea arată cum apare.",
+        "search": {
+          "find": "Caută",
+          "replaceWith": "Înlocuiește cu",
+          "next": "Următorul",
+          "previous": "Anteriorul",
+          "replace": "Înlocuiește",
+          "replaceAll": "Înlocuiește tot",
+          "close": "Închide căutarea",
+          "current": "rezultatul curent",
+          "line": "pe linia",
+          "replacedOne": "Înlocuit pe linia $",
+          "replacedAll": "Număr de înlocuiri: $",
+          "matchCase": "Diferențiază majusculele de minuscule",
+          "deleted": "Selecție ștearsă"
+        }
       },
       "draftBadge": "Ciornă"
     },

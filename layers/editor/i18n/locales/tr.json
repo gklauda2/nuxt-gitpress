@@ -246,7 +246,22 @@
         "sourceLabel": "Markdown kaynağı",
         "placeholder": "Metninizi yazın …",
         "unsuited": "Bu metin yalnızca kaynak olarak düzenlenebilir",
-        "unsuitedHint": "Görsel düzenleyicinin gösteremediği ve kaydederken kaybolacak bir şey içeriyor, örneğin HTML. Nasıl göründüğünü önizleme gösterir."
+        "unsuitedHint": "Görsel düzenleyicinin gösteremediği ve kaydederken kaybolacak bir şey içeriyor, örneğin HTML. Nasıl göründüğünü önizleme gösterir.",
+        "search": {
+          "find": "Bul",
+          "replaceWith": "Şununla değiştir",
+          "next": "Sonraki",
+          "previous": "Önceki",
+          "replace": "Değiştir",
+          "replaceAll": "Tümünü değiştir",
+          "close": "Aramayı kapat",
+          "current": "geçerli eşleşme",
+          "line": "satır",
+          "replacedOne": "$. satırda değiştirildi",
+          "replacedAll": "$ kez değiştirildi",
+          "matchCase": "Büyük/küçük harf duyarlı",
+          "deleted": "Seçim silindi"
+        }
       },
       "draftBadge": "Taslak"
     },

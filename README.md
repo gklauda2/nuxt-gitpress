@@ -347,7 +347,7 @@ The editor is an administration in the manner of the WordPress admin: a side men
 
 The screen for a post has two columns:
 
-- **On the left** are the details of the post and the text, either visually or as Markdown source. Both views share the same text.
+- **On the left** are the details of the post and the text, either visually or as Markdown source. Both views share the same text. The source shows headings, links, code and the components of the blog in colour and has a search of its own that also replaces (Ctrl+F).
 - **On the right** is the preview: an iframe on `/preview` that receives the current state as a message and shows it in the layout of the site, as a post page or as an entry of the list. The iframe always has the chosen width (phone 375, tablet 768, desktop 1100 pixels) and is scaled down as a whole when space is short. Only this way do the breakpoints of the theme apply as on the real device.
 - The border between the columns can be dragged (minimum width 420 pixels per column); the browser remembers the split. Below a window width of 1024 pixels there is only one column with a switch.
 - **In the header**, next to Save, are the star and the pin again. Here they are written with the next save. The field for the slider image is in the details and only shown while the post is featured; a featured post without one gets a note in the header but can be saved.

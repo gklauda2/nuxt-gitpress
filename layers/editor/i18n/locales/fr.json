@@ -246,7 +246,22 @@
         "sourceLabel": "Code source Markdown",
         "placeholder": "Écrire le texte…",
         "unsuited": "Ce texte ne peut être modifié qu’en code source",
-        "unsuitedHint": "Il contient un élément que l’éditeur visuel ne peut pas afficher, du HTML par exemple, et qui serait perdu à l’enregistrement. L’aperçu montre le rendu."
+        "unsuitedHint": "Il contient un élément que l’éditeur visuel ne peut pas afficher, du HTML par exemple, et qui serait perdu à l’enregistrement. L’aperçu montre le rendu.",
+        "search": {
+          "find": "Rechercher",
+          "replaceWith": "Remplacer par",
+          "next": "Suivant",
+          "previous": "Précédent",
+          "replace": "Remplacer",
+          "replaceAll": "Tout remplacer",
+          "close": "Fermer la recherche",
+          "current": "résultat actuel",
+          "line": "à la ligne",
+          "replacedOne": "Remplacé à la ligne $",
+          "replacedAll": "Remplacements : $",
+          "matchCase": "Respecter la casse",
+          "deleted": "Sélection supprimée"
+        }
       },
       "draftBadge": "Brouillon"
     },

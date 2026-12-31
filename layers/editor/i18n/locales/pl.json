@@ -246,7 +246,22 @@
         "sourceLabel": "Źródło w formacie Markdown",
         "placeholder": "Napisz tekst …",
         "unsuited": "Ten tekst można edytować tylko w źródle",
-        "unsuitedHint": "Zawiera coś, czego edytor wizualny nie potrafi pokazać, na przykład HTML, i co przepadłoby przy zapisie. Jak to wygląda, pokazuje podgląd."
+        "unsuitedHint": "Zawiera coś, czego edytor wizualny nie potrafi pokazać, na przykład HTML, i co przepadłoby przy zapisie. Jak to wygląda, pokazuje podgląd.",
+        "search": {
+          "find": "Znajdź",
+          "replaceWith": "Zamień na",
+          "next": "Następny",
+          "previous": "Poprzedni",
+          "replace": "Zamień",
+          "replaceAll": "Zamień wszystko",
+          "close": "Zamknij wyszukiwanie",
+          "current": "bieżący wynik",
+          "line": "w wierszu",
+          "replacedOne": "Zamieniono w wierszu $",
+          "replacedAll": "Liczba zamian: $",
+          "matchCase": "Uwzględniaj wielkość liter",
+          "deleted": "Usunięto zaznaczenie"
+        }
       },
       "draftBadge": "Szkic"
     },

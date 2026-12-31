@@ -246,7 +246,22 @@
         "sourceLabel": "Markdown-Quelltext",
         "placeholder": "Text schreiben …",
         "unsuited": "Dieser Text lässt sich nur im Quelltext bearbeiten",
-        "unsuitedHint": "Er enthält etwas, das der visuelle Editor nicht darstellen kann, zum Beispiel HTML, und das beim Speichern verloren ginge. Wie es aussieht, zeigt die Vorschau."
+        "unsuitedHint": "Er enthält etwas, das der visuelle Editor nicht darstellen kann, zum Beispiel HTML, und das beim Speichern verloren ginge. Wie es aussieht, zeigt die Vorschau.",
+        "search": {
+          "find": "Suchen",
+          "replaceWith": "Ersetzen durch",
+          "next": "Weiter",
+          "previous": "Zurück",
+          "replace": "Ersetzen",
+          "replaceAll": "Alle ersetzen",
+          "close": "Suche schließen",
+          "current": "aktueller Treffer",
+          "line": "in Zeile",
+          "replacedOne": "In Zeile $ ersetzt",
+          "replacedAll": "Ersetzungen: $",
+          "matchCase": "Groß-/Kleinschreibung beachten",
+          "deleted": "Auswahl gelöscht"
+        }
       },
       "draftBadge": "Entwurf"
     },

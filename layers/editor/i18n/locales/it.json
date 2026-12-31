@@ -246,7 +246,22 @@
         "sourceLabel": "Sorgente Markdown",
         "placeholder": "Scrivi il testo…",
         "unsuited": "Questo testo si può modificare solo come sorgente",
-        "unsuitedHint": "Contiene qualcosa che l’editor visuale non può mostrare, per esempio HTML, e che andrebbe perso al salvataggio. L’anteprima mostra come appare."
+        "unsuitedHint": "Contiene qualcosa che l’editor visuale non può mostrare, per esempio HTML, e che andrebbe perso al salvataggio. L’anteprima mostra come appare.",
+        "search": {
+          "find": "Cerca",
+          "replaceWith": "Sostituisci con",
+          "next": "Successivo",
+          "previous": "Precedente",
+          "replace": "Sostituisci",
+          "replaceAll": "Sostituisci tutto",
+          "close": "Chiudi la ricerca",
+          "current": "risultato attuale",
+          "line": "alla riga",
+          "replacedOne": "Sostituito alla riga $",
+          "replacedAll": "Sostituzioni: $",
+          "matchCase": "Distingui maiuscole/minuscole",
+          "deleted": "Selezione eliminata"
+        }
       },
       "draftBadge": "Bozza"
     },

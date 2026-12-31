@@ -246,7 +246,22 @@
         "sourceLabel": "Markdown-källkod",
         "placeholder": "Skriv text …",
         "unsuited": "Den här texten kan bara redigeras som källkod",
-        "unsuitedHint": "Den innehåller något som den visuella redigeraren inte kan visa, till exempel HTML, och som skulle gå förlorat när man sparar. Förhandsgranskningen visar hur det ser ut."
+        "unsuitedHint": "Den innehåller något som den visuella redigeraren inte kan visa, till exempel HTML, och som skulle gå förlorat när man sparar. Förhandsgranskningen visar hur det ser ut.",
+        "search": {
+          "find": "Sök",
+          "replaceWith": "Ersätt med",
+          "next": "Nästa",
+          "previous": "Föregående",
+          "replace": "Ersätt",
+          "replaceAll": "Ersätt alla",
+          "close": "Stäng sökningen",
+          "current": "aktuell träff",
+          "line": "på rad",
+          "replacedOne": "Ersatt på rad $",
+          "replacedAll": "Antal ersättningar: $",
+          "matchCase": "Skilj på versaler och gemener",
+          "deleted": "Markeringen raderad"
+        }
       },
       "draftBadge": "Utkast"
     },

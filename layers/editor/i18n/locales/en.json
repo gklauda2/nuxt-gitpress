@@ -246,7 +246,22 @@
         "sourceLabel": "Markdown source",
         "placeholder": "Write text …",
         "unsuited": "This text can only be edited as source",
-        "unsuitedHint": "It contains something the visual editor cannot show, HTML for example, and would lose on saving. The preview shows how it looks."
+        "unsuitedHint": "It contains something the visual editor cannot show, HTML for example, and would lose on saving. The preview shows how it looks.",
+        "search": {
+          "find": "Find",
+          "replaceWith": "Replace with",
+          "next": "Next",
+          "previous": "Previous",
+          "replace": "Replace",
+          "replaceAll": "Replace all",
+          "close": "Close search",
+          "current": "current match",
+          "line": "on line",
+          "replacedOne": "Replaced on line $",
+          "replacedAll": "Replacements: $",
+          "matchCase": "Match case",
+          "deleted": "Selection deleted"
+        }
       },
       "draftBadge": "Draft"
     },

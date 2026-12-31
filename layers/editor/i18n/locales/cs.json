@@ -246,7 +246,22 @@
         "sourceLabel": "Zdrojový text v Markdownu",
         "placeholder": "Napište text …",
         "unsuited": "Tento text lze upravovat jen ve zdrojovém textu",
-        "unsuitedHint": "Obsahuje něco, co vizuální editor neumí zobrazit, například HTML, a co by se při ukládání ztratilo. Jak vypadá, ukazuje náhled."
+        "unsuitedHint": "Obsahuje něco, co vizuální editor neumí zobrazit, například HTML, a co by se při ukládání ztratilo. Jak vypadá, ukazuje náhled.",
+        "search": {
+          "find": "Najít",
+          "replaceWith": "Nahradit za",
+          "next": "Další",
+          "previous": "Předchozí",
+          "replace": "Nahradit",
+          "replaceAll": "Nahradit vše",
+          "close": "Zavřít hledání",
+          "current": "aktuální výsledek",
+          "line": "na řádku",
+          "replacedOne": "Nahrazeno na řádku $",
+          "replacedAll": "Počet nahrazení: $",
+          "matchCase": "Rozlišovat velikost písmen",
+          "deleted": "Výběr smazán"
+        }
       },
       "draftBadge": "Koncept"
     },
