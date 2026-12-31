@@ -864,6 +864,13 @@
         "preview": "Tak wyglądałby twój blog",
         "save": "Zapisz motyw"
       },
+      "agent": {
+        "title": "Najłatwiej z agentem programistycznym",
+        "text": "Jeśli pracujesz z agentem programistycznym, takim jak Claude Code lub Codex, zleć mu przeniesienie motywu WordPressa: pakiet nuxt-gitpress zawiera przeznaczony właśnie do tego skill. Agent sam ogląda oryginał i porównuje z nim swój wynik. Potrzebuje bloga na twoim komputerze, z zainstalowanymi pakietami.",
+        "copy": "Kopiuj zlecenie",
+        "view": "Zobacz skill",
+        "order": "Przenieś motyw WordPressa na ten blog. Postępuj zgodnie ze skillem w {skill}. Najpierw zapytaj mnie, który to ma być motyw."
+      },
       "find": {
         "help": "Wybierz darmowy motyw WordPressa. Następnie wybrany przez ciebie czat AI, na przykład ChatGPT, Claude lub Gemini, odtworzy jego wygląd dla twojego bloga. Ty tylko kopiujesz tutaj jego odpowiedzi.",
         "label": "Szukaj motywów WordPressa",

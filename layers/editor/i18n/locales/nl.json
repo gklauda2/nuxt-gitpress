@@ -864,6 +864,13 @@
         "preview": "Zo zou je blog eruitzien",
         "save": "Thema opslaan"
       },
+      "agent": {
+        "title": "Het makkelijkst met een programmeeragent",
+        "text": "Werk je met een programmeeragent zoals Claude Code of Codex, laat die dan het WordPress-thema overzetten: het pakket nuxt-gitpress heeft daar een eigen skill voor. De agent bekijkt zelf het origineel en vergelijkt zijn resultaat ermee. Hij heeft het blog op je computer nodig, met de pakketten geïnstalleerd.",
+        "copy": "Opdracht kopiëren",
+        "view": "Skill bekijken",
+        "order": "Zet een WordPress-thema over naar dit blog. Volg de skill in {skill}. Vraag me eerst welk thema het moet worden."
+      },
       "find": {
         "help": "Kies een gratis WordPress-thema. Een AI-chat naar keuze, zoals ChatGPT, Claude of Gemini, bouwt daarna het uiterlijk ervan na voor je blog. Jij kopieert alleen de antwoorden hierheen.",
         "label": "WordPress-thema’s zoeken",

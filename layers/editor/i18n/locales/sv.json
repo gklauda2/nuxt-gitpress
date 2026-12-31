@@ -864,6 +864,13 @@
         "preview": "Så här skulle din blogg se ut",
         "save": "Spara temat"
       },
+      "agent": {
+        "title": "Enklast med en kodningsagent",
+        "text": "Om du arbetar med en kodningsagent som Claude Code eller Codex, låt den porta WordPress-temat: paketet nuxt-gitpress har en egen skill för just det. Agenten tittar själv på originalet och jämför sitt resultat med det. Den behöver bloggen på din dator, med paketen installerade.",
+        "copy": "Kopiera uppdraget",
+        "view": "Visa skillen",
+        "order": "Porta ett WordPress-tema till den här bloggen. Följ skillen i {skill}. Fråga mig först vilket tema det ska vara."
+      },
       "find": {
         "help": "Välj ett gratis WordPress-tema. En AI-chatt som du själv väljer, till exempel ChatGPT, Claude eller Gemini, bygger sedan efter utseendet för din blogg. Du kopierar bara svaren hit.",
         "label": "Sök WordPress-teman",

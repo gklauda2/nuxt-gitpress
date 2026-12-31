@@ -864,6 +864,13 @@
         "preview": "你的博客将会是这样",
         "save": "保存主题"
       },
+      "agent": {
+        "title": "用编程智能体最省事",
+        "text": "如果你在使用 Claude Code 或 Codex 之类的编程智能体，就让它来移植这个 WordPress 主题：nuxt-gitpress 软件包自带专门用于此事的 skill。智能体会自己查看原主题，并将成果与之对照。它需要博客在你的电脑上，并且已安装好依赖包。",
+        "copy": "复制请求",
+        "view": "查看 skill",
+        "order": "把一个 WordPress 主题移植到这个博客。请按照 {skill} 中的 skill 操作。先问我要移植哪个主题。"
+      },
       "find": {
         "help": "挑选一个免费的 WordPress 主题。然后由你选择的 AI 对话工具（例如 ChatGPT、Claude 或 Gemini）为你的博客重现它的外观。你只需把它的回答复制回这里。",
         "label": "搜索 WordPress 主题",

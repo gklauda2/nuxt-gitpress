@@ -864,6 +864,13 @@
         "preview": "Así se vería tu blog",
         "save": "Guardar el tema"
       },
+      "agent": {
+        "title": "Lo más fácil: con un agente de programación",
+        "text": "Si trabajas con un agente de programación como Claude Code o Codex, encárgale a él que porte el tema de WordPress: el paquete nuxt-gitpress incluye una skill precisamente para eso. El agente mira él mismo el original y compara su resultado con él. Necesita el blog en tu ordenador, con sus paquetes instalados.",
+        "copy": "Copiar el encargo",
+        "view": "Ver la skill",
+        "order": "Porta un tema de WordPress a este blog. Sigue la skill que está en {skill}. Pregúntame primero qué tema debe ser."
+      },
       "find": {
         "help": "Elige un tema gratuito de WordPress. Después, un chat de IA de tu elección, como ChatGPT, Claude o Gemini, recrea su aspecto para tu blog. Tú solo copias sus respuestas aquí.",
         "label": "Buscar temas de WordPress",

@@ -864,6 +864,13 @@
         "preview": "This is how your blog would look",
         "save": "Save the theme"
       },
+      "agent": {
+        "title": "Easiest with a coding agent",
+        "text": "If you work with a coding agent such as Claude Code or Codex, let it port the WordPress theme: the package nuxt-gitpress comes with a skill for exactly that. The agent looks at the original itself and compares its result with it. It needs the blog on your computer, with its packages installed.",
+        "copy": "Copy the request",
+        "view": "View the skill",
+        "order": "Port a WordPress theme to this blog. Follow the skill in {skill}. Ask me first which theme it should be."
+      },
       "find": {
         "help": "Choose a free WordPress theme. An AI chat of your choice, such as ChatGPT, Claude or Gemini, then rebuilds its look for your blog. You only copy its answers back here.",
         "label": "Search WordPress themes",

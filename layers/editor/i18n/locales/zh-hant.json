@@ -864,6 +864,13 @@
         "preview": "您的網誌看起來會是這樣",
         "save": "儲存佈景主題"
       },
+      "agent": {
+        "title": "用程式設計代理最省事",
+        "text": "如果您使用 Claude Code 或 Codex 之類的程式設計代理，就讓它來移植 WordPress 佈景主題：nuxt-gitpress 套件附有專為此事準備的 skill。代理會自行查看原始佈景主題，並將成果與之比對。它需要網誌位於您的電腦上，且已安裝好相依套件。",
+        "copy": "複製要求",
+        "view": "檢視 skill",
+        "order": "請把一個 WordPress 佈景主題移植到這個網誌。請依照 {skill} 中的 skill 操作。請先問我要移植哪一個佈景主題。"
+      },
       "find": {
         "help": "挑選一個免費的 WordPress 佈景主題。接著由您選擇的 AI 對話工具（例如 ChatGPT、Claude 或 Gemini）為您的網誌重現它的外觀。您只要把它的回答複製回這裡即可。",
         "label": "搜尋 WordPress 佈景主題",

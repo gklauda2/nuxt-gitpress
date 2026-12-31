@@ -864,6 +864,13 @@
         "preview": "Voici à quoi ressemblerait votre blog",
         "save": "Enregistrer le thème"
       },
+      "agent": {
+        "title": "Le plus simple : un agent de codage",
+        "text": "Si vous travaillez avec un agent de codage comme Claude Code ou Codex, confiez-lui le portage du thème WordPress : le paquet nuxt-gitpress contient un skill prévu exactement pour cela. L’agent examine lui-même l’original et y compare son résultat. Il a besoin du blog sur votre ordinateur, avec ses paquets installés.",
+        "copy": "Copier la demande",
+        "view": "Voir le skill",
+        "order": "Porte un thème WordPress sur ce blog. Suis le skill qui se trouve dans {skill}. Demande-moi d’abord de quel thème il doit s’agir."
+      },
       "find": {
         "help": "Choisissez un thème WordPress gratuit. Un chat d’IA de votre choix, comme ChatGPT, Claude ou Gemini, reproduit ensuite son apparence pour votre blog. Vous n’avez qu’à copier ses réponses ici.",
         "label": "Rechercher des thèmes WordPress",

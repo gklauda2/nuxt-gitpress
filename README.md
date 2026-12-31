@@ -617,6 +617,12 @@ The administration asks the directory of WordPress, its image service and Google
 
 A theme made this way can be turned into one to write by hand: copy the folder of the same name from `.data/themes/` over it after a build, delete `theme.json`, and adjust the first `@source` line.
 
+## A theme with a coding agent
+
+Whoever works on the repository of a blog with a coding agent such as [Claude Code](https://claude.com/claude-code) or [Codex](https://developers.openai.com/codex) can say “make my blog look like the WordPress theme Twenty Sixteen”. A skill (`skills/port-wordpress-theme/`) then leads it through the work: look at the original and measure it, start from the closest theme of the software, build, compare the two in the browser and by numbers, and check contrast, keyboard and narrow screens at the end. The result is a theme written by hand, as described in the next section, with components of its own where classes are not enough.
+
+The skill is part of the package and always fits the installed version. The blog holds only a small file that points there, in `.claude/skills/` for Claude Code and in `.agents/skills/` for Codex. A new blog has both; an older one gets them with `npx gitpress skills`.
+
 ## Creating a theme
 
 A theme is a Nuxt layer of its own with two files. It can live in this software under `themes/` or in the repository of a blog.

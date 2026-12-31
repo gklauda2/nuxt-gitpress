@@ -9,6 +9,7 @@
 //   gitpress typecheck [--admin]
 //   gitpress new <folder>          start a new blog
 //   gitpress import <export.xml> [--uploads <folder>] [--fetch] [--keep-originals] [--dry-run]
+//   gitpress skills                give this blog the skills for coding agents
 //   gitpress deploy [--project <name>] [--domain <name>] [--dry-run]
 //
 // All but `new` act on the blog in the current folder; `--dir <folder>`
@@ -30,6 +31,7 @@ const USAGE = `Usage:
   gitpress typecheck [--admin]
   gitpress new <folder>
   gitpress import <export.xml> [--uploads <folder>] [--fetch] [--keep-originals] [--dry-run]
+  gitpress skills
   gitpress deploy [--project <name>] [--domain <name>] [--dry-run]
 
 All but "new" act on the blog in the current folder (--dir <folder> for another).`
@@ -118,6 +120,20 @@ the software (docs/setup.md) goes on from there.`)
 
 if (command === 'new') {
   newBlog(args[0])
+}
+else if (command === 'skills') {
+  // For a blog from before they were part of the template.
+  const site = resolve(dir)
+  if (!existsSync(join(site, 'nuxt.config.ts'))) fail(`No blog in ${site}: nuxt.config.ts is missing.`)
+  // Claude Code looks in `.claude`, Codex and others in `.agents`.
+  for (const folder of ['.claude', '.agents']) {
+    for (const name of readdirSync(join(root, 'template', folder, 'skills'))) {
+      const target = join(site, folder, 'skills', name)
+      if (existsSync(target)) console.log(`${folder}/skills/${name} exists already and stays as it is.`)
+      else cpSync(join(root, 'template', folder, 'skills', name), target, { recursive: true })
+    }
+  }
+  console.log('The skills are in .claude/skills and .agents/skills; commit both folders with the blog.')
 }
 else if (command === 'import') {
   const tool = spawnSync(process.execPath, [join(root, 'scripts', 'import-wordpress.mjs'), resolve(dir), ...args], { stdio: 'inherit' })

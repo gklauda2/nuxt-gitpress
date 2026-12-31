@@ -864,6 +864,13 @@
         "preview": "So würde dein Blog aussehen",
         "save": "Theme speichern"
       },
+      "agent": {
+        "title": "Am einfachsten mit einem Coding-Agenten",
+        "text": "Wenn du mit einem Coding-Agenten wie Claude Code oder Codex arbeitest, gib die Portierung des WordPress-Themes am besten dort in Auftrag: Das Paket nuxt-gitpress bringt dafür einen eigenen Skill mit. Der Agent sieht sich das Original selbst an und vergleicht sein Ergebnis damit. Er braucht den Blog auf deinem Rechner, mit installierten Paketen.",
+        "copy": "Auftrag kopieren",
+        "view": "Skill ansehen",
+        "order": "Portiere ein WordPress-Theme für diesen Blog. Folge dem Skill in {skill}. Frage mich zuerst, welches Theme es sein soll."
+      },
       "find": {
         "help": "Wähle ein kostenloses WordPress-Theme. Ein KI-Chat deiner Wahl, etwa ChatGPT, Claude oder Gemini, baut sein Aussehen dann für deinen Blog nach. Du kopierst nur seine Antworten hierher zurück.",
         "label": "WordPress-Themes durchsuchen",

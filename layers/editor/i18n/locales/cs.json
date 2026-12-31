@@ -864,6 +864,13 @@
         "preview": "Takhle by váš blog vypadal",
         "save": "Uložit motiv"
       },
+      "agent": {
+        "title": "Nejsnáze s programovacím agentem",
+        "text": "Pokud pracujete s programovacím agentem, jako je Claude Code nebo Codex, nechte přenesení motivu WordPressu na něm: balíček nuxt-gitpress má přesně pro to vlastní skill. Agent si sám prohlédne originál a porovná s ním svůj výsledek. Potřebuje k tomu blog ve vašem počítači, s nainstalovanými balíčky.",
+        "copy": "Kopírovat zadání",
+        "view": "Zobrazit skill",
+        "order": "Přenes motiv WordPressu do tohoto blogu. Postupuj podle skillu v {skill}. Nejdřív se mě zeptej, který motiv to má být."
+      },
       "find": {
         "help": "Vyberte si bezplatný motiv pro WordPress. AI chat podle vaší volby, například ChatGPT, Claude nebo Gemini, pak jeho vzhled napodobí pro váš blog. Vy sem jen kopírujete jeho odpovědi.",
         "label": "Hledat motivy pro WordPress",

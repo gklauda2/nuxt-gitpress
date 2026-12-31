@@ -1,6 +1,8 @@
 <script setup lang="ts">
 // Step 1 of the theme assistant: a theme to follow, from the directory of
 // WordPress or named by hand.
+import type { ButtonProps } from '@nuxt/ui'
+
 const { assistant } = defineProps<{
   assistant: ThemeAssistant
 }>()
@@ -30,12 +32,44 @@ function pickByHand() {
   emit('chosen')
 }
 
+// The skill that comes with the package, for a coding agent in the repository of the blog.
+const SKILL = 'skills/port-wordpress-theme/SKILL.md'
+const { copyText } = useClipboardCopy()
+const agentActions = computed<ButtonProps[]>(() => [
+  {
+    label: t('editor.newTheme.agent.copy'),
+    icon: 'i-lucide-copy',
+    color: 'neutral',
+    variant: 'outline',
+    onClick: () => { void copyText(t('editor.newTheme.agent.order', { skill: `node_modules/nuxt-gitpress/${SKILL}` }), t('editor.newTheme.copied')) }
+  },
+  {
+    label: t('editor.newTheme.agent.view'),
+    trailingIcon: 'i-lucide-external-link',
+    color: 'neutral',
+    variant: 'link',
+    to: `https://github.com/gklauda2/nuxt-gitpress/blob/main/${SKILL}`,
+    target: '_blank'
+  }
+])
+
 // Pictures that do not come leave an empty space instead of a broken one.
 const without = ref(new Set<string>())
 </script>
 
 <template>
   <div class="grid gap-6">
+    <!-- Whoever has a coding agent gets further with it than with a chat. -->
+    <UAlert
+      color="neutral"
+      variant="subtle"
+      icon="i-lucide-bot"
+      class="max-w-3xl"
+      :title="t('editor.newTheme.agent.title')"
+      :description="t('editor.newTheme.agent.text')"
+      :actions="agentActions"
+    />
+
     <p class="max-w-3xl text-muted">
       {{ t('editor.newTheme.find.help') }}
     </p>

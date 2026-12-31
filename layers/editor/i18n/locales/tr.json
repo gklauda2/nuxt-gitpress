@@ -864,6 +864,13 @@
         "preview": "Blogunuz böyle görünecek",
         "save": "Temayı kaydedin"
       },
+      "agent": {
+        "title": "En kolayı bir kodlama ajanıyla",
+        "text": "Claude Code veya Codex gibi bir kodlama ajanıyla çalışıyorsanız WordPress temasını taşıma işini ona verin: nuxt-gitpress paketinde tam bunun için bir skill bulunur. Ajan özgün temaya kendisi bakar ve sonucunu onunla karşılaştırır. Bunun için blogun, paketleri yüklenmiş olarak bilgisayarınızda bulunması gerekir.",
+        "copy": "İsteği kopyala",
+        "view": "Skill’i görüntüle",
+        "order": "Bir WordPress temasını bu bloga taşıyın. {skill} konumundaki skill’i izleyin. Önce bana hangi tema olacağını sorun."
+      },
       "find": {
         "help": "Ücretsiz bir WordPress teması seçin. Ardından ChatGPT, Claude veya Gemini gibi seçtiğiniz bir yapay zekâ sohbeti, temanın görünümünü blogunuz için yeniden oluşturur. Siz yalnızca yanıtlarını kopyalayıp buraya getirirsiniz.",
         "label": "WordPress temalarında ara",
