@@ -231,8 +231,8 @@ export function usePostStore() {
 
   /**
    * Writes the draft as a commit. `stored` is the loaded version, `null` for
-   * a new post. If date or slug change, the file name changes: then the new
-   * file is created, after that the old one disappears.
+   * a new post. If date or slug change, the file name changes: the new file
+   * comes and the old one goes in that same commit.
    */
   async function savePost(draft: PostDraft, stored: StoredPost | null): Promise<StoredPost> {
     const stem = postFileStem(draft)
@@ -296,8 +296,7 @@ export function usePostStore() {
 
   /**
    * A post that got a new date or slug has a new file name. The same post in
-   * the other languages follows, so that they stay one post: one more
-   * commit or two per language that has it.
+   * the other languages follows in the same commit, so that they stay one post.
    */
   async function translationMoves(oldStem: string, draft: Pick<PostDraft, 'date' | 'slug'>): Promise<GithubFileChange[]> {
     const changes = await Promise.all(otherFiles.map(async (other) => {

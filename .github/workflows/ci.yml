@@ -45,3 +45,7 @@ jobs:
       - run: npm run generate
       - run: test -s sites/demo/.output/public/index.html
       - run: npm run build:admin
+      # The editor in a real browser, against the administration just built and
+      # a GitHub that exists only in the memory of the test.
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm run test:browser

@@ -60,6 +60,7 @@
     "build:admin": "node bin/gitpress.mjs build --admin --dir sites/demo",
     "typecheck": "node bin/gitpress.mjs typecheck --admin --dir sites/demo",
     "test": "node --test \"test/*.test.mjs\"",
+    "test:browser": "playwright test --config test/browser/playwright.config.mjs",
     "release": "node scripts/release.mjs"
   },
   "dependencies": {
@@ -105,6 +106,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
     "jiti": "^2.7.0"
   }

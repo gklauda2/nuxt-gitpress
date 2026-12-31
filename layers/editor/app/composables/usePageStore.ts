@@ -60,8 +60,8 @@ export function usePageStore() {
 
   /**
    * Writes the draft as a commit. `stored` is the loaded version, `null` for
-   * a new page. If the slug changed, the file moves: the new one is created,
-   * after that the old one disappears.
+   * a new page. If the slug changed, the file moves: the new one comes
+   * and the old one goes in that same commit.
    */
   async function savePage(draft: PageDraft, stored: StoredFile | null): Promise<StoredFile> {
     // The same page in the other languages keeps the same file name: a
