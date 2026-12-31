@@ -49,6 +49,8 @@ test('a table is inserted, filled and gets a row', async ({ page, editor }) => {
   await editor.open('Before')
   await editor.typeAtEnd('')
   await editor.tool('Insert table').click()
+  // The cursor returns to the text a moment after the click.
+  await expect(editor.text).toBeFocused()
   for (const word of ['A', 'B', '1', '2', '3', '4']) {
     await page.keyboard.type(word)
     if (word !== '4') await page.keyboard.press('Tab')

@@ -23,7 +23,7 @@ function freePort() {
   return new Promise((resolve, reject) => {
     const probe = createServer()
     probe.once('error', reject)
-    probe.listen(0, '127.0.0.1', () => {
+    probe.listen(0, 'localhost', () => {
       const { port } = probe.address()
       probe.close(() => resolve(port))
     })
@@ -62,13 +62,16 @@ async function startAdministration(github) {
     server.kill()
   })
 
+  let last
   for (const end = Date.now() + 30_000; Date.now() < end;) {
     if (ended()) break
-    if (await fetch(`${address}/api/editor`).then(answer => answer.ok, () => false)) return { address, stop }
+    // One request that gets stuck must not use up all the time.
+    last = await fetch(`${address}/api/editor`, { signal: AbortSignal.timeout(5000) }).then(answer => answer.status, error => String(error.cause ?? error))
+    if (last === 200) return { address, stop }
     await new Promise(resolve => setTimeout(resolve, 100))
   }
   await stop()
-  throw new Error(`The administration did not start.\n${output}`)
+  throw new Error(`The administration did not start (${last}).\n${output}`)
 }
 
 export const test = base.extend({
@@ -136,6 +139,10 @@ export const test = base.extend({
       /** Waits until the browser keeps a copy of the draft that holds these words. */
       async kept(words) {
         await expect.poll(() => page.evaluate(wanted => Object.values(localStorage).some(value => value.includes(wanted)), words), { message: 'copy in the browser' }).toBe(true)
+      },
+      /** The source says exactly this. For short texts: a long one is drawn only as far as it can be seen. */
+      async reads(words) {
+        await expect.poll(() => editor.source.locator('.cm-line').allTextContents().then(lines => lines.join('\n')), { message: 'source' }).toBe(words)
       },
       /** Types behind the text of the last paragraph. */
       async typeAtEnd(words) {
