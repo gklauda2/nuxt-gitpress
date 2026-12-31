@@ -49,7 +49,7 @@ export default defineAppConfig({
         root: 'gap-0',
         list: 'gap-x-7',
         item: 'py-0',
-        link: 'gap-0 rounded-none px-0 py-1.5 text-base font-normal text-ink before:hidden hover:underline data-[active]:underline aria-[current=page]:underline underline-offset-4'
+        link: 'gap-0 rounded-none px-0 py-1.5 text-base font-normal text-ink before:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current focus-visible:outline-solid hover:underline data-[active]:underline aria-[current=page]:underline underline-offset-4'
       },
 
       // UBlogPost: a post, in a list and on its own.

@@ -169,6 +169,16 @@
   height: auto;
 }
 
+.prose-body pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* The colours of highlighted code are made for a dark ground. */
+.prose-body pre.shiki code span {
+  color: inherit;
+}
+
 .prose-body hr {
   margin: 2em 0;
   border-color: var(--color-line);

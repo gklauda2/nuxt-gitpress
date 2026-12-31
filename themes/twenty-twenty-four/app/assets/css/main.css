@@ -39,6 +39,10 @@
   --color-link: #111111;
   --color-accent: #b84a26;
 
+  /* What the software sets on a dark ground: the link that skips the menu, a video before it loads */
+  --color-bar: #111111;
+  --color-bar-ink: #f9f9f9;
+
   /* Measures */
   --container-frame: 76rem;
   --spacing-thumb: 11rem;
