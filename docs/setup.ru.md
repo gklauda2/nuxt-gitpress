@@ -2,7 +2,7 @@
 
 От пустого места до работающего блога с собственной панелью управления.
 
-На других языках: [English](setup.md) · [Deutsch](setup.de.md) · [Français](setup.fr.md) · [Italiano](setup.it.md) · [Español](setup.es.md) · [Nederlands](setup.nl.md) · [Polski](setup.pl.md) · [Português](setup.pt.md) · [Português (Brasil)](setup.pt-br.md) · [Svenska](setup.sv.md) · [Čeština](setup.cs.md) · [العربية](setup.ar.md) · [Türkçe](setup.tr.md) · [Română](setup.ro.md) · [עברית](setup.he.md) · [日本語](setup.ja.md) · [简体中文](setup.zh.md) · [繁體中文](setup.zh-hant.md) · [한국어](setup.ko.md) · [Українська](setup.uk.md). Английскую и немецкую версии ведёт автор; остальные — машинные переводы, которые ещё не проверял носитель языка. Если они расходятся, верен английский файл.
+На других языках: [English](setup.md) · [Deutsch](setup.de.md) · [Français](setup.fr.md) · [Italiano](setup.it.md) · [Español](setup.es.md) · [Nederlands](setup.nl.md) · [Polski](setup.pl.md) · [Português](setup.pt.md) · [Português (Brasil)](setup.pt-br.md) · [Svenska](setup.sv.md) · [Čeština](setup.cs.md) · [العربية](setup.ar.md) · [Türkçe](setup.tr.md) · [Română](setup.ro.md) · [עברית](setup.he.md) · [日本語](setup.ja.md) · [简体中文](setup.zh.md) · [繁體中文](setup.zh-hant.md) · [한국어](setup.ko.md) · [Українська](setup.uk.md) · [Ελληνικά](setup.el.md). Английскую и немецкую версии ведёт автор; остальные — машинные переводы, которые ещё не проверял носитель языка. Если они расходятся, верен английский файл.
 
 В итоге у вас будет:
 

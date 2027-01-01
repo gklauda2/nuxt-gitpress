@@ -2,7 +2,7 @@
 
 從零開始，直到擁有一個附帶專屬管理後台、正常運作的網誌。
 
-其他語言：[English](setup.md) · [Deutsch](setup.de.md) · [Français](setup.fr.md) · [Italiano](setup.it.md) · [Español](setup.es.md) · [Nederlands](setup.nl.md) · [Polski](setup.pl.md) · [Português](setup.pt.md) · [Português (Brasil)](setup.pt-br.md) · [Svenska](setup.sv.md) · [Čeština](setup.cs.md) · [العربية](setup.ar.md) · [Türkçe](setup.tr.md) · [Română](setup.ro.md) · [עברית](setup.he.md) · [日本語](setup.ja.md) · [简体中文](setup.zh.md) · [한국어](setup.ko.md) · [Русский](setup.ru.md) · [Українська](setup.uk.md)。英文版和德文版由作者維護；其他版本是機器翻譯，尚未經過母語人士校閱。內容如有出入，以英文版為準。
+其他語言：[English](setup.md) · [Deutsch](setup.de.md) · [Français](setup.fr.md) · [Italiano](setup.it.md) · [Español](setup.es.md) · [Nederlands](setup.nl.md) · [Polski](setup.pl.md) · [Português](setup.pt.md) · [Português (Brasil)](setup.pt-br.md) · [Svenska](setup.sv.md) · [Čeština](setup.cs.md) · [العربية](setup.ar.md) · [Türkçe](setup.tr.md) · [Română](setup.ro.md) · [עברית](setup.he.md) · [日本語](setup.ja.md) · [简体中文](setup.zh.md) · [한국어](setup.ko.md) · [Русский](setup.ru.md) · [Українська](setup.uk.md) · [Ελληνικά](setup.el.md)。英文版和德文版由作者維護；其他版本是機器翻譯，尚未經過母語人士校閱。內容如有出入，以英文版為準。
 
 完成後您會擁有：
 

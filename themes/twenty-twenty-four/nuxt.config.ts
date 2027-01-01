@@ -10,11 +10,11 @@ export default defineNuxtConfig({
 
   // Every page names its fonts in its head. Without a limit that is every
   // weight and every script of both families; used are regular, medium and
-  // semibold.
+  // semibold. A browser fetches the Greek letters only where there are some.
   fonts: {
     defaults: {
       weights: [400, 500, 600],
-      subsets: ['latin', 'latin-ext']
+      subsets: ['latin', 'latin-ext', 'greek']
     }
   }
 })

@@ -40,6 +40,7 @@ const LOCALES = [
   { code: 'ko', language: 'ko-KR', name: '한국어', file: 'ko.json' },
   { code: 'ru', language: 'ru-RU', name: 'Русский', file: 'ru.json' },
   { code: 'uk', language: 'uk-UA', name: 'Українська', file: 'uk.json' },
+  { code: 'el', language: 'el-GR', name: 'Ελληνικά', file: 'el.json' },
   // For the administration only: a blog is written in `pt`.
   { code: 'pt-br', language: 'pt-BR', name: 'Português (Brasil)', file: 'pt-br.json' }
 ]
