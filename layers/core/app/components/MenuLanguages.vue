@@ -4,13 +4,16 @@
 // languages follows the whole text, so the switch would be out of reach
 // there. The entries look like those of the menu; a line sets them apart.
 // The menu is made when a reader opens it, so each entry leads to this very
-// page where it exists in the language.
+// page where it exists in the language. A few languages stand there openly;
+// more of them fold into one entry, so that they do not fill the menu.
+const MOST_LISTED = 4
+
 const { blog } = useAppConfig()
 const { t } = useI18n()
 const links = useLanguageLinks()
 const { remember } = useLanguageChoice()
 
-const items = computed(() => links.value.map(link => ({
+const languages = computed(() => links.value.map(link => ({
   label: link.name,
   to: link.to,
   // The address already names its language. Left alone, the link would put
@@ -20,6 +23,9 @@ const items = computed(() => links.value.map(link => ({
   hreflang: link.code,
   onSelect: () => remember(link.code)
 })))
+const items = computed(() => languages.value.length > MOST_LISTED
+  ? [{ label: t('language.label'), children: languages.value }]
+  : languages.value)
 </script>
 
 <template>

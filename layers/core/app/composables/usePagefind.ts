@@ -7,6 +7,9 @@ export interface SearchHit {
   title: string
   /** The passage around the word, as plain text. */
   excerpt: string
+  /** Title and passage with the found words in `<mark>`, as HTML. */
+  titleHtml: string
+  excerptHtml: string
   kind: 'post' | 'page'
   /** File name of a post (`posts/<date>-<slug>`), as the index carries it. */
   stem?: string
@@ -23,18 +26,6 @@ interface PagefindModule {
 }
 
 const RESULT_LIMIT = 12
-
-// The excerpt comes as HTML: escaped text with the hit in `<mark>`. The
-// search window shows text.
-function plainText(html: string): string {
-  return html
-    .replace(/<\/?mark>/g, '')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, '\'')
-    .replace(/&amp;/g, '&')
-}
 
 /**
  * Full-text search over the pages of the built site (Pagefind, see
@@ -81,7 +72,9 @@ export function usePagefind(base: MaybeRefOrGetter<string | undefined> = '') {
       // An index of another address names its pages with that address.
       url: new URL(page.url, 'http://localhost').pathname,
       title: page.meta.title ?? page.url,
-      excerpt: plainText(page.excerpt),
+      excerpt: plainExcerpt(page.excerpt),
+      titleHtml: markedTitle(page.meta.title ?? page.url, term),
+      excerptHtml: markedExcerpt(page.excerpt, term),
       kind: page.meta.kind === 'page' ? 'page' : 'post',
       stem: page.meta.stem
     }))

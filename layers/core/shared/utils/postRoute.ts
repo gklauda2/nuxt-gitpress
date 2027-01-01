@@ -74,6 +74,12 @@ export function termPagePath(kind: 'category' | 'tag', term: string, page: numbe
   return page <= 1 ? termPath(kind, term) : `${termPath(kind, term)}page/${page}/`
 }
 
+/** Whether two addresses are different pages of one list. */
+export function isSameList(one: string, other: string): boolean {
+  const list = (path: string) => path.replace(/\/?$/, '/').replace(/\/page\/\d+\/$/, '/')
+  return one.replace(/\/$/, '') !== other.replace(/\/$/, '') && list(one) === list(other)
+}
+
 /** `"3"` → 3; anything that is not a whole number from `min` → undefined. */
 export function pageParam(value: unknown, min = 1): number | undefined {
   const page = typeof value === 'string' && /^\d+$/.test(value) ? Number(value) : Number.NaN

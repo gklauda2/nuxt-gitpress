@@ -77,7 +77,7 @@ const groups = computed(() => [
     ignoreFilter: true,
     items: hits.value.flatMap((hit) => {
       const to = editorPath(hit)
-      return to ? [{ id: hit.url, label: hit.title, suffix: hit.excerpt, icon: hit.kind === 'page' ? 'i-lucide-file' : 'i-lucide-file-text', to }] : []
+      return to ? [{ id: hit.url, label: hit.title, labelHtml: hit.titleHtml, suffix: hit.excerpt, suffixHtml: hit.excerptHtml, icon: hit.kind === 'page' ? 'i-lucide-file' : 'i-lucide-file-text', to }] : []
     })
   },
   {

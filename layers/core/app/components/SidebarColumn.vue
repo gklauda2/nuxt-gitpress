@@ -6,7 +6,8 @@ const { blog } = useAppConfig()
 const language = useContentLanguage().value
 
 // The sidebar shows this many boxes on narrow screens before
-// "Show more" unfolds the rest.
+// "Show more" unfolds the rest. The search does not count: on narrow screens
+// it is in the menu (`MenuSearch`).
 const MOBILE_VISIBLE_BOXES = 3
 
 // Fields the boxes need. The raw text (`rawbody`) is left out on purpose: it
@@ -22,19 +23,21 @@ const { data: boxes } = await useAsyncData(`sidebar-${language}`, async () =>
 const shown = computed(() => (boxes.value ?? []).filter(box => isMultilingual || box.kind !== 'languages'))
 
 const expanded = ref(false)
+const foldable = computed(() => shown.value.filter(box => box.kind !== 'search'))
+const notOnNarrow = (box: SidebarCollectionItem) => box.kind === 'search' || (!expanded.value && foldable.value.indexOf(box) >= MOBILE_VISIBLE_BOXES)
 </script>
 
 <template>
   <aside :aria-label="$t('sidebar.label')">
     <SidebarBox
-      v-for="(box, index) in shown"
+      v-for="box in shown"
       :key="box.id"
       :box="box"
-      :class="{ 'max-md:hidden': index >= MOBILE_VISIBLE_BOXES && !expanded }"
+      :class="{ 'max-md:hidden': notOnNarrow(box) }"
     />
 
     <button
-      v-if="shown.length > MOBILE_VISIBLE_BOXES && !expanded"
+      v-if="foldable.length > MOBILE_VISIBLE_BOXES && !expanded"
       type="button"
       :class="blog.ui.sidebar.more"
       @click="expanded = true"

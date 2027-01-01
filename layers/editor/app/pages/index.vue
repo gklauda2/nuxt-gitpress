@@ -30,6 +30,12 @@ watch(entries, (found) => {
 const page = ref(1)
 const pageEntries = computed(() => entries.value.slice((page.value - 1) * PAGE_SIZE, page.value * PAGE_SIZE))
 
+// The next page begins at the top, not where the buttons are.
+function toTop() {
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  table.value?.scrollIntoView({ block: 'start', behavior: still ? 'auto' : 'smooth' })
+}
+
 const reading = ref(false)
 const readError = ref<Error>()
 let readRun = 0
@@ -128,13 +134,13 @@ async function confirmDelete() {
   const index = visible.value.findIndex(entry => entry.stem === post.stem)
   try {
     await store.deletePost(post.stored, nameOf(post))
+    stray.drop(post.stem)
     entries.value = entries.value.filter(entry => entry.stem !== post.stem)
     posts.delete(post.stem)
     deleteOpen.value = false
     // The toast is a live region: it also tells a screen reader that the post is gone.
     toast.add({ title: t('editor.posts.deleted', { title: nameOf(post) }), description: afterSaving(!post.isDraft), color: 'success', icon: 'i-lucide-check' })
     // The row with the focus is gone: go on at the one that took its place.
-    stray.drop(post.stem)
     await nextTick()
     focusAfterRemoval(table.value, '[data-row-link]', index, document.getElementById('admin-new-post'))
   } catch (error) {
@@ -181,7 +187,10 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.posts'
         class="w-full max-w-sm"
       />
 
-      <div ref="table">
+      <div
+        ref="table"
+        class="scroll-mt-20"
+      >
         <UTable
           :data="visible"
           :columns="columns"
@@ -269,6 +278,7 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: t('editor.common.posts'
         :total="entries.length"
         :items-per-page="PAGE_SIZE"
         class="flex justify-center"
+        @update:page="toTop"
       />
     </template>
 

@@ -81,6 +81,8 @@ export default defineAppConfig({
       heading: {} as Record<string, string>,
       list: { posts: '', empty: '', pagination: '' },
       sidebar: {} as Record<string, string>,
+      // The search in the menu of a small screen, above its entries.
+      menuSearch: 'mb-3',
       // A blog in several languages: the offer to a reader whose browser asks
       // for another language. It has a plain look of its own, so that a theme
       // written for one language works unchanged.

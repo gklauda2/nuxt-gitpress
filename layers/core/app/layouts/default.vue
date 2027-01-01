@@ -77,10 +77,8 @@ provide(IMAGE_VIEWER, (images, index = 0) => {
       <SiteFooter />
     </div>
 
-    <!-- The search window; the button in the sidebar and the shortcut open it. -->
-    <ClientOnly>
-      <SiteSearch />
-    </ClientOnly>
+    <!-- The search window; the buttons in the sidebar and the menu open it, and the shortcut. -->
+    <SiteSearch :key="`search-${contentLanguage}`" />
 
     <ClientOnly v-if="isMultilingual">
       <LanguageOffer />

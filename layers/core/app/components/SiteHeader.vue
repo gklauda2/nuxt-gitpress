@@ -86,6 +86,7 @@ const channels = computed(() => blog.ui.headerChannels ? settings.value.channels
     </template>
 
     <template #body>
+      <MenuSearch />
       <UNavigationMenu
         :items="items"
         orientation="vertical"
