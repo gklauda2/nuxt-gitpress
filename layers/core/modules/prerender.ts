@@ -55,6 +55,20 @@ export default defineNuxtModule({
         route.skip = true
       })
 
+      // Nuxt lists the pages that carry their data with them by their names, and
+      // looks for the encoded address in that list: a category named お知らせ
+      // is never found, and the browser fetches the whole content instead. So
+      // the list, written right after this, gets both forms.
+      nitro.hooks.hook('rollup:before', () => {
+        const routes = nitro._prerenderedRoutes ?? []
+        for (const route of [...routes]) {
+          if (route.error || route.route.includes('%') || !route.route.endsWith('/_payload.json')) continue
+          const encoded = encodeURI(route.route)
+          // Without its file: there is none of that name to be delivered.
+          if (encoded !== route.route) routes.push({ route: encoded })
+        }
+      })
+
       // The search index. Pagefind reads the written pages and puts its index
       // next to them, cut into small files: a search loads the few that
       // belong to the word, however large the archive grows. Only what is
