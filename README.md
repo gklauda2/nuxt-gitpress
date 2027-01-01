@@ -559,6 +559,14 @@ The build writes a feed (RSS 2.0) with the full text of the 20 newest posts: `/f
 
 The text comes from the tree Nuxt Content keeps of a post (`shared/utils/feed.ts`): addresses become full ones, recordings stay playable, a player of another site becomes a link, and scripts and styles are left out.
 
+## Sitemap
+
+The build lists the pages of the site for search engines in `/sitemap.xml`: the home pages, all posts, pages, categories and tags, in every language (`modules/sitemap.ts`). `/robots.txt` allows everything and says where the sitemap is. Drafts, redirects, further pages of a list, short addresses, the search and whatever lies under `/admin/` are not in it.
+
+- Like a feed, both need the address of the site: `url` in the settings, or the address Vercel gives the project. Without either there are none.
+- A file of the same name in `public/` takes the place of the one from the build.
+- No entry has a date of its last change: the software only knows when a post was published.
+
 ## Markdown for AI agents
 
 A program that reads a page on behalf of someone needs the text and none of what a page has around it. The build therefore writes every post and every page a second time as Markdown (`modules/markdown-pages.ts`): `/12/my-post/` is also `/12/my-post.md`, with title, description, date, address, categories and tags in its head. `/index.md` (`/de.md` for another language) lists all pages and posts of the language.
