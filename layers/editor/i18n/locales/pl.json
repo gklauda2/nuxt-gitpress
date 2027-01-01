@@ -199,7 +199,7 @@
       "restore": {
         "title": "Znaleziono niezapisane zmiany",
         "description": "Stan z {date}, przechowywany w tej przeglądarce.",
-        "outdated": "Stan z {date}, przechowywany w tej przeglądarce. Zapisana wersja została od tego czasu zmieniona: przywrócenie zastąpi ją tym starszym tekstem.",
+        "outdated": "Stan z {date}, przechowywany w tej przeglądarce. Zapisana wersja została od tego czasu zmieniona: przywrócenie połączy obie wersje.",
         "restore": "Przywróć",
         "discard": "Odrzuć"
       },
@@ -314,6 +314,41 @@
       "confirmRestore": "Są niezapisane zmiany. Zastąpić je tą wersją?",
       "restored": "Wersja z {date} jest w edytorze",
       "restoredHint": "Nic nie zostało jeszcze zapisane. Adres, data i status szkicu pozostają bez zmian."
+    },
+    "lock": {
+      "held": "{name} właśnie to edytuje",
+      "heldHint": "Możesz to obejrzeć albo przejąć edycję. {name} nie będzie już wtedy mieć możliwości zapisu tutaj; to, co jeszcze niezapisane, zostanie w tamtej przeglądarce.",
+      "heldSelf": "Masz to otwarte w innym oknie",
+      "heldSelfHint": "Możesz to obejrzeć albo pracować dalej tutaj. Drugie okno nie będzie już mogło zapisywać; to, co tam niezapisane, zostanie w tamtej przeglądarce.",
+      "lost": "{name} przejmuje edycję",
+      "lostSelf": "Edytujesz to teraz w innym oknie",
+      "lostHint": "Tutaj nie można już nic zapisać. Twoje niezapisane zmiany zostają w tej przeglądarce.",
+      "free": "Nikt inny już tego nie edytuje",
+      "freeHint": "Możesz tu pracować dalej. To, co w międzyczasie zapisano, zostanie tu wczytane.",
+      "take": "Przejmij",
+      "look": "Tylko podgląd",
+      "back": "Wróć do listy",
+      "noSaving": "Ktoś inny to edytuje: tutaj nie można nic zapisać.",
+      "failed": "Nie udało się przejąć edycji"
+    },
+    "merge": {
+      "title": "Obie wersje zmieniają te same miejsca",
+      "hint": "W międzyczasie ktoś inny zapisał zmiany. Cała reszta jest już połączona; wybierz, co ma zostać w każdym z tych miejsc. Nic nie zostało jeszcze zapisane.",
+      "mine": "Moja wersja",
+      "theirs": "Zapisana wersja",
+      "both": "Obie",
+      "keep": "Zachowaj",
+      "apply": "Zastosuj",
+      "open": "Najpierw wybierz, co ma zostać w każdym miejscu.",
+      "done": "Obie wersje są połączone",
+      "doneHint": "W międzyczasie ktoś inny zapisał zmiany. Tamte i Twoje zmiany są teraz w edytorze: przejrzyj całość, a potem zapisz.",
+      "newer": "Nie zapisano: istnieje nowsza wersja",
+      "newerHint": "W międzyczasie ktoś inny zapisał zmiany. Ta nowsza wersja jest teraz w edytorze: przejrzyj ją i spróbuj ponownie.",
+      "gone": "Tego już nie ma",
+      "goneHint": "Ktoś inny to usunął. Twój tekst jest nadal w edytorze; po zapisaniu zostanie utworzony na nowo jako szkic.",
+      "copy": "Przywrócona kopia",
+      "screen": "W edytorze",
+      "copyHint": "Cała reszta jest już połączona; wybierz, co ma zostać w każdym z tych miejsc. Nic nie zostało jeszcze zapisane."
     },
     "sidebar": {
       "area": "Panel boczny",

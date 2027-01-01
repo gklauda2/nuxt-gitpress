@@ -199,7 +199,7 @@
       "restore": {
         "title": "Niet-opgeslagen wijzigingen gevonden",
         "description": "Versie van {date}, bewaard in deze browser.",
-        "outdated": "Versie van {date}, bewaard in deze browser. De opgeslagen versie is sindsdien gewijzigd: herstellen zet deze oudere tekst ervoor in de plaats.",
+        "outdated": "Versie van {date}, bewaard in deze browser. De opgeslagen versie is sindsdien gewijzigd: herstellen voegt beide samen.",
         "restore": "Herstellen",
         "discard": "Verwerpen"
       },
@@ -314,6 +314,41 @@
       "confirmRestore": "Er zijn niet-opgeslagen wijzigingen. Vervangen door deze versie?",
       "restored": "De versie van {date} staat in de editor",
       "restoredHint": "Er is nog niets opgeslagen. Adres, datum en conceptstatus blijven zoals ze zijn."
+    },
+    "lock": {
+      "held": "{name} is dit nu aan het bewerken",
+      "heldHint": "Je kunt het bekijken of overnemen. Daarna kan {name} hier niet meer opslaan; wat nog niet is opgeslagen, blijft in de browser van {name} bewaard.",
+      "heldSelf": "Je hebt dit in een ander venster open",
+      "heldSelfHint": "Je kunt het bekijken of hier verdergaan. Daarna kan het andere venster niet meer opslaan; wat daar niet is opgeslagen, blijft in die browser bewaard.",
+      "lost": "{name} heeft het overgenomen",
+      "lostSelf": "Je bewerkt dit nu in een ander venster",
+      "lostHint": "Hier kan niets meer worden opgeslagen. Je niet-opgeslagen wijzigingen blijven in deze browser bewaard.",
+      "free": "Niemand anders bewerkt dit nog",
+      "freeHint": "Je kunt hier verdergaan. Wat intussen is opgeslagen, wordt hier geladen.",
+      "take": "Overnemen",
+      "look": "Alleen bekijken",
+      "back": "Terug naar de lijst",
+      "noSaving": "Iemand anders bewerkt dit: hier kan niets worden opgeslagen.",
+      "failed": "Overnemen is niet gelukt"
+    },
+    "merge": {
+      "title": "Beide versies hebben dezelfde plekken gewijzigd",
+      "hint": "Iemand anders heeft dit intussen opgeslagen. Al het andere is al samengevoegd; kies wat er op elk van deze plekken moet blijven. Er is nog niets opgeslagen.",
+      "mine": "Mijn versie",
+      "theirs": "Opgeslagen versie",
+      "both": "Beide",
+      "keep": "Behouden",
+      "apply": "Toepassen",
+      "open": "Kies eerst voor elke plek wat er moet blijven.",
+      "done": "Beide versies zijn samengevoegd",
+      "doneHint": "Iemand anders heeft dit intussen opgeslagen. Die wijzigingen en de jouwe staan nu in de editor: kijk het na en sla dan op.",
+      "newer": "Niets opgeslagen: er is een nieuwere versie",
+      "newerHint": "Iemand anders heeft dit intussen opgeslagen. Die versie staat nu in de editor: kijk die na en probeer het dan opnieuw.",
+      "gone": "Dit bestaat niet meer",
+      "goneHint": "Iemand anders heeft het verwijderd. Je tekst staat nog in de editor; als je opslaat, wordt die opnieuw aangemaakt als concept.",
+      "copy": "Herstelde kopie",
+      "screen": "In de editor",
+      "copyHint": "Al het andere is al samengevoegd; kies wat er op elk van deze plekken moet blijven. Er is nog niets opgeslagen."
     },
     "sidebar": {
       "area": "Zijbalk",

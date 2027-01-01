@@ -68,7 +68,7 @@ export function useContentRepo() {
         throw new Error(t('editor.errors.sessionExpired'))
       }
       if (error.status === 409 || error.status === 422) {
-        throw new Error(t('editor.errors.conflict'))
+        throw new ConflictError(t('editor.errors.conflict'))
       }
       if (error.status === 403 || error.status === 404) {
         throw new Error(t('editor.errors.forbidden'))
@@ -91,6 +91,7 @@ export function useContentRepo() {
 export function useContentFiles(dir: string, language?: string) {
   const { contentDir, canSave, target, client, guard } = useContentRepo()
   const editing = useEditingLanguage()
+  const { t } = useNuxtApp().$i18n
 
   const root = `${contentDir}/${editing.dirOf(dir, language ?? editing.code)}`
   const filePath = (stem: string) => `${root}/${stem}.md`
@@ -148,6 +149,28 @@ export function useContentFiles(dir: string, language?: string) {
   }
 
   /**
+   * The file that is no longer there, under the name somebody gave it; `null`
+   * if it was deleted, `undefined` if the history does not say which.
+   */
+  async function follow(stem: string): Promise<StoredFile | null | undefined> {
+    let name = stem
+    // It may have been renamed more than once.
+    for (let times = 0; times < 5; times++) {
+      const next = await guard(async () => {
+        const api = client()
+        const last = (await api.listFileCommits(target.value, filePath(name), target.value.branch, 1)).commits[0]
+        if (!last || last.sha || (last.files ?? Infinity) > RENAME_MAX_FILES) return undefined
+        return nextPath((await api.getCommitFiles(target.value, last.oid)).files, filePath(name))
+      })
+      if (typeof next !== 'string') return next
+      name = next.slice(root.length + 1, -3)
+      const file = await load(name)
+      if (file) return file
+    }
+    return undefined
+  }
+
+  /**
    * What a rename changes in this folder: the file under its new name, and
    * the old one gone. For a commit that moves the same file in several
    * languages at once. Throws `exists` if the new name is taken.
@@ -158,6 +181,17 @@ export function useContentFiles(dir: string, language?: string) {
       { path: filePath(stem), text: raw },
       { path: filePath(stored.stem), text: '', remove: true, expectedSha: stored.sha }
     ]
+  }
+
+  /** One file as one commit. A file that is gone by now is a conflict, not a missing right. */
+  async function put(stem: string, raw: string, message: string, sha?: string): Promise<string> {
+    const api = client()
+    try {
+      return await api.putFile(target.value, filePath(stem), raw, message, sha)
+    } catch (error) {
+      if (sha && error instanceof GithubError && error.status === 404 && !await api.getFile(target.value, filePath(stem))) throw new ConflictError(t('editor.errors.conflict'))
+      throw error
+    }
   }
 
   /**
@@ -173,6 +207,8 @@ export function useContentFiles(dir: string, language?: string) {
 
     return await guard(async () => {
       if ((!stored || moved) && await api.getFile(target.value, filePath(stem))) {
+        // Somebody else may have given this very file the same new name.
+        if (stored && (await api.getFile(target.value, filePath(stored.stem)))?.sha !== stored.sha) throw new ConflictError(t('editor.errors.conflict'))
         throw new Error(texts.exists)
       }
 
@@ -185,13 +221,7 @@ export function useContentFiles(dir: string, language?: string) {
         return { stem, raw, sha: shas.get(filePath(stem)) ?? '' }
       }
 
-      const sha = await api.putFile(
-        target.value,
-        filePath(stem),
-        raw,
-        stored ? texts.changed : texts.created,
-        stored?.sha
-      )
+      const sha = await put(stem, raw, stored ? texts.changed : texts.created, stored?.sha)
 
       return { stem, raw, sha }
     })
@@ -199,7 +229,7 @@ export function useContentFiles(dir: string, language?: string) {
 
   /** Replaces the loaded version of a file under its name, as one commit. */
   async function update(stored: StoredFile, raw: string, message: string): Promise<StoredFile> {
-    const sha = await guard(() => client().putFile(target.value, filePath(stored.stem), raw, message, stored.sha))
+    const sha = await guard(() => put(stored.stem, raw, message, stored.sha))
     return { stem: stored.stem, raw, sha }
   }
 
@@ -207,5 +237,5 @@ export function useContentFiles(dir: string, language?: string) {
     await guard(() => client().deleteFile(target.value, filePath(stored.stem), message, stored.sha))
   }
 
-  return { canSave, filePath, list, names, read, load, versions, moves, write, update, remove, guard }
+  return { canSave, filePath, list, names, read, load, follow, versions, moves, write, update, remove, guard }
 }

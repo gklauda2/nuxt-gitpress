@@ -27,8 +27,9 @@ const draft = ref<PageDraft>(props.loaded.page?.draft ?? { ...emptyPageDraft(), 
 // The version the draft is based on; `null` as long as the page is new.
 const stored = ref<StoredFile | null>(props.loaded.page?.stored ?? null)
 
-// Slugs of all pages but this one.
-const otherSlugs = computed(() => props.loaded.slugs.filter(slug => slug !== stored.value?.stem))
+// Slugs of all pages but this one, whatever it was called while it was open here.
+const ownSlugs = reactive(new Set(stored.value ? [stored.value.stem] : []))
+const otherSlugs = computed(() => props.loaded.slugs.filter(slug => !ownSlugs.has(slug)))
 
 const problem = computed(() => pageDraftProblem(draft.value, otherSlugs.value))
 const problemTexts = computed<Record<PageDraftProblem, string>>(() => ({
@@ -38,24 +39,29 @@ const problemTexts = computed<Record<PageDraftProblem, string>>(() => ({
   taken: t('editor.page.problems.taken')
 }))
 
-const session = useDraftSession({
+// Others may write as well.
+const shared = useSharedEditing<PageDraft>({ dir: PAGES_DIR, draft, stored, read: pageDraftFromFile, session: (): AdoptingSession<PageDraft> => session })
+
+const session = useDraftSession<PageDraft>({
   draft,
   canSave: store.canSave,
-  problem: () => problem.value && problemTexts.value[problem.value],
+  problem: () => shared.objection() ?? (problem.value && problemTexts.value[problem.value]),
+  ...shared.options,
   visible: (snapshot, before) => !snapshot.isDraft || (Boolean(stored.value) && !before.isDraft),
   storageKey: () => localDraftKey('page', editing.code, stored.value?.stem ?? stemParam),
   baseVersion: () => stored.value?.sha ?? '',
   adoptCopy: kept => ({ ...kept, isDraft: draft.value.isDraft }),
   async save(snapshot) {
     // A changed slug moves the file: the store creates the new one and removes the old one.
-    const before = stored.value?.stem
-    const result = await store.savePage(snapshot, stored.value)
-    const stemChanged = before !== result.stem
-    stored.value = result
-    // The address of the editor follows the file name, without reloading the page.
-    if (stemChanged) window.history.replaceState(window.history.state, '', router.resolve({ path: `/page/${result.stem}`, query: editing.queryOf(editing.code) }).href)
+    stored.value = await store.savePage(snapshot, stored.value)
   }
 })
+// The address of the editor follows the file name, whoever changed it, without reloading the page.
+watch(() => stored.value?.stem, (stem) => {
+  if (!stem) return
+  ownSlugs.add(stem)
+  window.history.replaceState(window.history.state, '', router.resolve({ path: `/page/${stem}`, query: editing.queryOf(editing.code) }).href)
+}, { flush: 'sync' })
 const { dirty, saving, saveHint, saveDisabled, save } = session
 const { actions, publish, unpublish } = usePublishActions({ draft, stored, session })
 
@@ -81,6 +87,9 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: titleForLabels.value })
     :save-hint="saveHint"
     :save-disabled="saveDisabled"
     :publish="actions"
+    :lock="shared.lock"
+    :merge="shared.merge"
+    list="/pages"
     @save="save()"
     @publish="publish"
     @unpublish="unpublish"
@@ -116,6 +125,7 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: titleForLabels.value })
         :versions="versions"
         kind="page"
         :inert="inert"
+        :locked="shared.lock.blocked"
         @close="closeVersion"
         @restore="restoreVersion"
       />

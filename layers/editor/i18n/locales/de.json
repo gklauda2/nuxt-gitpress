@@ -199,7 +199,7 @@
       "restore": {
         "title": "Ungespeicherte Änderungen gefunden",
         "description": "Stand vom {date}, in diesem Browser aufbewahrt.",
-        "outdated": "Stand vom {date}, in diesem Browser aufbewahrt. Die gespeicherte Fassung wurde seitdem geändert: Wiederherstellen setzt diesen älteren Text an ihre Stelle.",
+        "outdated": "Stand vom {date}, in diesem Browser aufbewahrt. Die gespeicherte Fassung wurde seitdem geändert: Wiederherstellen führt beide zusammen.",
         "restore": "Wiederherstellen",
         "discard": "Verwerfen"
       },
@@ -314,6 +314,41 @@
       "confirmRestore": "Es gibt ungespeicherte Änderungen. Durch diese Version ersetzen?",
       "restored": "Die Version vom {date} steht im Editor",
       "restoredHint": "Gespeichert ist noch nichts. Adresse, Datum und Entwurfsstatus bleiben, wie sie sind."
+    },
+    "lock": {
+      "held": "{name} bearbeitet das gerade",
+      "heldHint": "Ansehen geht, übernehmen auch. Danach kann {name} hier nicht mehr speichern; noch nicht Gespeichertes bleibt dort im Browser erhalten.",
+      "heldSelf": "In einem anderen Fenster geöffnet",
+      "heldSelfHint": "Ansehen geht, hier weiterarbeiten auch. Danach kann das andere Fenster nicht mehr speichern; noch nicht Gespeichertes bleibt dort im Browser erhalten.",
+      "lost": "{name} hat übernommen",
+      "lostSelf": "Die Bearbeitung läuft jetzt in einem anderen Fenster",
+      "lostHint": "Hier lässt sich nichts mehr speichern. Ungespeicherte Änderungen bleiben in diesem Browser erhalten.",
+      "free": "Die Bearbeitung ist wieder frei",
+      "freeHint": "Es kann hier weitergehen. Inzwischen Gespeichertes wird übernommen.",
+      "take": "Übernehmen",
+      "look": "Nur ansehen",
+      "back": "Zurück zur Liste",
+      "noSaving": "Jemand anderes bearbeitet das gerade: Hier lässt sich nichts speichern.",
+      "failed": "Übernehmen nicht möglich"
+    },
+    "merge": {
+      "title": "Beide Fassungen haben dieselben Stellen geändert",
+      "hint": "Jemand anderes hat inzwischen gespeichert. Alles Übrige ist schon zusammengeführt; für diese Stellen bitte wählen, was bleibt. Gespeichert ist noch nichts.",
+      "mine": "Meine Fassung",
+      "theirs": "Gespeicherte Fassung",
+      "both": "Beide",
+      "keep": "Behalten",
+      "apply": "Übernehmen",
+      "open": "Erst für jede Stelle wählen, was bleibt.",
+      "done": "Beide Fassungen sind zusammengeführt",
+      "doneHint": "Jemand anderes hat inzwischen gespeichert. Diese und die eigenen Änderungen stehen jetzt im Editor: bitte durchsehen, dann speichern.",
+      "newer": "Nicht gespeichert: Es gibt eine neuere Fassung",
+      "newerHint": "Jemand anderes hat inzwischen gespeichert. Diese Fassung steht jetzt im Editor: bitte durchsehen, dann noch einmal versuchen.",
+      "gone": "Das gibt es nicht mehr",
+      "goneHint": "Jemand anderes hat es gelöscht. Der Text steht noch im Editor; Speichern legt ihn als Entwurf neu an.",
+      "copy": "Wiederhergestellte Kopie",
+      "screen": "Im Editor",
+      "copyHint": "Alles Übrige ist schon zusammengeführt; für diese Stellen bitte wählen, was bleibt. Gespeichert ist noch nichts."
     },
     "sidebar": {
       "area": "Seitenleiste",

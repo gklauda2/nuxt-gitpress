@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { compareTexts, compareWords } from '../layers/editor/shared/utils/textDiff.ts'
-import { changedFields, previousPath, restoredPage, restoredPost } from '../layers/editor/shared/utils/versions.ts'
+import { changedFields, nextPath, previousPath, restoredPage, restoredPost } from '../layers/editor/shared/utils/versions.ts'
 
 const side = (blocks, kind) => blocks.flatMap(block => block.parts).filter(part => part.kind === 'same' || part.kind === kind).map(part => part.text).join('')
 const marked = parts => parts.filter(part => part.kind !== 'same').map(part => `${part.kind === 'added' ? '+' : '-'}${part.text}`)
@@ -86,4 +86,15 @@ test('changed details are named, the text is not among them', () => {
     { field: 'pinned', before: '', after: '✓' }
   ])
   assert.ok(changedFields(null, post).every(change => change.before === ''))
+})
+
+test('a file that is gone is found under its new name', () => {
+  const [old, now] = ['content/posts/a.md', 'content/posts/b.md']
+  assert.equal(nextPath([{ filename: now, status: 'renamed', previous_filename: old }], old), now)
+  assert.equal(nextPath([{ filename: old, status: 'removed' }, { filename: now, status: 'added' }, { filename: 'content/de/posts/b.md', status: 'added' }], old), now)
+  // Deleted, which is something else than not knowing.
+  assert.equal(nextPath([{ filename: old, status: 'removed' }], old), null)
+  // Two that came: which one it is cannot be told.
+  assert.equal(nextPath([{ filename: old, status: 'removed' }, { filename: now, status: 'added' }, { filename: 'content/posts/c.md', status: 'added' }], old), undefined)
+  assert.equal(nextPath([{ filename: old, status: 'modified' }, { filename: now, status: 'added' }], old), undefined)
 })

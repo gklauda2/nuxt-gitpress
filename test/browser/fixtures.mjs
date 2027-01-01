@@ -74,6 +74,25 @@ async function startAdministration(github) {
   throw new Error(`The administration did not start (${last}).\n${output}`)
 }
 
+/** Returns what is to be done when the test is over. */
+async function prepare(context, baseURL) {
+  // Nothing leaves the machine: the notice about a new version asks npm.
+  await context.route(url => url.protocol.startsWith('http') && url.origin !== baseURL, route => route.abort())
+  // The administration outlives the test and remembers who was editing what.
+  const files = new Set()
+  context.on('request', (request) => {
+    if (new URL(request.url()).pathname === '/api/editing') files.add(request.postDataJSON()?.file)
+  })
+  return async () => {
+    for (const page of context.pages()) await page.close()
+    for (const file of files) {
+      for (const action of ['take', 'release']) {
+        await context.request.post(`${baseURL}/api/editing`, { headers: { Origin: baseURL }, data: { file, window: 'cleaning-up', action } })
+      }
+    }
+  }
+}
+
 export const test = base.extend({
   // One GitHub and one administration per worker; the repository is new for every test.
   instance: [async ({ browser }, use) => {
@@ -82,13 +101,18 @@ export const test = base.extend({
     try {
       // The sign-in is the real one, over the page and back.
       github.reset({ 'content/settings.yml': 'title: Test\n' })
-      const page = await browser.newPage({ locale: 'en-US' })
-      await page.goto(`${address}/login`)
-      await page.getByRole('button', { name: 'Sign in with GitHub' }).click()
-      await page.getByRole('heading', { name: 'Posts' }).first().waitFor()
-      const session = await page.context().storageState()
-      await page.close()
-      await use({ github, address, session })
+      const signIn = async (login) => {
+        github.signInAs(login)
+        const page = await browser.newPage({ locale: 'en-US' })
+        await page.goto(`${address}/login`)
+        await page.getByRole('button', { name: 'Sign in with GitHub' }).click()
+        await page.getByRole('heading', { name: 'Posts' }).first().waitFor()
+        const session = await page.context().storageState()
+        await page.close()
+        return session
+      }
+      const session = await signIn('writer')
+      await use({ github, address, session, colleague: await signIn('colleague') })
     } finally {
       await stop()
       await github.close()
@@ -100,9 +124,18 @@ export const test = base.extend({
   storageState: ({ instance }, use) => use({ cookies: instance.session.cookies, origins: [] }),
 
   context: async ({ context, baseURL }, use) => {
-    // Nothing leaves the machine: the notice about a new version asks npm.
-    await context.route(url => url.protocol.startsWith('http') && url.origin !== baseURL, route => route.abort())
+    const leave = await prepare(context, baseURL)
     await use(context)
+    await leave()
+  },
+
+  /** A page of somebody else, signed in with an account of their own. */
+  colleague: async ({ browser, instance, baseURL }, use) => {
+    const context = await browser.newContext({ baseURL, locale: 'en-US', storageState: { cookies: instance.colleague.cookies, origins: [] } })
+    const leave = await prepare(context, baseURL)
+    await use(await context.newPage())
+    await leave()
+    await context.close()
   },
 
   /** The repository, with the settings and nothing else until the test adds to it. */

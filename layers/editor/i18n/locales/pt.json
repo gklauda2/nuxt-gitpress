@@ -199,7 +199,7 @@
       "restore": {
         "title": "Foram encontradas alterações não guardadas",
         "description": "Versão de {date}, guardada neste navegador.",
-        "outdated": "Versão de {date}, guardada neste navegador. A versão guardada foi alterada entretanto: restaurar substitui-a por este texto mais antigo.",
+        "outdated": "Versão de {date}, guardada neste navegador. A versão guardada foi alterada entretanto: restaurar combina as duas.",
         "restore": "Restaurar",
         "discard": "Descartar"
       },
@@ -314,6 +314,41 @@
       "confirmRestore": "Existem alterações não guardadas. Substituí-las por esta versão?",
       "restored": "A versão de {date} está no editor",
       "restoredHint": "Ainda nada foi guardado. O endereço, a data e o estado de rascunho ficam como estão."
+    },
+    "lock": {
+      "held": "{name} está a editar isto neste momento",
+      "heldHint": "Pode ver ou assumir a edição. Depois disso, {name} já não poderá guardar aqui; o que essa pessoa ainda não guardou mantém-se no navegador dela.",
+      "heldSelf": "Tem isto aberto noutra janela",
+      "heldSelfHint": "Pode ver ou continuar aqui. Depois disso, a outra janela já não poderá guardar; o que lá não foi guardado mantém-se nesse navegador.",
+      "lost": "{name} assumiu a edição",
+      "lostSelf": "Está agora a editar isto noutra janela",
+      "lostHint": "Já não é possível guardar nada aqui. As suas alterações não guardadas mantêm-se neste navegador.",
+      "free": "Mais ninguém está a editar isto",
+      "freeHint": "Pode continuar aqui. O que foi guardado entretanto é incorporado.",
+      "take": "Assumir a edição",
+      "look": "Apenas ver",
+      "back": "Voltar à lista",
+      "noSaving": "Outra pessoa está a editar isto: não é possível guardar nada aqui.",
+      "failed": "Não foi possível assumir a edição"
+    },
+    "merge": {
+      "title": "As duas versões alteraram as mesmas passagens",
+      "hint": "Outra pessoa guardou isto entretanto. Tudo o resto já está combinado; escolha o que deve ficar em cada uma destas passagens. Ainda nada foi guardado.",
+      "mine": "A minha versão",
+      "theirs": "Versão guardada",
+      "both": "Ambas",
+      "keep": "Manter",
+      "apply": "Aplicar",
+      "open": "Escolha primeiro o que deve ficar em cada passagem.",
+      "done": "As duas versões foram combinadas",
+      "doneHint": "Outra pessoa guardou isto entretanto. As alterações dessa pessoa e as suas estão agora no editor: reveja e depois guarde.",
+      "newer": "Nada foi guardado: há uma versão mais recente",
+      "newerHint": "Outra pessoa guardou isto entretanto. A versão dessa pessoa está agora no editor: reveja-a e tente novamente.",
+      "gone": "Isto já não existe",
+      "goneHint": "Outra pessoa eliminou este conteúdo. O seu texto continua no editor; ao guardar, será criado de novo como rascunho.",
+      "copy": "Cópia restaurada",
+      "screen": "No editor",
+      "copyHint": "Tudo o resto já está combinado; escolha o que deve ficar em cada uma destas passagens. Ainda nada foi guardado."
     },
     "sidebar": {
       "area": "Barra lateral",

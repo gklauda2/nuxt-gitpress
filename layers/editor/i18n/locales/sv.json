@@ -199,7 +199,7 @@
       "restore": {
         "title": "Osparade ändringar hittades",
         "description": "Version från {date}, sparad i den här webbläsaren.",
-        "outdated": "Version från {date}, sparad i den här webbläsaren. Den sparade versionen har ändrats sedan dess: återställning ersätter den med den här äldre texten.",
+        "outdated": "Version från {date}, sparad i den här webbläsaren. Den sparade versionen har ändrats sedan dess: återställning sammanfogar de två.",
         "restore": "Återställ",
         "discard": "Kasta"
       },
@@ -314,6 +314,41 @@
       "confirmRestore": "Det finns osparade ändringar. Vill du ersätta dem med den här versionen?",
       "restored": "Versionen från {date} finns nu i redigeraren",
       "restoredHint": "Inget är sparat ännu. Adress, datum och utkaststatus förblir som de är."
+    },
+    "lock": {
+      "held": "{name} redigerar det här just nu",
+      "heldHint": "Du kan titta på det eller ta över. Då kan {name} inte längre spara här; det som inte har sparats ännu finns kvar i den webbläsaren som {name} använder.",
+      "heldSelf": "Du har det här öppet i ett annat fönster",
+      "heldSelfHint": "Du kan titta på det eller fortsätta här. Då kan det andra fönstret inte längre spara; det som inte sparades där finns kvar i den webbläsaren.",
+      "lost": "{name} har tagit över",
+      "lostSelf": "Du redigerar nu det här i ett annat fönster",
+      "lostHint": "Det går inte längre att spara något här. Dina osparade ändringar finns kvar i den här webbläsaren.",
+      "free": "Ingen annan redigerar det här längre",
+      "freeHint": "Du kan fortsätta här. Det som har sparats under tiden hämtas in.",
+      "take": "Ta över",
+      "look": "Bara visa",
+      "back": "Tillbaka till listan",
+      "noSaving": "Någon annan redigerar det här: inget kan sparas här.",
+      "failed": "Det gick inte att ta över"
+    },
+    "merge": {
+      "title": "Båda versionerna har ändrat samma ställen",
+      "hint": "Någon annan har sparat det här under tiden. Allt annat är redan sammanfogat; välj vad som ska stå kvar på vart och ett av de här ställena. Inget är sparat ännu.",
+      "mine": "Min version",
+      "theirs": "Sparad version",
+      "both": "Båda",
+      "keep": "Behåll",
+      "apply": "Verkställ",
+      "open": "Välj först vad som ska stå kvar på varje ställe.",
+      "done": "Båda versionerna är sammanfogade",
+      "doneHint": "Någon annan har sparat det här under tiden. De ändringarna och dina finns nu i redigeraren: titta igenom och spara sedan.",
+      "newer": "Inget sparades: det finns en nyare version",
+      "newerHint": "Någon annan har sparat det här under tiden. Den versionen finns nu i redigeraren: titta igenom den och försök sedan igen.",
+      "gone": "Det här finns inte längre",
+      "goneHint": "Någon annan har tagit bort det. Din text finns kvar i redigeraren; när du sparar skapas den på nytt som ett utkast.",
+      "copy": "Återställd kopia",
+      "screen": "I redigeraren",
+      "copyHint": "Allt annat är redan sammanfogat; välj vad som ska stå kvar på vart och ett av de här ställena. Inget är sparat ännu."
     },
     "sidebar": {
       "area": "Sidofält",

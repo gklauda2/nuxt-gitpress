@@ -14,6 +14,7 @@ const props = defineProps<{
 }>()
 
 const route = useRoute()
+const router = useRouter()
 const editing = useEditingLanguage()
 const store = usePostStore()
 const { t } = useI18n()
@@ -35,10 +36,14 @@ const problemTexts = computed<Record<DraftProblem, string>>(() => ({
 }))
 const problem = computed(() => draftProblem(draft.value))
 
-const session = useDraftSession({
+// Others may write as well.
+const shared = useSharedEditing<PostDraft>({ dir: POSTS_DIR, draft, stored, read: draftFromFile, session: (): AdoptingSession<PostDraft> => session })
+
+const session = useDraftSession<PostDraft>({
   draft,
   canSave: store.canSave,
-  problem: () => problem.value && problemTexts.value[problem.value],
+  problem: () => shared.objection() ?? (problem.value && problemTexts.value[problem.value]),
+  ...shared.options,
   visible: (snapshot, before) => !snapshot.isDraft || (Boolean(stored.value) && !before.isDraft),
   storageKey: () => localDraftKey('post', editing.code, stored.value?.stem ?? stemParam),
   baseVersion: () => stored.value?.sha ?? '',
@@ -46,14 +51,13 @@ const session = useDraftSession({
   // taken since. Whether it is online is not for a copy to say.
   adoptCopy: kept => ({ ...kept, isDraft: draft.value.isDraft, ...(stored.value ? {} : { postId: draft.value.postId }) }),
   async save(snapshot) {
-    const before = stored.value?.stem
-    const result = await store.savePost(snapshot, stored.value)
-    const stemChanged = before !== result.stem
-    stored.value = result
-    // The address of the editor follows the file name, without reloading the post.
-    if (stemChanged) window.history.replaceState(window.history.state, '', router.resolve({ path: `/post/${result.stem}`, query: editing.queryOf(editing.code) }).href)
+    stored.value = await store.savePost(snapshot, stored.value)
   }
 })
+// The address of the editor follows the file name, whoever changed it, without reloading the post.
+watch(() => stored.value?.stem, (stem) => {
+  if (stem) window.history.replaceState(window.history.state, '', router.resolve({ path: `/post/${stem}`, query: editing.queryOf(editing.code) }).href)
+}, { flush: 'sync' })
 const { dirty, saving, saveHint, saveDisabled, save } = session
 const { actions, publish, unpublish } = usePublishActions({ draft, stored, session })
 
@@ -62,7 +66,6 @@ const versions = useVersions({ dir: POSTS_DIR, draft, stored, dirty, read: draft
 const { pane, openVersion, closeVersion, restoreVersion } = useVersionPane(versions)
 
 // In which other languages the post exists: asked for after the screen is there.
-const router = useRouter()
 const { data: translations } = useLazyAsyncData(`admin-post-languages-${editing.code}-${stemParam}`, () => isNew || !editing.multilingual ? Promise.resolve([] as string[]) : store.translationsOf(stemParam), { default: () => [] as string[], server: false })
 const existing = computed(() => [...translations.value, ...(stored.value ? [editing.code] : [])])
 
@@ -80,6 +83,9 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: titleForLabels.value })
     :save-hint="saveHint"
     :save-disabled="saveDisabled"
     :publish="actions"
+    :lock="shared.lock"
+    :merge="shared.merge"
+    list="/"
     @save="save()"
     @publish="publish"
     @unpublish="unpublish"
@@ -110,12 +116,14 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: titleForLabels.value })
       </UTooltip>
       <PostFlagToggle
         flag="featured"
+        :inert="shared.lock.blocked"
         :pressed="draft.featured"
         :post-title="titleForLabels"
         @toggle="draft.featured = $event"
       />
       <PostFlagToggle
         flag="pinned"
+        :inert="shared.lock.blocked"
         :pressed="draft.pinned"
         :post-title="titleForLabels"
         @toggle="draft.pinned = $event"
@@ -145,6 +153,7 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: titleForLabels.value })
         :versions="versions"
         kind="post"
         :inert="inert"
+        :locked="shared.lock.blocked"
         @close="closeVersion"
         @restore="restoreVersion"
       />

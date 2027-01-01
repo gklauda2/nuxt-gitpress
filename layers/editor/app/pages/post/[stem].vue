@@ -5,6 +5,8 @@ definePageMeta({ layout: 'admin', key: route => route.fullPath })
 const { t } = useI18n()
 const editing = useEditingLanguage()
 const store = usePostStore()
+const router = useRouter()
+const stray = useStrayCopies('post', POSTS_DIR)
 
 const stem = String(useRoute().params.stem)
 const isNew = stem === 'new'
@@ -16,7 +18,12 @@ const { data, status, error, refresh } = useLazyAsyncData(`admin-post-${editing.
   // A post that does not exist in this language yet is written for the first
   // time: it starts with what the main language says about it.
   const original = !post && !editing.isMain ? await store.loadOriginal(stem) : null
-  if (!post && !original) throw new Error(t('editor.post.notFound'))
+  if (!post && !original) {
+    // Somebody may have renamed it since.
+    const now = await stray.follow(stem)
+    if (now) void router.replace({ path: `/post/${now}`, query: editing.queryOf(editing.code) })
+    throw new Error(t('editor.post.notFound'))
+  }
   return { post, original, nextPostId: 0 }
 })
 

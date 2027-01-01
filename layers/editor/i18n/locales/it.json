@@ -199,7 +199,7 @@
       "restore": {
         "title": "Trovate modifiche non salvate",
         "description": "Versione del {date}, conservata in questo browser.",
-        "outdated": "Versione del {date}, conservata in questo browser. La versione salvata è stata modificata nel frattempo: il ripristino la sostituisce con questo testo più vecchio.",
+        "outdated": "Versione del {date}, conservata in questo browser. La versione salvata è stata modificata nel frattempo: il ripristino unisce le due.",
         "restore": "Ripristina",
         "discard": "Scarta"
       },
@@ -314,6 +314,41 @@
       "confirmRestore": "Ci sono modifiche non salvate. Sostituirle con questa versione?",
       "restored": "La versione del {date} è nell’editor",
       "restoredHint": "Non è ancora stato salvato nulla. Indirizzo, data e stato di bozza restano come sono."
+    },
+    "lock": {
+      "held": "{name} sta modificando questo contenuto",
+      "heldHint": "Puoi guardarlo o subentrare. In tal caso {name} non potrà più salvare qui; ciò che non ha ancora salvato resta nel suo browser.",
+      "heldSelf": "Hai questo contenuto aperto in un’altra finestra",
+      "heldSelfHint": "Puoi guardarlo o continuare qui. In tal caso l’altra finestra non potrà più salvare; ciò che lì non è stato salvato resta in quel browser.",
+      "lost": "{name} ha preso il tuo posto",
+      "lostSelf": "Ora stai modificando questo contenuto in un’altra finestra",
+      "lostHint": "Qui non si può più salvare nulla. Le modifiche non salvate restano in questo browser.",
+      "free": "Nessun’altra persona sta più modificando questo contenuto",
+      "freeHint": "Puoi continuare qui. Ciò che è stato salvato nel frattempo viene caricato qui.",
+      "take": "Subentra",
+      "look": "Solo visualizzazione",
+      "back": "Torna all’elenco",
+      "noSaving": "Un’altra persona sta modificando questo contenuto: qui non si può salvare nulla.",
+      "failed": "Non è stato possibile subentrare"
+    },
+    "merge": {
+      "title": "Le due versioni hanno modificato gli stessi punti",
+      "hint": "Nel frattempo un’altra persona ha salvato questo contenuto. Tutto il resto è già unito; scegli che cosa deve restare in ciascuno di questi punti. Non è ancora stato salvato nulla.",
+      "mine": "La mia versione",
+      "theirs": "Versione salvata",
+      "both": "Entrambe",
+      "keep": "Mantieni",
+      "apply": "Applica",
+      "open": "Scegli prima che cosa deve restare in ogni punto.",
+      "done": "Le due versioni sono unite",
+      "doneHint": "Nel frattempo un’altra persona ha salvato questo contenuto. Le sue modifiche e le tue sono ora nell’editor: controlla, poi salva.",
+      "newer": "Nulla è stato salvato: c’è una versione più recente",
+      "newerHint": "Nel frattempo un’altra persona ha salvato questo contenuto. La sua versione è ora nell’editor: controllala, poi riprova.",
+      "gone": "Questo contenuto non esiste più",
+      "goneHint": "Un’altra persona lo ha eliminato. Il tuo testo è ancora nell’editor: salvando, verrà creato di nuovo come bozza.",
+      "copy": "Copia ripristinata",
+      "screen": "Nell’editor",
+      "copyHint": "Tutto il resto è già unito; scegli che cosa deve restare in ciascuno di questi punti. Non è ancora stato salvato nulla."
     },
     "sidebar": {
       "area": "Barra laterale",

@@ -18,16 +18,78 @@ export interface LocalDraft<T> {
   // one that was never saved. A copy of an older version must say so before
   // it is put on top of a newer one.
   base: string
+  // The name of that file, which a later rename does not change; missing in
+  // copies of earlier versions of the software.
+  stem?: string
   draft: T
 }
 
 /** The part of `Storage` that is used here, so that a test can hand in its own. */
-export type DraftStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>
+export type DraftStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'> & Partial<Pick<Storage, 'key' | 'length'>>
 
 const PREFIX = 'gitpress:draft:'
 
 /** The name under which the copy of one post or page is kept. */
 export const localDraftKey = (kind: string, language: string, stem: string) => `${PREFIX}${kind}:${language}:${stem}`
+
+/**
+ * A name of its own for the copy of one window. All windows of a browser share
+ * the name above; where one of them took over the editing from another, the
+ * text of both is kept.
+ */
+export const windowDraftKey = (key: string, window: string) => `${key}@${window}`
+
+/** The name of a copy and those of single windows beside it, as far as they are in use. */
+export function localDraftKeys(storage: DraftStorage, key: string): string[] {
+  const keys = [key]
+  try {
+    for (let at = 0; at < (storage.length ?? 0); at++) {
+      const name = storage.key?.(at)
+      if (name?.startsWith(`${key}@`)) keys.push(name)
+    }
+  }
+  catch {
+    // A blocked storage has none.
+  }
+  return keys
+}
+
+/** The copies of saved posts or pages that are not among `stems` any more: renamed or deleted since. */
+export function strayLocalDrafts(storage: DraftStorage, kind: string, language: string, stems: readonly string[]): { key: string, stem: string, rest: string }[] {
+  const prefix = localDraftKey(kind, language, '')
+  const found = []
+  try {
+    for (let at = 0; at < (storage.length ?? 0); at++) {
+      const key = storage.key?.(at)
+      if (!key?.startsWith(prefix)) continue
+      const rest = key.slice(prefix.length)
+      const stem = rest.split('@')[0] ?? ''
+      // One without a version is of something that was never saved.
+      if (!stems.includes(stem) && readLocalDraft(storage, key)?.base) found.push({ key, stem, rest })
+    }
+  }
+  catch {
+    // A blocked storage has none.
+  }
+  return found
+}
+
+/** Puts a copy under another name. `unsaved`: what it was based on is gone. */
+export function moveLocalDraft(storage: DraftStorage, from: string, to: string, unsaved = false) {
+  const entry = readLocalDraft(storage, from)
+  if (!entry) return
+  if (writeLocalDraft(storage, to, entry.draft, entry.savedAt, unsaved ? '' : entry.base, unsaved ? undefined : entry.stem)) removeLocalDraft(storage, from)
+}
+
+/** What the storage says under a name, to see whether it is still the same. */
+export function rawLocalDraft(storage: DraftStorage, key: string): string | null {
+  try {
+    return storage.getItem(key)
+  }
+  catch {
+    return null
+  }
+}
 
 /** The copy kept under a key; nothing if there is none or it cannot be read. */
 export function readLocalDraft<T>(storage: DraftStorage, key: string): LocalDraft<T> | undefined {
@@ -36,7 +98,7 @@ export function readLocalDraft<T>(storage: DraftStorage, key: string): LocalDraf
     if (!raw) return undefined
     const entry = JSON.parse(raw) as Partial<LocalDraft<T>>
     if (typeof entry?.savedAt !== 'number' || entry.draft === undefined || entry.draft === null) return undefined
-    return { savedAt: entry.savedAt, base: typeof entry.base === 'string' ? entry.base : '', draft: entry.draft }
+    return { savedAt: entry.savedAt, base: typeof entry.base === 'string' ? entry.base : '', ...(typeof entry.stem === 'string' ? { stem: entry.stem } : {}), draft: entry.draft }
   }
   catch {
     return undefined
@@ -44,9 +106,9 @@ export function readLocalDraft<T>(storage: DraftStorage, key: string): LocalDraf
 }
 
 /** Keeps a copy. A full or blocked storage is no reason to disturb the writing: it says `false`. */
-export function writeLocalDraft<T>(storage: DraftStorage, key: string, draft: T, now: number, base = ''): boolean {
+export function writeLocalDraft<T>(storage: DraftStorage, key: string, draft: T, now: number, base = '', stem?: string): boolean {
   try {
-    storage.setItem(key, JSON.stringify({ savedAt: now, base, draft } satisfies LocalDraft<T>))
+    storage.setItem(key, JSON.stringify({ savedAt: now, base, stem, draft } satisfies LocalDraft<T>))
     return true
   }
   catch {

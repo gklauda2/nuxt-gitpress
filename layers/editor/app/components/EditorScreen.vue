@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import type { SplitterItem } from '@nuxt/ui'
 import { useMediaQuery } from '@vueuse/core'
+import type { DraftMerge } from '../composables/useDraftMerge'
+import type { EditingLock } from '../composables/useEditingLock'
 import type { PublishActions } from '../composables/usePublishActions'
 
 // The screen on which a post or a page is edited: a header with the title
@@ -14,6 +16,11 @@ const props = defineProps<{
   saveHint: string
   saveDisabled: boolean
   publish: PublishActions
+  // Somebody else may be editing the same.
+  lock: EditingLock
+  merge: DraftMerge
+  // The list the post or page is in.
+  list: string
 }>()
 
 // Other buttons take the place of the one that was pressed.
@@ -168,6 +175,13 @@ onMounted(() => {
       </UDashboardToolbar>
     </template>
 
+    <EditingNotice
+      :lock="lock"
+      :asking="merge.open"
+      :list="list"
+    />
+    <MergeModal :merge="merge" />
+
     <UAlert
       v-if="publish.notice"
       color="info"
@@ -186,7 +200,13 @@ onMounted(() => {
       @dragging="(_index: number, active: boolean) => dragging = active"
     >
       <template #edit>
-        <slot name="edit" />
+        <div
+          class="flex min-h-0 min-w-0 flex-1"
+          :class="{ 'opacity-60': lock.blocked }"
+          :inert="lock.blocked"
+        >
+          <slot name="edit" />
+        </div>
       </template>
       <template #preview>
         <slot
@@ -203,6 +223,8 @@ onMounted(() => {
       <div
         v-show="pane === 'edit'"
         class="flex min-h-0 min-w-0 flex-1"
+        :class="{ 'opacity-60': lock.blocked }"
+        :inert="lock.blocked"
       >
         <slot name="edit" />
       </div>

@@ -22,6 +22,11 @@ const { data: entries, error: listError, status } = useLazyAsyncData('admin-post
 // What has been read so far, by file name: the star, the pin and deleting change it in place.
 const posts = reactive(new Map<string, PostSummary>())
 
+const stray = useStrayCopies('post', POSTS_DIR)
+watch(entries, (found) => {
+  if (found.length) void stray.gather(found.map(entry => entry.stem))
+})
+
 const page = ref(1)
 const pageEntries = computed(() => entries.value.slice((page.value - 1) * PAGE_SIZE, page.value * PAGE_SIZE))
 
@@ -129,6 +134,7 @@ async function confirmDelete() {
     // The toast is a live region: it also tells a screen reader that the post is gone.
     toast.add({ title: t('editor.posts.deleted', { title: nameOf(post) }), description: afterSaving(!post.isDraft), color: 'success', icon: 'i-lucide-check' })
     // The row with the focus is gone: go on at the one that took its place.
+    stray.drop(post.stem)
     await nextTick()
     focusAfterRemoval(table.value, '[data-row-link]', index, document.getElementById('admin-new-post'))
   } catch (error) {

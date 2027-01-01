@@ -199,7 +199,7 @@
       "restore": {
         "title": "Nalezeny neuložené změny",
         "description": "Stav z {date}, uchovaný v tomto prohlížeči.",
-        "outdated": "Stav z {date}, uchovaný v tomto prohlížeči. Uložená verze se od té doby změnila: obnovení ji nahradí tímto starším textem.",
+        "outdated": "Stav z {date}, uchovaný v tomto prohlížeči. Uložená verze se od té doby změnila: obnovení obě verze sloučí.",
         "restore": "Obnovit",
         "discard": "Zahodit"
       },
@@ -314,6 +314,41 @@
       "confirmRestore": "Máte neuložené změny. Nahradit je touto verzí?",
       "restored": "Verze z {date} je v editoru",
       "restoredHint": "Zatím není nic uloženo. Adresa, datum a stav konceptu zůstávají beze změny."
+    },
+    "lock": {
+      "held": "Právě to upravuje {name}",
+      "heldHint": "Můžete si to prohlédnout, nebo úpravy převzít. {name} pak už tady nic neuloží; co ještě není uložené, zůstane v tamním prohlížeči.",
+      "heldSelf": "Máte to otevřené v jiném okně",
+      "heldSelfHint": "Můžete si to prohlédnout, nebo pokračovat tady. Druhé okno už pak nebude moct ukládat; co tam není uložené, zůstane v tamním prohlížeči.",
+      "lost": "Úpravy přebírá {name}",
+      "lostSelf": "Teď to upravujete v jiném okně",
+      "lostHint": "Tady už nelze nic uložit. Vaše neuložené změny zůstávají v tomto prohlížeči.",
+      "free": "Už to nikdo jiný neupravuje",
+      "freeHint": "Můžete tady pokračovat. Co se mezitím uložilo, se tu načte.",
+      "take": "Převzít",
+      "look": "Jen prohlížet",
+      "back": "Zpět na seznam",
+      "noSaving": "Tohle právě upravuje někdo jiný: tady nelze nic uložit.",
+      "failed": "Převzetí se nezdařilo"
+    },
+    "merge": {
+      "title": "Obě verze změnily stejná místa",
+      "hint": "Mezitím to uložil někdo jiný. Všechno ostatní už je sloučené; u každého z těchto míst vyberte, co má zůstat. Zatím není nic uloženo.",
+      "mine": "Moje verze",
+      "theirs": "Uložená verze",
+      "both": "Obě",
+      "keep": "Ponechat",
+      "apply": "Použít",
+      "open": "Nejprve u každého místa vyberte, co má zůstat.",
+      "done": "Obě verze jsou sloučené",
+      "doneHint": "Mezitím to uložil někdo jiný. Cizí i vaše změny jsou teď v editoru: projděte si je a pak uložte.",
+      "newer": "Neuloženo: existuje novější verze",
+      "newerHint": "Mezitím to uložil někdo jiný. Tato novější verze je teď v editoru: projděte si ji a zkuste to znovu.",
+      "gone": "Toto už neexistuje",
+      "goneHint": "Někdo jiný to smazal. Váš text je stále v editoru; po uložení se znovu vytvoří jako koncept.",
+      "copy": "Obnovená kopie",
+      "screen": "V editoru",
+      "copyHint": "Všechno ostatní už je sloučené; u každého z těchto míst vyberte, co má zůstat. Zatím není nic uloženo."
     },
     "sidebar": {
       "area": "Postranní panel",

@@ -5,6 +5,8 @@ definePageMeta({ layout: 'admin', key: route => route.fullPath })
 const { t } = useI18n()
 const editing = useEditingLanguage()
 const store = usePageStore()
+const router = useRouter()
+const stray = useStrayCopies('page', PAGES_DIR)
 
 const stem = String(useRoute().params.stem)
 const isNew = stem === 'new'
@@ -16,7 +18,12 @@ const { data, status, error, refresh } = useLazyAsyncData(`admin-page-${editing.
   // A page that does not exist in this language yet is written for the first
   // time, under the slug it has in the main language.
   const fresh = !isNew && !page && !editing.isMain && await store.hasOriginal(stem)
-  if (!isNew && !page && !fresh) throw new Error(t('editor.page.notFound'))
+  if (!isNew && !page && !fresh) {
+    // Somebody may have renamed it since.
+    const now = await stray.follow(stem)
+    if (now) void router.replace({ path: `/page/${now}`, query: editing.queryOf(editing.code) })
+    throw new Error(t('editor.page.notFound'))
+  }
   return { page, fresh, slugs: pages.map(entry => entry.stem) }
 })
 

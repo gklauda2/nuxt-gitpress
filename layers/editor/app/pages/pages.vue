@@ -16,6 +16,11 @@ const store = usePageStore()
 const { data: loaded, status, error } = useLazyAsyncData('admin-pages', () => store.listPages())
 const loading = computed(() => status.value === 'idle' || status.value === 'pending')
 
+const stray = useStrayCopies('page', PAGES_DIR)
+watch(loaded, (found) => {
+  if (found?.length) void stray.gather(found.map(entry => entry.stem))
+})
+
 // The list lives here after loading: deleting changes it in place.
 const pages = ref<PageSummary[]>([])
 watch(loaded, (found) => {
@@ -51,6 +56,7 @@ async function confirmDelete() {
   const index = sorted.value.findIndex(entry => entry.stem === page.stem)
   try {
     await store.deletePage(page.stored, nameOf(page))
+    stray.drop(page.stem)
     pages.value = pages.value.filter(entry => entry.stem !== page.stem)
     deleteOpen.value = false
     // The toast is a live region: it also tells a screen reader that the page is gone.

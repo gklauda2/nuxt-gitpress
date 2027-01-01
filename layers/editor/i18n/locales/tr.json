@@ -199,7 +199,7 @@
       "restore": {
         "title": "Kaydedilmemiş değişiklikler bulundu",
         "description": "Tarih: {date}. Bu tarayıcıda saklanıyor.",
-        "outdated": "Tarih: {date}. Bu tarayıcıda saklanıyor. Kayıtlı sürüm o zamandan beri değişti: geri yüklerseniz onun yerini bu eski metin alır.",
+        "outdated": "Tarih: {date}. Bu tarayıcıda saklanıyor. Kayıtlı sürüm o zamandan beri değişti: geri yüklerseniz ikisi birleştirilir.",
         "restore": "Geri yükle",
         "discard": "Değişiklikleri sil"
       },
@@ -314,6 +314,41 @@
       "confirmRestore": "Kaydedilmemiş değişiklikler var. Bu sürümle değiştirilsin mi?",
       "restored": "{date} tarihli sürüm düzenleyiciye aktarıldı",
       "restoredHint": "Henüz hiçbir şey kaydedilmedi. Adres, tarih ve taslak durumu olduğu gibi kalır."
+    },
+    "lock": {
+      "held": "{name} şu anda bunu düzenliyor",
+      "heldHint": "Görüntüleyebilir veya devralabilirsiniz. Devralırsanız {name} artık buraya kaydedemez; henüz kaydetmedikleri kendi tarayıcısında saklanır.",
+      "heldSelf": "Bu, başka bir pencerede de açık",
+      "heldSelfHint": "Görüntüleyebilir veya burada devam edebilirsiniz. Devam ederseniz diğer pencere artık kaydedemez; orada kaydedilmemiş olanlar o tarayıcıda saklanır.",
+      "lost": "{name} devraldı",
+      "lostSelf": "Artık bunu başka bir pencerede düzenliyorsunuz",
+      "lostHint": "Burada artık hiçbir şey kaydedilemez. Kaydedilmemiş değişiklikleriniz bu tarayıcıda saklanır.",
+      "free": "Bunu artık başka kimse düzenlemiyor",
+      "freeHint": "Burada devam edebilirsiniz. Bu arada kaydedilenler buraya yüklenir.",
+      "take": "Devral",
+      "look": "Yalnızca görüntüle",
+      "back": "Listeye dön",
+      "noSaving": "Bunu başka biri düzenliyor: burada hiçbir şey kaydedilemez.",
+      "failed": "Devralma başarısız oldu"
+    },
+    "merge": {
+      "title": "İki sürüm de aynı yerleri değiştirdi",
+      "hint": "Bu arada başka biri kaydetti. Geri kalan her şey birleştirildi; bu yerlerin her birinde neyin kalacağını seçin. Henüz hiçbir şey kaydedilmedi.",
+      "mine": "Benim sürümüm",
+      "theirs": "Kayıtlı sürüm",
+      "both": "İkisi de",
+      "keep": "Kalacak olan",
+      "apply": "Uygula",
+      "open": "Önce her yer için neyin kalacağını seçin.",
+      "done": "İki sürüm birleştirildi",
+      "doneHint": "Bu arada başka biri kaydetti. Onun değişiklikleri de sizinkiler de artık düzenleyicide: lütfen gözden geçirip kaydedin.",
+      "newer": "Kaydedilmedi: daha yeni bir sürüm var",
+      "newerHint": "Bu arada başka biri kaydetti. Onun sürümü artık düzenleyicide: lütfen gözden geçirip yeniden deneyin.",
+      "gone": "Bu artık mevcut değil",
+      "goneHint": "Başka biri bunu sildi. Metniniz hâlâ düzenleyicide; kaydettiğinizde taslak olarak yeniden oluşturulur.",
+      "copy": "Geri yüklenen kopya",
+      "screen": "Düzenleyicide",
+      "copyHint": "Geri kalan her şey birleştirildi; bu yerlerin her birinde neyin kalacağını seçin. Henüz hiçbir şey kaydedilmedi."
     },
     "sidebar": {
       "area": "Kenar çubuğu",

@@ -199,7 +199,7 @@
       "restore": {
         "title": "Am găsit modificări nesalvate",
         "description": "Din {date}, păstrate în acest browser.",
-        "outdated": "Din {date}, păstrate în acest browser. Versiunea salvată s-a schimbat de atunci: dacă restaurezi, acest text mai vechi îi ia locul.",
+        "outdated": "Din {date}, păstrate în acest browser. Versiunea salvată s-a schimbat de atunci: dacă restaurezi, cele două se îmbină.",
         "restore": "Restaurează",
         "discard": "Renunță la ele"
       },
@@ -314,6 +314,41 @@
       "confirmRestore": "Există modificări nesalvate. Le înlocuiești cu această versiune?",
       "restored": "Versiunea din {date} este în editor",
       "restoredHint": "Nimic nu este salvat încă. Adresa, data și starea de ciornă rămân așa cum sunt."
+    },
+    "lock": {
+      "held": "{name} editează asta chiar acum",
+      "heldHint": "Poți să te uiți sau să preiei editarea. După aceea, {name} nu mai poate salva aici; ce nu a salvat încă rămâne în browserul său.",
+      "heldSelf": "Ai deschis asta în altă fereastră",
+      "heldSelfHint": "Poți să te uiți sau să continui aici. După aceea, cealaltă fereastră nu mai poate salva; ce nu s-a salvat acolo rămâne în acel browser.",
+      "lost": "{name} a preluat editarea",
+      "lostSelf": "Acum editezi asta în altă fereastră",
+      "lostHint": "Aici nu se mai poate salva nimic. Modificările tale nesalvate rămân în acest browser.",
+      "free": "Nimeni altcineva nu mai editează asta",
+      "freeHint": "Poți continua aici. Ce s-a salvat între timp se încarcă aici.",
+      "take": "Preia",
+      "look": "Doar vizualizare",
+      "back": "Înapoi la listă",
+      "noSaving": "Altcineva editează asta: aici nu se poate salva nimic.",
+      "failed": "Preluarea nu a reușit"
+    },
+    "merge": {
+      "title": "Ambele versiuni au modificat aceleași pasaje",
+      "hint": "Între timp, altcineva a salvat asta. Tot restul este deja îmbinat; alege ce rămâne în fiecare dintre aceste pasaje. Nimic nu este salvat încă.",
+      "mine": "Versiunea mea",
+      "theirs": "Versiunea salvată",
+      "both": "Ambele",
+      "keep": "Păstrează",
+      "apply": "Aplică",
+      "open": "Alege mai întâi ce rămâne în fiecare pasaj.",
+      "done": "Cele două versiuni sunt îmbinate",
+      "doneHint": "Între timp, altcineva a salvat asta. Modificările celeilalte persoane și ale tale sunt acum în editor: verifică textul, apoi salvează.",
+      "newer": "Nu s-a salvat nimic: există o versiune mai nouă",
+      "newerHint": "Între timp, altcineva a salvat asta. Acea versiune este acum în editor: verific-o, apoi încearcă din nou.",
+      "gone": "Acest conținut nu mai există",
+      "goneHint": "Altcineva l-a șters. Textul tău este încă în editor; la salvare va fi creat din nou ca ciornă.",
+      "copy": "Copie restaurată",
+      "screen": "În editor",
+      "copyHint": "Tot restul este deja îmbinat; alege ce rămâne în fiecare dintre aceste pasaje. Nimic nu este salvat încă."
     },
     "sidebar": {
       "area": "Bară laterală",

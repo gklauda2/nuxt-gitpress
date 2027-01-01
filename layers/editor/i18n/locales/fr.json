@@ -199,7 +199,7 @@
       "restore": {
         "title": "Modifications non enregistrées trouvées",
         "description": "État du {date}, conservé dans ce navigateur.",
-        "outdated": "État du {date}, conservé dans ce navigateur. La version enregistrée a été modifiée depuis : la restauration la remplace par ce texte plus ancien.",
+        "outdated": "État du {date}, conservé dans ce navigateur. La version enregistrée a été modifiée depuis : la restauration fusionne les deux.",
         "restore": "Restaurer",
         "discard": "Ignorer"
       },
@@ -314,6 +314,41 @@
       "confirmRestore": "Des modifications ne sont pas enregistrées. Les remplacer par cette version ?",
       "restored": "La version du {date} est dans l’éditeur",
       "restoredHint": "Rien n’est encore enregistré. L’adresse, la date et le statut de brouillon restent tels quels."
+    },
+    "lock": {
+      "held": "{name} est en train de modifier ce contenu",
+      "heldHint": "Vous pouvez le consulter ou prendre la main. {name} ne pourra alors plus enregistrer ici ; ce qui n’est pas encore enregistré reste dans son navigateur.",
+      "heldSelf": "Ce contenu est ouvert dans une autre fenêtre",
+      "heldSelfHint": "Vous pouvez le consulter ou continuer ici. L’autre fenêtre ne pourra alors plus enregistrer ; ce qui n’y a pas été enregistré reste dans ce navigateur-là.",
+      "lost": "{name} a pris la main",
+      "lostSelf": "La modification se fait maintenant dans une autre fenêtre",
+      "lostHint": "Plus rien ne peut être enregistré ici. Vos modifications non enregistrées restent dans ce navigateur.",
+      "free": "Plus personne d’autre ne modifie ce contenu",
+      "freeHint": "Vous pouvez continuer ici. Ce qui a été enregistré entre-temps est repris.",
+      "take": "Prendre la main",
+      "look": "Consulter seulement",
+      "back": "Retour à la liste",
+      "noSaving": "Quelqu’un d’autre modifie ce contenu : rien ne peut être enregistré ici.",
+      "failed": "Impossible de prendre la main"
+    },
+    "merge": {
+      "title": "Les deux versions ont modifié les mêmes passages",
+      "hint": "Quelqu’un d’autre a enregistré ce contenu entre-temps. Tout le reste est déjà fusionné ; choisissez ce qui doit rester à chacun de ces passages. Rien n’est encore enregistré.",
+      "mine": "Ma version",
+      "theirs": "Version enregistrée",
+      "both": "Les deux",
+      "keep": "Conserver",
+      "apply": "Appliquer",
+      "open": "Choisissez d’abord ce qui doit rester à chaque passage.",
+      "done": "Les deux versions sont fusionnées",
+      "doneHint": "Quelqu’un d’autre a enregistré ce contenu entre-temps. Ses modifications et les vôtres sont maintenant dans l’éditeur : relisez, puis enregistrez.",
+      "newer": "Rien n’a été enregistré : il existe une version plus récente",
+      "newerHint": "Quelqu’un d’autre a enregistré ce contenu entre-temps. Sa version est maintenant dans l’éditeur : relisez-la, puis réessayez.",
+      "gone": "Ce contenu n’existe plus",
+      "goneHint": "Quelqu’un d’autre l’a supprimé. Votre texte est toujours dans l’éditeur ; si vous l’enregistrez, il sera recréé comme brouillon.",
+      "copy": "Copie restaurée",
+      "screen": "Dans l’éditeur",
+      "copyHint": "Tout le reste est déjà fusionné ; choisissez ce qui doit rester à chacun de ces passages. Rien n’est encore enregistré."
     },
     "sidebar": {
       "area": "Barre latérale",

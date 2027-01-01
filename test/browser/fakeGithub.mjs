@@ -11,6 +11,8 @@ import { createServer } from 'node:http'
 
 export const REPOSITORY = 'test/blog'
 const BRANCH = 'main'
+// Who can sign in, with their number. The repository belongs to the first one.
+const PEOPLE = { writer: 7, colleague: 8 }
 
 const sha1 = value => createHash('sha1').update(value).digest('hex')
 const blobSha = content => sha1(Buffer.concat([Buffer.from(`blob ${content.length}\0`), content]))
@@ -31,6 +33,7 @@ export function createFakeGithub() {
   let count = 0
   const unknown = []
   let held = Promise.resolve()
+  let signingIn = 'writer'
 
   function store(content) {
     const sha = blobSha(content)
@@ -87,6 +90,15 @@ export function createFakeGithub() {
     return list
   }
 
+  /** What a commit changed, as GitHub lists it; a rename is a file that went and one that came. */
+  function changesOf(commit) {
+    const before = commit.parents.length ? filesOf(commit.parents[0]) : new Map()
+    const after = trees.get(commit.tree)
+    return [...new Set([...before.keys(), ...after.keys()])]
+      .filter(path => before.get(path) !== after.get(path))
+      .map(filename => ({ filename, status: !before.has(filename) ? 'added' : after.has(filename) ? 'modified' : 'removed' }))
+  }
+
   // --- the calls of the administration ---------------------------------------
 
   function graphql({ query, variables }) {
@@ -108,7 +120,13 @@ export function createFakeGithub() {
     }
     // The versions of a file, and how long earlier builds took
     if (query.includes('history(')) {
-      return answer({ object: { history: { nodes: [], pageInfo: { hasNextPage: false } } } })
+      const nodes = []
+      for (let at = commits.get(variables.from === BRANCH || !variables.from ? head : variables.from); at; at = commits.get(at.parents[0])) {
+        const files = changesOf(at)
+        const here = files.find(file => file.filename === variables.path)
+        if (here) nodes.push({ oid: at.sha, committedDate: at.date, messageHeadline: at.message, changedFilesIfAvailable: files.length, file: here.status === 'removed' ? null : { oid: trees.get(at.tree).get(variables.path) } })
+      }
+      return answer({ object: { history: { nodes, pageInfo: { hasNextPage: false } } } })
     }
     throw new Refused(501, 'Unknown query')
   }
@@ -123,9 +141,9 @@ export function createFakeGithub() {
     return files
   }
 
-  function handle(method, path, query, body) {
+  function handle(method, path, query, body, login) {
     if (path === '/graphql' && method === 'POST') return graphql(body)
-    if (path === '/user') return { login: 'writer', id: 7, name: 'Writer', avatar_url: '' }
+    if (path === '/user') return { login, id: PEOPLE[login], name: login, avatar_url: '' }
 
     const repo = `/repos/${REPOSITORY}`
     if (path === repo) return { private: true, html_url: `https://github.com/${REPOSITORY}`, owner: { login: 'writer', id: 7, type: 'User' }, permissions: { push: true } }
@@ -179,6 +197,8 @@ export function createFakeGithub() {
     if (rest === '/git/commits' && method === 'POST') return { sha: addCommit(body.message, body.tree, body.parents) }
     const known = commits.get(/^\/git\/commits\/([0-9a-f]+)$/.exec(rest)?.[1])
     if (known) return { sha: known.sha, tree: { sha: known.tree } }
+    const asked = commits.get(/^\/commits\/([0-9a-f]+)$/.exec(rest)?.[1])
+    if (asked) return { sha: asked.sha, parents: asked.parents.map(sha => ({ sha })), files: changesOf(asked) }
     // No host reports on a build here.
     if (/^\/commits\/[0-9a-f]+\/status$/.test(rest)) return { statuses: [] }
 
@@ -198,17 +218,18 @@ export function createFakeGithub() {
     // The way through GitHub when signing in: it leads straight back.
     if (url.pathname === '/login/oauth/authorize') {
       const back = new URL(url.searchParams.get('redirect_uri'))
-      back.searchParams.set('code', 'test-code')
+      back.searchParams.set('code', `code-${signingIn}`)
       back.searchParams.set('state', url.searchParams.get('state') ?? '')
       response.writeHead(302, { Location: back.href })
       return response.end()
     }
-    if (url.pathname === '/login/oauth/access_token') return send(200, { access_token: 'test-token', token_type: 'bearer', scope: '' })
+    if (url.pathname === '/login/oauth/access_token') return send(200, { access_token: `token-${signingIn}`, token_type: 'bearer', scope: '' })
 
-    if (!/^(bearer|token) test-token$/i.test(request.headers.authorization ?? '')) return send(401, { message: 'Bad credentials' })
+    const login = /^(?:bearer|token) token-(\w+)$/i.exec(request.headers.authorization ?? '')?.[1]
+    if (!login || !PEOPLE[login]) return send(401, { message: 'Bad credentials' })
     if (request.method === 'PUT') await held
     try {
-      send(200, handle(request.method, decodeURIComponent(url.pathname), url.searchParams, text ? JSON.parse(text) : undefined))
+      send(200, handle(request.method, decodeURIComponent(url.pathname), url.searchParams, text ? JSON.parse(text) : undefined, login))
     } catch (error) {
       if (!(error instanceof Refused) || error.status === 501) unknown.push(`${request.method} ${url.pathname}: ${error.message}`)
       send(error.status ?? 500, { message: error.message })
@@ -217,6 +238,8 @@ export function createFakeGithub() {
 
   return {
     reset, commit, log, unknown,
+    /** Whose account the next sign-in is. */
+    signInAs: (login) => { signingIn = login },
     /** Lets every save wait until the returned function is called. */
     hold() {
       let release

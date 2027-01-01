@@ -39,6 +39,9 @@ export interface GithubClientMessages {
   changedElsewhere: string
 }
 
+/** The file is another one by now; the message is for the person at the screen. */
+export class ConflictError extends Error {}
+
 /** One file of a commit over several files. */
 export interface GithubFileChange {
   // Path from the root of the repository

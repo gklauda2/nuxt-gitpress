@@ -8,6 +8,8 @@ const props = defineProps<{
   kind: 'post' | 'page'
   // While the column border is being dragged, the iframe must not catch the mouse.
   inert?: boolean
+  // Somebody else is writing: versions can be read, not brought back.
+  locked?: boolean
 }>()
 
 const emit = defineEmits<{
@@ -25,20 +27,7 @@ const fields = computed(() => version.value ? changedFields(version.value.before
 const blocks = computed(() => version.value ? compareTexts(version.value.before?.markdown ?? '', version.value.draft.markdown) : [])
 const unchanged = computed(() => !fields.value.length && !blocks.value.some(block => block.changed))
 
-const labels = computed<Record<string, string>>(() => ({
-  title: t('editor.post.fields.title'),
-  description: t('editor.post.fields.description'),
-  date: t('editor.post.fields.date'),
-  slug: t('editor.post.fields.slug'),
-  addressSlug: t('editor.post.fields.slug'),
-  categories: t('editor.post.fields.categories'),
-  tags: t('editor.post.fields.tags'),
-  image: t('editor.post.fields.image'),
-  featuredImage: t('editor.post.fields.featuredImage'),
-  isDraft: t('editor.post.fields.draft'),
-  featured: t('editor.versions.featured'),
-  pinned: t('editor.versions.pinned')
-}))
+const labels = useFieldLabels()
 
 const subject = computed(() => {
   if (!version.value) return undefined
@@ -110,12 +99,12 @@ const subject = computed(() => {
             {{ t('editor.common.preview') }}
           </UButton>
         </UFieldGroup>
-        <UTooltip :text="version && versions.same ? t('editor.versions.same') : t('editor.versions.restoreHint')">
+        <UTooltip :text="locked ? t('editor.lock.noSaving') : version && versions.same ? t('editor.versions.same') : t('editor.versions.restoreHint')">
           <span>
             <UButton
               size="xs"
               icon="i-lucide-history"
-              :disabled="!version || versions.same || versions.opening || versions.openFailed"
+              :disabled="locked || !version || versions.same || versions.opening || versions.openFailed"
               @click="emit('restore')"
             >
               {{ t('editor.post.restore.restore') }}

@@ -199,7 +199,7 @@
       "restore": {
         "title": "Alterações não salvas encontradas",
         "description": "De {date}, mantidas neste navegador.",
-        "outdated": "De {date}, mantidas neste navegador. A versão salva mudou desde então: ao restaurar, este texto mais antigo entra no lugar dela.",
+        "outdated": "De {date}, mantidas neste navegador. A versão salva mudou desde então: ao restaurar, as duas são combinadas.",
         "restore": "Restaurar",
         "discard": "Descartar"
       },
@@ -314,6 +314,41 @@
       "confirmRestore": "Há alterações não salvas. Substituí-las por esta versão?",
       "restored": "A versão de {date} está no editor",
       "restoredHint": "Nada foi salvo ainda. O endereço, a data e o status de rascunho continuam como estão."
+    },
+    "lock": {
+      "held": "{name} está editando isto agora",
+      "heldHint": "Você pode ver ou assumir a edição. Depois disso, {name} não poderá mais salvar aqui; o que ainda não foi salvo continua no navegador dessa pessoa.",
+      "heldSelf": "Você está com isto aberto em outra janela",
+      "heldSelfHint": "Você pode ver ou continuar aqui. Depois disso, a outra janela não poderá mais salvar; o que não foi salvo lá continua naquele navegador.",
+      "lost": "{name} assumiu a edição",
+      "lostSelf": "Agora você está editando isto em outra janela",
+      "lostHint": "Não é mais possível salvar nada aqui. Suas alterações não salvas continuam neste navegador.",
+      "free": "Ninguém mais está editando isto",
+      "freeHint": "Você pode continuar aqui. O que foi salvo nesse meio-tempo é incorporado.",
+      "take": "Assumir a edição",
+      "look": "Somente ver",
+      "back": "Voltar à lista",
+      "noSaving": "Outra pessoa está editando isto: não é possível salvar nada aqui.",
+      "failed": "Não foi possível assumir a edição"
+    },
+    "merge": {
+      "title": "As duas versões mudaram os mesmos trechos",
+      "hint": "Outra pessoa salvou isto nesse meio-tempo. Todo o resto já foi combinado; escolha o que deve ficar em cada um destes trechos. Nada foi salvo ainda.",
+      "mine": "Minha versão",
+      "theirs": "Versão salva",
+      "both": "Ambas",
+      "keep": "Manter",
+      "apply": "Aplicar",
+      "open": "Primeiro escolha o que deve ficar em cada trecho.",
+      "done": "As duas versões foram combinadas",
+      "doneHint": "Outra pessoa salvou isto nesse meio-tempo. As alterações dela e as suas agora estão no editor: revise e depois salve.",
+      "newer": "Nada foi salvo: há uma versão mais nova",
+      "newerHint": "Outra pessoa salvou isto nesse meio-tempo. A versão dela agora está no editor: revise e tente novamente.",
+      "gone": "Isto não existe mais",
+      "goneHint": "Outra pessoa excluiu este conteúdo. Seu texto continua no editor; ao salvar, ele será criado de novo como rascunho.",
+      "copy": "Cópia restaurada",
+      "screen": "No editor",
+      "copyHint": "Todo o resto já foi combinado; escolha o que deve ficar em cada um destes trechos. Nada foi salvo ainda."
     },
     "sidebar": {
       "area": "Barra lateral",

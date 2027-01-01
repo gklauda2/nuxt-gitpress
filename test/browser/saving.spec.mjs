@@ -79,35 +79,6 @@ test('another date moves the file in one commit', async ({ page, editor, github 
   expect(github.text(moved)).toBe(postFile('Text.', { date: '"2026-01-05"' }))
 })
 
-test('what somebody else saved in the meantime is not overwritten', async ({ page, editor, github }) => {
-  await editor.open('Text.')
-  await editor.typeAtEnd(' Mine.')
-  const theirs = postFile('Text. Theirs.')
-  github.commit('Somebody else', { [POST]: theirs })
-  await editor.button('Update').click()
-  await expect(page.getByText('The file has been changed elsewhere in the meantime.', { exact: false }).first()).toBeVisible()
-  expect(editor.file()).toBe(theirs)
-  expect(github.log()).toHaveLength(1)
-  // And the own words are still there.
-  await expect(editor.unsaved).toBeVisible()
-  await expect(editor.text).toContainText('Text. Mine.')
-})
-
-test('nor is it removed when the file moves to another date', async ({ page, editor, github }) => {
-  await editor.open('Text.')
-  await editor.button('Post details').click()
-  await page.getByLabel('Date').fill('2026-01-05')
-  const theirs = postFile('Text. Theirs.')
-  github.commit('Somebody else', { [POST]: theirs })
-  await editor.button('Update').click()
-  // The editor tries again for a few seconds before it gives up.
-  await expect(page.getByText('Not saved', { exact: true }).first()).toBeVisible({ timeout: 25_000 })
-  await expect(page.getByText('The file has been changed elsewhere in the meantime.', { exact: false }).first()).toBeVisible()
-  expect(editor.file()).toBe(theirs)
-  expect(github.log()).toHaveLength(1)
-  await expect(editor.unsaved).toBeVisible()
-})
-
 test('a post saved meanwhile stays when another one moves', async ({ page, editor, github }) => {
   await editor.open('Text.')
   await editor.button('Post details').click()

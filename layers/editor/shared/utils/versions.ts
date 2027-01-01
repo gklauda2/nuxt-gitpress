@@ -35,6 +35,21 @@ export function previousPath(files: readonly CommitFile[], path: string): string
   return gone.length === 1 && here.length === 2 ? gone[0]?.filename : undefined
 }
 
+/**
+ * The other way round: the name a file got in the commit that took the old one
+ * away; `null` if that commit deleted it, `undefined` if it cannot be told.
+ */
+export function nextPath(files: readonly CommitFile[], path: string): string | null | undefined {
+  const folder = path.slice(0, path.lastIndexOf('/') + 1)
+  const here = files.filter(file => file.filename.startsWith(folder) && !file.filename.slice(folder.length).includes('/') && file.filename.endsWith('.md'))
+  const renamed = here.find(file => file.status === 'renamed' && file.previous_filename === path)
+  if (renamed) return renamed.filename
+  if (files.find(file => file.filename === path)?.status !== 'removed') return undefined
+  const come = here.filter(file => file.status === 'added')
+  if (!come.length) return null
+  return come.length === 1 && here.length === 2 ? come[0]?.filename : undefined
+}
+
 // What an older version does not bring back: where the post stands and
 // whether it is online are decisions of today, and another date or slug would
 // change the address.

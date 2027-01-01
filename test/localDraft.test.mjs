@@ -1,7 +1,7 @@
 // node --test test/
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { localDraftKey, readLocalDraft, removeLocalDraft, writeLocalDraft } from '../layers/editor/shared/utils/localDraft.ts'
+import { localDraftKey, localDraftKeys, readLocalDraft, removeLocalDraft, windowDraftKey, writeLocalDraft } from '../layers/editor/shared/utils/localDraft.ts'
 import { shareLocale } from '../layers/core/shared/utils/shareLocale.ts'
 
 function memory() {
@@ -52,4 +52,14 @@ test('the language of a shared link carries a country', () => {
   assert.equal(shareLocale('tr'), 'tr_TR')
   assert.equal(shareLocale('xx'), undefined)
   assert.equal(shareLocale(undefined), undefined)
+})
+
+test('copies of single windows are found beside the usual one', () => {
+  const storage = memory()
+  storage.key = at => [...storage.items.keys()][at] ?? null
+  Object.defineProperty(storage, 'length', { get: () => storage.items.size })
+  const key = localDraftKey('post', 'en', 'a-post')
+  writeLocalDraft(storage, windowDraftKey(key, 'w1'), { title: 'A' }, 1)
+  writeLocalDraft(storage, localDraftKey('post', 'en', 'a-post-2'), { title: 'B' }, 1)
+  assert.deepEqual(localDraftKeys(storage, key), [key, windowDraftKey(key, 'w1')])
 })

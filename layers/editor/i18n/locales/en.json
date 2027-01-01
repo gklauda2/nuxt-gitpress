@@ -199,7 +199,7 @@
       "restore": {
         "title": "Unsaved changes found",
         "description": "From {date}, kept in this browser.",
-        "outdated": "From {date}, kept in this browser. The saved version has changed since then: restoring puts this older text in its place.",
+        "outdated": "As of {date}, kept in this browser. The saved version was changed since then: restoring joins the two.",
         "restore": "Restore",
         "discard": "Discard"
       },
@@ -314,6 +314,41 @@
       "confirmRestore": "There are unsaved changes. Replace them with this version?",
       "restored": "The version from {date} is in the editor",
       "restoredHint": "Nothing is saved yet. Address, date and draft status stay as they are."
+    },
+    "lock": {
+      "held": "{name} is editing this right now",
+      "heldHint": "You can look at it, or take over. {name} can then no longer save here; what they have not saved yet is kept in their browser.",
+      "heldSelf": "You have this open in another window",
+      "heldSelfHint": "You can look at it, or go on here. The other window can then no longer save; what was not saved there is kept in that browser.",
+      "lost": "{name} has taken over",
+      "lostSelf": "You are now editing this in another window",
+      "lostHint": "Nothing can be saved here any more. Your unsaved changes are kept in this browser.",
+      "free": "Nobody else is editing this any more",
+      "freeHint": "You can go on here. What was saved in the meantime is taken over.",
+      "take": "Take over",
+      "look": "View only",
+      "back": "Back to the list",
+      "noSaving": "Somebody else is editing this: nothing can be saved here.",
+      "failed": "Taking over did not work"
+    },
+    "merge": {
+      "title": "Both versions changed the same places",
+      "hint": "Somebody else saved this in the meantime. Everything else is joined already; choose what is to stay in each of these places. Nothing is saved yet.",
+      "mine": "My version",
+      "theirs": "Saved version",
+      "both": "Both",
+      "keep": "Keep",
+      "apply": "Apply",
+      "open": "First choose what is to stay in every place.",
+      "done": "Both versions are joined",
+      "doneHint": "Somebody else saved this in the meantime. Their changes and yours are now in the editor: please look it over, then save.",
+      "newer": "Nothing saved: there is a newer version",
+      "newerHint": "Somebody else saved this in the meantime. Their version is now in the editor: please look it over, then try again.",
+      "gone": "This no longer exists",
+      "goneHint": "Somebody else deleted it. Your text is still in the editor; saving creates it anew as a draft.",
+      "copy": "Restored copy",
+      "screen": "In the editor",
+      "copyHint": "Everything else is joined already; choose what is to stay in each of these places. Nothing is saved yet."
     },
     "sidebar": {
       "area": "Sidebar",
