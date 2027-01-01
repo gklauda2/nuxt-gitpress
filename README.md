@@ -523,6 +523,7 @@ On a post and on a page a click on an image opens it in full size in a layer ove
 - **Images in the editor:** an image is an inline node there, as in Markdown, and a lone image stays inside its paragraph (`tiptap-extensions/paragraph.ts`). As a block, which is what the editor's image is out of the box, an image inside a line of text makes the paragraph invalid: the image vanishes at the next keystroke and undo does not bring it back.
 - **Place and width:** `![description](address){width=300 align=left}` shows an image no wider than 300 pixels, with the text flowing around it. `align` is `left`, `center` or `right`; each of the two also stands alone, and an image the text flows around is 300 pixels wide if nothing else is said. Where hardly any room is left beside it, as on a phone, the text goes below the image. In the visual editor the toolbar shows both while an image is selected. The rule is in `shared/utils/imagePlace.ts` and serves the site, the preview and the editor.
 - **Caption:** `{caption="Photo: Ann Example"}` puts a line below the image. It is as wide as the image, moves with it when text flows around, and is shown in the enlarged view as well. In a feed it stands below the image in small print. Quotation marks and braces in it are written as `&quot;`, `&#123;` and `&#125;`; the visual editor does that by itself.
+- **Below a list:** the numbers of its pages between “Previous” and “Next”; on a small screen “3 / 12” stands in their place. With `pagination: more` in `settings.yml` (**Settings › General**) there is one button instead that adds the next posts to the list. It stays a link to the next page, so every page is built and found as before, and the way back from a post leads to the same place in the unfolded list.
 - **Picture of a post:** its width on the post itself is up to the theme, unless `postImageWidth` in `settings.yml` names one in pixels; the text then flows around it. `postImageWidth: 0` leaves the picture out there. Lists of posts are not affected.
 - **Linked images:** `[![alt](image)](address)` keeps its link in the visual editor; select the image to change it with the link button.
 - **Tables:** the table button inserts one, and inside a table it opens the menu for rows and columns (`tiptap-extensions/table.ts`). A cell is one line in Markdown, so Enter makes a line break in it, and a cell cannot span several columns. `layers/core` gives tables space and lines; a theme may say more under `.prose-body`.
@@ -649,7 +650,7 @@ A theme is a Nuxt layer of its own with two files. It can live in this software 
 
 ### `app.config.ts`: the look of every part
 
-The public pages are put together from components of Nuxt UI: `UHeader` with `UNavigationMenu`, `UPage`, `UBlogPost`, `UPageCard`, `UFooter`, `UCarousel`, `UPagination`, `UModal`. The core gives them no look. A theme names the classes of each of their parts under `blog.ui` in `app/app.config.ts`:
+The public pages are put together from components of Nuxt UI: `UHeader` with `UNavigationMenu`, `UPage`, `UBlogPost`, `UPageCard`, `UFooter`, `UCarousel`, `UButton`, `UModal`. The core gives them no look. A theme names the classes of each of their parts under `blog.ui` in `app/app.config.ts`:
 
 | Key | Part | Component |
 |---|---|---|
@@ -664,7 +665,8 @@ The public pages are put together from components of Nuxt UI: `UHeader` with `UN
 | `box`, `links`, `channels`, `sidebar` | a box of the sidebar and what stands in it | `UPageCard` |
 | `slider` | the featured posts on the home page | `UCarousel` |
 | `viewer` | an image opened in full size, and the link around an image | `UModal` |
-| `pager`, `terms`, `heading`, `list` | links to the neighbouring posts, categories and tags, headings of lists, pagination | `UPagination` |
+| `pager`, `terms`, `heading`, `list` | links to the neighbouring posts, categories and tags, headings of lists, the posts of a list and the place of the page numbers below it | |
+| `pages` | the page numbers: their row (`list`), every button (`item`), the current one (`current`), the two at the ends (`previous`, `next`), the dots (`gap`), and the button that adds further posts (`more`). A part left out looks like a button of Nuxt UI. | `UButton` |
 | `footer` | the footer | `UFooter` |
 
 Where a key belongs to a component, its entries are the names of that component's `ui` property in the documentation of Nuxt UI (`root`, `body`, `title`, …). Four choices are not classes: `blog.menuMode` (`modal`, `slideover` or `drawer`: how the menu opens on a narrow screen), `blog.menuSide` (`left` or `right`: where the button for it stands), `blog.postOrientation` (`vertical` or `horizontal`) and `blog.postTiles` (`true`: the posts of a list stand as tiles close together, whatever their height; `list.posts` says in how many columns, for example `grid gap-9 md:grid-cols-2 lg:grid-cols-3`. A tile leaves the space below it to the grid: `in-data-tiles:mb-0` on `post.root`). A theme that shows the picture of a post larger than a thumbnail says how wide in `blog.postImageSizes` (`list` and `post`, as the attribute `sizes` of an image), so that the browser loads a version that is sharp enough.
@@ -677,7 +679,7 @@ Three things to know:
 
 The classes live under `blog` and not under `ui`, where Nuxt UI reads its own settings: the editor is built from the same components and keeps their standard look. `text-muted` is a colour of Nuxt UI, not the `muted` of the stylesheet; set `--ui-text-muted` there if the two should agree. Colours of Nuxt UI set in the stylesheet (`--ui-primary`, `--ui-text-…`, `--ui-bg-…`, `--ui-border-…`) apply to the blog and its preview; the administration around it keeps its own.
 
-A theme can still replace a whole component of the core by a file of the same name under `app/components`, where classes are not enough.
+A theme can still replace a whole component of the core by a file of the same name under `app/components`, where classes are not enough. A `PostList.vue` of its own also decides what stands below the list: `pagination: more` only works where it shows `ListPages` as the original does.
 
 ### In the repository of a blog
 

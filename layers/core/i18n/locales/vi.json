@@ -12,7 +12,11 @@
   "list": {
     "separator": ", ",
     "empty": "Không tìm thấy bài viết nào.",
-    "pageTitle": "Trang {page}"
+    "pageTitle": "Trang {page}",
+    "pages": "Trang",
+    "previous": "Trước",
+    "next": "Sau",
+    "loadMore": "Tải thêm"
   },
   "nav": {
     "label": "Trình đơn chính",

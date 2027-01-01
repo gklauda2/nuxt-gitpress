@@ -82,7 +82,8 @@ In `colors` (your own names), `prose` and `compact` the keys may differ from the
 - `slider.*` featured posts above the list: `root`, `toggle` (pause button), `slide`, `caption`, `title`, `description`, `dot`
 - `pager.*` links to the older and newer post; `terms.*` categories and tags below a post
 - `article.*` a page: `root`, `title`, `body`
-- `heading.root`, `heading.label` the heading of a category page; `list.posts` around the posts of a list, `list.empty`, `list.pagination`
+- `heading.root`, `heading.label` the heading of a category page; `list.posts` around the posts of a list, `list.empty`, `list.pagination` around the numbers of the pages
+- `pages.list` the row of these numbers, `pages.item` every button in it (numbers, previous, next), `pages.current` added for the page shown, `pages.previous`, `pages.next` added for these two, `pages.gap` the dots between two numbers, `pages.more` the button that adds further posts where a blog has that instead of numbers. The buttons are those of Nuxt UI with an edge and a light ground: take both away by name (`ring-0 bg-transparent hover:bg-transparent active:bg-transparent`) if the original has none. On a small screen only previous, the current page and next are there. Any of these may be left out and then looks like Nuxt UI
 - `footer.*` the footer; its text is in `footer.left`
 
 ## Rules for classes

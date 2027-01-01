@@ -12,7 +12,11 @@
   "list": {
     "separator": ", ",
     "empty": "Записи не найдены.",
-    "pageTitle": "Страница {page}"
+    "pageTitle": "Страница {page}",
+    "pages": "Страницы",
+    "previous": "Предыдущая",
+    "next": "Следующая",
+    "loadMore": "Показать ещё"
   },
   "nav": {
     "label": "Главное меню",

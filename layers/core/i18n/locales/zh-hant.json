@@ -12,7 +12,11 @@
   "list": {
     "separator": "、",
     "empty": "找不到任何文章。",
-    "pageTitle": "第 {page} 頁"
+    "pageTitle": "第 {page} 頁",
+    "pages": "頁面",
+    "previous": "上一頁",
+    "next": "下一頁",
+    "loadMore": "載入更多"
   },
   "nav": {
     "label": "主選單",

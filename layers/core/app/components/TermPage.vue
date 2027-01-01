@@ -13,6 +13,8 @@ const props = defineProps<{
 
 const { t } = useI18n()
 const settings = await useBlogSettings()
+const pageTo = (target: number) => inSite(termPagePath(props.kind, props.slug, target))
+const load = useTermLoader(props.kind, props.slug, settings.value.postsPerPage, pageTo)
 const term = await useTermPage(props.kind, props.slug, props.page, settings.value.postsPerPage)
 
 if (!term.value.total || props.page > pageCount(term.value.total, settings.value.postsPerPage)) {
@@ -39,7 +41,8 @@ useSeoMeta({ title: pageTitle, ogTitle: pageTitle })
       :page="page"
       :per-page="settings.postsPerPage"
       :total="term.total"
-      :page-to="(target: number) => inSite(termPagePath(kind, slug, target))"
+      :page-to="pageTo"
+      :load="load"
     />
   </div>
 </template>

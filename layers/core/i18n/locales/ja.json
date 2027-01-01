@@ -12,7 +12,11 @@
   "list": {
     "separator": "、",
     "empty": "投稿が見つかりません。",
-    "pageTitle": "{page} ページ目"
+    "pageTitle": "{page} ページ目",
+    "pages": "ページ",
+    "previous": "前へ",
+    "next": "次へ",
+    "loadMore": "もっと見る"
   },
   "nav": {
     "label": "メインメニュー",

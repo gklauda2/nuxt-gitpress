@@ -8,6 +8,8 @@ const props = defineProps<{
 
 const { t } = useI18n()
 const settings = await useBlogSettings()
+const pageTo = (target: number) => inSite(listPath(target))
+const load = usePostListLoader(settings.value.postsPerPage, pageTo)
 const list = await usePostListPage(props.page, settings.value.postsPerPage)
 
 // The slider is on the home page only, so only that page loads its posts.
@@ -42,7 +44,8 @@ useSeoMeta({
       :page="page"
       :per-page="settings.postsPerPage"
       :total="list.total"
-      :page-to="(target: number) => inSite(listPath(target))"
+      :page-to="pageTo"
+      :load="load"
     />
   </div>
 </template>

@@ -85,7 +85,7 @@ Classes reach further than one thinks:
 - **The date in a column beside the text:** `post.root` as a grid, `post.body: 'contents'`, then `meta`, `description` and `footer` get their `col-start-…` and `row-start-…`.
 - **Name on the left, menu on the right:** `header.root` as `flex flex-wrap justify-between`, `headerImage` with `basis-full`.
 - **Only on the post itself, not in a list:** `in-data-pagefind-body:` before the class, on `post.root` itself `data-pagefind-body:`.
-- **Parts without a name of their own**, such as the numbers of the pagination: `[&_[data-slot=item]]:…` on the part around them.
+- **The numbers of the pages** have a part of their own (`pages`): the row, every button, the current one, the gap and the button that adds further posts. On a small screen only previous, "3 / 12" and next are there; check that this row fits on 320 px.
 - **Large pictures:** if they are wider or narrower than in the theme you started from, adjust `blog.postImageSizes` (README), or the browser loads the wrong size. For images in the text and in the sidebar it is `mediaSteps` in the `nuxt.config.ts` of the theme (README), as soon as the columns have other widths.
 
 Two things that are easy to miss. `before:hidden` on `menu.link` also removes the mark that shows where the keyboard is, so give the link a `focus-visible:outline-…`. And the colours of highlighted code are made for a dark ground: let the code have the colour of the text (`.prose-body pre.shiki code span { color: inherit; }`, which most themes have already). If the original has coloured code on a dark ground, leave that rule out and check the parts of the code yourself, which `measure.js` does not do: comments stay below 4.5 : 1 on any ground, so they need a lighter colour.

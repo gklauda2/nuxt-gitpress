@@ -12,7 +12,11 @@
   "list": {
     "separator": ", ",
     "empty": "Tu nivîs nehat dîtin.",
-    "pageTitle": "Rûpel {page}"
+    "pageTitle": "Rûpel {page}",
+    "pages": "Rûpel",
+    "previous": "Ya berê",
+    "next": "Ya paşê",
+    "loadMore": "Zêdetir bar bike"
   },
   "nav": {
     "label": "Menuya sereke",

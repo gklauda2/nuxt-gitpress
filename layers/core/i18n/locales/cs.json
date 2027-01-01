@@ -12,7 +12,11 @@
   "list": {
     "separator": ", ",
     "empty": "Nebyly nalezeny žádné příspěvky.",
-    "pageTitle": "Strana {page}"
+    "pageTitle": "Strana {page}",
+    "pages": "Stránky",
+    "previous": "Předchozí",
+    "next": "Další",
+    "loadMore": "Načíst další"
   },
   "nav": {
     "label": "Hlavní nabídka",

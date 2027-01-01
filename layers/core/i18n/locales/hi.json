@@ -12,7 +12,11 @@
   "list": {
     "separator": ", ",
     "empty": "कोई पोस्ट नहीं मिली।",
-    "pageTitle": "पृष्ठ {page}"
+    "pageTitle": "पृष्ठ {page}",
+    "pages": "पृष्ठ",
+    "previous": "पिछला",
+    "next": "अगला",
+    "loadMore": "और लोड करें"
   },
   "nav": {
     "label": "मुख्य मेनू",

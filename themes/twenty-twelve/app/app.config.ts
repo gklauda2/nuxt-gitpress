@@ -150,6 +150,16 @@ export default defineAppConfig({
         pagination: 'mt-4 flex justify-center'
       },
 
+      // The numbers of the pages: links without a box around them, as in the
+      // text, with the two words at the edges.
+      pages: {
+        list: 'flex w-full flex-wrap items-center gap-x-3 gap-y-1 [&>[data-slot=previous]]:me-auto [&>[data-slot=next]]:ms-auto',
+        item: 'rounded-none bg-transparent p-0 text-meta font-normal text-link ring-0 hover:bg-transparent hover:text-link-hover active:bg-transparent sm:min-w-0 [&:not([rel])]:hover:underline',
+        current: 'font-bold text-ink hover:text-ink',
+        gap: 'text-meta text-muted',
+        more: 'rounded-[3px] bg-linear-to-b from-[#f4f4f4] to-[#e6e6e6] px-4 py-2 text-meta text-menu ring-[#d2d2d2] hover:bg-[#ebebeb] hover:from-[#f9f9f9] hover:to-[#ebebeb] active:bg-[#ebebeb]'
+      },
+
       // The button that unfolds the rest of the sidebar on a narrow screen.
       sidebar: {
         more: 'w-full border border-line px-3 py-2 text-xs font-bold text-menu uppercase md:hidden'

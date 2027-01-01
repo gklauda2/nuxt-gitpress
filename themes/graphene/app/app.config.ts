@@ -147,6 +147,15 @@ export default defineAppConfig({
         pagination: 'mt-4 flex justify-center'
       },
 
+      // The numbers of the pages: the dark buttons of "Read more", the current one light.
+      pages: {
+        list: 'flex flex-wrap items-center justify-center gap-1.5',
+        item: 'rounded-sm bg-bar bg-bar-gradient px-2.5 py-1.5 text-xs font-bold text-bar-ink ring-0 hover:bg-bar hover:opacity-85 active:bg-bar',
+        current: 'bg-surface bg-none text-ink ring ring-line hover:bg-surface hover:opacity-100 active:bg-surface',
+        gap: 'px-1 text-xs',
+        more: 'rounded-sm bg-bar bg-bar-gradient px-5 py-2 text-sm font-bold text-bar-ink ring-0 hover:bg-bar hover:opacity-85 active:bg-bar'
+      },
+
       // The button that unfolds the rest of the sidebar on a narrow screen.
       sidebar: {
         more: 'w-full bg-surface px-3 py-2 text-sm font-bold text-link shadow-box md:hidden'

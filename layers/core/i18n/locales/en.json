@@ -12,7 +12,11 @@
   "list": {
     "separator": ", ",
     "empty": "No posts found.",
-    "pageTitle": "Page {page}"
+    "pageTitle": "Page {page}",
+    "pages": "Pages",
+    "previous": "Previous",
+    "next": "Next",
+    "loadMore": "Load more"
   },
   "nav": {
     "label": "Main menu",

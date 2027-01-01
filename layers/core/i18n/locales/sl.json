@@ -12,7 +12,11 @@
   "list": {
     "separator": ", ",
     "empty": "Ni najdenih prispevkov.",
-    "pageTitle": "Stran {page}"
+    "pageTitle": "Stran {page}",
+    "pages": "Strani",
+    "previous": "Prejšnja",
+    "next": "Naslednja",
+    "loadMore": "Naloži več"
   },
   "nav": {
     "label": "Glavni meni",

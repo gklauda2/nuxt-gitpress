@@ -12,7 +12,11 @@
   "list": {
     "separator": ", ",
     "empty": "Няма намерени публикации.",
-    "pageTitle": "Страница {page}"
+    "pageTitle": "Страница {page}",
+    "pages": "Страници",
+    "previous": "Предишна",
+    "next": "Следваща",
+    "loadMore": "Зареждане на още"
   },
   "nav": {
     "label": "Главно меню",

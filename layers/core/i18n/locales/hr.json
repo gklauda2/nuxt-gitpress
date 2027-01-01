@@ -12,7 +12,11 @@
   "list": {
     "separator": ", ",
     "empty": "Nema pronađenih objava.",
-    "pageTitle": "Stranica {page}"
+    "pageTitle": "Stranica {page}",
+    "pages": "Stranice",
+    "previous": "Prethodna",
+    "next": "Sljedeća",
+    "loadMore": "Učitaj još"
   },
   "nav": {
     "label": "Glavni izbornik",

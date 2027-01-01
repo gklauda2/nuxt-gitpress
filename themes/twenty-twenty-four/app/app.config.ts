@@ -154,6 +154,15 @@ export default defineAppConfig({
         pagination: 'mt-4 flex justify-center'
       },
 
+      // The numbers of the pages: plain, with the two words at the edges.
+      pages: {
+        list: 'flex w-full flex-wrap items-center gap-x-2 gap-y-1 [&>[data-slot=previous]]:me-auto [&>[data-slot=next]]:ms-auto [&>[data-slot=more]]:mx-auto',
+        item: 'rounded-none bg-transparent px-1.5 py-1 text-meta font-normal text-ink underline-offset-4 ring-0 hover:bg-transparent hover:underline active:bg-transparent',
+        current: 'text-muted underline decoration-accent decoration-2',
+        gap: 'px-1 text-meta text-muted',
+        more: 'rounded-full bg-ink px-6 py-3 text-meta font-medium text-page ring-0 hover:bg-ink/80 active:bg-ink/80'
+      },
+
       // The button that unfolds the rest of the sidebar on a narrow screen.
       sidebar: {
         more: 'w-full rounded-full border border-ink px-4 py-2.5 text-meta font-medium text-ink md:hidden'

@@ -12,7 +12,11 @@
   "list": {
     "separator": ", ",
     "empty": "글이 없습니다.",
-    "pageTitle": "{page}페이지"
+    "pageTitle": "{page}페이지",
+    "pages": "페이지",
+    "previous": "이전",
+    "next": "다음",
+    "loadMore": "더 보기"
   },
   "nav": {
     "label": "주 메뉴",

@@ -12,7 +12,11 @@
   "list": {
     "separator": ", ",
     "empty": "Записів не знайдено.",
-    "pageTitle": "Сторінка {page}"
+    "pageTitle": "Сторінка {page}",
+    "pages": "Сторінки",
+    "previous": "Попередня",
+    "next": "Наступна",
+    "loadMore": "Показати ще"
   },
   "nav": {
     "label": "Головне меню",

@@ -12,7 +12,11 @@
   "list": {
     "separator": ", ",
     "empty": "Nu s-au găsit articole.",
-    "pageTitle": "Pagina {page}"
+    "pageTitle": "Pagina {page}",
+    "pages": "Pagini",
+    "previous": "Anterioara",
+    "next": "Următoarea",
+    "loadMore": "Încarcă mai multe"
   },
   "nav": {
     "label": "Meniu principal",

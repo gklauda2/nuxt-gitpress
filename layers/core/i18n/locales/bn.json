@@ -12,7 +12,11 @@
   "list": {
     "separator": ", ",
     "empty": "কোনো পোস্ট পাওয়া যায়নি।",
-    "pageTitle": "পাতা {page}"
+    "pageTitle": "পাতা {page}",
+    "pages": "পাতাসমূহ",
+    "previous": "আগের",
+    "next": "পরের",
+    "loadMore": "আরও দেখুন"
   },
   "nav": {
     "label": "প্রধান মেনু",

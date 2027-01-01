@@ -12,7 +12,11 @@
   "list": {
     "separator": "، ",
     "empty": "لا توجد مقالات.",
-    "pageTitle": "الصفحة {page}"
+    "pageTitle": "الصفحة {page}",
+    "pages": "الصفحات",
+    "previous": "السابقة",
+    "next": "التالية",
+    "loadMore": "تحميل المزيد"
   },
   "nav": {
     "label": "القائمة الرئيسية",

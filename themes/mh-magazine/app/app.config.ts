@@ -147,6 +147,15 @@ export default defineAppConfig({
         pagination: 'mt-4 flex justify-center'
       },
 
+      // The numbers of the pages: grey boxes, the current one in the colour of the links.
+      pages: {
+        list: 'flex w-full flex-wrap items-center gap-1.5 [&>[data-slot=more]]:flex-1',
+        item: 'rounded-none bg-white/10 px-3.5 py-2.5 text-[0.8125rem] leading-none font-bold text-ink ring-0 hover:bg-link hover:text-page active:bg-link',
+        current: 'bg-link text-page',
+        gap: 'px-1 text-[0.8125rem] text-muted',
+        more: 'w-full justify-center rounded-none bg-white/10 px-5 py-3 text-[0.8125rem] font-bold text-ink uppercase ring-0 hover:bg-link hover:text-page active:bg-link'
+      },
+
       // The button that unfolds the rest of the sidebar on a narrow screen.
       sidebar: {
         more: 'w-full border border-line px-3 py-2 text-sm font-bold text-link md:hidden'

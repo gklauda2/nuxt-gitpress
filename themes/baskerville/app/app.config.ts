@@ -169,6 +169,15 @@ export default defineAppConfig({
         pagination: 'mt-12 flex justify-center'
       },
 
+      // The numbers of the pages: small tiles like those of the posts above them.
+      pages: {
+        list: 'flex flex-wrap items-center justify-center gap-2',
+        item: 'min-h-11 min-w-11 justify-center rounded-[3px] bg-surface px-4 text-sm font-bold text-soft max-sm:text-[0.8125rem] shadow-box ring-0 hover:bg-surface hover:text-link active:bg-surface',
+        current: 'bg-dark text-white hover:bg-dark hover:text-white active:bg-dark',
+        gap: 'px-1 text-sm text-muted',
+        more: 'rounded-[3px] bg-surface px-10 py-4 text-sm font-bold text-link shadow-box ring-0 hover:bg-surface hover:text-heading active:bg-surface'
+      },
+
       // The button that unfolds the rest of the sidebar on a narrow screen.
       sidebar: {
         more: 'w-full rounded-[3px] border border-line px-3 py-2 text-sm font-bold text-link md:hidden'

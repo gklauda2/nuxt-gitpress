@@ -12,7 +12,11 @@
   "list": {
     "separator": ", ",
     "empty": "Inga inlägg hittades.",
-    "pageTitle": "Sida {page}"
+    "pageTitle": "Sida {page}",
+    "pages": "Sidor",
+    "previous": "Föregående",
+    "next": "Nästa",
+    "loadMore": "Läs in fler"
   },
   "nav": {
     "label": "Huvudmeny",

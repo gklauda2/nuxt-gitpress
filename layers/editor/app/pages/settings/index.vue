@@ -4,6 +4,7 @@ definePageMeta({ layout: 'admin' })
 
 const { t } = useI18n()
 const title = computed(() => `${t('editor.common.settings')} › ${t('editor.settings.general')}`)
+const paginations = computed(() => (['numbers', 'more'] as const).map(value => ({ value, label: t(`editor.settings.fields.pagination_${value}`) })))
 useSeoMeta({ title: () => t('editor.pageTitle', { title: title.value }), robots: 'noindex' })
 </script>
 
@@ -11,7 +12,7 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: title.value }), robots:
   <SettingsScreen
     v-slot="{ draft, mainDirection }"
     :title="title"
-    :fields="['title', 'tagline', 'url', 'headerImage', 'icon', 'shareImage', 'postsPerPage', 'postImageWidth', 'footer']"
+    :fields="['title', 'tagline', 'url', 'headerImage', 'icon', 'shareImage', 'postsPerPage', 'pagination', 'postImageWidth', 'footer']"
   >
     <UFormField
       name="title"
@@ -86,6 +87,18 @@ useSeoMeta({ title: () => t('editor.pageTitle', { title: title.value }), robots:
         :min="1"
         :step="1"
         class="w-32"
+      />
+    </UFormField>
+
+    <UFormField
+      name="pagination"
+      :label="t('editor.settings.fields.pagination')"
+      :help="t('editor.settings.fields.paginationHelp')"
+    >
+      <URadioGroup
+        v-model="draft.pagination"
+        :aria-label="t('editor.settings.fields.pagination')"
+        :items="paginations"
       />
     </UFormField>
 

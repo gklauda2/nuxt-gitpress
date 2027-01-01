@@ -123,6 +123,22 @@ export function pageCount(total: number, perPage: number): number {
   return Math.max(1, Math.ceil(total / perPage))
 }
 
+/**
+ * The numbers below a list of `count` pages: the first, the last and those
+ * around the current one, always about as many, so that the row keeps its
+ * width. 0 stands for a gap.
+ */
+export function pageNumbers(page: number, count: number): number[] {
+  const center = Math.max(3, Math.min(page, count - 2))
+  const shown = [...new Set([1, center - 1, center, center + 1, count])].filter(number => number >= 1 && number <= count).sort((a, b) => a - b)
+  return shown.flatMap((number, index) => {
+    const before = shown[index - 1] ?? 0
+    // A gap of one page is that page.
+    if (number - before === 2) return [number - 1, number]
+    return number - before > 2 ? [0, number] : [number]
+  })
+}
+
 export function pageSlice<T>(items: T[], page: number, perPage: number): T[] {
   return items.slice((page - 1) * perPage, page * perPage)
 }

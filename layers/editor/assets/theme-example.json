@@ -204,6 +204,13 @@
    "empty": "py-5",
    "pagination": "mt-4 flex justify-center"
   },
+  "pages": {
+   "list": "flex flex-wrap items-center justify-center gap-1.5",
+   "item": "rounded-none bg-transparent px-2.5 py-1.5 text-meta font-bold text-link ring ring-line hover:bg-transparent hover:underline active:bg-transparent",
+   "current": "bg-link text-page hover:bg-link active:bg-link",
+   "gap": "px-1 text-meta text-muted",
+   "more": "rounded-none bg-transparent px-5 py-2 text-meta font-bold text-link ring ring-line hover:bg-transparent hover:underline active:bg-transparent"
+  },
   "sidebar": {
    "more": "w-full border border-line px-3 py-2 text-sm font-bold text-link md:hidden"
   },

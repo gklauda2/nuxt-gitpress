@@ -12,7 +12,11 @@
   "list": {
     "separator": ", ",
     "empty": "Įrašų nerasta.",
-    "pageTitle": "{page} puslapis"
+    "pageTitle": "{page} puslapis",
+    "pages": "Puslapiai",
+    "previous": "Ankstesnis",
+    "next": "Kitas",
+    "loadMore": "Įkelti daugiau"
   },
   "nav": {
     "label": "Pagrindinis meniu",

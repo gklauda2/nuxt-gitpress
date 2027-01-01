@@ -12,7 +12,11 @@
   "list": {
     "separator": ", ",
     "empty": "Geen berichten gevonden.",
-    "pageTitle": "Pagina {page}"
+    "pageTitle": "Pagina {page}",
+    "pages": "Pagina’s",
+    "previous": "Vorige",
+    "next": "Volgende",
+    "loadMore": "Meer laden"
   },
   "nav": {
     "label": "Hoofdmenu",

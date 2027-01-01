@@ -12,7 +12,11 @@
   "list": {
     "separator": ", ",
     "empty": "Raksti nav atrasti.",
-    "pageTitle": "{page}. lapa"
+    "pageTitle": "{page}. lapa",
+    "pages": "Lapas",
+    "previous": "Iepriekšējā",
+    "next": "Nākamā",
+    "loadMore": "Ielādēt vēl"
   },
   "nav": {
     "label": "Galvenā izvēlne",

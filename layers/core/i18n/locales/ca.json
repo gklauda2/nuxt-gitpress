@@ -12,7 +12,11 @@
   "list": {
     "separator": ", ",
     "empty": "No s'ha trobat cap entrada.",
-    "pageTitle": "Pàgina {page}"
+    "pageTitle": "Pàgina {page}",
+    "pages": "Pàgines",
+    "previous": "Anterior",
+    "next": "Següent",
+    "loadMore": "Carrega’n més"
   },
   "nav": {
     "label": "Menú principal",

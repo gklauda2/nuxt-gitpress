@@ -12,7 +12,11 @@
   "list": {
     "separator": ", ",
     "empty": "Yazı bulunamadı.",
-    "pageTitle": "Sayfa {page}"
+    "pageTitle": "Sayfa {page}",
+    "pages": "Sayfalar",
+    "previous": "Önceki",
+    "next": "Sonraki",
+    "loadMore": "Daha fazla yükle"
   },
   "nav": {
     "label": "Ana menü",

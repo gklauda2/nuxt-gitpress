@@ -12,7 +12,11 @@
   "list": {
     "separator": "، ",
     "empty": "کوئی تحریر نہیں ملی۔",
-    "pageTitle": "صفحہ {page}"
+    "pageTitle": "صفحہ {page}",
+    "pages": "صفحات",
+    "previous": "پچھلا",
+    "next": "اگلا",
+    "loadMore": "مزید لوڈ کریں"
   },
   "nav": {
     "label": "مرکزی مینو",

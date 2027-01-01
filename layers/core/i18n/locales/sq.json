@@ -12,7 +12,11 @@
   "list": {
     "separator": ", ",
     "empty": "Nuk u gjet asnjë postim.",
-    "pageTitle": "Faqja {page}"
+    "pageTitle": "Faqja {page}",
+    "pages": "Faqet",
+    "previous": "E mëparshmja",
+    "next": "Tjetra",
+    "loadMore": "Ngarko më shumë"
   },
   "nav": {
     "label": "Menyja kryesore",

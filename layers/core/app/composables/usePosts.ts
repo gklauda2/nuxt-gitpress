@@ -95,18 +95,61 @@ async function fetchListItems(ids: number[], language: string): Promise<PostCard
   return orderByIds(rows, ids).map(row => (row.excerpt ? { ...row, body: undefined } : row))
 }
 
+/** Runs something outside of a component as if it were called in one. */
+type InContext = <T>(run: () => T | Promise<T>) => Promise<T>
+function useContextRunner(): InContext {
+  const nuxtApp = useNuxtApp()
+  return async run => await nuxtApp.runWithContext(run)
+}
+
+async function fetchPostListPage(page: number, perPage: number, language: string, inContext: InContext): Promise<PostPageData> {
+  const listed = sortForList(await inContext(() => fetchPostIndex(language)))
+  const ids = pageSlice(listed, page, perPage).map(post => post.postId)
+  return { posts: await inContext(() => fetchListItems(ids, language)), total: listed.length }
+}
+
 /** One page of the post list: pinned posts first, then newest first. */
 export async function usePostListPage(page: number, perPage: number) {
-  const nuxtApp = useNuxtApp()
+  const inContext = useContextRunner()
   const language = useContentLanguage().value
 
-  const { data } = await useAsyncData(keyOf(language, `post-list-${page}`), async (): Promise<PostPageData> => {
-    const listed = sortForList(await fetchPostIndex(language))
-    const ids = pageSlice(listed, page, perPage).map(post => post.postId)
-    return { posts: await nuxtApp.runWithContext(() => fetchListItems(ids, language)), total: listed.length }
-  })
+  const { data } = await useAsyncData(keyOf(language, `post-list-${page}`), () => fetchPostListPage(page, perPage, language, inContext))
 
   return computed<PostPageData>(() => data.value ?? { posts: [], total: 0 })
+}
+
+/** Loads the posts of a further page of a list; fails if they cannot be had. */
+export type LoadPage = (page: number) => Promise<PostCardItem[]>
+
+/**
+ * The data a page built ahead keeps for itself, without going there. On a
+ * built site they are all there is: a query would fetch every post of the
+ * blog into the browser.
+ */
+function usePageData() {
+  const nuxtApp = useNuxtApp()
+  return async <T>(key: string, path: string, query: () => Promise<T>): Promise<T> => {
+    const stored = (await nuxtApp.runWithContext(() => loadPayload(path)))?.data?.[key] as T | undefined
+    if (stored) return stored
+    if (nuxtApp.payload.prerenderedAt) throw new Error(`no data for ${path}`)
+    return query()
+  }
+}
+
+/** Loads further pages of the post list. */
+export function usePostListLoader(perPage: number, pageTo: (page: number) => string): LoadPage {
+  const inContext = useContextRunner()
+  const language = useContentLanguage().value
+  const pageData = usePageData()
+  return async page => (await pageData(keyOf(language, `post-list-${page}`), pageTo(page), () => fetchPostListPage(page, perPage, language, inContext))).posts
+}
+
+/** Loads further pages of a category or a tag. */
+export function useTermLoader(kind: TermKind, slug: string, perPage: number, pageTo: (page: number) => string): LoadPage {
+  const inContext = useContextRunner()
+  const language = useContentLanguage().value
+  const pageData = usePageData()
+  return async page => (await pageData(keyOf(language, `term-${kind}-${slug}-${page}`), pageTo(page), () => fetchTermPage(kind, slug, page, perPage, language, inContext))).posts
 }
 
 /** The featured posts for the slider, newest first. */
@@ -121,32 +164,33 @@ export async function useFeaturedPosts() {
   return computed(() => data.value ?? [])
 }
 
+async function fetchTermPage(kind: TermKind, slug: string, page: number, perPage: number, language: string, inContext: InContext): Promise<PostPageData & { name: string }> {
+  const [index, entries] = await Promise.all([inContext(() => fetchPostIndex(language)), kind === 'category' ? inContext(() => fetchCategoryEntries(language)) : []])
+  const sorted = sortByDate(index)
+  const branch = categoryBranch(entries, slug)
+  const matching = branch.size
+    ? sorted.filter(post => post.categories.some(name => branch.has(termSlug(name))))
+    : postsOfTerm(sorted, kind, slug)
+  if (!matching.length) return { name: '', posts: [], total: 0 }
+
+  const ids = pageSlice(matching, page, perPage).map(post => post.postId)
+  return {
+    // A category that only has posts through the ones below it is named by the tree alone.
+    name: categoryName(entries, slug) ?? termName(matching, kind, slug),
+    posts: await inContext(() => fetchListItems(ids, language)),
+    total: matching.length
+  }
+}
+
 /**
  * One page of a category or a tag, newest first. A category also shows the
  * posts of the categories below it. `name` is empty when no post has the term.
  */
 export async function useTermPage(kind: TermKind, slug: string, page: number, perPage: number) {
-  const nuxtApp = useNuxtApp()
+  const inContext = useContextRunner()
   const language = useContentLanguage().value
 
-  const { data } = await useAsyncData(keyOf(language, `term-${kind}-${slug}-${page}`), async (): Promise<PostPageData & { name: string }> => {
-    // Both are started before the first wait: a query needs the context it was called in.
-    const [index, entries] = await Promise.all([fetchPostIndex(language), kind === 'category' ? fetchCategoryEntries(language) : []])
-    const sorted = sortByDate(index)
-    const branch = categoryBranch(entries, slug)
-    const matching = branch.size
-      ? sorted.filter(post => post.categories.some(name => branch.has(termSlug(name))))
-      : postsOfTerm(sorted, kind, slug)
-    if (!matching.length) return { name: '', posts: [], total: 0 }
-
-    const ids = pageSlice(matching, page, perPage).map(post => post.postId)
-    return {
-      // A category that only has posts through the ones below it is named by the tree alone.
-      name: categoryName(entries, slug) ?? termName(matching, kind, slug),
-      posts: await nuxtApp.runWithContext(() => fetchListItems(ids, language)),
-      total: matching.length
-    }
-  })
+  const { data } = await useAsyncData(keyOf(language, `term-${kind}-${slug}-${page}`), () => fetchTermPage(kind, slug, page, perPage, language, inContext))
 
   return computed(() => data.value ?? { name: '', posts: [], total: 0 })
 }

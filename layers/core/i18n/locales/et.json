@@ -12,7 +12,11 @@
   "list": {
     "separator": ", ",
     "empty": "Postitusi ei leitud.",
-    "pageTitle": "Lehekülg {page}"
+    "pageTitle": "Lehekülg {page}",
+    "pages": "Leheküljed",
+    "previous": "Eelmine",
+    "next": "Järgmine",
+    "loadMore": "Laadi veel"
   },
   "nav": {
     "label": "Peamenüü",

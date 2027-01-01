@@ -12,7 +12,11 @@
   "list": {
     "separator": ", ",
     "empty": "Δεν βρέθηκαν άρθρα.",
-    "pageTitle": "Σελίδα {page}"
+    "pageTitle": "Σελίδα {page}",
+    "pages": "Σελίδες",
+    "previous": "Προηγούμενη",
+    "next": "Επόμενη",
+    "loadMore": "Φόρτωση περισσότερων"
   },
   "nav": {
     "label": "Κύριο μενού",

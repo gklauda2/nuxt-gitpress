@@ -12,7 +12,11 @@
   "list": {
     "separator": ", ",
     "empty": "Artikkeleita ei löytynyt.",
-    "pageTitle": "Sivu {page}"
+    "pageTitle": "Sivu {page}",
+    "pages": "Sivut",
+    "previous": "Edellinen",
+    "next": "Seuraava",
+    "loadMore": "Lataa lisää"
   },
   "nav": {
     "label": "Päävalikko",

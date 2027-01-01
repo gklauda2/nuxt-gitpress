@@ -90,10 +90,11 @@ export const THEME_PARTS = {
   channels: ['root', 'link', 'icon'],
   heading: ['root', 'label'],
   list: ['posts', 'empty', 'pagination'],
+  pages: ['list', 'item', 'current', 'previous', 'next', 'gap', 'more'],
   sidebar: ['more']
 }
 // Left out, these mean "not there"; anything else left out is an oversight.
-const OPTIONAL_PARTS = new Set(['bannerImage', 'bannerTagline', 'bannerIcon', 'bannerBackdrop', 'headerImage', 'headerChannels', 'menu.list', 'list.posts'])
+const OPTIONAL_PARTS = new Set(['bannerImage', 'bannerTagline', 'bannerIcon', 'bannerBackdrop', 'headerImage', 'headerChannels', 'menu.list', 'list.posts', 'pages.list', 'pages.item', 'pages.current', 'pages.previous', 'pages.next', 'pages.gap', 'pages.more'])
 
 const VIEWER = {
   link: 'cursor-zoom-in outline-none focus-visible:[&>img]:outline-2 focus-visible:[&>img]:outline-offset-2 focus-visible:[&>img]:outline-link',
@@ -107,7 +108,7 @@ const VIEWER = {
 // Parts without which something cannot be reached or read any more. The picture
 // of a page does not tell an AI that they are gone. The second list may give way
 // to the menu of a wide screen.
-const NEVER_HIDDEN = ['layout.root', 'layout.frame', 'page.root', 'page.center', 'page.right', 'menu.root', 'menu.list', 'menu.item', 'menu.link', 'post.root', 'post.body', 'post.title', 'post.description', 'article.root', 'article.title', 'article.body', 'box.root', 'box.container', 'box.wrapper', 'box.body', 'box.description', 'list.posts', 'list.pagination', 'links.link', 'terms.root', 'slider.toggle']
+const NEVER_HIDDEN = ['layout.root', 'layout.frame', 'page.root', 'page.center', 'page.right', 'menu.root', 'menu.list', 'menu.item', 'menu.link', 'post.root', 'post.body', 'post.title', 'post.description', 'article.root', 'article.title', 'article.body', 'box.root', 'box.container', 'box.wrapper', 'box.body', 'box.description', 'list.posts', 'list.pagination', 'pages.list', 'pages.item', 'pages.current', 'pages.previous', 'pages.next', 'pages.more', 'links.link', 'terms.root', 'slider.toggle']
 const HIDDEN_WHEN_WIDE = ['header.toggle', 'header.content', 'header.body', 'sidebar.more']
 const HIDES = /(?:^|:)!?(?:hidden|invisible|sr-only|opacity-0|size-0|[wh]-0|\[(?:display:none|visibility:hidden|opacity:0)\])!?$/
 // These concern something else than the part itself, or a part with nothing in it.

@@ -12,7 +12,11 @@
   "list": {
     "separator": ", ",
     "empty": "ไม่พบเรื่อง",
-    "pageTitle": "หน้า {page}"
+    "pageTitle": "หน้า {page}",
+    "pages": "หน้า",
+    "previous": "ก่อนหน้า",
+    "next": "ถัดไป",
+    "loadMore": "โหลดเพิ่มเติม"
   },
   "nav": {
     "label": "เมนูหลัก",

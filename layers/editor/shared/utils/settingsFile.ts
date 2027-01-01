@@ -45,6 +45,8 @@ export interface SettingsDraft {
   // Picture a shared link to the blog is shown with; empty for the header image or the icon.
   shareImage: string
   postsPerPage: number
+  // What stands below a list: the numbers of its pages, or a button that adds the next one.
+  pagination: 'numbers' | 'more'
   // Width of the picture of a post on the post itself; nothing leaves it to the theme, 0 hides it.
   postImageWidth?: number
   footer: string
@@ -179,6 +181,7 @@ export function settingsDraftFromData(data: Record<string, unknown>): SettingsDr
     icon: asText(data.icon),
     shareImage: asText(data.shareImage),
     postsPerPage: Number(data.postsPerPage) || DEFAULT_POSTS_PER_PAGE,
+    pagination: data.pagination === 'more' ? 'more' : 'numbers',
     ...(/^\d+$/.test(String(data.postImageWidth)) ? { postImageWidth: Number(data.postImageWidth) } : {}),
     footer: asText(data.footer),
     menu,
@@ -224,6 +227,7 @@ export function serializeSettings(draft: SettingsDraft, existingRaw = ''): strin
   setOptional('icon', draft.icon)
   setOptional('shareImage', draft.shareImage)
   set('postsPerPage', draft.postsPerPage)
+  setOptional('pagination', draft.pagination === 'more' ? 'more' : '')
   if (typeof draft.postImageWidth === 'number') set('postImageWidth', draft.postImageWidth)
   else doc.delete('postImageWidth')
   // Rows are compared without foreign keys of a row: only a real change

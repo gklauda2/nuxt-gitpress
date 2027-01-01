@@ -12,7 +12,11 @@
   "list": {
     "separator": ", ",
     "empty": "Nessun articolo trovato.",
-    "pageTitle": "Pagina {page}"
+    "pageTitle": "Pagina {page}",
+    "pages": "Pagine",
+    "previous": "Precedente",
+    "next": "Successiva",
+    "loadMore": "Carica altri"
   },
   "nav": {
     "label": "Menu principale",

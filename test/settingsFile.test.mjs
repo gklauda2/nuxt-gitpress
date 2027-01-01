@@ -207,3 +207,15 @@ test('only a hidden icon of the feed is written down', () => {
   again.feedIcon = true
   assert.equal(serializeSettings(again, saved), RAW)
 })
+
+test('what stands below a list is in the file only if it is not the numbers', () => {
+  const raw = 'title: A\npostsPerPage: 10\n'
+  const draft = settingsDraftFromYaml(raw)
+  assert.equal(draft.pagination, 'numbers')
+  assert.equal(serializeSettings(draft, raw), raw)
+  draft.pagination = 'more'
+  const saved = serializeSettings(draft, raw)
+  assert.match(saved, /^pagination: more$/m)
+  assert.equal(settingsDraftFromYaml(saved).pagination, 'more')
+  assert.equal(serializeSettings({ ...draft, pagination: 'numbers' }, saved), raw)
+})

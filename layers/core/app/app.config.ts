@@ -80,6 +80,11 @@ export default defineAppConfig({
       channels: {} as Record<string, string>,
       heading: {} as Record<string, string>,
       list: { posts: '', empty: '', pagination: '' },
+      // The numbers of the pages below a list, in `list.pagination`: their row
+      // (`list`), every button (`item`) and what sets some of them apart, the
+      // gap between two numbers, and the button that adds the next page.
+      // Left empty, a part looks like the buttons of Nuxt UI.
+      pages: { list: '', item: '', current: '', previous: '', next: '', gap: '', more: '' },
       sidebar: {} as Record<string, string>,
       // The search in the menu of a small screen, above its entries.
       menuSearch: 'mb-3',

@@ -12,7 +12,11 @@
   "list": {
     "separator": ", ",
     "empty": "לא נמצאו פוסטים.",
-    "pageTitle": "עמוד {page}"
+    "pageTitle": "עמוד {page}",
+    "pages": "עמודים",
+    "previous": "הקודם",
+    "next": "הבא",
+    "loadMore": "טעינת עוד"
   },
   "nav": {
     "label": "תפריט ראשי",

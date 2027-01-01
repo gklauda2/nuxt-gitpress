@@ -12,7 +12,11 @@
   "list": {
     "separator": ", ",
     "empty": "Ingen innlegg funnet.",
-    "pageTitle": "Side {page}"
+    "pageTitle": "Side {page}",
+    "pages": "Sider",
+    "previous": "Forrige",
+    "next": "Neste",
+    "loadMore": "Last inn flere"
   },
   "nav": {
     "label": "Hovedmeny",

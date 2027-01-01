@@ -12,7 +12,11 @@
   "list": {
     "separator": "، ",
     "empty": "هیچ نوشته‌ای پیدا نشد.",
-    "pageTitle": "برگهٔ {page}"
+    "pageTitle": "برگهٔ {page}",
+    "pages": "برگه‌ها",
+    "previous": "قبلی",
+    "next": "بعدی",
+    "loadMore": "بارگذاری بیشتر"
   },
   "nav": {
     "label": "فهرست اصلی",

@@ -12,7 +12,11 @@
   "list": {
     "separator": ", ",
     "empty": "Nem található bejegyzés.",
-    "pageTitle": "{page}. oldal"
+    "pageTitle": "{page}. oldal",
+    "pages": "Oldalak",
+    "previous": "Előző",
+    "next": "Következő",
+    "loadMore": "Továbbiak betöltése"
   },
   "nav": {
     "label": "Főmenü",
