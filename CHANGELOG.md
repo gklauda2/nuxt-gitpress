@@ -2,6 +2,15 @@
 
 What changes with each version of nuxt-gitpress, the newest first.
 
+## 0.22.0 (2027-01-02)
+
+- Search engines get a sitemap of the blog
+- Two people can write at the same post without losing anything
+- The administration and the blog speak Greek
+- Search and languages are at hand in the menu of a phone
+- Categories with Japanese or Arabic names open at once
+- Lists can grow by a "Load more" button, and every theme pages its own way
+
 ## 0.21.0 (2026-12-31)
 
 - Code, videos and the menu can be seen in all themes
