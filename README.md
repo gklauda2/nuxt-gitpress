@@ -301,7 +301,7 @@ Every box is a file. `order` sets the sequence, `visible: false` hides the box, 
 | `search` | button that opens the search window |
 | `recent` | the most recent posts |
 | `categories` | categories with their post count |
-| `languages` | links to the other languages of the blog, from seven on in two columns with the names in Latin script first; shows nothing in a blog with one |
+| `languages` | links to the other languages of the blog, in the order the blog gives them, from seven on in two columns; shows nothing in a blog with one |
 
 ## How the pages load their data
 

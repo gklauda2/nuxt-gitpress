@@ -188,17 +188,11 @@ test('Cyrillic and Greek names become Latin ones, other scripts stay in terms', 
   assert.equal(addressPart('ข่าว'), '')
 })
 
-test('many languages stand in two columns, the Latin script first', () => {
-  const named = (...names) => names.map(name => ({ name }))
-  const short = named('Русский', 'Deutsch')
-  assert.deepEqual(languageColumns(short), { links: short, first: 0 })
-  const even = languageColumns(named('Deutsch', 'العربية', 'English', '日本語', 'Türkçe', 'Русский', 'Tiếng Việt'))
-  assert.equal(even.first, 4)
-  assert.deepEqual(even.links.map(link => link.name), ['Deutsch', 'English', 'Türkçe', 'Tiếng Việt', 'العربية', '日本語', 'Русский'])
-  // Eleven against three: the same number in both columns.
-  const uneven = languageColumns(named('العربية', 'עברית', '日本語', ...Array.from({ length: 11 }, (_, index) => `A${index}`)))
-  assert.equal(uneven.first, 7)
-  assert.equal(uneven.links.at(-1).name, '日本語')
+test('many languages stand in two columns of the same length', () => {
+  assert.equal(languageColumns(2), 0)
+  assert.equal(languageColumns(6), 0)
+  assert.equal(languageColumns(7), 4)
+  assert.equal(languageColumns(20), 10)
 })
 
 test('a Kurdish page does not name a code that style sheets mirror', () => {

@@ -11,11 +11,10 @@ const links = useLanguageLinks()
 const { remember } = useLanguageChoice()
 
 // Column by column, so the order in the page is the one that is read.
-const columns = computed(() => languageColumns(links.value))
+const first = computed(() => languageColumns(links.value.length))
 const place = (index: number) => {
-  const { first } = columns.value
-  if (!first) return undefined
-  return { gridArea: index < first ? `${index + 1} / 1` : `${index - first + 1} / 2` }
+  if (!first.value) return undefined
+  return { gridArea: index < first.value ? `${index + 1} / 1` : `${index - first.value + 1} / 2` }
 }
 
 const settled = ref(false)
@@ -25,9 +24,9 @@ onMounted(() => {
 </script>
 
 <template>
-  <ul :class="[blog.ui.language.list, columns.first && blog.ui.language.columns]">
+  <ul :class="[blog.ui.language.list, first && blog.ui.language.columns]">
     <li
-      v-for="(link, index) in columns.links"
+      v-for="(link, index) in links"
       :key="link.code"
       :style="place(index)"
     >
