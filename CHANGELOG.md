@@ -6,6 +6,8 @@ What changes with each version of PlainPress, the newest first. Up to 0.22 it wa
 
 - The software is called PlainPress now
 - Blogs that use the old name keep updating, and move to the new one at the push of a button
+- The administration has a new logo in vermilion, dark buttons and links in place of green ones, and warmer greys
+- The languages in the sidebar keep the order the blog gives them, whatever their script
 
 ## 0.22.0 (2027-01-02)
 

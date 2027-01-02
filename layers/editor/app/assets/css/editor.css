@@ -21,10 +21,28 @@ html:root:not([data-blog-preview]) {
   --ui-primary: revert-layer;
 }
 
+/* The greys are warm (the shades "taupe" of Tailwind CSS), to go with the
+   accent below; those of Nuxt UI lean to blue. */
+html:root:not([data-blog-preview]) {
+  --ui-color-neutral-50: oklch(98.6% 0.002 67.8);
+  --ui-color-neutral-100: oklch(96% 0.002 17.2);
+  --ui-color-neutral-200: oklch(92.2% 0.005 34.3);
+  --ui-color-neutral-300: oklch(86.8% 0.007 39.5);
+  --ui-color-neutral-400: oklch(71.4% 0.014 41.2);
+  --ui-color-neutral-500: oklch(54.7% 0.021 43.1);
+  --ui-color-neutral-600: oklch(43.8% 0.017 39.3);
+  --ui-color-neutral-700: oklch(36.7% 0.016 35.7);
+  --ui-color-neutral-800: oklch(26.8% 0.011 36.5);
+  --ui-color-neutral-900: oklch(21.4% 0.009 43.1);
+  --ui-color-neutral-950: oklch(14.7% 0.004 49.3);
+}
+
 /* Where the values of Nuxt UI stay below a contrast of 4.5:1 for text: its
-   accents on white, and the greys for hints and placeholders. */
+   accents on white, and the greys for hints and placeholders. The accent of the
+   administration is a fixed dark espresso, whatever colour a theme or a blog
+   has: it goes with the vermilion of the logo and is not taken for an error. */
 html:root:not([data-blog-preview], .dark) {
-  --ui-primary: var(--ui-color-primary-700);
+  --ui-primary: #44312a;
   --ui-secondary: var(--ui-color-secondary-700);
   --ui-success: var(--ui-color-success-700);
   --ui-info: var(--ui-color-info-700);
@@ -35,6 +53,7 @@ html:root:not([data-blog-preview], .dark) {
 }
 
 html:root.dark:not([data-blog-preview]) {
+  --ui-primary: #e7d9cf;
   --ui-text-dimmed: var(--ui-color-neutral-400);
 }
 
@@ -66,6 +85,12 @@ html:root.dark:not([data-blog-preview]) {
 .read-more-marker.ProseMirror-selectednode::before,
 .read-more-marker.ProseMirror-selectednode::after {
   border-color: var(--ui-primary);
+}
+
+/* A link in the text is not told by its colour alone. */
+.ProseMirror a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* Tables in the visual editor. A wide one scrolls in itself. */

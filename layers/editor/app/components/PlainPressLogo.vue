@@ -1,7 +1,6 @@
 <script setup lang="ts">
-// The mark of the software: the letter P twice, drawn like the lines of a
-// repository; the stem of the second ends in a commit. Decoration only; whoever
-// shows it names it.
+// The mark of the software: the letter P as a sheet of paper with a folded
+// corner, on the vermilion of old prints. Decoration only; whoever shows it names it.
 </script>
 
 <template>
@@ -15,23 +14,15 @@
       width="32"
       height="32"
       rx="7"
-      class="fill-primary"
+      fill="#d9381e"
     />
-    <g
-      class="stroke-white dark:stroke-neutral-950"
-      stroke-width="2.6"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-    >
-      <!-- Each a stem and its bowl. -->
-      <path d="M9 23V10h1.8a3.6 3.6 0 0 1 0 7.2H9" />
-      <path d="M19.2 23V10H21a3.6 3.6 0 0 1 0 7.2h-1.8" />
-    </g>
-    <circle
-      class="fill-white dark:fill-neutral-950"
-      cx="19.2"
-      cy="23"
-      r="2.1"
+    <path
+      fill="#fff"
+      d="M8.5 7h9.2l5.8 5.8V16a3 3 0 0 1-3 3h-7.6v6H8.5z"
+    />
+    <path
+      fill="#ea8f81"
+      d="M17.7 7v5.8h5.8z"
     />
   </svg>
 </template>
