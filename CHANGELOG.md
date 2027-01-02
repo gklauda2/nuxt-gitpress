@@ -2,6 +2,11 @@
 
 What changes with each version of PlainPress, the newest first. Up to 0.22 it was called nuxt-gitpress.
 
+## 0.23.0 (2027-01-02)
+
+- The software is called PlainPress now
+- Blogs that use the old name keep updating, and move to the new one at the push of a button
+
 ## 0.22.0 (2027-01-02)
 
 - Search engines get a sitemap of the blog
