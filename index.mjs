@@ -1,6 +1,6 @@
 // The layers of the software, for the `extends` of a site:
 //
-//   import { layers } from 'nuxt-gitpress'
+//   import { layers } from 'plainpress'
 //   export default defineNuxtConfig({ extends: layers() })
 //
 // Nuxt takes a layer from a folder; it does not find one behind the name of
@@ -41,9 +41,12 @@ export function themeFolders(site = process.cwd(), themes = THEMES_DIR) {
   return found
 }
 
+/** The theme the environment asks for, also by the name of the variable from before the software was renamed. */
+const themeOfEnvironment = (env = process.env) => env.PLAINPRESS_THEME || env.GITPRESS_THEME || ''
+
 /**
  * The theme a blog is built with: the one `theme:` in its
- * `content/settings.yml` names (GITPRESS_THEME in the environment wins over
+ * `content/settings.yml` names (PLAINPRESS_THEME in the environment wins over
  * that, to try a look without a commit). Without an entry, or if it names a
  * theme that is missing, `fallback`: the theme the configuration of the blog
  * names, otherwise the default one. A theme that is only data (`theme.json`)
@@ -51,10 +54,10 @@ export function themeFolders(site = process.cwd(), themes = THEMES_DIR) {
  */
 export function themeOf({ site = process.cwd(), themes = THEMES_DIR, fallback = defaultTheme } = {}) {
   const settings = join(site, 'content', 'settings.yml')
-  const wanted = process.env.GITPRESS_THEME || (existsSync(settings) ? themeOfSettings(readFileSync(settings, 'utf8')) : undefined)
+  const wanted = themeOfEnvironment() || (existsSync(settings) ? themeOfSettings(readFileSync(settings, 'utf8')) : undefined)
   if (!wanted) return fallback
   const folder = themeFolders(site, themes).get(wanted)
-  if (!folder) console.warn(`[gitpress] The theme "${wanted}" is neither in the package nor in ${themes}; building with the usual one.`)
+  if (!folder) console.warn(`[plainpress] The theme "${wanted}" is neither in the package nor in ${themes}; building with the usual one.`)
   if (!folder) return fallback
   return isDataTheme(folder) ? buildTheme(folder, { site, software: root }) ?? fallback : folder
 }
@@ -68,13 +71,13 @@ export function themeOf({ site = process.cwd(), themes = THEMES_DIR, fallback = 
  * - `themes`: folder of the blog with further themes, one folder each
  *   (`themes` if not given).
  * - `admin`: with the editor. Without it the environment decides
- *   (BLOG_ADMIN=1, which `gitpress dev|build --admin` sets).
+ *   (BLOG_ADMIN=1, which `plainpress dev|build --admin` sets).
  */
 export function layers({ theme, themes = THEMES_DIR, admin = process.env.BLOG_ADMIN === '1' } = {}) {
   // The editor offers the blog's own theme in its choice (modules/themes.ts).
-  if (theme) process.env.GITPRESS_OWN_THEME = theme
-  else delete process.env.GITPRESS_OWN_THEME
+  if (theme) process.env.PLAINPRESS_OWN_THEME = theme
+  else delete process.env.PLAINPRESS_OWN_THEME
   // And it saves new themes where the build looks for them.
-  process.env.GITPRESS_THEMES = themes
+  process.env.PLAINPRESS_THEMES = themes
   return [themeOf({ themes, fallback: theme ?? defaultTheme }), ...(admin ? [editor] : []), core]
 }

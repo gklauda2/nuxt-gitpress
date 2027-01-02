@@ -8,7 +8,7 @@
 
 - 文章、画像、設定を保管する GitHub の**リポジトリ**
 - 静的ファイルとして配信される**公開サイト**
-- 同じ URL の `/admin/` にある**管理画面** (ここで執筆やアップロードを行います)。始める前に[お試しください](https://nuxt-gitpress.vercel.app/admin/)。どこを変更しても、何も保存されません。
+- 同じ URL の `/admin/` にある**管理画面** (ここで執筆やアップロードを行います)。始める前に[お試しください](https://plainpress.vercel.app/admin/)。どこを変更しても、何も保存されません。
 
 この手順では、リポジトリに GitHub、ホスティングに Vercel を、どちらも無料プランで使います。費用がかかるのは独自ドメインだけで、これは任意です。他のホスティングサービスも使えますが、自分で行う作業が増えます。公開サイトは単なる静的ファイルで、管理画面には Node が動くホスティングが必要です (README を参照してください)。
 
@@ -18,7 +18,7 @@
 
 1. **GitHub アカウント:** 持っていない場合は <https://github.com/signup> で作成します。文章と画像はここに保管されます。
 2. **Vercel アカウント:** <https://vercel.com/signup> で「Continue with GitHub」を選んで作成します。無料プランの名前は **Hobby** です。Vercel がブログをインターネットに公開します。GitLab や Bitbucket も選べますが、管理画面が対応しているのは GitHub だけです。
-3. **ブログ:** [このボタンから作成します](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fgklauda2%2Fgitpress-starter&project-name=my-blog&repository-name=my-blog)。`my-blog` の代わりに好きな名前を入力してください。この名前は URL の一部になります。リポジトリは非公開 (**private**) のままにして、ブログの準備ができるまで待ちます。途中で黄色の警告が出ても問題ありません。
+3. **ブログ:** [このボタンから作成します](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fplainpress%2Fstarter&project-name=my-blog&repository-name=my-blog)。`my-blog` の代わりに好きな名前を入力してください。この名前は URL の一部になります。リポジトリは非公開 (**private**) のままにして、ブログの準備ができるまで待ちます。途中で黄色の警告が出ても問題ありません。
 
 インポートするリポジトリを Vercel に尋ねられた場合は、アカウントの作成中にボタンの情報が失われています。このページに戻って、もう一度ボタンを押してください。
 
@@ -65,7 +65,7 @@ git --version
 1. ブログを作成します。`myblog` は作成先のフォルダー名です。半角の英小文字、数字、ハイフンを使ってください。
 
    ```bash
-   npx nuxt-gitpress new myblog
+   npx plainpress new myblog
    ```
 
    ブログに必要なものがすべてそろったフォルダー `myblog` が、サンプルコンテンツ入りで作成されます。
@@ -204,7 +204,7 @@ GitHub のリポジトリは約 1 GB 未満、ファイル 1 つは 100 MB 未�
 Vercel CLI をインストールしてログインしていれば (`npm i -g vercel`、次に `vercel login`)、コマンド 1 つでプロジェクトをセットアップできます。ブログを GitHub にプッシュした後 (パート 4) に、ブログのフォルダーで実行します。
 
 ```bash
-npx gitpress deploy
+npx plainpress deploy
 ```
 
 プロジェクト名、ドメイン (ある場合、パート 8)、パート 5 の 2 つの値を尋ねられます。プロジェクトを作成してリポジトリに接続し、ランダムな `NUXT_APP_SECRET` を含む変数を保存します。`--dry-run` を付けると、何も変更せずに手順だけを表示します。コマンドは何度実行しても安全です。次のプッシュでブログがビルドされます。
@@ -233,16 +233,16 @@ npx gitpress deploy
 ## 最新の状態を保つ
 
 - **自動更新:** GitHub のワークフロー (`.github/workflows/update.yml`) が毎日確認します。ソフトウェアの新しいバージョンやセキュリティ修正はすぐに、それ以外は月曜日に取り込みます。ただし、その状態でブログをビルドできる場合に限ります。更新に失敗すると、ブログのリポジトリに Issue が作成されます。公開リポジトリでは、60 日間活動がないと GitHub がワークフローを無効にします。「Actions」→「Update」→「Enable workflow」で再び有効にできます。
-- **ソフトウェアの新しいバージョン:** 管理画面が検知します。ログインしているユーザーには、ボタン付きのお知らせが表示されます。ボタンを押すと、ブログの `package.json` のバージョンが上がり、そのコミットによって公開サイトと管理画面が再ビルドされます。手作業の場合は、ブログのフォルダーで `npm install nuxt-gitpress@latest` を実行し、コミットしてプッシュします。
-- **執筆をやめる場合:** ブログの `package.json` の `"build"` を `"gitpress generate"` に変更し、`vercel.json` に `"outputDirectory": ".output/public"` を追加します。公開サイトは管理画面なしで公開され続け、更新されずに古くなるサーバーも残りません。
+- **ソフトウェアの新しいバージョン:** 管理画面が検知します。ログインしているユーザーには、ボタン付きのお知らせが表示されます。ボタンを押すと、ブログの `package.json` のバージョンが上がり、そのコミットによって公開サイトと管理画面が再ビルドされます。手作業の場合は、ブログのフォルダーで `npm install plainpress@latest` を実行し、コミットしてプッシュします。
+- **執筆をやめる場合:** ブログの `package.json` の `"build"` を `"plainpress generate"` に変更し、`vercel.json` に `"outputDirectory": ".output/public"` を追加します。公開サイトは管理画面なしで公開され続け、更新されずに古くなるサーバーも残りません。
 - **ローカルで作業する:** `git pull` の後に `npm install` を実行すると、コンピューターのソフトウェアがリポジトリで指定されたバージョンになります。ローカルでログインするには、`.env.example` を `.env` にコピーして値を入力します。
-- **独自の外観:** フォルダー `node_modules/nuxt-gitpress/themes/twenty-twenty-four` をブログに `theme/` としてコピーし、`nuxt.config.ts` で指定します (方法はファイル内のコメントを参照してください)。`theme/app/assets/css/main.css` の行 `@source "../../../../../layers";` を `@source "../../../../node_modules/nuxt-gitpress/layers";` に変更します。これは、ソフトウェアのコンポーネントの場所をスタイルシートに伝える指定です。テーマに必要な要素は、README の「Creating a theme」セクションに記載されています。
+- **独自の外観:** フォルダー `node_modules/plainpress/themes/twenty-twenty-four` をブログに `theme/` としてコピーし、`nuxt.config.ts` で指定します (方法はファイル内のコメントを参照してください)。`theme/app/assets/css/main.css` の行 `@source "../../../../../layers";` を `@source "../../../../node_modules/plainpress/layers";` に変更します。これは、ソフトウェアのコンポーネントの場所をスタイルシートに伝える指定です。テーマに必要な要素は、README の「Creating a theme」セクションに記載されています。
 
 ## うまくいかないとき
 
 | 症状 | 原因 |
 |---|---|
-| `npm run dev` で「gitpress」が見つからないと表示される | ブログのフォルダーで `npm install` を実行していない |
+| `npm run dev` で「plainpress」が見つからないと表示される | ブログのフォルダーで `npm install` を実行していない |
 | 管理画面にリポジトリが設定されていないと表示される、またはビルドが「No repository to save to」で停止する | Vercel のプロジェクトがリポジトリに接続されていない (「Settings」→「Git」)、または接続前にビルドされた。接続して、もう一度デプロイする |
 | 「GitHub でログイン」がすぐに失敗する | GitHub App の「Enable Device Flow」が無効か、`NUXT_OAUTH_GITHUB_CLIENT_ID` が未設定または誤っている。変数を変更したら、もう一度デプロイする |
 | ログイン時に、リポジトリへのアクセス許可を求められる | GitHub App がブログのリポジトリにインストールされていないか、アカウントに書き込み権限がない |

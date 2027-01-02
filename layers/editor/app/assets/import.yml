@@ -36,7 +36,7 @@ jobs:
         id: import
         env:
           GH_TOKEN: ${{ github.token }}
-        run: node "__DIR__/node_modules/nuxt-gitpress/scripts/import-github.mjs"
+        run: node "__DIR__/node_modules/plainpress/scripts/import-github.mjs"
       - name: Say that it did not even begin
         if: ${{ !success() && steps.import.outputs.reported != 'true' }}
         env:

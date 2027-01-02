@@ -7,11 +7,11 @@ import { join } from 'node:path'
 import { after, test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 
-const parent = mkdtempSync(join(tmpdir(), 'gitpress-new-'))
+const parent = mkdtempSync(join(tmpdir(), 'plainpress-new-'))
 after(() => rmSync(parent, { recursive: true, force: true }))
 
 test('a new blog is complete and does not claim the address of the example', () => {
-  execFileSync(process.execPath, [fileURLToPath(new URL('../bin/gitpress.mjs', import.meta.url)), 'new', 'My Blog'], { cwd: parent })
+  execFileSync(process.execPath, [fileURLToPath(new URL('../bin/plainpress.mjs', import.meta.url)), 'new', 'My Blog'], { cwd: parent })
   const read = name => readFileSync(join(parent, 'My Blog', name), 'utf8')
   const settings = read('content/settings.yml')
   assert.match(settings, /^url: ''$/m)
@@ -22,23 +22,23 @@ test('a new blog is complete and does not claim the address of the example', () 
 
 test('a new blog and an older one point to the skills of the package', () => {
   const root = fileURLToPath(new URL('..', import.meta.url))
-  const gitpress = (...args) => execFileSync(process.execPath, [join(root, 'bin', 'gitpress.mjs'), ...args], { cwd: parent, stdio: 'pipe' })
-  gitpress('new', 'fresh')
+  const plainpress = (...args) => execFileSync(process.execPath, [join(root, 'bin', 'plainpress.mjs'), ...args], { cwd: parent, stdio: 'pipe' })
+  plainpress('new', 'fresh')
   mkdirSync(join(parent, 'older'))
   writeFileSync(join(parent, 'older', 'nuxt.config.ts'), '')
-  gitpress('skills', '--dir', 'older')
-  assert.throws(() => gitpress('skills', '--dir', 'nowhere'))
+  plainpress('skills', '--dir', 'older')
+  assert.throws(() => plainpress('skills', '--dir', 'nowhere'))
 
   // What somebody has changed is kept.
   const own = join(parent, 'fresh', '.claude', 'skills', 'port-wordpress-theme', 'SKILL.md')
   const pointerText = readFileSync(own, 'utf8')
   writeFileSync(own, `${pointerText}\nMine.\n`)
-  gitpress('skills', '--dir', 'fresh')
+  plainpress('skills', '--dir', 'fresh')
   assert.match(readFileSync(own, 'utf8'), /\nMine\.\n$/)
 
   for (const [blog, folder] of [['fresh', '.claude'], ['fresh', '.agents'], ['older', '.claude'], ['older', '.agents']]) {
     const pointer = readFileSync(join(parent, blog, folder, 'skills', 'port-wordpress-theme', 'SKILL.md'), 'utf8')
-    const [, path] = /`node_modules\/nuxt-gitpress\/([^`]+)`/.exec(pointer)
+    const [, path] = /`node_modules\/plainpress\/([^`]+)`/.exec(pointer)
     const skill = readFileSync(join(root, path), 'utf8')
     const head = text => /^---\r?\n([\s\S]*?)\r?\n---/.exec(text)[1]
     assert.match(head(pointer), /^name: port-wordpress-theme$/m)

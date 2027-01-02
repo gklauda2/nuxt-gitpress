@@ -8,7 +8,7 @@ import { createJiti } from 'jiti'
 
 const { publicText, writeMarkdownPages } = await createJiti(import.meta.url).import('../layers/core/modules/markdown-pages.ts')
 
-const root = mkdtempSync(join(tmpdir(), 'gitpress-markdown-'))
+const root = mkdtempSync(join(tmpdir(), 'plainpress-markdown-'))
 after(() => rmSync(root, { recursive: true, force: true }))
 
 function write(path, text) {
@@ -88,7 +88,7 @@ test('what is no comment stays', () => {
 })
 
 test('files with a slip in their head or in the settings are read as the pages read them', () => {
-  const site = mkdtempSync(join(tmpdir(), 'gitpress-markdown-'))
+  const site = mkdtempSync(join(tmpdir(), 'plainpress-markdown-'))
   const put = (path, text) => { mkdirSync(dirname(join(site, path)), { recursive: true }); writeFileSync(join(site, path), text) }
   put('content/settings.yml', 'title: One\ntitle: Two\n')
   put('content/pages/about.md', '# About us\n\nWe.\n')

@@ -1,16 +1,16 @@
 #!/usr/bin/env node
 // The command of the software.
 //
-//   gitpress dev [--admin]         development server
-//   gitpress generate              public site, static, into .output/public
-//   gitpress build --admin         administration with a server, into .output
-//   gitpress build --one-project   both for one project at Vercel, into .vercel/output
-//   gitpress build … --demo        administration to try out: it saves nothing
-//   gitpress typecheck [--admin]
-//   gitpress new <folder>          start a new blog
-//   gitpress import <export.xml> [--uploads <folder>] [--fetch] [--keep-originals] [--dry-run]
-//   gitpress skills                give this blog the skills for coding agents
-//   gitpress deploy [--project <name>] [--domain <name>] [--dry-run]
+//   plainpress dev [--admin]         development server
+//   plainpress generate              public site, static, into .output/public
+//   plainpress build --admin         administration with a server, into .output
+//   plainpress build --one-project   both for one project at Vercel, into .vercel/output
+//   plainpress build … --demo        administration to try out: it saves nothing
+//   plainpress typecheck [--admin]
+//   plainpress new <folder>          start a new blog
+//   plainpress import <export.xml> [--uploads <folder>] [--fetch] [--keep-originals] [--dry-run]
+//   plainpress skills                give this blog the skills for coding agents
+//   plainpress deploy [--project <name>] [--domain <name>] [--dry-run]
 //
 // All but `new` act on the blog in the current folder; `--dir <folder>`
 // names another one. `--admin` adds the editor; without it the public site
@@ -24,15 +24,15 @@ import { buildOneProject } from '../scripts/one-project.mjs'
 const root = dirname(dirname(fileURLToPath(import.meta.url)))
 const argv = process.argv.slice(2)
 const USAGE = `Usage:
-  gitpress dev [--admin] [--demo]
-  gitpress generate
-  gitpress build --admin [--demo]
-  gitpress build --one-project [--demo]
-  gitpress typecheck [--admin]
-  gitpress new <folder>
-  gitpress import <export.xml> [--uploads <folder>] [--fetch] [--keep-originals] [--dry-run]
-  gitpress skills
-  gitpress deploy [--project <name>] [--domain <name>] [--dry-run]
+  plainpress dev [--admin] [--demo]
+  plainpress generate
+  plainpress build --admin [--demo]
+  plainpress build --one-project [--demo]
+  plainpress typecheck [--admin]
+  plainpress new <folder>
+  plainpress import <export.xml> [--uploads <folder>] [--fetch] [--keep-originals] [--dry-run]
+  plainpress skills
+  plainpress deploy [--project <name>] [--domain <name>] [--dry-run]
 
 All but "new" act on the blog in the current folder (--dir <folder> for another).`
 
@@ -83,7 +83,7 @@ if (demo) {
 }
 
 function newBlog(folder) {
-  if (!folder) fail('Usage: gitpress new <folder>')
+  if (!folder) fail('Usage: plainpress new <folder>')
   const target = resolve(folder)
   if (existsSync(target) && readdirSync(target).length) fail(`${folder} exists already and is not empty.`)
 

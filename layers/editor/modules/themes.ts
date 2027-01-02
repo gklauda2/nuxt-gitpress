@@ -26,7 +26,7 @@ function labelOf(name: string, folder: string): string {
 }
 
 export default defineNuxtModule({
-  meta: { name: 'gitpress-themes' },
+  meta: { name: 'plainpress-themes' },
   setup(_options, nuxt) {
     const site = nuxt.options.rootDir
     const choice: ThemeChoice[] = []
@@ -45,10 +45,10 @@ export default defineNuxtModule({
 
     // The theme the configuration of the blog names, without a name: it is
     // in use as long as the settings name no other.
-    const own = process.env.GITPRESS_OWN_THEME
+    const own = process.env.PLAINPRESS_OWN_THEME
     if (own) add('', resolve(site, own))
     // The folder `layers({ themes })` names.
-    const folderOfBlog = process.env.GITPRESS_THEMES || THEMES_DIR
+    const folderOfBlog = process.env.PLAINPRESS_THEMES || THEMES_DIR
     for (const [name, folder] of themeFolders(site, folderOfBlog)) add(name, folder)
 
     nuxt.options.runtimeConfig.public.themes = choice

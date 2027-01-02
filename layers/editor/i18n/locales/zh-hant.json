@@ -86,11 +86,11 @@
         "which": "您想使用哪一種？",
         "shared": {
           "title": "套件作者的存取憑證",
-          "lead": "使用它代表您信任 nuxt-gitpress 的作者：您等於讓一位私人取得您網誌內容的存取權。只有在您本人認識作者時才應該這麼做。",
+          "lead": "使用它代表您信任 PlainPress 的作者：您等於讓一位私人取得您網誌內容的存取權。只有在您本人認識作者時才應該這麼做。",
           "easier": "不需要在 GitHub 上建立任何東西",
           "support": "作者可以查看您的網誌並協助您",
           "dependent": "您並非完全自主：作者在技術上可以讀取並修改您授權的儲存庫。沒有這個存取憑證，任何人都無法登入，而作者隨時可以終止它。",
-          "trust": "我本人認識 nuxt-gitpress 的作者，並且信任作者。",
+          "trust": "我本人認識 PlainPress 的作者，並且信任作者。",
           "button": "使用作者的存取憑證"
         },
         "own": {
@@ -693,6 +693,7 @@
       "categoriesChanged": "修改分類階層",
       "mediaCleaned": "移除未使用的檔案：{count}",
       "softwareUpdated": "更新管理後台的軟體",
+      "softwareMoved": "從 nuxt-gitpress 遷移到 PlainPress",
       "importStarted": "開始匯入",
       "imported": "從 WordPress 匯入網誌",
       "publishingChanged": "修改可發佈的人",
@@ -749,6 +750,14 @@
       "failedHint": "請再試一次，或在您的主機服務上重新部署管理後台。",
       "newsFailed": "無法載入更新紀錄。",
       "newsAtGitHub": "在 GitHub 上查看"
+    },
+    "move": {
+      "title": "軟體現已更名為 PlainPress",
+      "description": "您的網誌仍在使用舊名稱 nuxt-gitpress。這不影響任何功能，更新會照常送達。遷移會以一次提交取代設定中的名稱，文章和圖片保持不變。",
+      "action": "立即遷移",
+      "failed": "遷移未成功",
+      "failedHint": "沒有變更任何內容，您的網誌會繼續正常運作。指南說明了如何手動完成。",
+      "guide": "開啟指南"
     },
     "languages": {
       "label": "網誌語言",
@@ -920,7 +929,7 @@
       },
       "agent": {
         "title": "用程式設計代理最省事",
-        "text": "如果您使用 Claude Code 或 Codex 之類的程式設計代理，就讓它來移植 WordPress 佈景主題：nuxt-gitpress 套件附有專為此事準備的 skill。代理會自行查看原始佈景主題，並將成果與之比對。它需要網誌位於您的電腦上，且已安裝好相依套件。",
+        "text": "如果您使用 Claude Code 或 Codex 之類的程式設計代理，就讓它來移植 WordPress 佈景主題：PlainPress 套件附有專為此事準備的 skill。代理會自行查看原始佈景主題，並將成果與之比對。它需要網誌位於您的電腦上，且已安裝好相依套件。",
         "copy": "複製要求",
         "view": "檢視 skill",
         "order": "請把一個 WordPress 佈景主題移植到這個網誌。請依照 {skill} 中的 skill 操作。請先問我要移植哪一個佈景主題。"

@@ -39,7 +39,7 @@ async function attempt(address, file, { largest, silence }) {
   try {
     let response
     try {
-      response = await fetch(address, { signal: abort.signal, headers: { 'User-Agent': 'nuxt-gitpress import' } })
+      response = await fetch(address, { signal: abort.signal, headers: { 'User-Agent': 'plainpress import' } })
     }
     catch (error) {
       throw new FetchError(error.cause?.code ?? 'no answer', { again: true })
@@ -98,7 +98,7 @@ export async function answers(address, page = false) {
   const abort = new AbortController()
   const timer = setTimeout(() => abort.abort(), SILENCE_MS)
   try {
-    const response = await fetch(address, { signal: abort.signal, headers: { 'User-Agent': 'nuxt-gitpress import' } })
+    const response = await fetch(address, { signal: abort.signal, headers: { 'User-Agent': 'plainpress import' } })
     return response.ok && (page || !/^text\/html\b/i.test(response.headers.get('content-type') ?? '') || isPage(new URL(address).pathname))
   }
   catch {

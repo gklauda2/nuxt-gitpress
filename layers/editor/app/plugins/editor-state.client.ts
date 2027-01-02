@@ -2,6 +2,13 @@
 // screen decides if it demands a sign-in. Without an answer the editor
 // assumes there is one: asking for a sign-in too much is the safe mistake.
 export default defineNuxtPlugin(async () => {
+  // Before a screen looks for unsaved work.
+  try {
+    adoptFormerDrafts(localStorage)
+  } catch {
+    // A browser that keeps nothing.
+  }
+
   const configured = useState('editor-configured', () => true)
   const signInMethod = useState<'web' | 'device' | 'setup'>('editor-sign-in', () => 'web')
   const incomplete = useState('editor-incomplete', () => false)

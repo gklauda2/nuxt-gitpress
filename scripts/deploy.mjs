@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Sets a blog up at Vercel: `gitpress deploy`.
+// Sets a blog up at Vercel: `plainpress deploy`.
 //
-//   gitpress deploy [--project <name>] [--domain <name>] [--dry-run]
+//   plainpress deploy [--project <name>] [--domain <name>] [--dry-run]
 //
 // Does by hand of the Vercel CLI what the setup guide describes for the
 // dashboard:
@@ -111,7 +111,7 @@ const values = {
 
 /** A folder linked to the project: `vercel git connect` acts on the linked one. */
 function linked(project) {
-  const dir = mkdtempSync(join(tmpdir(), 'gitpress-deploy-'))
+  const dir = mkdtempSync(join(tmpdir(), 'plainpress-deploy-'))
   const link = shell('vercel', ['link', '--project', project, '--yes'], { cwd: dir })
   if (link.status !== 0) {
     discard(dir)

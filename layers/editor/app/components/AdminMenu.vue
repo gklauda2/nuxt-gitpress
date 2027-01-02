@@ -214,8 +214,8 @@ const links = computed<NavigationMenuItem[]>(() => {
            is named for screen readers by its label. Collapsed, there is only
            room for the button that brings it all back. -->
       <template v-if="!narrow">
-        <GitpressLogo class="size-6 shrink-0" />
-        <span class="truncate font-semibold text-highlighted"><span class="font-normal text-muted">nuxt-</span>gitpress</span>
+        <PlainPressLogo class="size-6 shrink-0" />
+        <span class="truncate font-semibold text-highlighted">PlainPress</span>
         <UBadge
           v-if="editor.softwareVersion"
           color="neutral"

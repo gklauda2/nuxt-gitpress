@@ -1,12 +1,12 @@
-# nuxt-gitpress
+# PlainPress
 
 Blog software for statically served blogs, with an administration to write in. The blog itself is plain files; only the administration under `/admin/` has a server. Content is Markdown files in a Git repository; the software and the content of a blog live in separate repositories.
 
-**Demo:** [nuxt-gitpress.vercel.app](https://nuxt-gitpress.vercel.app) is a blog built with this software, in twenty-one languages; its content is the repository [gitpress-demo](https://github.com/gklauda2/gitpress-demo).
+**Demo:** [plainpress.vercel.app](https://plainpress.vercel.app) is a blog built with this software, in twenty-one languages; its content is the repository [plainpress/demo](https://github.com/plainpress/demo).
 
-**Try the administration:** [nuxt-gitpress.vercel.app/admin/](https://nuxt-gitpress.vercel.app/admin/) is open to everyone, without an account. Everything can be changed there, and nothing is saved.
+**Try the administration:** [plainpress.vercel.app/admin/](https://plainpress.vercel.app/admin/) is open to everyone, without an account. Everything can be changed there, and nothing is saved.
 
-**Create a blog at the push of a button:** with an account at GitHub and one at Vercel, both free, [this button](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fgklauda2%2Fgitpress-starter&project-name=my-blog&repository-name=my-blog) copies the [starting blog](https://github.com/gklauda2/gitpress-starter) and puts it online. `/admin/` at its address leads through the rest. [docs/setup.md](docs/setup.md) has the details, and the way by hand.
+**Create a blog at the push of a button:** with an account at GitHub and one at Vercel, both free, [this button](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fplainpress%2Fstarter&project-name=my-blog&repository-name=my-blog) copies the [starting blog](https://github.com/plainpress/starter) and puts it online. `/admin/` at its address leads through the rest. [docs/setup.md](docs/setup.md) has the details, and the way by hand.
 
 ## Layout
 
@@ -23,10 +23,10 @@ A site pulls in the theme, the core and (only for the admin instance) the editor
 
 ## Commands
 
-The software is a package; a blog installs it and uses its command `gitpress`:
+The software is a package; a blog installs it and uses its command `plainpress`:
 
 ```bash
-npx nuxt-gitpress new my-blog     # start a blog of your own in the folder my-blog
+npx plainpress new my-blog     # start a blog of your own in the folder my-blog
 cd my-blog && npm install
 npm run dev          # the administration (the editor) for development, port 3200
 npm run dev:public   # the public site only
@@ -35,9 +35,9 @@ npm run build:admin  # the administration alone with a Node server, into .output
 npm run import -- export.xml --fetch   # take over a WordPress blog; the administration can do it too
 ```
 
-The scripts call `gitpress dev|generate|build|typecheck [--admin]` and `gitpress import`; all act on the blog in the current folder (`--dir <folder>` names another one).
+The scripts call `plainpress dev|generate|build|typecheck [--admin]` and `plainpress import`; all act on the blog in the current folder (`--dir <folder>` names another one).
 
-**An administration to try out.** `--demo` with `gitpress dev --admin`, `gitpress build --admin` or `gitpress build --one-project` makes an administration that is open to everyone and saves nothing: texts, sidebar and settings can be changed on the screen, the save button of a post, a page, the settings and the themes says that nothing was saved, and the media library shows the public files of the blog. It has no repository, even where a variable names one. It shows everything the content folder holds, drafts included, so build it from example content only.
+**An administration to try out.** `--demo` with `plainpress dev --admin`, `plainpress build --admin` or `plainpress build --one-project` makes an administration that is open to everyone and saves nothing: texts, sidebar and settings can be changed on the screen, the save button of a post, a page, the settings and the themes says that nothing was saved, and the media library shows the public files of the blog. It has no repository, even where a variable names one. It shows everything the content folder holds, drafts included, so build it from example content only.
 
 In a checkout of this repository the same `npm run` scripts work on the example under `sites/demo` (`npm install` first).
 
@@ -68,18 +68,34 @@ A blog is a repository of its own with this content:
 | `theme/` | optional: your own theme instead of `themes/twenty-twenty-four` |
 | `themes/` | optional: further themes of your own, one folder each, to choose from in the administration |
 
-`npx nuxt-gitpress new <folder>` creates such a blog: the files from `template/` (configuration, `ignore-build.mjs` and `vercel.json`, which tell the host how and when to build) plus the content and images of the example `sites/demo`. The blog names the software as a dependency in its `package.json`, like any other package:
+`npx plainpress new <folder>` creates such a blog: the files from `template/` (configuration, `ignore-build.mjs` and `vercel.json`, which tell the host how and when to build) plus the content and images of the example `sites/demo`. The blog names the software as a dependency in its `package.json`, like any other package:
 
-- **`nuxt.config.ts`:** `extends: layers()`, with `layers` imported from `nuxt-gitpress`. Nuxt takes a layer from a folder and does not find one behind the name of a package, so the function returns the folders: the theme, the editor (only with `--admin`) and the core. `layers({ theme: './theme' })` puts your own theme in place of the default one.
-- **`content.config.ts`:** `defineBlogCollections` from `nuxt-gitpress/collections`.
+- **`nuxt.config.ts`:** `extends: layers()`, with `layers` imported from `plainpress`. Nuxt takes a layer from a folder and does not find one behind the name of a package, so the function returns the folders: the theme, the editor (only with `--admin`) and the core. `layers({ theme: './theme' })` puts your own theme in place of the default one.
+- **`content.config.ts`:** `defineBlogCollections` from `plainpress/collections`.
 - **Versions:** the blog decides which version of the software it runs (`package.json` and its lockfile). A build never changes by itself; a new version arrives with a commit to the blog.
-- **Updates:** a new blog keeps itself current. The workflow `.github/workflows/update.yml` looks every day and raises the software and everything it depends on: at once for a new version of the software or a closed security hole, on Mondays for the rest. It commits only what the blog can be built with, and opens an issue if that fails. No app has to be installed and nobody has to sign in. A blog created before 0.7.5 gets it by copying the file and `ignore-build.mjs` from `template/`. The administration also shows a notice with a button when a new version is out, and by hand it is `npm install nuxt-gitpress@latest`.
+- **Updates:** a new blog keeps itself current. The workflow `.github/workflows/update.yml` looks every day and raises the software and everything it depends on: at once for a new version of the software or a closed security hole, on Mondays for the rest. It commits only what the blog can be built with, and opens an issue if that fails. No app has to be installed and nobody has to sign in. A blog created before 0.7.5 gets it by copying the file and `ignore-build.mjs` from `template/`. The administration also shows a notice with a button when a new version is out, and by hand it is `npm install plainpress@latest`.
 
 The editor of an admin instance writes only to the repository of the blog; it cannot reach the software.
 
+### From nuxt-gitpress to PlainPress
+
+The software was called `nuxt-gitpress` up to version 0.22. A blog from that time needs nothing: its package (`packages/nuxt-gitpress`) only brings `plainpress` along, and the update workflow goes on as before, except that a new version may take until Monday, and that a fix in another package is not taken earlier than three days after it came out.
+
+The administration offers to replace the old name. Its button makes one commit: the package and the commands in `package.json`, the lock file, the name in the configuration, in the stylesheets and components of your own themes, in the files for coding agents and in the update workflow. Posts, pages and images stay as they are. If the blog has been rebuilt so much that the button does not recognise it, or the GitHub App may not write workflows, nothing is changed at all.
+
+By hand, in the folder of the blog:
+
+1. `npm uninstall nuxt-gitpress`, then `npm install plainpress`.
+2. In `package.json`, change `gitpress` to `plainpress` in the scripts.
+3. In `nuxt.config.ts`, `content.config.ts` and the stylesheets of your own themes, change `nuxt-gitpress` to `plainpress`.
+4. Copy `node_modules/plainpress/template/.github/workflows/update.yml` over `.github/workflows/update.yml`.
+5. `npm run build`, then commit and push.
+
+The variable `GITPRESS_THEME` is called `PLAINPRESS_THEME` now; the old name still works.
+
 ### Setting up at Vercel by command
 
-`gitpress deploy [--project <name>] [--domain <name>] [--dry-run]` sets a blog up at Vercel through the Vercel CLI (installed and signed in): the project with the repository of the blog (read from the remote `origin`), the domain with the redirect between `www` and the bare name written into `vercel.json`, and the variables. Client ID and name of the GitHub App are asked for; the session secret is made up and handed over on standard input, so that it is in no command line (`scripts/deploy.mjs`; the steps as plain data in `scripts/deploy-plan.mjs`). Nothing is deleted, and what exists is kept or set again, so the command can be repeated. `--dry-run` lists the steps. A blog that consists of two projects is refused and left as it is.
+`plainpress deploy [--project <name>] [--domain <name>] [--dry-run]` sets a blog up at Vercel through the Vercel CLI (installed and signed in): the project with the repository of the blog (read from the remote `origin`), the domain with the redirect between `www` and the bare name written into `vercel.json`, and the variables. Client ID and name of the GitHub App are asked for; the session secret is made up and handed over on standard input, so that it is in no command line (`scripts/deploy.mjs`; the steps as plain data in `scripts/deploy-plan.mjs`). Nothing is deleted, and what exists is kept or set again, so the command can be repeated. `--dry-run` lists the steps. A blog that consists of two projects is refused and left as it is.
 
 ### Importing from WordPress
 
@@ -92,7 +108,7 @@ The editor of an admin instance writes only to the repository of the blog; it ca
 
 It asks for a private repository, because the export holds the drafts of the old blog. A run stops by itself after a good five hours, when the old blog does not hand out files any more (it is offline, or its server has had enough and refuses; the run waits and tries again for some minutes first), and above 4.5 GB of files. A file that is gone, or cannot be fetched while others can, is left out and named in the report. The minutes count towards those GitHub gives a private repository for free; 5,000 images take about an hour, most of it for the downloads.
 
-**By command:** `gitpress import <export.xml> [--uploads <folder>] [--fetch] [--keep-originals] [--dry-run] [--permalink <pattern>] [--category-base <word>] [--tag-base <word>]`, run in the folder of the blog, (`scripts/import-wordpress.mjs`) reads the export file of WordPress ("Tools" → "Export", WXR) and takes the files from a copy of `wp-content/uploads` (`--uploads`), from the old blog itself (`--fetch`), or from the folder first and from the blog what is missing there (both). What follows holds for both ways:
+**By command:** `plainpress import <export.xml> [--uploads <folder>] [--fetch] [--keep-originals] [--dry-run] [--permalink <pattern>] [--category-base <word>] [--tag-base <word>]`, run in the folder of the blog, (`scripts/import-wordpress.mjs`) reads the export file of WordPress ("Tools" → "Export", WXR) and takes the files from a copy of `wp-content/uploads` (`--uploads`), from the old blog itself (`--fetch`), or from the folder first and from the blog what is missing there (both). What follows holds for both ways:
 
 - **Texts:** posts and pages become Markdown files with their front matter. A post keeps its number, unless another post of this blog has it already. Drafts, private and scheduled entries become drafts, and so do posts with a password, sticky posts pinned ones. Links into the old blog (posts, pages, categories, tags) are rewritten; the old addresses are taken from the export.
 - **Addresses:** the blog keeps the addresses it had. The pattern of the post addresses is read from the export (every address is compared with the date, the number and the name of its post, and the most frequent reading wins) and written into `settings.yml` as `permalinks.post`. The export does not say under which words categories and tags were listed; the importer takes them from links in the texts and menu entries and falls back to `category` and `tag`. `--permalink`, `--category-base` and `--tag-base` say it where that fails. A pattern the software cannot keep (one with `%category%` or `%author%`, addresses ending in `.html`) falls back to `/%post_id%/%postname%/`, and the summary says why. Every old address that is another one afterwards (a post that did not follow the pattern, all posts after a fallback, a category whose address carried another word than its name) is added to `redirects.yml`. A second run keeps to what `settings.yml` says.
@@ -422,12 +438,12 @@ A blog consists of two parts, which are built separately:
 
 | | Public site | Admin instance |
 |---|---|---|
-| Built by | `gitpress generate` | `gitpress build --admin` (sets `BLOG_ADMIN=1`) |
+| Built by | `plainpress generate` | `plainpress build --admin` (sets `BLOG_ADMIN=1`) |
 | Kind | static files | Nuxt with a server (as a function at the host) |
 | Contains | blog | editor, media library, sign-in; plus the blog for viewing |
 | Address | the domain of the blog | `/admin/` of the same domain, linked nowhere |
 
-`gitpress build --one-project`, the `build` script of a new blog, builds both and puts them into one folder for Vercel (`.vercel/output`, `scripts/one-project.mjs`): the public site as plain files, the administration as a function that answers under `/admin/` only. The administration is kept in the build cache and built again if anything but the texts and images of the blog changes: the software, the theme, components under `app/`, the configuration or the settings. The repository of the blog is taken from Vercel, and the session secret is made up once and kept in the same cache, unless `NUXT_EDITOR_REPOSITORY` and `NUXT_APP_SECRET` are set. If no repository is known, the build at Vercel stops; built elsewhere, the administration stays closed. It would otherwise show every draft to anyone, under the address of the blog. Every build of the project can read a secret kept in the cache, previews included: with a public repository set `NUXT_APP_SECRET` as a variable, for production only.
+`plainpress build --one-project`, the `build` script of a new blog, builds both and puts them into one folder for Vercel (`.vercel/output`, `scripts/one-project.mjs`): the public site as plain files, the administration as a function that answers under `/admin/` only. The administration is kept in the build cache and built again if anything but the texts and images of the blog changes: the software, the theme, components under `app/`, the configuration or the settings. The repository of the blog is taken from Vercel, and the session secret is made up once and kept in the same cache, unless `NUXT_EDITOR_REPOSITORY` and `NUXT_APP_SECRET` are set. If no repository is known, the build at Vercel stops; built elsewhere, the administration stays closed. It would otherwise show every draft to anyone, under the address of the blog. Every build of the project can read a secret kept in the cache, previews included: with a public repository set `NUXT_APP_SECRET` as a variable, for production only.
 
 The admin instance is the editor and nothing else: it has no pages of the blog, so its build takes minutes even for a large site. Its screens start at the root of its address (`/` is the list of posts); the links "View" lead to the public site, whose address the settings name. The addresses under `/admin`, where the screens used to be, lead on to the new ones. At a host that has its own output format (Vercel), Nuxt writes the admin instance in that format; the public site is plain static files everywhere.
 
@@ -490,7 +506,7 @@ The defaults are in `layers/editor/nuxt.config.ts`; a site overrides paths in it
 
 For the sign-in over GitHub and back, enter `https://<address of the administration>/auth/github` as "Callback URL" instead (for development additionally `http://localhost:3200/auth/github`) and generate a client secret.
 
-**Two projects.** Blogs set up earlier consist of two projects at the host from the same repository: the public site (`gitpress generate`, output `.output/public`) and the administration (`gitpress build --admin`) with a repository, a session secret, a client ID and a client secret in its variables. They go on working, updates included, and it is also the way for a host other than Vercel. There too the administration can be reached under the address of the blog, for example `https://example.org/admin/`:
+**Two projects.** Blogs set up earlier consist of two projects at the host from the same repository: the public site (`plainpress generate`, output `.output/public`) and the administration (`plainpress build --admin`) with a repository, a session secret, a client ID and a client secret in its variables. They go on working, updates included, and it is also the way for a host other than Vercel. There too the administration can be reached under the address of the blog, for example `https://example.org/admin/`:
 
 1. Build the admin instance with `NUXT_APP_BASE_URL=/admin/` (an environment variable of its project). All its pages, files and the sign-in then live under `/admin/`.
 2. Let the public site pass that path on. At Vercel, in the `vercel.json` of the blog: `"rewrites": [{ "source": "/admin/:path*", "destination": "https://<address of the admin instance>/admin/:path*" }]`.
@@ -609,7 +625,7 @@ The software ships six looks, each a folder under `themes/`:
 
 The pictures of the themes that ship with the software show each of them with the same small blog. Its photos come from [StockSnap](https://stocksnap.io) under CC0, by Bernard Spragg, Ian Schneider, Thomas Tucker and Freestocks.org.
 
-**Trying a look.** `GITPRESS_THEME=graphene npm run dev` builds with that theme whatever the settings say, without a commit.
+**Trying a look.** `PLAINPRESS_THEME=graphene npm run dev` builds with that theme whatever the settings say, without a commit.
 
 ## A theme with the help of an AI
 
@@ -631,7 +647,7 @@ A theme made this way can be turned into one to write by hand: copy the folder o
 
 Whoever works on the repository of a blog with a coding agent such as [Claude Code](https://claude.com/claude-code) or [Codex](https://developers.openai.com/codex) can say “make my blog look like the WordPress theme Twenty Sixteen”. A skill (`skills/port-wordpress-theme/`) then leads it through the work: look at the original and measure it, start from the closest theme of the software, build, compare the two in the browser and by numbers, and check contrast, keyboard and narrow screens at the end. The result is a theme written by hand, as described in the next section, with components of its own where classes are not enough.
 
-The skill is part of the package and always fits the installed version. The blog holds only a small file that points there, in `.claude/skills/` for Claude Code and in `.agents/skills/` for Codex. A new blog has both; an older one gets them with `npx gitpress skills`.
+The skill is part of the package and always fits the installed version. The blog holds only a small file that points there, in `.claude/skills/` for Claude Code and in `.agents/skills/` for Codex. A new blog has both; an older one gets them with `npx plainpress skills`.
 
 ## Creating a theme
 
@@ -683,7 +699,7 @@ A theme can still replace a whole component of the core by a file of the same na
 
 ### In the repository of a blog
 
-Copy `node_modules/nuxt-gitpress/themes/twenty-twenty-four` to `theme/` (or to `themes/<name>/`, see "Themes"), write `layers({ theme: './theme' })` in `nuxt.config.ts`, and point the stylesheet at the components of the software again. Tailwind finds classes only where a `@source` line sends it, and the line of the template is relative to its place inside the software: in `theme/app/assets/css/main.css`, `@source "../../../../../layers";` becomes `@source "../../../../node_modules/nuxt-gitpress/layers";`. Without that the build runs through without a complaint, and the classes that only components of the software use are missing from the stylesheet. The second line, `@source "../..";`, covers the theme itself and with it the classes of its `app.config.ts`.
+Copy `node_modules/plainpress/themes/twenty-twenty-four` to `theme/` (or to `themes/<name>/`, see "Themes"), write `layers({ theme: './theme' })` in `nuxt.config.ts`, and point the stylesheet at the components of the software again. Tailwind finds classes only where a `@source` line sends it, and the line of the template is relative to its place inside the software: in `theme/app/assets/css/main.css`, `@source "../../../../../layers";` becomes `@source "../../../../node_modules/plainpress/layers";`. Without that the build runs through without a complaint, and the classes that only components of the software use are missing from the stylesheet. The second line, `@source "../..";`, covers the theme itself and with it the classes of its `app.config.ts`.
 
 A theme from before the pages were built from Nuxt UI has only the stylesheet. It needs the `app.config.ts` of `themes/twenty-twenty-four` beside it, or every part shows the standard look of Nuxt UI.
 

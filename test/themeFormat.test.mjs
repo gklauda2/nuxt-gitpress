@@ -185,15 +185,15 @@ test('the wide picture of a post is loaded in a width that suits it', () => {
 })
 
 test('a theme that is data becomes a layer; one that cannot be used does not', () => {
-  const site = mkdtempSync(join(tmpdir(), 'gitpress-theme-'))
-  const before = process.env.GITPRESS_THEME
+  const site = mkdtempSync(join(tmpdir(), 'plainpress-theme-'))
+  const before = process.env.PLAINPRESS_THEME
   const { warn } = console
   try {
     for (const [name, text] of [['mine', raw], ['broken', '{"title": "x"}']]) {
       mkdirSync(join(site, 'themes', name), { recursive: true })
       writeFileSync(join(site, 'themes', name, 'theme.json'), text)
     }
-    process.env.GITPRESS_THEME = 'mine'
+    process.env.PLAINPRESS_THEME = 'mine'
     const folder = themeOf({ site, fallback: 'usual' })
     assert.equal(folder, join(site, '.data', 'themes', 'mine'))
     assert.match(readFileSync(join(folder, 'app', 'assets', 'css', 'main.css'), 'utf8'), /^@source inline\("prose-body"\);$/m)
@@ -202,14 +202,14 @@ test('a theme that is data becomes a layer; one that cannot be used does not', (
 
     const said = []
     console.warn = text => said.push(text)
-    process.env.GITPRESS_THEME = 'broken'
+    process.env.PLAINPRESS_THEME = 'broken'
     assert.equal(themeOf({ site, fallback: 'usual' }), 'usual')
     assert.match(said.join('\n'), /colors\.page is missing/)
   }
   finally {
     console.warn = warn
-    if (before === undefined) delete process.env.GITPRESS_THEME
-    else process.env.GITPRESS_THEME = before
+    if (before === undefined) delete process.env.PLAINPRESS_THEME
+    else process.env.PLAINPRESS_THEME = before
     rmSync(site, { recursive: true, force: true })
   }
 })

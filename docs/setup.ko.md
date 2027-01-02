@@ -8,7 +8,7 @@
 
 - 글, 이미지, 설정을 보관하는 GitHub의 **저장소**
 - 정적 파일로 제공되는 **공개 사이트**
-- 같은 주소의 `/admin/`에 있는 **관리 화면**. 여기에서 글을 쓰고 파일을 업로드합니다. 시작하기 전에 [한번 사용해 보세요](https://nuxt-gitpress.vercel.app/admin/). 무엇이든 바꿀 수 있으며 아무것도 저장되지 않습니다.
+- 같은 주소의 `/admin/`에 있는 **관리 화면**. 여기에서 글을 쓰고 파일을 업로드합니다. 시작하기 전에 [한번 사용해 보세요](https://plainpress.vercel.app/admin/). 무엇이든 바꿀 수 있으며 아무것도 저장되지 않습니다.
 
 이 안내에서는 저장소로 GitHub를, 호스팅으로 Vercel을 사용하며, 둘 다 무료 요금제로 이용합니다. 비용이 드는 것은 자체 도메인뿐이며 이는 선택 사항입니다. 다른 호스팅 서비스도 사용할 수 있지만 직접 해야 할 일이 더 많습니다. 공개 사이트는 단순한 정적 파일이고, 관리 화면에는 Node를 실행하는 호스팅이 필요합니다(README 참고).
 
@@ -18,7 +18,7 @@
 
 1. **GitHub 계정:** 계정이 없으면 <https://github.com/signup>에서 만드세요. 글과 이미지가 여기에 보관됩니다.
 2. **Vercel 계정:** <https://vercel.com/signup>에서 "Continue with GitHub"로 만드세요. 무료 요금제의 이름은 **Hobby**입니다. Vercel이 블로그를 온라인에 게시합니다. GitLab과 Bitbucket도 선택할 수 있지만 관리 화면은 GitHub에서만 작동합니다.
-3. **블로그:** [이 버튼으로 만드세요](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fgklauda2%2Fgitpress-starter&project-name=my-blog&repository-name=my-blog). `my-blog` 대신 원하는 이름을 입력하세요. 이 이름은 주소의 일부가 됩니다. 저장소는 **private** 상태로 두세요. 그런 다음 블로그가 준비될 때까지 기다리세요. 중간에 나오는 노란색 경고는 문제가 되지 않습니다.
+3. **블로그:** [이 버튼으로 만드세요](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fplainpress%2Fstarter&project-name=my-blog&repository-name=my-blog). `my-blog` 대신 원하는 이름을 입력하세요. 이 이름은 주소의 일부가 됩니다. 저장소는 **private** 상태로 두세요. 그런 다음 블로그가 준비될 때까지 기다리세요. 중간에 나오는 노란색 경고는 문제가 되지 않습니다.
 
 Vercel이 어느 저장소를 가져올지 묻는다면, 계정을 만드는 동안 버튼 정보를 잃어버린 것입니다. 이 페이지로 돌아와 버튼을 한 번 더 누르세요.
 
@@ -65,7 +65,7 @@ git --version
 1. 블로그를 만드세요. `myblog`는 블로그가 들어갈 폴더 이름입니다. 소문자, 숫자, 하이픈을 사용하세요.
 
    ```bash
-   npx nuxt-gitpress new myblog
+   npx plainpress new myblog
    ```
 
    블로그에 필요한 모든 것이 담기고 예시 콘텐츠로 채워진 `myblog` 폴더가 만들어집니다.
@@ -204,7 +204,7 @@ GitHub 저장소는 약 1GB 미만, 파일 하나는 100MB 미만으로 유지�
 Vercel CLI가 설치되어 있고 로그인되어 있다면(`npm i -g vercel` 후 `vercel login`) 명령 하나로 프로젝트를 설정할 수 있습니다. GitHub에 push한 후(파트 4) 블로그 폴더에서 실행하세요.
 
 ```bash
-npx gitpress deploy
+npx plainpress deploy
 ```
 
 프로젝트 이름, 도메인이 있으면 도메인(파트 8), 그리고 파트 5의 두 값을 묻습니다. 프로젝트를 만들고 저장소에 연결한 다음 임의의 `NUXT_APP_SECRET`을 포함한 변수를 저장합니다. `--dry-run`은 단계를 보여 주기만 하고 아무것도 바꾸지 않습니다. 명령을 다시 실행해도 안전합니다. 다음 push 때 블로그가 빌드됩니다.
@@ -233,16 +233,16 @@ npx gitpress deploy
 ## 최신 상태 유지
 
 - **자동 업데이트:** GitHub의 워크플로(`.github/workflows/update.yml`)가 매일 확인합니다. 소프트웨어의 새 버전이나 해결된 보안 취약점은 바로 반영하고, 나머지는 월요일에 반영하며, 그 상태로 블로그를 빌드할 수 있을 때만 적용합니다. 업데이트가 실패하면 블로그 저장소의 이슈로 알려 줍니다. 공개 저장소에서는 60일 동안 아무 활동이 없으면 GitHub가 워크플로를 끕니다. "Actions" → "Update" → "Enable workflow"로 다시 켜세요.
-- **소프트웨어의 새 버전:** 관리 화면이 이를 알아챕니다. 로그인한 사람에게 버튼이 있는 알림이 표시됩니다. 버튼을 누르면 블로그의 `package.json`에 있는 버전이 올라가고, 그 커밋으로 공개 사이트와 관리 화면이 새 버전으로 다시 빌드됩니다. 수동으로 하려면 블로그 폴더에서 `npm install nuxt-gitpress@latest`를 실행한 후 커밋하고 push하세요.
-- **더 이상 글을 쓰지 않는다면:** 블로그의 `package.json`에서 `"build"`를 `"gitpress generate"`로 바꾸고, `vercel.json`에 `"outputDirectory": ".output/public"`을 추가하세요. 공개 사이트는 관리 화면 없이 계속 운영되며, 낡아 갈 서버가 남지 않습니다.
+- **소프트웨어의 새 버전:** 관리 화면이 이를 알아챕니다. 로그인한 사람에게 버튼이 있는 알림이 표시됩니다. 버튼을 누르면 블로그의 `package.json`에 있는 버전이 올라가고, 그 커밋으로 공개 사이트와 관리 화면이 새 버전으로 다시 빌드됩니다. 수동으로 하려면 블로그 폴더에서 `npm install plainpress@latest`를 실행한 후 커밋하고 push하세요.
+- **더 이상 글을 쓰지 않는다면:** 블로그의 `package.json`에서 `"build"`를 `"plainpress generate"`로 바꾸고, `vercel.json`에 `"outputDirectory": ".output/public"`을 추가하세요. 공개 사이트는 관리 화면 없이 계속 운영되며, 낡아 갈 서버가 남지 않습니다.
 - **로컬에서 작업:** `git pull` 후 `npm install`을 실행하면 컴퓨터의 소프트웨어가 저장소에 지정된 버전이 됩니다. 로컬에서 로그인하려면 `.env.example`을 `.env`로 복사해 값을 채우세요.
-- **나만의 디자인:** `node_modules/nuxt-gitpress/themes/twenty-twenty-four` 폴더를 블로그에 `theme/`로 복사하고 `nuxt.config.ts`에 지정하세요(방법은 그 파일의 주석에 있습니다). `theme/app/assets/css/main.css`에서 `@source "../../../../../layers";` 줄을 `@source "../../../../node_modules/nuxt-gitpress/layers";`로 바꾸세요. 소프트웨어의 컴포넌트가 어디에 있는지 스타일시트에 알려 주는 줄입니다. 테마가 제공해야 하는 항목은 README의 "Creating a theme" 절에 있습니다.
+- **나만의 디자인:** `node_modules/plainpress/themes/twenty-twenty-four` 폴더를 블로그에 `theme/`로 복사하고 `nuxt.config.ts`에 지정하세요(방법은 그 파일의 주석에 있습니다). `theme/app/assets/css/main.css`에서 `@source "../../../../../layers";` 줄을 `@source "../../../../node_modules/plainpress/layers";`로 바꾸세요. 소프트웨어의 컴포넌트가 어디에 있는지 스타일시트에 알려 주는 줄입니다. 테마가 제공해야 하는 항목은 README의 "Creating a theme" 절에 있습니다.
 
 ## 문제가 생겼을 때
 
 | 증상 | 원인 |
 |---|---|
-| `npm run dev` 실행 시 "gitpress"를 찾을 수 없다고 나옴 | 블로그 폴더에서 `npm install`을 실행하지 않았습니다. |
+| `npm run dev` 실행 시 "plainpress"를 찾을 수 없다고 나옴 | 블로그 폴더에서 `npm install`을 실행하지 않았습니다. |
 | 관리 화면에서 저장소가 설정되지 않았다고 하거나 빌드가 "No repository to save to"로 중단됨 | Vercel 프로젝트가 저장소에 연결되어 있지 않거나("Settings" → "Git") 연결 전에 빌드되었습니다. 연결한 후 다시 배포하세요. |
 | "GitHub로 로그인"이 바로 실패함 | GitHub App에서 "Enable Device Flow"가 꺼져 있거나 `NUXT_OAUTH_GITHUB_CLIENT_ID`가 없거나 잘못되었습니다. 변수를 바꾼 후에는 다시 배포하세요. |
 | 로그인할 때 저장소 액세스를 허용하라고 함 | 블로그 저장소에 GitHub App이 설치되어 있지 않거나, 계정에 쓰기 권한이 없습니다. |

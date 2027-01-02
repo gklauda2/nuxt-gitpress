@@ -8,7 +8,7 @@
 
 - GitHub 上的一個**儲存庫**，存放您的文字、圖片和設定，
 - 一個以靜態檔案提供的**公開網站**，
-- 位於同一網址 `/admin/` 下的**管理後台**，您在那裡寫作和上傳。開始之前可以先[試用看看](https://nuxt-gitpress.vercel.app/admin/)：那裡什麼都可以改，但不會儲存任何內容。
+- 位於同一網址 `/admin/` 下的**管理後台**，您在那裡寫作和上傳。開始之前可以先[試用看看](https://plainpress.vercel.app/admin/)：那裡什麼都可以改，但不會儲存任何內容。
 
 以下步驟使用 GitHub 存放儲存庫、Vercel 代管網站，兩者都使用免費方案。唯一要花錢的是自己的網域，而且不是必要的。其他主機服務也可以使用，但您得自己多做一些工作：公開網站只是靜態檔案，管理後台則需要能執行 Node 的主機服務（請見 README）。
 
@@ -18,7 +18,7 @@
 
 1. **GitHub 帳號**：如果還沒有，請到 <https://github.com/signup> 建立。您的文字和圖片會存放在那裡。
 2. **Vercel 帳號**：到 <https://vercel.com/signup> 選擇「Continue with GitHub」建立帳號；免費方案名為 **Hobby**。Vercel 負責讓您的網誌上線。它也支援 GitLab 和 Bitbucket，但管理後台只支援 GitHub。
-3. **您的網誌**：[用這個按鈕建立](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fgklauda2%2Fgitpress-starter&project-name=my-blog&repository-name=my-blog)。請用自己取的名稱取代 `my-blog`，它會成為網址的一部分，並讓儲存庫保持私人（**private**）。然後等待網誌準備完成。過程中出現的黃色警告不必理會。
+3. **您的網誌**：[用這個按鈕建立](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fplainpress%2Fstarter&project-name=my-blog&repository-name=my-blog)。請用自己取的名稱取代 `my-blog`，它會成為網址的一部分，並讓儲存庫保持私人（**private**）。然後等待網誌準備完成。過程中出現的黃色警告不必理會。
 
 如果 Vercel 詢問您要匯入哪個儲存庫，表示它在建立帳號的過程中遺失了按鈕帶來的資訊：請回到這裡再按一次按鈕。
 
@@ -65,7 +65,7 @@ git --version
 1. 建立網誌。`myblog` 是存放網誌的資料夾名稱；請使用小寫字母、數字和連字號：
 
    ```bash
-   npx nuxt-gitpress new myblog
+   npx plainpress new myblog
    ```
 
    這會建立 `myblog` 資料夾，裡面有網誌需要的一切，並已填入範例內容。
@@ -204,7 +204,7 @@ GitHub 上的儲存庫最好保持在大約 1 GB 以下，單一檔案必須小�
 如果已安裝 Vercel CLI 並已登入（`npm i -g vercel`，然後 `vercel login`），一個指令就能完成專案設定。將網誌推送到 GitHub 之後（第 4 部分），在網誌資料夾中執行：
 
 ```bash
-npx gitpress deploy
+npx plainpress deploy
 ```
 
 它會詢問專案名稱、網域（如果有的話，見第 8 部分），以及第 5 部分的兩項資料。它會建立專案、連接儲存庫並儲存變數，其中包括一個隨機的 `NUXT_APP_SECRET`。`--dry-run` 只顯示步驟，不做任何變更；重複執行這個指令是安全的。下一次推送時就會建置網誌。
@@ -233,16 +233,16 @@ npx gitpress deploy
 ## 保持更新
 
 - **自動更新**：GitHub 上的一個工作流程（`.github/workflows/update.yml`）每天檢查一次。軟體的新版本或已修補的安全漏洞會立即套用，其他更新則在星期一套用，而且只有在網誌仍能以它們成功建置時才套用。如果更新失敗，網誌的儲存庫中會有一個 issue 說明情況。在公開儲存庫中，GitHub 會在 60 天沒有任何活動後停用該工作流程；透過「Actions」→「Update」→「Enable workflow」可以重新啟用。
-- **軟體的新版本**：管理後台會發現新版本。已登入的使用者會看到附有按鈕的通知；按下按鈕會提高網誌 `package.json` 中的版本號，這次提交會重新建置公開網站和管理後台。手動方式是在網誌資料夾中執行 `npm install nuxt-gitpress@latest`，然後提交並推送。
-- **不再寫作時**：在網誌的 `package.json` 中將 `"build"` 改為 `"gitpress generate"`，並在 `vercel.json` 中加入 `"outputDirectory": ".output/public"`。公開網站會在沒有管理後台的情況下繼續運作，也不再有會逐漸過時的伺服器。
+- **軟體的新版本**：管理後台會發現新版本。已登入的使用者會看到附有按鈕的通知；按下按鈕會提高網誌 `package.json` 中的版本號，這次提交會重新建置公開網站和管理後台。手動方式是在網誌資料夾中執行 `npm install plainpress@latest`，然後提交並推送。
+- **不再寫作時**：在網誌的 `package.json` 中將 `"build"` 改為 `"plainpress generate"`，並在 `vercel.json` 中加入 `"outputDirectory": ".output/public"`。公開網站會在沒有管理後台的情況下繼續運作，也不再有會逐漸過時的伺服器。
 - **在本機工作**：先執行 `git pull`，再執行 `npm install`，讓電腦上的軟體版本與儲存庫指定的一致。若要在本機登入，請將 `.env.example` 複製為 `.env` 並填寫。
-- **打造自己的外觀**：將資料夾 `node_modules/nuxt-gitpress/themes/twenty-twenty-four` 複製到您的網誌中並命名為 `theme/`，然後在 `nuxt.config.ts` 中指定它（那裡的註解說明了方法）。在 `theme/app/assets/css/main.css` 中，將 `@source "../../../../../layers";` 這一行改為 `@source "../../../../node_modules/nuxt-gitpress/layers";`：它告訴樣式表軟體的元件在哪裡。README 的「Creating a theme」一節列出了佈景主題需要提供的內容。
+- **打造自己的外觀**：將資料夾 `node_modules/plainpress/themes/twenty-twenty-four` 複製到您的網誌中並命名為 `theme/`，然後在 `nuxt.config.ts` 中指定它（那裡的註解說明了方法）。在 `theme/app/assets/css/main.css` 中，將 `@source "../../../../../layers";` 這一行改為 `@source "../../../../node_modules/plainpress/layers";`：它告訴樣式表軟體的元件在哪裡。README 的「Creating a theme」一節列出了佈景主題需要提供的內容。
 
 ## 遇到問題時
 
 | 現象 | 原因 |
 |---|---|
-| `npm run dev` 顯示找不到「gitpress」 | 尚未在網誌資料夾中執行 `npm install` |
+| `npm run dev` 顯示找不到「plainpress」 | 尚未在網誌資料夾中執行 `npm install` |
 | 管理後台顯示尚未設定儲存庫，或建置因「No repository to save to」而停止 | Vercel 專案未連接到儲存庫（「Settings」→「Git」），或建置是在連接之前進行的；請連接儲存庫後重新部署 |
 | 「使用 GitHub 登入」立即失敗 | GitHub App 中的「Enable Device Flow」未開啟，或 `NUXT_OAUTH_GITHUB_CLIENT_ID` 缺少或錯誤。修改變數後請重新部署 |
 | 登入時要求您授予儲存庫存取權 | 尚未為網誌的儲存庫安裝 GitHub App，或該帳號無權寫入儲存庫 |

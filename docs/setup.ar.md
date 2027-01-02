@@ -10,7 +10,7 @@
 
 - **مستودع** على GitHub يحفظ نصوصك وصورك وإعداداتك،
 - **موقع عام** يُقدَّم على شكل ملفات ثابتة،
-- **لوحة تحكم** تحت &lrm;`/admin/`&lrm; في الرابط نفسه، تكتب فيها وترفع ملفاتك. [جرّب واحدة](https://nuxt-gitpress.vercel.app/admin/) قبل أن تبدأ: يمكنك تغيير كل شيء هناك، ولا يُحفظ أي شيء.
+- **لوحة تحكم** تحت &lrm;`/admin/`&lrm; في الرابط نفسه، تكتب فيها وترفع ملفاتك. [جرّب واحدة](https://plainpress.vercel.app/admin/) قبل أن تبدأ: يمكنك تغيير كل شيء هناك، ولا يُحفظ أي شيء.
 
 تعتمد الخطوات على GitHub للمستودع وعلى Vercel للاستضافة، وكلاهما بالخطة المجانية. الشيء الوحيد الذي يكلّف مالًا هو نطاق خاص بك، وهو اختياري. تصلح خدمات استضافة أخرى أيضًا، لكن بجهد أكبر منك: الموقع العام مجرد ملفات ثابتة، أما لوحة التحكم فتحتاج إلى استضافة تشغّل Node (انظر ملف README).
 
@@ -22,7 +22,7 @@
 
 1. **حساب GitHub:** إن لم يكن لديك حساب، فأنشئ واحدًا على <https://github.com/signup>. هناك تُحفظ نصوصك وصورك.
 2. **حساب Vercel:** أنشئ حسابًا على <https://vercel.com/signup> بواسطة «Continue with GitHub»؛ الخطة المجانية اسمها **Hobby**. تتولى Vercel نشر مدونتك على الإنترنت. وهي تتيح GitLab وBitbucket أيضًا، لكن لوحة التحكم تعمل مع GitHub فقط.
-3. **مدونتك:** [أنشئها بهذا الزر](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fgklauda2%2Fgitpress-starter&project-name=my-blog&repository-name=my-blog). اكتب اسمًا من اختيارك بدلًا من `my-blog`، فهو يصبح جزءًا من الرابط، واترك المستودع **خاصًّا**. ثم انتظر حتى تصبح المدونة جاهزة. ويمكنك تجاهل التحذيرات الصفراء التي تظهر أثناء ذلك.
+3. **مدونتك:** [أنشئها بهذا الزر](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fplainpress%2Fstarter&project-name=my-blog&repository-name=my-blog). اكتب اسمًا من اختيارك بدلًا من `my-blog`، فهو يصبح جزءًا من الرابط، واترك المستودع **خاصًّا**. ثم انتظر حتى تصبح المدونة جاهزة. ويمكنك تجاهل التحذيرات الصفراء التي تظهر أثناء ذلك.
 
 إذا سألتك Vercel عن المستودع الذي تريد استيراده، فهذا يعني أن ضغطتك على الزر ضاعت أثناء إنشاء حسابك: عُد إلى هنا واضغطه مرة أخرى.
 
@@ -75,7 +75,7 @@ git --version
    <div dir="ltr">
 
    ```bash
-   npx nuxt-gitpress new myblog
+   npx plainpress new myblog
    ```
 
    </div>
@@ -234,7 +234,7 @@ git --version
 <div dir="ltr">
 
 ```bash
-npx gitpress deploy
+npx plainpress deploy
 ```
 
 </div>
@@ -265,16 +265,16 @@ npx gitpress deploy
 ## إبقاء المدونة محدّثة
 
 - **تحديثات تلقائية:** هناك سير عمل (workflow) على GitHub (&lrm;`.github/workflows/update.yml`) يتحقق كل يوم. يطبّق فورًا أي إصدار جديد من البرنامج أو سدّ لثغرة أمنية، وكل ما سوى ذلك أيام الاثنين، بشرط أن يظل بناء المدونة ممكنًا به. وإذا فشل تحديث، ظهر بلاغ (issue) في مستودع المدونة يخبرك بذلك. في المستودع العام يوقف GitHub سير العمل بعد 60 يومًا دون أي نشاط؛ ويعيد تشغيله «Actions» &rlm;← «Update» &rlm;← «Enable workflow».
-- **إصدار جديد من البرنامج:** تلاحظه لوحة التحكم. يرى كل من سجّل الدخول إشعارًا فيه زر؛ يرفع الزر رقم الإصدار في ملف `package.json` لمدونتك، وذلك الإيداع يعيد بناء الموقع العام ولوحة التحكم به. ويمكنك فعل ذلك يدويًّا بالأمر `npm install nuxt-gitpress@latest` في مجلد مدونتك، ثم الإيداع والرفع (push).
-- **إذا توقفت عن الكتابة:** في ملف `package.json` لمدونتك غيّر &lrm;`"build"`&lrm; إلى &lrm;`"gitpress generate"`&lrm;، وأضف في `vercel.json` السطر &lrm;`"outputDirectory": ".output/public"`&lrm;. يستمر الموقع العام دون لوحة التحكم، ولا يبقى خادم يمكن أن يتقادم.
+- **إصدار جديد من البرنامج:** تلاحظه لوحة التحكم. يرى كل من سجّل الدخول إشعارًا فيه زر؛ يرفع الزر رقم الإصدار في ملف `package.json` لمدونتك، وذلك الإيداع يعيد بناء الموقع العام ولوحة التحكم به. ويمكنك فعل ذلك يدويًّا بالأمر `npm install plainpress@latest` في مجلد مدونتك، ثم الإيداع والرفع (push).
+- **إذا توقفت عن الكتابة:** في ملف `package.json` لمدونتك غيّر &lrm;`"build"`&lrm; إلى &lrm;`"plainpress generate"`&lrm;، وأضف في `vercel.json` السطر &lrm;`"outputDirectory": ".output/public"`&lrm;. يستمر الموقع العام دون لوحة التحكم، ولا يبقى خادم يمكن أن يتقادم.
 - **العمل محليًّا:** نفّذ `git pull` ثم `npm install`، ليكون على حاسوبك إصدار البرنامج الذي يذكره المستودع. ولتسجيل الدخول محليًّا، انسخ &lrm;`.env.example` إلى &lrm;`.env` واملأه.
-- **مظهر خاص بك:** انسخ المجلد `node_modules/nuxt-gitpress/themes/twenty-twenty-four` إلى مدونتك باسم `theme/`&lrm; واذكره في `nuxt.config.ts` (يوضح التعليق هناك الطريقة). وفي `theme/app/assets/css/main.css` غيّر السطر &lrm;`@source "../../../../../layers";`&lrm; إلى &lrm;`@source "../../../../node_modules/nuxt-gitpress/layers";`&lrm;: فهو يدلّ ملف الأنماط على مكان مكونات البرنامج. ويسرد قسم «Creating a theme» في ملف README ما يوفره القالب.
+- **مظهر خاص بك:** انسخ المجلد `node_modules/plainpress/themes/twenty-twenty-four` إلى مدونتك باسم `theme/`&lrm; واذكره في `nuxt.config.ts` (يوضح التعليق هناك الطريقة). وفي `theme/app/assets/css/main.css` غيّر السطر &lrm;`@source "../../../../../layers";`&lrm; إلى &lrm;`@source "../../../../node_modules/plainpress/layers";`&lrm;: فهو يدلّ ملف الأنماط على مكان مكونات البرنامج. ويسرد قسم «Creating a theme» في ملف README ما يوفره القالب.
 
 ## عندما يحدث خطأ ما
 
 | ما تراه | السبب |
 |---|---|
-| يقول `npm run dev` إن «gitpress» غير موجود | لم يُنفَّذ `npm install` في مجلد المدونة |
+| يقول `npm run dev` إن «plainpress» غير موجود | لم يُنفَّذ `npm install` في مجلد المدونة |
 | تقول لوحة التحكم إنه لم يُضبط أي مستودع، أو يتوقف البناء برسالة «No repository to save to» | المشروع على Vercel غير مربوط بالمستودع («Settings» &rlm;← «Git»)، أو بُني قبل ربطه؛ اربطه ثم انشر من جديد |
 | يفشل «تسجيل الدخول باستخدام GitHub» فورًا | الخيار «Enable Device Flow» متوقف في تطبيق GitHub App، أو أن `NUXT_OAUTH_GITHUB_CLIENT_ID` مفقود أو خاطئ. بعد تغيير أي متغير، انشر من جديد |
 | يطلب منك تسجيل الدخول أن تسمح بالوصول إلى المستودع | تطبيق GitHub App غير مثبت لمستودع المدونة، أو أن الحساب لا يملك صلاحية الكتابة فيه |

@@ -6,7 +6,7 @@ Al final tienes:
 
 - un **repositorio** en GitHub que guarda tus textos, imágenes y ajustes,
 - un **sitio público**, servido como archivos estáticos,
-- una **administración** en `/admin/` de la misma dirección, donde escribes y subes archivos. [Prueba una](https://nuxt-gitpress.vercel.app/admin/) antes de empezar: allí se puede cambiar todo, no se guarda nada.
+- una **administración** en `/admin/` de la misma dirección, donde escribes y subes archivos. [Prueba una](https://plainpress.vercel.app/admin/) antes de empezar: allí se puede cambiar todo, no se guarda nada.
 
 Los pasos usan GitHub para el repositorio y Vercel para el alojamiento, ambos en su plan gratuito. Lo único que cuesta dinero es un dominio propio, y es opcional. Otros proveedores de alojamiento también sirven, con más trabajo por tu parte: el sitio público son simples archivos estáticos, la administración necesita un proveedor que ejecute Node (consulta el README).
 
@@ -18,7 +18,7 @@ Sin terminal y sin instalar nada. Tres pasos:
 
 1. **Cuenta de GitHub:** si no tienes ninguna, créala en <https://github.com/signup>. Allí se guardan tus textos e imágenes.
 2. **Cuenta de Vercel:** créala en <https://vercel.com/signup> con «Continue with GitHub»; el plan gratuito se llama **Hobby**. Vercel pone tu blog en internet. También ofrece GitLab y Bitbucket, pero la administración solo funciona con GitHub.
-3. **Tu blog:** [créalo con este botón](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fgklauda2%2Fgitpress-starter&project-name=my-blog&repository-name=my-blog). Escribe un nombre de tu elección en lugar de `my-blog`, porque pasa a formar parte de la dirección, y deja el repositorio **privado**. Luego espera a que el blog esté listo. Los avisos amarillos que salgan por el camino no tienen importancia.
+3. **Tu blog:** [créalo con este botón](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fplainpress%2Fstarter&project-name=my-blog&repository-name=my-blog). Escribe un nombre de tu elección en lugar de `my-blog`, porque pasa a formar parte de la dirección, y deja el repositorio **privado**. Luego espera a que el blog esté listo. Los avisos amarillos que salgan por el camino no tienen importancia.
 
 Si Vercel te pregunta qué repositorio quieres importar, es que ha perdido de vista el botón mientras se creaba tu cuenta: vuelve aquí y púlsalo otra vez.
 
@@ -65,7 +65,7 @@ Si varias personas escriben para el blog, cada una necesita una cuenta propia. S
 1. Crea tu blog. `myblog` es el nombre de la carpeta en la que se coloca; usa letras minúsculas, cifras y guiones:
 
    ```bash
-   npx nuxt-gitpress new myblog
+   npx plainpress new myblog
    ```
 
    Esto crea la carpeta `myblog` con todo lo que necesita un blog, rellena con el contenido de ejemplo.
@@ -204,7 +204,7 @@ Guardar en la administración es un commit, y cada commit que cambia algo visibl
 Si la CLI de Vercel está instalada y con la sesión iniciada (`npm i -g vercel`, después `vercel login`), una sola orden configura el proyecto. Ejecútala en la carpeta del blog una vez subido a GitHub (parte 4):
 
 ```bash
-npx gitpress deploy
+npx plainpress deploy
 ```
 
 Pregunta por el nombre del proyecto, por un dominio si tienes uno (parte 8) y por las dos cosas de la parte 5. Crea el proyecto, lo conecta con el repositorio y guarda las variables, entre ellas un `NUXT_APP_SECRET` aleatorio. `--dry-run` muestra los pasos y no cambia nada; la orden se puede repetir sin riesgo. El siguiente push compila el blog.
@@ -233,16 +233,16 @@ La administración se traslada con él: está en `/admin/` de la nueva direcció
 ## Mantenerlo al día
 
 - **Actualizaciones automáticas:** un workflow en GitHub (`.github/workflows/update.yml`) lo comprueba cada día. Una nueva versión del software o un fallo de seguridad corregido se incorporan de inmediato y todo lo demás los lunes, y solo si el blog se puede seguir compilando. Si una actualización falla, lo avisa un issue en el repositorio del blog. En un repositorio público, GitHub desactiva el workflow tras 60 días sin actividad; «Actions» → «Update» → «Enable workflow» lo vuelve a activar.
-- **Nueva versión del software:** la administración la detecta. Quien haya iniciado sesión ve un aviso con un botón; el botón sube la versión en el `package.json` de tu blog, y ese commit vuelve a compilar con ella el sitio público y la administración. A mano es `npm install nuxt-gitpress@latest` en la carpeta de tu blog, y después commit y push.
-- **Ya no escribes:** en el `package.json` de tu blog, cambia `"build"` a `"gitpress generate"`, y en `vercel.json` añade `"outputDirectory": ".output/public"`. El sitio público sigue funcionando sin la administración y no queda ningún servidor que pueda quedarse anticuado.
+- **Nueva versión del software:** la administración la detecta. Quien haya iniciado sesión ve un aviso con un botón; el botón sube la versión en el `package.json` de tu blog, y ese commit vuelve a compilar con ella el sitio público y la administración. A mano es `npm install plainpress@latest` en la carpeta de tu blog, y después commit y push.
+- **Ya no escribes:** en el `package.json` de tu blog, cambia `"build"` a `"plainpress generate"`, y en `vercel.json` añade `"outputDirectory": ".output/public"`. El sitio público sigue funcionando sin la administración y no queda ningún servidor que pueda quedarse anticuado.
 - **Trabajar en local:** `git pull` y después `npm install`, para que tu ordenador tenga la versión del software que indica el repositorio. Para iniciar sesión en local, copia `.env.example` a `.env` y rellénalo.
-- **Un aspecto propio:** copia la carpeta `node_modules/nuxt-gitpress/themes/twenty-twenty-four` a tu blog como `theme/` e indícalo en `nuxt.config.ts` (el comentario que hay allí explica cómo). En `theme/app/assets/css/main.css`, cambia la línea `@source "../../../../../layers";` por `@source "../../../../node_modules/nuxt-gitpress/layers";`: le dice a la hoja de estilos dónde están los componentes del software. La sección «Creating a theme» del README enumera lo que aporta un tema.
+- **Un aspecto propio:** copia la carpeta `node_modules/plainpress/themes/twenty-twenty-four` a tu blog como `theme/` e indícalo en `nuxt.config.ts` (el comentario que hay allí explica cómo). En `theme/app/assets/css/main.css`, cambia la línea `@source "../../../../../layers";` por `@source "../../../../node_modules/plainpress/layers";`: le dice a la hoja de estilos dónde están los componentes del software. La sección «Creating a theme» del README enumera lo que aporta un tema.
 
 ## Cuando algo va mal
 
 | Qué ves | Causa |
 |---|---|
-| `npm run dev` dice que no se encuentra «gitpress» | no se ha ejecutado `npm install` en la carpeta del blog |
+| `npm run dev` dice que no se encuentra «plainpress» | no se ha ejecutado `npm install` en la carpeta del blog |
 | La administración dice que no hay ningún repositorio configurado, o la compilación se detiene con «No repository to save to» | el proyecto de Vercel no está conectado con el repositorio («Settings» → «Git»), o se compiló antes de estarlo; conéctalo y vuelve a desplegar |
 | «Iniciar sesión con GitHub» falla enseguida | «Enable Device Flow» está desactivado en la GitHub App, o `NUXT_OAUTH_GITHUB_CLIENT_ID` falta o es incorrecto. Después de cambiar una variable, vuelve a desplegar |
 | El inicio de sesión te pide que permitas el acceso al repositorio | la GitHub App no está instalada para el repositorio del blog, o la cuenta no puede escribir en él |

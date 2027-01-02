@@ -32,7 +32,7 @@ export function buildTheme(folder, { site, software }) {
   }
   const { theme, problems } = checked
   if (!theme) {
-    for (const problem of problems.filter(({ stop }) => stop)) console.warn(`[gitpress] ${join(folder, THEME_FILE)}: ${problem.text}`)
+    for (const problem of problems.filter(({ stop }) => stop)) console.warn(`[plainpress] ${join(folder, THEME_FILE)}: ${problem.text}`)
     return undefined
   }
 

@@ -41,14 +41,14 @@ const agentActions = computed<ButtonProps[]>(() => [
     icon: 'i-lucide-copy',
     color: 'neutral',
     variant: 'outline',
-    onClick: () => { void copyText(t('editor.newTheme.agent.order', { skill: `node_modules/nuxt-gitpress/${SKILL}` }), t('editor.newTheme.copied')) }
+    onClick: () => { void copyText(t('editor.newTheme.agent.order', { skill: `node_modules/plainpress/${SKILL}` }), t('editor.newTheme.copied')) }
   },
   {
     label: t('editor.newTheme.agent.view'),
     trailingIcon: 'i-lucide-external-link',
     color: 'neutral',
     variant: 'link',
-    to: `https://github.com/gklauda2/nuxt-gitpress/blob/main/${SKILL}`,
+    to: `https://github.com/plainpress/plainpress/blob/main/${SKILL}`,
     target: '_blank'
   }
 ])

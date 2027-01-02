@@ -8,7 +8,7 @@ La final vei avea:
 
 - un **repository** pe GitHub, care păstrează textele, imaginile și setările tale,
 - un **site public**, servit ca fișiere statice,
-- o **administrare** la `/admin/`, la aceeași adresă, unde scrii și încarci fișiere. [Încearcă una](https://nuxt-gitpress.vercel.app/admin/) înainte să începi: acolo poți modifica orice, nu se salvează nimic.
+- o **administrare** la `/admin/`, la aceeași adresă, unde scrii și încarci fișiere. [Încearcă una](https://plainpress.vercel.app/admin/) înainte să începi: acolo poți modifica orice, nu se salvează nimic.
 
 Pașii folosesc GitHub pentru repository și Vercel pentru găzduire, ambele în planurile gratuite. Costă bani doar un domeniu propriu, iar acesta este opțional. Merg și alte servicii de găzduire, cu mai multă muncă din partea ta: site-ul public este format din simple fișiere statice, iar administrarea are nevoie de un serviciu de găzduire care rulează Node (vezi README).
 
@@ -20,7 +20,7 @@ Fără terminal și fără nimic de instalat. Trei pași:
 
 1. **Cont GitHub:** dacă nu ai unul, creează-l la <https://github.com/signup>. Acolo se păstrează textele și imaginile tale.
 2. **Cont Vercel:** creează-l la <https://vercel.com/signup> cu „Continue with GitHub”; planul gratuit se numește **Hobby**. Vercel îți pune blogul online. Oferă și GitLab și Bitbucket, dar administrarea funcționează doar cu GitHub.
-3. **Blogul tău:** [creează-l cu acest buton](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fgklauda2%2Fgitpress-starter&project-name=my-blog&repository-name=my-blog). În loc de `my-blog`, scrie un nume ales de tine, care devine parte din adresă, și lasă repository-ul **privat**. Apoi așteaptă până când blogul este gata. Avertismentele galbene care apar pe parcurs nu contează.
+3. **Blogul tău:** [creează-l cu acest buton](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fplainpress%2Fstarter&project-name=my-blog&repository-name=my-blog). În loc de `my-blog`, scrie un nume ales de tine, care devine parte din adresă, și lasă repository-ul **privat**. Apoi așteaptă până când blogul este gata. Avertismentele galbene care apar pe parcurs nu contează.
 
 Dacă Vercel te întreabă ce repository vrei să imporți, înseamnă că a pierdut urma butonului cât timp ți-ai creat contul: întoarce-te aici și apasă-l încă o dată.
 
@@ -67,7 +67,7 @@ Dacă mai multe persoane scriu pe blog, fiecare are nevoie de un cont propriu. L
 1. Creează blogul. `myblog` este numele dosarului în care va fi pus; folosește litere mici, cifre și cratime:
 
    ```bash
-   npx nuxt-gitpress new myblog
+   npx plainpress new myblog
    ```
 
    Comanda creează dosarul `myblog` cu tot ce îi trebuie unui blog, umplut cu conținut de exemplu.
@@ -206,7 +206,7 @@ Fiecare salvare în administrare este un commit, iar fiecare commit care schimb�
 Dacă ai Vercel CLI instalat și ești autentificat (`npm i -g vercel`, apoi `vercel login`), o singură comandă configurează proiectul. Rulează-o în dosarul blogului, după ce l-ai trimis pe GitHub (partea 4):
 
 ```bash
-npx gitpress deploy
+npx plainpress deploy
 ```
 
 Comanda întreabă numele proiectului, un domeniu dacă ai unul (partea 8) și cele două lucruri din partea 5. Creează proiectul, îl conectează la repository și salvează variabilele, inclusiv un `NUXT_APP_SECRET` aleatoriu. `--dry-run` arată pașii și nu schimbă nimic; poți rula comanda din nou fără grijă. Următorul push construiește blogul.
@@ -235,16 +235,16 @@ Administrarea se mută și ea: o găsești la `/admin/` pe adresa nouă. Dacă �
 ## Păstrează totul la zi
 
 - **Actualizări automate:** un workflow de pe GitHub (`.github/workflows/update.yml`) verifică în fiecare zi. Preia imediat o versiune nouă a software-ului sau o remediere de securitate, iar restul lunea, și numai dacă blogul mai poate fi construit cu ele. Dacă o actualizare eșuează, te anunță un issue din repository-ul blogului. Într-un repository public, GitHub dezactivează workflow-ul după 60 de zile fără nicio activitate; „Actions” → „Update” → „Enable workflow” îl activează din nou.
-- **Versiune nouă a software-ului:** administrarea o observă. Cine este autentificat vede o notificare cu un buton; butonul actualizează versiunea în `package.json` din blogul tău, iar acel commit reconstruiește site-ul public și administrarea cu ea. Manual, rulezi `npm install nuxt-gitpress@latest` în dosarul blogului, apoi faci commit și push.
-- **Dacă nu mai scrii:** în `package.json` din blog, schimbă `"build"` în `"gitpress generate"`, iar în `vercel.json` adaugă `"outputDirectory": ".output/public"`. Site-ul public funcționează mai departe fără administrare și nu rămâne niciun server care să se învechească.
+- **Versiune nouă a software-ului:** administrarea o observă. Cine este autentificat vede o notificare cu un buton; butonul actualizează versiunea în `package.json` din blogul tău, iar acel commit reconstruiește site-ul public și administrarea cu ea. Manual, rulezi `npm install plainpress@latest` în dosarul blogului, apoi faci commit și push.
+- **Dacă nu mai scrii:** în `package.json` din blog, schimbă `"build"` în `"plainpress generate"`, iar în `vercel.json` adaugă `"outputDirectory": ".output/public"`. Site-ul public funcționează mai departe fără administrare și nu rămâne niciun server care să se învechească.
 - **Lucrul pe calculator:** `git pull`, apoi `npm install`, ca să ai pe calculator versiunea software-ului indicată de repository. Pentru autentificarea locală, copiază `.env.example` în `.env` și completează-l.
-- **Un aspect propriu:** copiază dosarul `node_modules/nuxt-gitpress/themes/twenty-twenty-four` în blogul tău ca `theme/` și indică-l în `nuxt.config.ts` (comentariul de acolo spune cum). În `theme/app/assets/css/main.css`, schimbă linia `@source "../../../../../layers";` în `@source "../../../../node_modules/nuxt-gitpress/layers";`: ea îi spune foii de stil unde se află componentele software-ului. Secțiunea „Creating a theme” din README enumeră ce oferă o temă.
+- **Un aspect propriu:** copiază dosarul `node_modules/plainpress/themes/twenty-twenty-four` în blogul tău ca `theme/` și indică-l în `nuxt.config.ts` (comentariul de acolo spune cum). În `theme/app/assets/css/main.css`, schimbă linia `@source "../../../../../layers";` în `@source "../../../../node_modules/plainpress/layers";`: ea îi spune foii de stil unde se află componentele software-ului. Secțiunea „Creating a theme” din README enumeră ce oferă o temă.
 
 ## Când ceva nu merge
 
 | Ce vezi | Cauza |
 |---|---|
-| `npm run dev` spune că „gitpress” nu este găsit | `npm install` nu a fost rulat în dosarul blogului |
+| `npm run dev` spune că „plainpress” nu este găsit | `npm install` nu a fost rulat în dosarul blogului |
 | Administrarea spune că nu este configurat niciun repository sau build-ul se oprește cu „No repository to save to” | proiectul de pe Vercel nu este conectat la repository („Settings” → „Git”) sau a fost construit înainte de conectare; conectează-l și publică din nou |
 | „Autentifică-te cu GitHub” eșuează imediat | „Enable Device Flow” este dezactivat în aplicația GitHub App sau `NUXT_OAUTH_GITHUB_CLIENT_ID` lipsește ori este greșit. După modificarea unei variabile, publică din nou |
 | Autentificarea îți cere să permiți accesul la repository | aplicația GitHub App nu este instalată pentru repository-ul blogului sau contul nu poate scrie în el |

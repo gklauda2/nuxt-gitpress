@@ -40,15 +40,15 @@ export function postIndexOf(contentDir: string): PostIndex {
 // added or changed since the build (usePostStore.ts). It holds the titles of
 // drafts and is handed out to those who signed in only (api/post-index.get.ts).
 export default defineNuxtModule({
-  meta: { name: 'gitpress-post-index' },
+  meta: { name: 'plainpress-post-index' },
   setup(_options, nuxt) {
     addServerTemplate({
-      filename: '#gitpress/post-index',
+      filename: '#plainpress/post-index',
       getContents: () => `export default ${JSON.stringify(postIndexOf(join(nuxt.options.rootDir, 'content')))}`
     })
     addTypeTemplate({
-      filename: 'types/gitpress-post-index.d.ts',
-      getContents: () => `declare module '#gitpress/post-index' {\n  const index: Record<string, { postId: number, title: string, date: string, categories: string[], tags: string[], pinned: boolean, featured: boolean, isDraft: boolean }>\n  export default index\n}\n`
+      filename: 'types/plainpress-post-index.d.ts',
+      getContents: () => `declare module '#plainpress/post-index' {\n  const index: Record<string, { postId: number, title: string, date: string, categories: string[], tags: string[], pinned: boolean, featured: boolean, isDraft: boolean }>\n  export default index\n}\n`
     }, { nitro: true, nuxt: true })
   }
 })

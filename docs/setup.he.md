@@ -10,7 +10,7 @@
 
 - **מאגר** (repository) ב-GitHub עם הטקסטים, התמונות וההגדרות שלך,
 - **אתר ציבורי**, שמוגש כקבצים סטטיים,
-- **ממשק ניהול** תחת &lrm;`/admin/`&lrm; באותה כתובת, לכתיבה ולהעלאת קבצים. [אפשר להתנסות בו](https://nuxt-gitpress.vercel.app/admin/) עוד לפני שמתחילים: הכול ניתן לשינוי שם, ושום דבר לא נשמר.
+- **ממשק ניהול** תחת &lrm;`/admin/`&lrm; באותה כתובת, לכתיבה ולהעלאת קבצים. [אפשר להתנסות בו](https://plainpress.vercel.app/admin/) עוד לפני שמתחילים: הכול ניתן לשינוי שם, ושום דבר לא נשמר.
 
 בשלבים האלה GitHub משמש למאגר ו-Vercel לאחסון, שניהם בתוכנית החינמית. הדבר היחיד שעולה כסף הוא דומיין משלך, והוא לא חובה. גם ספקי אחסון אחרים מתאימים, אם כי זה דורש יותר עבודה עצמית: האתר הציבורי הוא קבצים סטטיים בלבד, וממשק הניהול צריך אחסון שמריץ Node (פרטים בקובץ README).
 
@@ -22,7 +22,7 @@
 
 1. **חשבון GitHub:** אם עדיין אין לך חשבון, אפשר ליצור אחד בכתובת <https://github.com/signup>. שם יישמרו הטקסטים והתמונות שלך.
 2. **חשבון Vercel:** יוצרים חשבון בכתובת <https://vercel.com/signup> באמצעות ״Continue with GitHub״; התוכנית החינמית נקראת **Hobby**. Vercel מעלה את הבלוג לאוויר. היא מציעה גם את GitLab ואת Bitbucket, אבל ממשק הניהול עובד רק עם GitHub.
-3. **הבלוג שלך:** [יוצרים אותו בכפתור הזה](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fgklauda2%2Fgitpress-starter&project-name=my-blog&repository-name=my-blog). במקום `my-blog` יש להזין שם לבחירתך, שיהפוך לחלק מהכתובת, ולהשאיר את המאגר **פרטי** (private). אחר כך ממתינים עד שהבלוג מוכן. אזהרות צהובות בדרך אינן משנות.
+3. **הבלוג שלך:** [יוצרים אותו בכפתור הזה](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fplainpress%2Fstarter&project-name=my-blog&repository-name=my-blog). במקום `my-blog` יש להזין שם לבחירתך, שיהפוך לחלק מהכתובת, ולהשאיר את המאגר **פרטי** (private). אחר כך ממתינים עד שהבלוג מוכן. אזהרות צהובות בדרך אינן משנות.
 
 אם Vercel שואלת איזה מאגר לייבא, הלחיצה על הכפתור אבדה בזמן יצירת החשבון: יש לחזור לכאן וללחוץ על הכפתור שוב.
 
@@ -75,7 +75,7 @@ git --version
    <div dir="ltr">
 
    ```bash
-   npx nuxt-gitpress new myblog
+   npx plainpress new myblog
    ```
 
    </div>
@@ -234,7 +234,7 @@ git --version
 <div dir="ltr">
 
 ```bash
-npx gitpress deploy
+npx plainpress deploy
 ```
 
 </div>
@@ -265,16 +265,16 @@ npx gitpress deploy
 ## לשמור על עדכניות
 
 - **עדכונים אוטומטיים:** תהליך אוטומטי (workflow) ב-GitHub ‏(&lrm;`.github/workflows/update.yml`) בודק מדי יום. גרסה חדשה של התוכנה או תיקון של פרצת אבטחה הוא מאמץ מיד, ואת כל השאר בימי שני, ורק אם עדיין אפשר לבנות את הבלוג איתם. אם עדכון נכשל, נפתח על כך issue במאגר של הבלוג. במאגר ציבורי GitHub מכבה את ה-workflow אחרי 60 יום ללא פעילות; ״Actions״ &rlm;← ״Update״ &rlm;← ״Enable workflow״ מפעיל אותו שוב.
-- **גרסה חדשה של התוכנה:** ממשק הניהול מבחין בה. מי שמחובר רואה הודעה עם כפתור; הכפתור מעלה את הגרסה ב-`package.json` של הבלוג, והקומיט הזה בונה מחדש את האתר הציבורי ואיתו את ממשק הניהול. ידנית עושים זאת עם `npm install nuxt-gitpress@latest` בתיקיית הבלוג, ואחר כך קומיט ודחיפה.
-- **כשמפסיקים לכתוב:** ב-`package.json` של הבלוג משנים את &lrm;`"build"`&lrm; ל-&lrm;`"gitpress generate"`&lrm;, וב-`vercel.json` מוסיפים &lrm;`"outputDirectory": ".output/public"`&lrm;. האתר הציבורי ממשיך לפעול בלי ממשק הניהול, ולא נשאר שום שרת שעלול להתיישן.
+- **גרסה חדשה של התוכנה:** ממשק הניהול מבחין בה. מי שמחובר רואה הודעה עם כפתור; הכפתור מעלה את הגרסה ב-`package.json` של הבלוג, והקומיט הזה בונה מחדש את האתר הציבורי ואיתו את ממשק הניהול. ידנית עושים זאת עם `npm install plainpress@latest` בתיקיית הבלוג, ואחר כך קומיט ודחיפה.
+- **כשמפסיקים לכתוב:** ב-`package.json` של הבלוג משנים את &lrm;`"build"`&lrm; ל-&lrm;`"plainpress generate"`&lrm;, וב-`vercel.json` מוסיפים &lrm;`"outputDirectory": ".output/public"`&lrm;. האתר הציבורי ממשיך לפעול בלי ממשק הניהול, ולא נשאר שום שרת שעלול להתיישן.
 - **עבודה מקומית:** `git pull` ואחר כך `npm install`, כדי שבמחשב תהיה הגרסה של התוכנה שהמאגר מציין. להתחברות מקומית מעתיקים את &lrm;`.env.example` אל &lrm;`.env` וממלאים אותו.
-- **מראה משלך:** מעתיקים את התיקייה `node_modules/nuxt-gitpress/themes/twenty-twenty-four` אל הבלוג בשם `theme/`&lrm; ומציינים אותה ב-`nuxt.config.ts` (ההערה שם מסבירה איך). בקובץ `theme/app/assets/css/main.css` משנים את השורה &lrm;`@source "../../../../../layers";`&lrm; ל-&lrm;`@source "../../../../node_modules/nuxt-gitpress/layers";`&lrm;: כך גיליון הסגנונות יודע היכן נמצאים הרכיבים של התוכנה. הפרק ״Creating a theme״ ב-README מפרט מה ערכת עיצוב מספקת.
+- **מראה משלך:** מעתיקים את התיקייה `node_modules/plainpress/themes/twenty-twenty-four` אל הבלוג בשם `theme/`&lrm; ומציינים אותה ב-`nuxt.config.ts` (ההערה שם מסבירה איך). בקובץ `theme/app/assets/css/main.css` משנים את השורה &lrm;`@source "../../../../../layers";`&lrm; ל-&lrm;`@source "../../../../node_modules/plainpress/layers";`&lrm;: כך גיליון הסגנונות יודע היכן נמצאים הרכיבים של התוכנה. הפרק ״Creating a theme״ ב-README מפרט מה ערכת עיצוב מספקת.
 
 ## כשמשהו משתבש
 
 | מה רואים | הסיבה |
 |---|---|
-| `npm run dev` מודיע ש-״gitpress״ לא נמצא | לא הורץ `npm install` בתיקיית הבלוג |
+| `npm run dev` מודיע ש-״plainpress״ לא נמצא | לא הורץ `npm install` בתיקיית הבלוג |
 | ממשק הניהול מודיע שלא הוגדר מאגר, או שהבנייה נעצרת עם ״No repository to save to״ | הפרויקט ב-Vercel לא מחובר למאגר (״Settings״ &rlm;← ״Git״), או שהוא נבנה לפני שחובר; יש לחבר ולפרוס שוב |
 | ״התחברות עם GitHub״ נכשלת מיד | ״Enable Device Flow״ כבוי ב-GitHub App, או ש-`NUXT_OAUTH_GITHUB_CLIENT_ID` חסר או שגוי. אחרי שינוי משתנה יש לפרוס שוב |
 | בהתחברות מתבקש אישור גישה למאגר | ה-GitHub App לא מותקנת עבור המאגר של הבלוג, או שלחשבון אין הרשאת כתיבה אליו |

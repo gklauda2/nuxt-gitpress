@@ -22,12 +22,12 @@ export default defineNuxtModule({
       const code = options.i18n?.defaultLocale ?? ''
       const known = (options.i18n?.locales ?? []).some(locale => (typeof locale === 'string' ? locale : locale.code) === code)
       if (!known && isBlogLanguage(code) && !hasPublicTexts(code)) {
-        useLogger('gitpress').warn(`The software has no texts in "${code}". Write "language: ${code}" into content/settings.yml instead of i18n.defaultLocale: then the few fixed texts are English.`)
+        useLogger('plainpress').warn(`The software has no texts in "${code}". Write "language: ${code}" into content/settings.yml instead of i18n.defaultLocale: then the few fixed texts are English.`)
       }
       return
     }
     const named = options.i18n?.defaultLocale
-    if (named && named !== language) useLogger('gitpress').info(`The blog is in "${language}", as content/settings.yml says; i18n.defaultLocale ("${named}") does not count.`)
+    if (named && named !== language) useLogger('plainpress').info(`The blog is in "${language}", as content/settings.yml says; i18n.defaultLocale ("${named}") does not count.`)
     options.i18n = { ...options.i18n, defaultLocale: language }
   }
 })

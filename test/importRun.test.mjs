@@ -26,7 +26,7 @@ test('the branch of an import carries the workflow, the order and no preview bui
 test('a blog in a folder of its repository is found there', () => {
   const files = importFiles({ workflow, dir: 'sites/blog/', branch: 'main', message: 'x', vercel: 'broken' })
   assert.equal(files[1].path, 'sites/blog/vercel.json')
-  assert.ok(files[0].text.includes('node "sites/blog/node_modules/nuxt-gitpress/scripts/import-github.mjs"'))
+  assert.ok(files[0].text.includes('node "sites/blog/node_modules/plainpress/scripts/import-github.mjs"'))
 })
 
 test('the parts of the export stay in order', () => {

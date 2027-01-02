@@ -295,14 +295,14 @@ export function createGithubClient(apiUrl: string, messages: GithubClientMessage
       return result.content.sha
     },
 
-    /** All files of the branch below a folder, in one request. */
+    /** All files of the branch below a folder (all there are, without one), in one request. */
     async listTree(target: GithubTarget, dir: string): Promise<GithubTreeEntry[]> {
       const result = await request<{ truncated?: boolean, tree: Array<{ path: string, type: string, sha: string, size?: number }> }>(
         'GET', `/repos/${target.repository}/git/trees/${encodeURIComponent(target.branch)}?recursive=1`
       )
       // A list GitHub cut short would make existing files look missing.
       if (result.truncated) throw new GithubError(500, messages.queryFailed)
-      const prefix = `${dir.replace(/\/+$/, '')}/`
+      const prefix = dir && `${dir.replace(/\/+$/, '')}/`
       return result.tree
         .filter(entry => entry.type === 'blob' && entry.path.startsWith(prefix))
         .map(entry => ({ path: entry.path, sha: entry.sha, size: entry.size ?? 0 }))

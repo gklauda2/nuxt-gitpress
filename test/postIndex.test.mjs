@@ -18,7 +18,7 @@ test('the checksum of a post is the one Git has for the file', () => {
 })
 
 test('the index holds the posts of every language, and nothing of their text', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'gitpress-index-'))
+  const dir = mkdtempSync(join(tmpdir(), 'plainpress-index-'))
   try {
     for (const folder of ['posts', 'fr/posts', 'pages']) mkdirSync(join(dir, folder), { recursive: true })
     const post = '---\npostId: 7\ntitle: "One"\ncategories: [News]\ntags: [One, Two]\npinned: true\n---\n\nSecret text\n'

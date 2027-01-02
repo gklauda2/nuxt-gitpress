@@ -8,7 +8,7 @@
 
 - GitHub 上的一个**仓库**，保存你的文字、图片和设置，
 - 一个以静态文件提供的**公开网站**，
-- 同一网址 `/admin/` 下的**管理后台**，你在那里写作和上传。开始之前可以先[试用一下](https://nuxt-gitpress.vercel.app/admin/)：那里什么都可以改，但不会保存任何内容。
+- 同一网址 `/admin/` 下的**管理后台**，你在那里写作和上传。开始之前可以先[试用一下](https://plainpress.vercel.app/admin/)：那里什么都可以改，但不会保存任何内容。
 
 这些步骤使用 GitHub 存放仓库、Vercel 托管网站，两者都用免费方案。唯一要花钱的是自己的域名，而它是可选的。其他托管服务也可以用，但需要你自己做更多工作：公开网站只是静态文件，管理后台则需要能运行 Node 的托管服务（见 README）。
 
@@ -18,7 +18,7 @@
 
 1. **GitHub 账户**：如果还没有，请在 <https://github.com/signup> 创建。你的文字和图片保存在那里。
 2. **Vercel 账户**：在 <https://vercel.com/signup> 选择“Continue with GitHub”创建账户；免费方案名为 **Hobby**。Vercel 负责把你的博客发布到网上。它也支持 GitLab 和 Bitbucket，但管理后台只支持 GitHub。
-3. **你的博客**：[用这个按钮创建](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fgklauda2%2Fgitpress-starter&project-name=my-blog&repository-name=my-blog)。用你自己的名称代替 `my-blog`，它会成为网址的一部分，并让仓库保持私有（**private**）。然后等待博客准备就绪。过程中出现的黄色警告不必理会。
+3. **你的博客**：[用这个按钮创建](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fplainpress%2Fstarter&project-name=my-blog&repository-name=my-blog)。用你自己的名称代替 `my-blog`，它会成为网址的一部分，并让仓库保持私有（**private**）。然后等待博客准备就绪。过程中出现的黄色警告不必理会。
 
 如果 Vercel 问你要导入哪个仓库，说明它在创建账户的过程中丢失了按钮带来的信息：请回到这里再点一次按钮。
 
@@ -65,7 +65,7 @@ git --version
 1. 创建博客。`myblog` 是存放博客的文件夹名称；请使用小写字母、数字和连字符：
 
    ```bash
-   npx nuxt-gitpress new myblog
+   npx plainpress new myblog
    ```
 
    这会创建 `myblog` 文件夹，里面有博客所需的一切，并填充了示例内容。
@@ -204,7 +204,7 @@ GitHub 上的仓库最好保持在大约 1 GB 以内，单个文件须小于 100
 如果已安装 Vercel CLI 并已登录（`npm i -g vercel`，然后 `vercel login`），一条命令即可完成项目设置。在博客推送到 GitHub 之后（第 4 部分），于博客文件夹中运行：
 
 ```bash
-npx gitpress deploy
+npx plainpress deploy
 ```
 
 它会询问项目名称、域名（如果有，见第 8 部分）以及第 5 部分的两项内容。它会创建项目、连接仓库并保存变量，其中包括一个随机的 `NUXT_APP_SECRET`。`--dry-run` 只显示步骤而不做任何更改；重复运行该命令是安全的。下一次推送时博客就会构建。
@@ -233,16 +233,16 @@ npx gitpress deploy
 ## 保持更新
 
 - **自动更新**：GitHub 上的一个工作流（`.github/workflows/update.yml`）每天检查一次。软件的新版本或已修复的安全漏洞会立即应用，其他更新在周一应用，而且仅当博客仍能用它们成功构建时。如果更新失败，博客仓库中会有一个 issue 说明情况。在公开仓库中，GitHub 会在 60 天没有任何活动后关闭该工作流；通过“Actions”→“Update”→“Enable workflow”可重新开启。
-- **软件新版本**：管理后台会发现新版本。已登录的用户会看到带按钮的提示；点击按钮会提升博客 `package.json` 中的版本号，这次提交会重新构建公开网站和管理后台。手动方式是在博客文件夹中运行 `npm install nuxt-gitpress@latest`，然后提交并推送。
-- **不再写作时**：在博客的 `package.json` 中将 `"build"` 改为 `"gitpress generate"`，并在 `vercel.json` 中添加 `"outputDirectory": ".output/public"`。公开网站在没有管理后台的情况下继续运行，也不再有会逐渐过时的服务器。
+- **软件新版本**：管理后台会发现新版本。已登录的用户会看到带按钮的提示；点击按钮会提升博客 `package.json` 中的版本号，这次提交会重新构建公开网站和管理后台。手动方式是在博客文件夹中运行 `npm install plainpress@latest`，然后提交并推送。
+- **不再写作时**：在博客的 `package.json` 中将 `"build"` 改为 `"plainpress generate"`，并在 `vercel.json` 中添加 `"outputDirectory": ".output/public"`。公开网站在没有管理后台的情况下继续运行，也不再有会逐渐过时的服务器。
 - **在本地工作**：先运行 `git pull`，再运行 `npm install`，使电脑上的软件版本与仓库指定的一致。要在本地登录，请将 `.env.example` 复制为 `.env` 并填写。
-- **打造自己的外观**：将文件夹 `node_modules/nuxt-gitpress/themes/twenty-twenty-four` 复制到你的博客中并命名为 `theme/`，然后在 `nuxt.config.ts` 中指定它（那里的注释说明了方法）。在 `theme/app/assets/css/main.css` 中，将 `@source "../../../../../layers";` 这一行改为 `@source "../../../../node_modules/nuxt-gitpress/layers";`：它告诉样式表软件的组件在哪里。README 的“Creating a theme”一节列出了主题需要提供的内容。
+- **打造自己的外观**：将文件夹 `node_modules/plainpress/themes/twenty-twenty-four` 复制到你的博客中并命名为 `theme/`，然后在 `nuxt.config.ts` 中指定它（那里的注释说明了方法）。在 `theme/app/assets/css/main.css` 中，将 `@source "../../../../../layers";` 这一行改为 `@source "../../../../node_modules/plainpress/layers";`：它告诉样式表软件的组件在哪里。README 的“Creating a theme”一节列出了主题需要提供的内容。
 
 ## 出现问题时
 
 | 现象 | 原因 |
 |---|---|
-| `npm run dev` 提示找不到“gitpress” | 尚未在博客文件夹中运行 `npm install` |
+| `npm run dev` 提示找不到“plainpress” | 尚未在博客文件夹中运行 `npm install` |
 | 管理后台提示未配置仓库，或构建因“No repository to save to”而停止 | Vercel 项目未连接到仓库（“Settings”→“Git”），或构建发生在连接之前；请连接仓库后重新部署 |
 | “使用 GitHub 登录”立即失败 | GitHub App 中的“Enable Device Flow”未开启，或 `NUXT_OAUTH_GITHUB_CLIENT_ID` 缺失或错误。修改变量后请重新部署 |
 | 登录时要求你授予仓库访问权限 | 尚未为博客仓库安装 GitHub App，或该账户无权写入仓库 |

@@ -1,9 +1,9 @@
-// What `gitpress deploy` does, as a list of steps: kept apart from running
+// What `plainpress deploy` does, as a list of steps: kept apart from running
 // them, so that it can be shown (`--dry-run`) and tested.
 
-/** Whether `npm run build` of the blog builds site and administration for one project. */
+/** Whether `npm run build` of the blog builds site and administration for one project; `gitpress` is the command of blogs from before the software was renamed. */
 export function isOneProject(manifest) {
-  return /\bgitpress build\b.*--one-project\b/.test(manifest?.scripts?.build ?? '')
+  return /\b(?:plain|git)press build\b.*--one-project\b/.test(manifest?.scripts?.build ?? '')
 }
 
 /**

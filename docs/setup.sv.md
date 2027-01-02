@@ -6,7 +6,7 @@ När du är klar har du:
 
 - ett **repo** på GitHub med dina texter, bilder och inställningar,
 - en **publik webbplats**, levererad som statiska filer,
-- en **administration** under `/admin/` på samma adress, där du skriver och laddar upp. [Prova en](https://nuxt-gitpress.vercel.app/admin/) innan du börjar: allt går att ändra där, inget sparas.
+- en **administration** under `/admin/` på samma adress, där du skriver och laddar upp. [Prova en](https://plainpress.vercel.app/admin/) innan du börjar: allt går att ändra där, inget sparas.
 
 Stegen använder GitHub för repot och Vercel för webbhotellet, båda i gratisnivån. Det enda som kostar pengar är en egen domän, och den är valfri. Andra webbhotell fungerar också, med mer eget arbete: den publika webbplatsen består av vanliga statiska filer, administrationen behöver ett webbhotell som kör Node (se README).
 
@@ -18,7 +18,7 @@ Ingen terminal och inget att installera. Tre steg:
 
 1. **GitHub-konto:** har du inget, skapa ett på <https://github.com/signup>. Där sparas dina texter och bilder.
 2. **Vercel-konto:** skapa det på <https://vercel.com/signup> med ”Continue with GitHub”; gratisnivån heter **Hobby**. Vercel lägger ut din blogg på nätet. Där erbjuds även GitLab och Bitbucket, men administrationen fungerar bara med GitHub.
-3. **Din blogg:** [skapa den med den här knappen](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fgklauda2%2Fgitpress-starter&project-name=my-blog&repository-name=my-blog). Skriv ett eget namn i stället för `my-blog`, det blir en del av adressen, och låt repot vara **privat**. Vänta sedan tills bloggen är klar. Gula varningar på vägen gör ingenting.
+3. **Din blogg:** [skapa den med den här knappen](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fplainpress%2Fstarter&project-name=my-blog&repository-name=my-blog). Skriv ett eget namn i stället för `my-blog`, det blir en del av adressen, och låt repot vara **privat**. Vänta sedan tills bloggen är klar. Gula varningar på vägen gör ingenting.
 
 Om Vercel frågar vilket repo du vill importera har det tappat bort knappen medan ditt konto skapades: kom tillbaka hit och klicka på den en gång till.
 
@@ -65,7 +65,7 @@ Om flera personer skriver för bloggen behöver var och en ett eget konto. De bj
 1. Skapa din blogg. `myblog` är namnet på mappen den läggs i; använd små bokstäver, siffror och bindestreck:
 
    ```bash
-   npx nuxt-gitpress new myblog
+   npx plainpress new myblog
    ```
 
    Det skapar mappen `myblog` med allt en blogg behöver, fylld med exempelinnehållet.
@@ -204,7 +204,7 @@ Att spara i administrationen är en commit, och varje commit som ändrar något 
 Om Vercel CLI är installerat och inloggat (`npm i -g vercel`, sedan `vercel login`) sätter ett enda kommando upp projektet. Kör det i bloggens mapp när bloggen ligger på GitHub (del 4):
 
 ```bash
-npx gitpress deploy
+npx plainpress deploy
 ```
 
 Det frågar efter projektets namn, efter en domän om du har en (del 8) och efter de två uppgifterna från del 5. Det skapar projektet, kopplar det till repot och sparar variablerna, däribland en slumpmässig `NUXT_APP_SECRET`. `--dry-run` visar stegen och ändrar ingenting; kommandot kan köras igen utan risk. Nästa push bygger bloggen.
@@ -233,16 +233,16 @@ Administrationen följer med: den finns under `/admin/` på den nya adressen. Om
 ## Hålla den uppdaterad
 
 - **Uppdateringar av sig själva:** ett workflow hos GitHub (`.github/workflows/update.yml`) tittar varje dag. En ny version av programvaran eller ett tätat säkerhetshål tas över genast, allt annat på måndagar, och bara om bloggen fortfarande går att bygga. Misslyckas en uppdatering meddelar ett issue i bloggens repo det. I ett publikt repo stänger GitHub av workflowet efter 60 dagar utan aktivitet; ”Actions” → ”Update” → ”Enable workflow” slår på det igen.
-- **Ny version av programvaran:** administrationen märker den. Den som är inloggad ser ett meddelande med en knapp; knappen höjer versionen i din bloggs `package.json`, och den commiten bygger om den publika webbplatsen och administrationen med den. För hand är det `npm install nuxt-gitpress@latest` i din bloggs mapp, sedan committa och pusha.
-- **Du skriver inte längre:** ändra `"build"` till `"gitpress generate"` i din bloggs `package.json` och lägg till `"outputDirectory": ".output/public"` i `vercel.json`. Den publika webbplatsen fortsätter utan administrationen, och ingen server blir kvar som kan bli föråldrad.
+- **Ny version av programvaran:** administrationen märker den. Den som är inloggad ser ett meddelande med en knapp; knappen höjer versionen i din bloggs `package.json`, och den commiten bygger om den publika webbplatsen och administrationen med den. För hand är det `npm install plainpress@latest` i din bloggs mapp, sedan committa och pusha.
+- **Du skriver inte längre:** ändra `"build"` till `"plainpress generate"` i din bloggs `package.json` och lägg till `"outputDirectory": ".output/public"` i `vercel.json`. Den publika webbplatsen fortsätter utan administrationen, och ingen server blir kvar som kan bli föråldrad.
 - **Arbeta lokalt:** `git pull`, sedan `npm install`, så att din dator har den version av programvaran som repot anger. För att logga in lokalt kopierar du `.env.example` till `.env` och fyller i den.
-- **Ett eget utseende:** kopiera mappen `node_modules/nuxt-gitpress/themes/twenty-twenty-four` till din blogg som `theme/` och ange det i `nuxt.config.ts` (kommentaren där säger hur). I `theme/app/assets/css/main.css` ändrar du raden `@source "../../../../../layers";` till `@source "../../../../node_modules/nuxt-gitpress/layers";`: den talar om för stilmallen var programvarans komponenter finns. README-avsnittet ”Creating a theme” räknar upp vad ett tema tillhandahåller.
+- **Ett eget utseende:** kopiera mappen `node_modules/plainpress/themes/twenty-twenty-four` till din blogg som `theme/` och ange det i `nuxt.config.ts` (kommentaren där säger hur). I `theme/app/assets/css/main.css` ändrar du raden `@source "../../../../../layers";` till `@source "../../../../node_modules/plainpress/layers";`: den talar om för stilmallen var programvarans komponenter finns. README-avsnittet ”Creating a theme” räknar upp vad ett tema tillhandahåller.
 
 ## När något går fel
 
 | Vad du ser | Orsak |
 |---|---|
-| `npm run dev` säger att ”gitpress” inte hittas | `npm install` har inte körts i bloggens mapp |
+| `npm run dev` säger att ”plainpress” inte hittas | `npm install` har inte körts i bloggens mapp |
 | Administrationen säger att inget repo är inställt, eller så avbryts bygget med ”No repository to save to” | projektet hos Vercel är inte kopplat till repot (”Settings” → ”Git”), eller så byggdes det innan det var det; koppla det och driftsätt igen |
 | ”Logga in med GitHub” misslyckas direkt | ”Enable Device Flow” är avslaget i GitHub-appen, eller så saknas `NUXT_OAUTH_GITHUB_CLIENT_ID` eller är fel. Driftsätt igen efter att du har ändrat en variabel |
 | Vid inloggningen ombeds du att tillåta åtkomst till repot | GitHub-appen är inte installerad för bloggens repo, eller så får kontot inte skriva till det |

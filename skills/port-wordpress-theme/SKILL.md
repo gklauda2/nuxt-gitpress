@@ -1,13 +1,13 @@
 ---
 name: port-wordpress-theme
-description: Rebuilds the look of a WordPress theme as a theme for a blog made with nuxt-gitpress. Use when someone wants the blog to look like a WordPress theme or like their old WordPress site, asks to port, recreate or copy a theme, or wants to improve a theme in the folder themes/ that was made that way.
+description: Rebuilds the look of a WordPress theme as a theme for a blog made with PlainPress. Use when someone wants the blog to look like a WordPress theme or like their old WordPress site, asks to port, recreate or copy a theme, or wants to improve a theme in the folder themes/ that was made that way.
 ---
 
-# Port a WordPress theme to nuxt-gitpress
+# Port a WordPress theme to PlainPress
 
 The result is a folder `themes/<name>/` in the repository of the blog: a small Nuxt layer with values (CSS), classes for every part of the page (`app.config.ts`) and, only where these are not enough, a component of its own. No PHP is translated. You look at the original, measure it, and make the pages of the blog look the same.
 
-`<package>` below is `node_modules/nuxt-gitpress`; inside the repository of the software it is the root, and new themes lie beside the others in `<package>/themes`.
+`<package>` below is `node_modules/plainpress`; inside the repository of the software it is the root, and new themes lie beside the others in `<package>/themes`.
 
 ## 1. Settle what is wanted
 
@@ -52,23 +52,23 @@ Read, in this order:
 
 Otherwise copy the closest theme to `themes/<name>/` in the blog (lowercase letters, digits, hyphens), without its `screenshot.webp`. Then:
 
-- **Point the stylesheet at the software.** In `themes/<name>/app/assets/css/main.css`, `@source "../../../../../layers";` becomes `@source "../../../../../node_modules/nuxt-gitpress/layers";`. Without it nothing complains, but classes are missing. (Inside the repository of the software the line stays as it is.)
+- **Point the stylesheet at the software.** In `themes/<name>/app/assets/css/main.css`, `@source "../../../../../layers";` becomes `@source "../../../../../node_modules/plainpress/layers";`. Without it nothing complains, but classes are missing. (Inside the repository of the software the line stays as it is.)
 - **Name the fonts** as `--font-body` and `--font-heading`. The build fetches them from Google Fonts and serves them from the blog itself. In `nuxt.config.ts` list only the weights that are used. If the original has a font that is not there, take the closest one.
 - Rewrite the comments of the copied files so that they describe the new theme.
 
 Start the public site in this look, without changing the settings of the blog:
 
 ```bash
-GITPRESS_THEME=<name> npm run dev:public               # macOS, Linux, Git Bash
+PLAINPRESS_THEME=<name> npm run dev:public               # macOS, Linux, Git Bash
 ```
 
 ```powershell
-$env:GITPRESS_THEME = '<name>'; npm run dev:public     # PowerShell
+$env:PLAINPRESS_THEME = '<name>'; npm run dev:public     # PowerShell
 ```
 
 If the port is taken, add `-- --port 4470`. It says its address when it is ready. A new folder or a new component is only seen after a restart; other changes show at once.
 
-Give it something to show: copy `sample-post.md` (next to this file) to `content/posts/<today>-sample.md` and set `date` to the same day, or it is far down in the list. Neither the file nor the number 9999 may exist in the blog; otherwise take others. Its address is `/9999/sample/`, unless `permalinks.post` in `content/settings.yml` says otherwise. It has a long title, a list, a quote, a table, code and a second heading, all of which the posts of the blog may lack. **Delete it before you hand over.** Look at posts with a picture as well. If the blog has hardly any posts, make a second one outside of the repository for trying things out (`npx nuxt-gitpress new <folder>`, then `npm install`), which brings examples.
+Give it something to show: copy `sample-post.md` (next to this file) to `content/posts/<today>-sample.md` and set `date` to the same day, or it is far down in the list. Neither the file nor the number 9999 may exist in the blog; otherwise take others. Its address is `/9999/sample/`, unless `permalinks.post` in `content/settings.yml` says otherwise. It has a long title, a list, a quote, a table, code and a second heading, all of which the posts of the blog may lack. **Delete it before you hand over.** Look at posts with a picture as well. If the blog has hardly any posts, make a second one outside of the repository for trying things out (`npx plainpress new <folder>`, then `npm install`), which brings examples.
 
 ## 5. Build it, from large to small
 
@@ -110,7 +110,7 @@ Name the three most visible differences, fix them, look again. Stop when what re
 - **Nothing is lost:** menu, search, sidebar (behind its button on a narrow screen), older and newer posts, categories and tags, footer. No sideways scrolling at 320 pixels.
 - **Keyboard:** Tab shows where one is, the menu opens and closes on a narrow screen.
 - **Other places:** a page, a category, the search, the slider if a post is featured, an image opened large (only one that is shown smaller than its file opens at all). The page for an unknown address cannot be changed by a theme. If the blog has a language written from right to left, that one as well; use `ms-`/`me-`/`ps-`/`pe-`/`start-`/`end-` instead of left and right.
-- **The build passes:** stop the server you started, then `npx gitpress generate` with the same `GITPRESS_THEME`. After it `npm run typecheck`, also with `GITPRESS_THEME`: in a blog it reports errors inside of `node_modules/nuxt-gitpress`, which are not yours; none may name a file in `themes/<name>`. Look once at the built site too (serve the folder that `generate` names): a wrong `@source` line shows only there.
+- **The build passes:** stop the server you started, then `npx plainpress generate` with the same `PLAINPRESS_THEME`. After it `npm run typecheck`, also with `PLAINPRESS_THEME`: in a blog it reports errors inside of `node_modules/plainpress`, which are not yours; none may name a file in `themes/<name>`. Look once at the built site too (serve the folder that `generate` names): a wrong `@source` line shows only there.
 - **The picture for the choice:** `themes/<name>/screenshot.webp`, 800 × 600, of the home page in this look: a picture of the window at 1200 × 900, made smaller. `sharp` is installed with the software and writes WebP, from a script that lies in the folder of the blog.
 - **Nothing is left behind:** the sample post, pictures, measurements and scripts of your own are gone from the blog.
 

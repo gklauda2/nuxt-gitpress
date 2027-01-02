@@ -27,7 +27,44 @@ export interface LocalDraft<T> {
 /** The part of `Storage` that is used here, so that a test can hand in its own. */
 export type DraftStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'> & Partial<Pick<Storage, 'key' | 'length'>>
 
-const PREFIX = 'gitpress:draft:'
+const PREFIX = 'plainpress:draft:'
+// From the time the software was called nuxt-gitpress.
+const FORMER_PREFIX = 'gitpress:draft:'
+
+/**
+ * Brings copies written under the former name of the software along, so that
+ * unsaved work is offered after the update as well. A window that was open
+ * during the update goes on writing under the old name: where both exist, both
+ * are kept, the old one like the copy of another window.
+ */
+export function adoptFormerDrafts(storage: DraftStorage) {
+  try {
+    const keys = Array.from({ length: storage.length ?? 0 }, (_, at) => storage.key?.(at))
+    for (const key of keys) {
+      if (!key?.startsWith(FORMER_PREFIX)) continue
+      const text = storage.getItem(key)
+      if (text === null) continue
+      let now = PREFIX + key.slice(FORMER_PREFIX.length)
+      const present = storage.getItem(now)
+      // One name for it: that window goes on writing, and what it wrote last counts.
+      if (present !== null && present !== text) now = windowDraftKey(now, 'former')
+      if (present === text) storage.removeItem(key)
+      else {
+        // A full storage cannot hold it twice, even for a moment.
+        storage.removeItem(key)
+        try {
+          storage.setItem(now, text)
+        }
+        catch {
+          storage.setItem(key, text)
+        }
+      }
+    }
+  }
+  catch {
+    // A blocked storage has none.
+  }
+}
 
 /** The name under which the copy of one post or page is kept. */
 export const localDraftKey = (kind: string, language: string, stem: string) => `${PREFIX}${kind}:${language}:${stem}`

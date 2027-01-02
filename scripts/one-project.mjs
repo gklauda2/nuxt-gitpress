@@ -1,4 +1,4 @@
-// Site and administration in one project of the host: `gitpress build --one-project`.
+// Site and administration in one project of the host: `plainpress build --one-project`.
 //
 // The two stay separate builds, as they are with two projects. What comes out
 // of them is put into one folder in the form Vercel takes as finished
@@ -156,7 +156,11 @@ function appSecret(cache) {
  */
 export function buildOneProject({ site, version, nuxi, env = process.env, log = console.log }) {
   const output = join(site, '.vercel', 'output')
-  const cache = join(site, 'node_modules', '.cache', 'gitpress')
+  const cache = join(site, 'node_modules', '.cache', 'plainpress')
+  // The secret of the sessions lies there: under the old name of the software
+  // it would be lost, and everyone signed out.
+  const former = join(site, 'node_modules', '.cache', 'gitpress')
+  if (existsSync(former) && !existsSync(cache)) renameSync(former, cache)
   const kept = join(cache, 'admin')
   const stamp = join(cache, 'admin-key')
 
@@ -170,11 +174,11 @@ export function buildOneProject({ site, version, nuxi, env = process.env, log = 
     const elsewhere = { gitlab: 'GitLab', bitbucket: 'Bitbucket' }[env.VERCEL_GIT_PROVIDER]
     if (env.VERCEL && elsewhere) throw new Error(`This blog lies at ${elsewhere}, but its administration works with GitHub only. Delete this project, sign in to Vercel with GitHub, and create the blog again.`)
     if (env.VERCEL) throw new Error('No repository to save to: Vercel names none on GitHub. Set the variable NUXT_EDITOR_REPOSITORY to <account>/<repository>, or build with --demo for an administration that is open to everyone and shows drafts.')
-    log('[gitpress] No repository is known (NUXT_EDITOR_REPOSITORY): the administration stays closed until it is told one.')
+    log('[plainpress] No repository is known (NUXT_EDITOR_REPOSITORY): the administration stays closed until it is told one.')
   }
   // A secret of its own in the variables of the project wins, at run time too.
   const secret = env.NUXT_APP_SECRET ? '' : appSecret(cache)
-  const key = adminKey(site, [version, process.version, process.platform, repository, secret, env.GITPRESS_THEME ?? '', demo ? 'demo' : ''], repository ? [] : CONTENT_FILES)
+  const key = adminKey(site, [version, process.version, process.platform, repository, secret, env.PLAINPRESS_THEME || env.GITPRESS_THEME || '', demo ? 'demo' : ''], repository ? [] : CONTENT_FILES)
 
   rmSync(output, { recursive: true, force: true })
 
@@ -182,7 +186,7 @@ export function buildOneProject({ site, version, nuxi, env = process.env, log = 
   // the time of its build, and an editor that is open while the site is
   // built finds its files unchanged afterwards.
   if (existsSync(stamp) && existsSync(kept) && readFileSync(stamp, 'utf8') === key) {
-    log('[gitpress] The administration is unchanged and taken from the last build.')
+    log('[plainpress] The administration is unchanged and taken from the last build.')
   }
   else {
     rmSync(stamp, { force: true })
@@ -210,14 +214,14 @@ export function buildOneProject({ site, version, nuxi, env = process.env, log = 
   for (const name of readdirSync(written)) {
     if (name.toLowerCase() === 'admin.md') continue
     if (name.toLowerCase() === 'admin') {
-      log('[gitpress] The blog has a page under /admin/, where the administration is: it is left out.')
+      log('[plainpress] The blog has a page under /admin/, where the administration is: it is left out.')
       continue
     }
     cpSync(join(written, name), join(output, 'static', name), { recursive: true })
   }
   const file = join(output, 'config.json')
   writeFileSync(file, JSON.stringify(mergedConfig(JSON.parse(readFileSync(file, 'utf8')), sharedFiles(site)), null, 2))
-  log('[gitpress] Site and administration are in .vercel/output.')
+  log('[plainpress] Site and administration are in .vercel/output.')
 }
 
 /** What lies in the root of the public files, but for names the administration has itself. */

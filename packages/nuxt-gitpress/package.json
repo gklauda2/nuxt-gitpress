@@ -1,0 +1,43 @@
+{
+  "name": "nuxt-gitpress",
+  "version": "0.23.0",
+  "description": "nuxt-gitpress is called PlainPress now. This package brings the new one along, so that blogs set up under the old name keep getting updates.",
+  "license": "GPL-3.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/plainpress/plainpress.git",
+    "directory": "packages/nuxt-gitpress"
+  },
+  "homepage": "https://github.com/plainpress/plainpress#from-nuxt-gitpress-to-plainpress",
+  "type": "module",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "bin": {
+    "gitpress": "bin/gitpress.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.mjs"
+    },
+    "./collections": "./collections.ts",
+    "./package.json": "./package.json",
+    "./*": "./*"
+  },
+  "files": [
+    "bin",
+    "collections.ts",
+    "index.d.ts",
+    "index.mjs",
+    "skills"
+  ],
+  "dependencies": {
+    "plainpress": ">=0.23.0"
+  },
+  "gitpress": {
+    "releaseAgeExclude": [
+      "plainpress"
+    ]
+  }
+}

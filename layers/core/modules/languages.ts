@@ -26,7 +26,7 @@ export default defineNuxtModule({
     const { languages, main } = languagesOfSettings(text)
 
     const unknown = unknownLanguagesOfSettings(text)
-    if (unknown.length) useLogger('gitpress').warn(`content/settings.yml names languages the software does not know, they are left out: ${unknown.join(', ')}`)
+    if (unknown.length) useLogger('plainpress').warn(`content/settings.yml names languages the software does not know, they are left out: ${unknown.join(', ')}`)
 
     // Languages the site brings itself, with texts for the administration as well.
     const added = nuxt.options._layers

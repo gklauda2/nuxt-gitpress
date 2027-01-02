@@ -86,11 +86,11 @@
         "which": "Pe care vrei să îl folosești?",
         "shared": {
           "title": "Accesul autorului pachetului",
-          "lead": "Alegând asta, îți pui încrederea în autorul nuxt-gitpress: îi dai unei persoane private acces la conținutul blogului tău. Fă asta doar dacă o cunoști personal.",
+          "lead": "Alegând asta, îți pui încrederea în autorul PlainPress: îi dai unei persoane private acces la conținutul blogului tău. Fă asta doar dacă o cunoști personal.",
           "easier": "Nu ai nimic de creat pe GitHub",
           "support": "Autorul se poate uita la blogul tău și te poate ajuta",
           "dependent": "Nu ești independent: tehnic, autorul poate citi și modifica repository-ul la care permiți accesul. Fără acest acces nu se poate autentifica nimeni, iar autorul îl poate retrage.",
-          "trust": "Îl cunosc personal pe autorul nuxt-gitpress și am încredere în el.",
+          "trust": "Îl cunosc personal pe autorul PlainPress și am încredere în el.",
           "button": "Folosește accesul autorului"
         },
         "own": {
@@ -693,6 +693,7 @@
       "categoriesChanged": "Arborele categoriilor a fost modificat",
       "mediaCleaned": "Fișiere nefolosite eliminate: {count}",
       "softwareUpdated": "Software-ul administrării a fost actualizat",
+      "softwareMoved": "Trecere de la nuxt-gitpress la PlainPress",
       "importStarted": "Import pornit",
       "imported": "Blog importat din WordPress",
       "publishingChanged": "S-a schimbat cine poate publica",
@@ -749,6 +750,14 @@
       "failedHint": "Încearcă din nou sau publică din nou administrarea la furnizorul de găzduire.",
       "newsFailed": "Noutățile nu au putut fi încărcate.",
       "newsAtGitHub": "Vezi pe GitHub"
+    },
+    "move": {
+      "title": "Software-ul se numește acum PlainPress",
+      "description": "Blogul tău folosește încă numele vechi, nuxt-gitpress. Nimic nu depinde de asta: actualizările sosesc în continuare. Trecerea înlocuiește numele în configurație printr-un singur commit; articolele și imaginile rămân așa cum sunt.",
+      "action": "Treci acum",
+      "failed": "Trecerea nu a reușit",
+      "failedHint": "Nu s-a modificat nimic, iar blogul funcționează în continuare. Ghidul arată cum se face manual.",
+      "guide": "Deschide ghidul"
     },
     "languages": {
       "label": "Limbile blogului",
@@ -920,7 +929,7 @@
       },
       "agent": {
         "title": "Cel mai simplu cu un agent de programare",
-        "text": "Dacă lucrezi cu un agent de programare precum Claude Code sau Codex, lasă-l pe el să porteze tema WordPress: pachetul nuxt-gitpress vine cu un skill exact pentru asta. Agentul se uită singur la original și își compară rezultatul cu el. Are nevoie de blog pe calculatorul tău, cu pachetele instalate.",
+        "text": "Dacă lucrezi cu un agent de programare precum Claude Code sau Codex, lasă-l pe el să porteze tema WordPress: pachetul PlainPress vine cu un skill exact pentru asta. Agentul se uită singur la original și își compară rezultatul cu el. Are nevoie de blog pe calculatorul tău, cu pachetele instalate.",
         "copy": "Copiază cererea",
         "view": "Vezi skillul",
         "order": "Portează o temă WordPress pe acest blog. Urmează skillul din {skill}. Întreabă-mă mai întâi ce temă să fie."

@@ -55,7 +55,7 @@ test('without a domain none is added', () => {
 test('a new blog is one project, one set up earlier is told apart', () => {
   const read = name => JSON.parse(readFileSync(new URL(`../template/${name}`, import.meta.url), 'utf8'))
   assert.equal(isOneProject(read('package.json')), true)
-  assert.equal(isOneProject({ scripts: { build: 'gitpress generate' } }), false)
+  assert.equal(isOneProject({ scripts: { build: 'plainpress generate' } }), false)
   assert.equal(isOneProject({}), false)
   // What the host has to know is in the repository, not in its settings.
   assert.equal(read('vercel.json').buildCommand, 'npm run build')

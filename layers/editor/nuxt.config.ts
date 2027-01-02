@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { createResolver } from 'nuxt/kit'
+import { namesFormer } from './shared/utils/softwareMove'
 
 const { resolve } = createResolver(import.meta.url)
 
@@ -29,11 +30,22 @@ function softwarePackage(): { name: string, version: string, releaseNotes: strin
 }
 const software = softwarePackage()
 
+// A blog from before the software was renamed asks for it by its old name; the
+// administration offers to replace that (`useSoftwareUpdate`).
+function asksForFormerName(): boolean {
+  try {
+    return namesFormer(readFileSync(join(process.cwd(), 'package.json'), 'utf8'))
+  }
+  catch {
+    return false
+  }
+}
+
 // Site and administration in one project (scripts/one-project.mjs): the build
 // already knows what an instance of its own is told by variables.
 const oneProject = process.env.BLOG_ONE_PROJECT === '1'
 
-// An administration for everyone to try out: `gitpress build … --demo`. It has
+// An administration for everyone to try out: `plainpress build … --demo`. It has
 // no repository, whatever else is set, so there is nowhere to save to.
 const demo = process.env.BLOG_DEMO === '1'
 
@@ -174,6 +186,7 @@ export default defineNuxtConfig({
         // Filled in while building, see `softwarePackage` above.
         softwareName: software.name,
         softwareVersion: software.version,
+        formerName: asksForFormerName(),
         releaseNotes: software.releaseNotes,
         changelog: software.changelog
       }

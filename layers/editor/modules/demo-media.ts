@@ -2,7 +2,7 @@ import { existsSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { addTemplate, defineNuxtModule } from 'nuxt/kit'
 
-// The files of the media library in a demo (`gitpress build … --demo`). The
+// The files of the media library in a demo (`plainpress build … --demo`). The
 // media library reads its list from the repository; a demo has none, so it
 // gets the names of the public files of the blog from the build. Those files
 // are published with the blog anyway. Without a demo the list is empty.
@@ -16,7 +16,7 @@ function filesBelow(folder: string, prefix = ''): Array<{ path: string, size: nu
 }
 
 export default defineNuxtModule({
-  meta: { name: 'gitpress-demo-media' },
+  meta: { name: 'plainpress-demo-media' },
   setup(_options, nuxt) {
     const files = process.env.BLOG_DEMO === '1' ? filesBelow(join(nuxt.options.rootDir, 'public')) : []
     addTemplate({

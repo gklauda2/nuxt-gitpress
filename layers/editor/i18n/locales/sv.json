@@ -86,11 +86,11 @@
         "which": "Vilken vill du använda?",
         "shared": {
           "title": "Paketförfattarens åtkomst",
-          "lead": "Med den här visar du författaren till nuxt-gitpress förtroende: du ger en privatperson tillgång till innehållet i din blogg. Gör det bara om du känner personen personligen.",
+          "lead": "Med den här visar du författaren till PlainPress förtroende: du ger en privatperson tillgång till innehållet i din blogg. Gör det bara om du känner personen personligen.",
           "easier": "Inget att skapa hos GitHub",
           "support": "Författaren kan titta på din blogg och hjälpa dig",
           "dependent": "Du är inte oberoende: författaren kan rent tekniskt läsa och ändra det repo du ger tillgång till. Utan den här åtkomsten kan ingen logga in, och författaren kan avsluta den.",
-          "trust": "Jag känner författaren till nuxt-gitpress personligen och litar på hen.",
+          "trust": "Jag känner författaren till PlainPress personligen och litar på hen.",
           "button": "Använd författarens åtkomst"
         },
         "own": {
@@ -693,6 +693,7 @@
       "categoriesChanged": "Ändrade kategoriträdet",
       "mediaCleaned": "Oanvända filer borttagna: {count}",
       "softwareUpdated": "Administrationens programvara uppdaterad",
+      "softwareMoved": "Flytt från nuxt-gitpress till PlainPress",
       "importStarted": "Importen startad",
       "imported": "Blogg importerad från WordPress",
       "publishingChanged": "Ändrade vem som får publicera",
@@ -749,6 +750,14 @@
       "failedHint": "Försök igen eller starta en ny driftsättning av administrationen hos din värd.",
       "newsFailed": "Nyheterna kunde inte läsas in.",
       "newsAtGitHub": "Visa på GitHub"
+    },
+    "move": {
+      "title": "Programvaran heter nu PlainPress",
+      "description": "Din blogg använder fortfarande det gamla namnet, nuxt-gitpress. Inget hänger på det: uppdateringar fortsätter att komma. Flytten byter ut namnet i konfigurationen med en enda commit; dina inlägg och bilder förblir som de är.",
+      "action": "Flytta nu",
+      "failed": "Flytten fungerade inte",
+      "failedHint": "Inget har ändrats och din blogg fortsätter att fungera. Guiden visar hur du gör det för hand.",
+      "guide": "Öppna guiden"
     },
     "languages": {
       "label": "Bloggens språk",
@@ -920,7 +929,7 @@
       },
       "agent": {
         "title": "Enklast med en kodningsagent",
-        "text": "Om du arbetar med en kodningsagent som Claude Code eller Codex, låt den porta WordPress-temat: paketet nuxt-gitpress har en egen skill för just det. Agenten tittar själv på originalet och jämför sitt resultat med det. Den behöver bloggen på din dator, med paketen installerade.",
+        "text": "Om du arbetar med en kodningsagent som Claude Code eller Codex, låt den porta WordPress-temat: paketet PlainPress har en egen skill för just det. Agenten tittar själv på originalet och jämför sitt resultat med det. Den behöver bloggen på din dator, med paketen installerade.",
         "copy": "Kopiera uppdraget",
         "view": "Visa skillen",
         "order": "Porta ett WordPress-tema till den här bloggen. Följ skillen i {skill}. Fråga mig först vilket tema det ska vara."

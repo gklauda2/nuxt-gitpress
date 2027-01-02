@@ -12,7 +12,7 @@ import { addTemplate, addTypeTemplate, defineNuxtModule } from 'nuxt/kit'
 const read = (file: string) => readFileSync(file, 'utf8')
 
 export default defineNuxtModule({
-  meta: { name: 'gitpress-theme-preview' },
+  meta: { name: 'plainpress-theme-preview' },
   setup(_options, nuxt) {
     const need = createRequire(import.meta.url)
     const ui = dirname(need.resolve('@nuxt/ui/runtime/index.css'))

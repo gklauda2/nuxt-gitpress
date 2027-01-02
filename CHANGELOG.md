@@ -1,6 +1,6 @@
 # Release notes
 
-What changes with each version of nuxt-gitpress, the newest first.
+What changes with each version of PlainPress, the newest first. Up to 0.22 it was called nuxt-gitpress.
 
 ## 0.22.0 (2027-01-02)
 

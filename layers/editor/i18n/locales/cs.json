@@ -86,11 +86,11 @@
         "which": "Který chcete používat?",
         "shared": {
           "title": "Přístup autora balíčku",
-          "lead": "Tím dáváte autorovi nuxt-gitpress svou důvěru: soukromá osoba získá přístup k obsahu vašeho blogu. Udělejte to jen tehdy, když ho znáte osobně.",
+          "lead": "Tím dáváte autorovi PlainPress svou důvěru: soukromá osoba získá přístup k obsahu vašeho blogu. Udělejte to jen tehdy, když ho znáte osobně.",
           "easier": "Na GitHubu není potřeba nic vytvářet",
           "support": "Autor se může podívat na váš blog a pomoci vám",
           "dependent": "Závislost na autorovi: technicky může povolený repozitář číst i měnit. Bez tohoto přístupu se nikdo nepřihlásí a autor ho může zrušit.",
-          "trust": "Znám autora nuxt-gitpress osobně a důvěřuji mu.",
+          "trust": "Znám autora PlainPress osobně a důvěřuji mu.",
           "button": "Použít přístup autora"
         },
         "own": {
@@ -693,6 +693,7 @@
       "categoriesChanged": "Strom kategorií změněn",
       "mediaCleaned": "Odstraněny nepoužité soubory: {count}",
       "softwareUpdated": "Software administrace aktualizován",
+      "softwareMoved": "Přechod z nuxt-gitpress na PlainPress",
       "importStarted": "Import spuštěn",
       "imported": "Blog importován z WordPressu",
       "publishingChanged": "Změněno, kdo smí zveřejňovat",
@@ -749,6 +750,14 @@
       "failedHint": "Zkuste to znovu nebo spusťte u svého hostingu nové nasazení administrace.",
       "newsFailed": "Novinky se nepodařilo načíst.",
       "newsAtGitHub": "Zobrazit na GitHubu"
+    },
+    "move": {
+      "title": "Software se teď jmenuje PlainPress",
+      "description": "Váš blog ještě používá starý název nuxt-gitpress. Nic na tom nezávisí: aktualizace přicházejí dál. Přechod nahradí název v konfiguraci jediným commitem; příspěvky a obrázky zůstanou, jak jsou.",
+      "action": "Přejít teď",
+      "failed": "Přechod se nezdařil",
+      "failedHint": "Nic se nezměnilo a blog běží dál. Návod ukazuje, jak to udělat ručně.",
+      "guide": "Otevřít návod"
     },
     "languages": {
       "label": "Jazyky blogu",
@@ -920,7 +929,7 @@
       },
       "agent": {
         "title": "Nejsnáze s programovacím agentem",
-        "text": "Pokud pracujete s programovacím agentem, jako je Claude Code nebo Codex, nechte přenesení motivu WordPressu na něm: balíček nuxt-gitpress má přesně pro to vlastní skill. Agent si sám prohlédne originál a porovná s ním svůj výsledek. Potřebuje k tomu blog ve vašem počítači, s nainstalovanými balíčky.",
+        "text": "Pokud pracujete s programovacím agentem, jako je Claude Code nebo Codex, nechte přenesení motivu WordPressu na něm: balíček PlainPress má přesně pro to vlastní skill. Agent si sám prohlédne originál a porovná s ním svůj výsledek. Potřebuje k tomu blog ve vašem počítači, s nainstalovanými balíčky.",
         "copy": "Kopírovat zadání",
         "view": "Zobrazit skill",
         "order": "Přenes motiv WordPressu do tohoto blogu. Postupuj podle skillu v {skill}. Nejdřív se mě zeptej, který motiv to má být."

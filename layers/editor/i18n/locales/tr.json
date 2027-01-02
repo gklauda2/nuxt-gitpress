@@ -86,11 +86,11 @@
         "which": "Hangisini kullanmak istiyorsunuz?",
         "shared": {
           "title": "Paket geliştiricisinin erişimi",
-          "lead": "Bununla nuxt-gitpress geliştiricisine güvenmiş olursunuz: blogunuzun içeriğine erişimi bir kuruluşa değil, bir şahsa verirsiniz. Bunu yalnızca kendisini şahsen tanıyorsanız yapın.",
+          "lead": "Bununla PlainPress geliştiricisine güvenmiş olursunuz: blogunuzun içeriğine erişimi bir kuruluşa değil, bir şahsa verirsiniz. Bunu yalnızca kendisini şahsen tanıyorsanız yapın.",
           "easier": "GitHub’da bir şey oluşturmanız gerekmez",
           "support": "Geliştirici blogunuza bakıp size yardım edebilir",
           "dependent": "Bağımsız olmazsınız: geliştirici, izin verdiğiniz depoyu teknik olarak okuyabilir ve değiştirebilir. Bu erişim olmadan kimse giriş yapamaz ve geliştirici erişimi sonlandırabilir.",
-          "trust": "nuxt-gitpress geliştiricisini şahsen tanıyorum ve ona güveniyorum.",
+          "trust": "PlainPress geliştiricisini şahsen tanıyorum ve ona güveniyorum.",
           "button": "Geliştiricinin erişimini kullan"
         },
         "own": {
@@ -693,6 +693,7 @@
       "categoriesChanged": "Kategori ağacı değiştirildi",
       "mediaCleaned": "Kaldırılan kullanılmayan dosya sayısı: {count}",
       "softwareUpdated": "Yönetim panelinin yazılımı güncellendi",
+      "softwareMoved": "nuxt-gitpress’ten PlainPress’e geçiş",
       "importStarted": "İçe aktarma başlatıldı",
       "imported": "Blog WordPress’ten içe aktarıldı",
       "publishingChanged": "Kimlerin yayımlayabileceği değiştirildi",
@@ -749,6 +750,14 @@
       "failedHint": "Yeniden deneyin ya da barındırma sağlayıcınızdan yönetim panelini yeniden dağıtın.",
       "newsFailed": "Yenilikler yüklenemedi.",
       "newsAtGitHub": "GitHub’da görüntüle"
+    },
+    "move": {
+      "title": "Yazılımın adı artık PlainPress",
+      "description": "Blogunuz hâlâ eski adı olan nuxt-gitpress’i kullanıyor. Buna bağlı bir şey yok: güncellemeler gelmeye devam ediyor. Geçiş, yapılandırmadaki adı tek bir commit ile değiştirir; yazılarınız ve görselleriniz olduğu gibi kalır.",
+      "action": "Şimdi geç",
+      "failed": "Geçiş başarısız oldu",
+      "failedHint": "Hiçbir şey değiştirilmedi ve blogunuz çalışmaya devam ediyor. Kılavuz, bunun elle nasıl yapılacağını gösterir.",
+      "guide": "Kılavuzu aç"
     },
     "languages": {
       "label": "Blogun dilleri",
@@ -920,7 +929,7 @@
       },
       "agent": {
         "title": "En kolayı bir kodlama ajanıyla",
-        "text": "Claude Code veya Codex gibi bir kodlama ajanıyla çalışıyorsanız WordPress temasını taşıma işini ona verin: nuxt-gitpress paketinde tam bunun için bir skill bulunur. Ajan özgün temaya kendisi bakar ve sonucunu onunla karşılaştırır. Bunun için blogun, paketleri yüklenmiş olarak bilgisayarınızda bulunması gerekir.",
+        "text": "Claude Code veya Codex gibi bir kodlama ajanıyla çalışıyorsanız WordPress temasını taşıma işini ona verin: PlainPress paketinde tam bunun için bir skill bulunur. Ajan özgün temaya kendisi bakar ve sonucunu onunla karşılaştırır. Bunun için blogun, paketleri yüklenmiş olarak bilgisayarınızda bulunması gerekir.",
         "copy": "İsteği kopyala",
         "view": "Skill’i görüntüle",
         "order": "Bir WordPress temasını bu bloga taşıyın. {skill} konumundaki skill’i izleyin. Önce bana hangi tema olacağını sorun."

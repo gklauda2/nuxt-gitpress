@@ -49,7 +49,7 @@ jobs:
         id: resolve
         # Versions of others have to be three days old: a hijacked package is
         # usually noticed by then. The software itself comes at once, and so do
-        # packages its newest version names in `gitpress.releaseAgeExclude`, for
+        # packages its newest version names in `plainpress.releaseAgeExclude`, for
         # a fix that cannot wait.
         run: |
           git ls-files --error-unmatch package-lock.json
@@ -57,13 +57,13 @@ jobs:
           echo "base=$(git rev-parse HEAD:package.json HEAD:package-lock.json | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
           cp package-lock.json "$RUNNER_TEMP/before.json"
           npm audit --package-lock-only --json > "$RUNNER_TEMP/audit-before.json" || true
-          options="--package-lock-only --ignore-scripts --no-audit --no-fund --allow-git=none --min-release-age=3 --min-release-age-exclude=nuxt-gitpress"
-          for name in $(npm view nuxt-gitpress@latest gitpress.releaseAgeExclude --json | node -e '
+          options="--package-lock-only --ignore-scripts --no-audit --no-fund --allow-git=none --min-release-age=3 --min-release-age-exclude=plainpress"
+          for name in $(npm view plainpress@latest plainpress.releaseAgeExclude --json | node -e '
             const names = JSON.parse(require("fs").readFileSync(0, "utf8") || "[]")
             console.log([names].flat().filter(name => /^(@[a-z0-9][a-z0-9._-]*\/)?[a-z0-9][a-z0-9._-]*$/.test(name)).join(" "))'); do
             options="$options --min-release-age-exclude=$name"
           done
-          npm install $options nuxt-gitpress@latest
+          npm install $options plainpress@latest
           npm update $options
           node -e '
             const { packages } = require("./package-lock.json")
@@ -83,7 +83,7 @@ jobs:
           else
             changed=$(node -e '
               const read = name => JSON.parse(require("fs").readFileSync(process.env.RUNNER_TEMP + "/" + name, "utf8"))
-              const software = lock => lock.packages["node_modules/nuxt-gitpress"].version
+              const software = lock => lock.packages["node_modules/plainpress"]?.version
               const holes = report => {
                 if (!report.vulnerabilities) throw new Error("npm audit gave no answer.")
                 return new Set(Object.values(report.vulnerabilities).flatMap(entry => entry.via).filter(via => via.source).map(via => via.source))
@@ -95,7 +95,7 @@ jobs:
               console.log(released || closed.length > 0)')
           fi
           echo "changed=$changed" >> "$GITHUB_OUTPUT"
-          echo "version=$(node -p 'require("./package-lock.json").packages["node_modules/nuxt-gitpress"].version')" >> "$GITHUB_OUTPUT"
+          echo "version=$(node -p 'require("./package-lock.json").packages["node_modules/plainpress"].version')" >> "$GITHUB_OUTPUT"
           echo "sums=$(sha256sum package.json package-lock.json | base64 -w0)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: steps.resolve.outputs.changed == 'true'
@@ -173,7 +173,7 @@ jobs:
           # Vercel's free plan deploys private repositories only for commits of
           # the owner. The bot stays visible as the one who committed.
           git commit --author "$OWNER <$OWNER_ID+$OWNER@users.noreply.github.com>" \
-            -m "Dependencies updated, nuxt-gitpress $VERSION" \
+            -m "Dependencies updated, plainpress $VERSION" \
             -m "Made automatically by the workflow .github/workflows/update.yml."
           # A post saved meanwhile is no reason to give up.
           for attempt in 1 2 3; do

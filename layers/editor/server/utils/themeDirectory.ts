@@ -17,7 +17,7 @@ export async function requireEditor(event: H3Event) {
 export async function askOutside(address: string, headers: Record<string, string> = {}): Promise<Response | undefined> {
   let response: Response
   try {
-    response = await fetch(address, { headers: { 'User-Agent': 'nuxt-gitpress', ...headers }, signal: AbortSignal.timeout(TIMEOUT_MS) })
+    response = await fetch(address, { headers: { 'User-Agent': 'plainpress', ...headers }, signal: AbortSignal.timeout(TIMEOUT_MS) })
   } catch {
     throw createError({ statusCode: 502, statusMessage: 'No answer' })
   }

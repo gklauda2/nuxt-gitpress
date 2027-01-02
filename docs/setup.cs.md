@@ -6,7 +6,7 @@ Na konci máš:
 
 - **repozitář** na GitHubu, ve kterém jsou tvoje texty, obrázky a nastavení,
 - **veřejný web**, doručovaný jako statické soubory,
-- **administraci** pod `/admin/` na stejné adrese, kde píšeš a nahráváš soubory. Než začneš, [jednu si vyzkoušej](https://nuxt-gitpress.vercel.app/admin/): dá se v ní měnit všechno, nic se neuloží.
+- **administraci** pod `/admin/` na stejné adrese, kde píšeš a nahráváš soubory. Než začneš, [jednu si vyzkoušej](https://plainpress.vercel.app/admin/): dá se v ní měnit všechno, nic se neuloží.
 
 Kroky používají GitHub pro repozitář a Vercel pro hosting, obojí v bezplatném tarifu. Peníze stojí jen vlastní doména, a ta je volitelná. Jiné hostingy fungují také, jen s větším množstvím vlastní práce: veřejný web jsou obyčejné statické soubory, administrace potřebuje hosting, který spouští Node (viz README).
 
@@ -18,7 +18,7 @@ Bez terminálu a bez instalace. Tři kroky:
 
 1. **Účet na GitHubu:** pokud žádný nemáš, vytvoř si ho na <https://github.com/signup>. Tam budou uložené tvoje texty a obrázky.
 2. **Účet na Vercelu:** vytvoř si ho na <https://vercel.com/signup> přes „Continue with GitHub“; bezplatný tarif se jmenuje **Hobby**. Vercel dá tvůj blog na internet. Nabízí také GitLab a Bitbucket, ale administrace funguje jen s GitHubem.
-3. **Tvůj blog:** [vytvoř ho tímto tlačítkem](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fgklauda2%2Fgitpress-starter&project-name=my-blog&repository-name=my-blog). Místo `my-blog` zadej vlastní název, stane se součástí adresy, a repozitář nech **soukromý**. Pak počkej, až bude blog hotový. Žlutá varování po cestě nic neznamenají.
+3. **Tvůj blog:** [vytvoř ho tímto tlačítkem](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fplainpress%2Fstarter&project-name=my-blog&repository-name=my-blog). Místo `my-blog` zadej vlastní název, stane se součástí adresy, a repozitář nech **soukromý**. Pak počkej, až bude blog hotový. Žlutá varování po cestě nic neznamenají.
 
 Když se Vercel ptá, který repozitář chceš importovat, při zakládání účtu na tlačítko zapomněl: vrať se sem a klikni na něj ještě jednou.
 
@@ -65,7 +65,7 @@ Pokud pro blog píše víc lidí, každý z nich potřebuje vlastní účet. Poz
 1. Vytvoř svůj blog. `myblog` je název složky, do které se uloží; použij malá písmena, číslice a spojovníky:
 
    ```bash
-   npx nuxt-gitpress new myblog
+   npx plainpress new myblog
    ```
 
    Vznikne složka `myblog` se vším, co blog potřebuje, naplněná ukázkovým obsahem.
@@ -204,7 +204,7 @@ Uložení v administraci je commit a každý commit, který mění něco viditel
 Je-li nainstalován a přihlášen program Vercel CLI (`npm i -g vercel`, poté `vercel login`), projekt nastaví jediný příkaz. Spusť ho ve složce blogu, jakmile je blog na GitHubu (část 4):
 
 ```bash
-npx gitpress deploy
+npx plainpress deploy
 ```
 
 Zeptá se na název projektu, na doménu, pokud nějakou máš (část 8), a na dvě věci z části 5. Vytvoří projekt, propojí ho s repozitářem a uloží proměnné, mezi nimi náhodný `NUXT_APP_SECRET`. `--dry-run` ukáže kroky a nic nezmění; příkaz lze bezpečně spustit znovu. Blog se sestaví při dalším odeslání změn.
@@ -233,16 +233,16 @@ Administrace se přesune s blogem: najdeš ji na `/admin/` nové adresy. Pokud s
 ## Udržování v aktuálním stavu
 
 - **Aktualizace samy od sebe:** workflow na GitHubu (`.github/workflows/update.yml`) se dívá každý den. Novou verzi softwaru nebo opravenou bezpečnostní díru převezme hned, všechno ostatní v pondělí, a jen pokud se s tím blog dá stále sestavit. Když se aktualizace nepodaří, oznámí to issue v repozitáři blogu. Ve veřejném repozitáři GitHub workflow po 60 dnech bez aktivity vypne; znovu ho zapneš přes „Actions“ → „Update“ → „Enable workflow“.
-- **Nová verze softwaru:** administrace si jí všimne. Kdo je přihlášen, uvidí upozornění s tlačítkem; tlačítko zvýší verzi v souboru `package.json` tvého blogu a tento commit s ní znovu sestaví veřejný web i administraci. Ručně to jde příkazem `npm install nuxt-gitpress@latest` ve složce svého blogu, potom vytvoř commit a odešli ho.
-- **Už nepíšeš:** v souboru `package.json` svého blogu změň `"build"` na `"gitpress generate"` a do `vercel.json` přidej `"outputDirectory": ".output/public"`. Veřejný web běží dál i bez administrace a nezůstane žádný server, který by mohl zastarat.
+- **Nová verze softwaru:** administrace si jí všimne. Kdo je přihlášen, uvidí upozornění s tlačítkem; tlačítko zvýší verzi v souboru `package.json` tvého blogu a tento commit s ní znovu sestaví veřejný web i administraci. Ručně to jde příkazem `npm install plainpress@latest` ve složce svého blogu, potom vytvoř commit a odešli ho.
+- **Už nepíšeš:** v souboru `package.json` svého blogu změň `"build"` na `"plainpress generate"` a do `vercel.json` přidej `"outputDirectory": ".output/public"`. Veřejný web běží dál i bez administrace a nezůstane žádný server, který by mohl zastarat.
 - **Práce na vlastním počítači:** `git pull`, potom `npm install`, aby tvůj počítač měl tu verzi softwaru, kterou uvádí repozitář. Pro místní přihlašování zkopíruj `.env.example` do `.env` a vyplň ho.
-- **Vlastní vzhled:** zkopíruj složku `node_modules/nuxt-gitpress/themes/twenty-twenty-four` do svého blogu jako `theme/` a uveď ho v `nuxt.config.ts` (komentář tam říká jak). V souboru `theme/app/assets/css/main.css` změň řádek `@source "../../../../../layers";` na `@source "../../../../node_modules/nuxt-gitpress/layers";`: říká stylopisu, kde jsou komponenty softwaru. Oddíl README „Creating a theme“ vyjmenovává, co šablona poskytuje.
+- **Vlastní vzhled:** zkopíruj složku `node_modules/plainpress/themes/twenty-twenty-four` do svého blogu jako `theme/` a uveď ho v `nuxt.config.ts` (komentář tam říká jak). V souboru `theme/app/assets/css/main.css` změň řádek `@source "../../../../../layers";` na `@source "../../../../node_modules/plainpress/layers";`: říká stylopisu, kde jsou komponenty softwaru. Oddíl README „Creating a theme“ vyjmenovává, co šablona poskytuje.
 
 ## Když se něco pokazí
 
 | Co vidíš | Příčina |
 |---|---|
-| `npm run dev` hlásí, že „gitpress“ nebylo nalezeno | ve složce blogu nebyl spuštěn `npm install` |
+| `npm run dev` hlásí, že „plainpress“ nebylo nalezeno | ve složce blogu nebyl spuštěn `npm install` |
 | Administrace hlásí, že není nastavený žádný repozitář, nebo se sestavení zastaví s hlášením „No repository to save to“ | projekt na Vercelu není propojený s repozitářem („Settings“ → „Git“), nebo byl sestaven dřív, než propojený byl; propoj ho a nasaď znovu |
 | „Přihlásit se přes GitHub“ hned selže | v aplikaci GitHub App je vypnuté „Enable Device Flow“, nebo `NUXT_OAUTH_GITHUB_CLIENT_ID` chybí či je chybné. Po změně proměnné nasaď znovu |
 | Přihlášení po tobě chce povolit přístup k repozitáři | aplikace GitHub App není nainstalována pro repozitář blogu, nebo do něj účet nemůže zapisovat |

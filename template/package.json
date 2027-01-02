@@ -3,12 +3,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "gitpress dev --admin",
-    "dev:public": "gitpress dev",
-    "build": "gitpress build --one-project",
-    "build:admin": "gitpress build --admin",
-    "typecheck": "gitpress typecheck --admin",
-    "import": "gitpress import"
+    "dev": "plainpress dev --admin",
+    "dev:public": "plainpress dev",
+    "build": "plainpress build --one-project",
+    "build:admin": "plainpress build --admin",
+    "typecheck": "plainpress typecheck --admin",
+    "import": "plainpress import"
   },
   "dependencies": {}
 }

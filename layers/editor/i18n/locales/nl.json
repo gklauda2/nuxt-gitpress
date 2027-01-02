@@ -86,11 +86,11 @@
         "which": "Welke wil je gebruiken?",
         "shared": {
           "title": "Toegang van de pakketauteur",
-          "lead": "Hiermee stel je vertrouwen in de auteur van nuxt-gitpress: je geeft een privépersoon toegang tot de inhoud van je blog. Doe dit alleen als je de auteur persoonlijk kent.",
+          "lead": "Hiermee stel je vertrouwen in de auteur van PlainPress: je geeft een privépersoon toegang tot de inhoud van je blog. Doe dit alleen als je de auteur persoonlijk kent.",
           "easier": "Bij GitHub hoef je niets aan te maken",
           "support": "De auteur kan je blog bekijken en je helpen",
           "dependent": "Je bent niet onafhankelijk: de auteur kan de repository die je vrijgeeft technisch gezien lezen en wijzigen. Zonder deze toegang kan niemand inloggen, en de auteur kan hem beëindigen.",
-          "trust": "Ik ken de auteur van nuxt-gitpress persoonlijk en heb vertrouwen in deze persoon.",
+          "trust": "Ik ken de auteur van PlainPress persoonlijk en heb vertrouwen in deze persoon.",
           "button": "Toegang van de auteur gebruiken"
         },
         "own": {
@@ -693,6 +693,7 @@
       "categoriesChanged": "Categorieboom gewijzigd",
       "mediaCleaned": "Ongebruikte bestanden verwijderd: {count}",
       "softwareUpdated": "Software van het beheer bijgewerkt",
+      "softwareMoved": "Overstap van nuxt-gitpress naar PlainPress",
       "importStarted": "Import gestart",
       "imported": "Blog uit WordPress geïmporteerd",
       "publishingChanged": "Gewijzigd wie mag publiceren",
@@ -749,6 +750,14 @@
       "failedHint": "Probeer het opnieuw of start bij je host een nieuwe deployment van het beheer.",
       "newsFailed": "Het overzicht van wat er nieuw is, kon niet worden geladen.",
       "newsAtGitHub": "Bekijken op GitHub"
+    },
+    "move": {
+      "title": "De software heet nu PlainPress",
+      "description": "Je blog gebruikt nog de oude naam, nuxt-gitpress. Daar hangt niets van af: updates blijven binnenkomen. De overstap vervangt de naam in de configuratie met één commit; je berichten en afbeeldingen blijven zoals ze zijn.",
+      "action": "Nu overstappen",
+      "failed": "De overstap is niet gelukt",
+      "failedHint": "Er is niets gewijzigd en je blog blijft werken. De handleiding legt uit hoe het met de hand gaat.",
+      "guide": "Handleiding openen"
     },
     "languages": {
       "label": "Talen van het blog",
@@ -920,7 +929,7 @@
       },
       "agent": {
         "title": "Het makkelijkst met een programmeeragent",
-        "text": "Werk je met een programmeeragent zoals Claude Code of Codex, laat die dan het WordPress-thema overzetten: het pakket nuxt-gitpress heeft daar een eigen skill voor. De agent bekijkt zelf het origineel en vergelijkt zijn resultaat ermee. Hij heeft het blog op je computer nodig, met de pakketten geïnstalleerd.",
+        "text": "Werk je met een programmeeragent zoals Claude Code of Codex, laat die dan het WordPress-thema overzetten: het pakket PlainPress heeft daar een eigen skill voor. De agent bekijkt zelf het origineel en vergelijkt zijn resultaat ermee. Hij heeft het blog op je computer nodig, met de pakketten geïnstalleerd.",
         "copy": "Opdracht kopiëren",
         "view": "Skill bekijken",
         "order": "Zet een WordPress-thema over naar dit blog. Volg de skill in {skill}. Vraag me eerst welk thema het moet worden."

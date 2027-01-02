@@ -8,7 +8,7 @@ Sonunda elinizde şunlar olur:
 
 - GitHub’da metinlerinizi, görsellerinizi ve ayarlarınızı tutan bir **depo**,
 - statik dosyalar olarak sunulan **herkese açık bir site**,
-- aynı adresin `/admin/` yolunda, yazı yazıp dosya yüklediğiniz bir **yönetim paneli**. Başlamadan önce [bir tanesini deneyin](https://nuxt-gitpress.vercel.app/admin/): orada her şeyi değiştirebilirsiniz, hiçbir şey kaydedilmez.
+- aynı adresin `/admin/` yolunda, yazı yazıp dosya yüklediğiniz bir **yönetim paneli**. Başlamadan önce [bir tanesini deneyin](https://plainpress.vercel.app/admin/): orada her şeyi değiştirebilirsiniz, hiçbir şey kaydedilmez.
 
 Adımlarda depo için GitHub, barındırma için Vercel kullanılır; ikisinin de ücretsiz planı yeterlidir. Para tutan tek şey kendi alan adınızdır, o da isteğe bağlıdır. Başka barındırma sağlayıcıları da olur, ama kendiniz daha çok uğraşırsınız: herkese açık site düz statik dosyalardan oluşur, yönetim paneli ise Node çalıştıran bir sağlayıcı ister (README dosyasına bakın).
 
@@ -18,7 +18,7 @@ Terminal gerekmez, bir şey kurmanız da gerekmez. Üç adım:
 
 1. **GitHub hesabı:** yoksa <https://github.com/signup> adresinden bir tane açın. Metinleriniz ve görselleriniz orada saklanır.
 2. **Vercel hesabı:** <https://vercel.com/signup> adresinde “Continue with GitHub” ile bir hesap açın; ücretsiz planın adı **Hobby**. Blogunuzu internette yayına alan Vercel’dir. GitLab ve Bitbucket seçenekleri de sunar, ama yönetim paneli yalnızca GitHub ile çalışır.
-3. **Blogunuz:** [bu düğmeyle oluşturun](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fgklauda2%2Fgitpress-starter&project-name=my-blog&repository-name=my-blog). `my-blog` yerine kendi seçtiğiniz bir ad girin (bu ad adresin bir parçası olur) ve depoyu **özel** bırakın. Ardından blog hazır olana kadar bekleyin. Bu sırada çıkan sarı uyarılar önemli değildir.
+3. **Blogunuz:** [bu düğmeyle oluşturun](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fplainpress%2Fstarter&project-name=my-blog&repository-name=my-blog). `my-blog` yerine kendi seçtiğiniz bir ad girin (bu ad adresin bir parçası olur) ve depoyu **özel** bırakın. Ardından blog hazır olana kadar bekleyin. Bu sırada çıkan sarı uyarılar önemli değildir.
 
 Vercel hangi depoyu içe aktarmak istediğinizi sorarsa, hesabınız oluşturulurken düğmeyi gözden kaybetmiş demektir: buraya dönüp düğmeye bir kez daha basın.
 
@@ -65,7 +65,7 @@ Blogda birkaç kişi yazacaksa her birinin kendi hesabı olmalıdır. Onları 6.
 1. Blogunuzu oluşturun. `myblog`, blogun konacağı klasörün adıdır; küçük harf, rakam ve tire kullanın:
 
    ```bash
-   npx nuxt-gitpress new myblog
+   npx plainpress new myblog
    ```
 
    Bu komut, bir blogun ihtiyaç duyduğu her şeyi içeren ve örnek içerikle doldurulmuş `myblog` klasörünü oluşturur.
@@ -204,7 +204,7 @@ Yönetim panelinde her kaydetme bir commit’tir ve görünür bir şeyi değiş
 Vercel CLI kuruluysa ve oturum açılmışsa (`npm i -g vercel`, ardından `vercel login`) tek bir komut projeyi kurar. Blog GitHub’a gönderildikten sonra (4. bölüm) komutu blogun klasöründe çalıştırın:
 
 ```bash
-npx gitpress deploy
+npx plainpress deploy
 ```
 
 Komut proje adını, varsa alan adınızı (8. bölüm) ve 5. bölümdeki iki bilgiyi sorar. Projeyi oluşturur, depoya bağlar ve aralarında rastgele bir `NUXT_APP_SECRET` de bulunan değişkenleri kaydeder. `--dry-run` adımları gösterir ve hiçbir şeyi değiştirmez; komutu yeniden çalıştırmak güvenlidir. Bir sonraki gönderim (push) blogu derler.
@@ -233,16 +233,16 @@ Yönetim paneli de birlikte taşınır: yeni adresin `/admin/` yolunda bulunur. 
 ## Güncel tutma
 
 - **Kendiliğinden güncellemeler:** GitHub’daki bir iş akışı (`.github/workflows/update.yml`) her gün kontrol eder. Yazılımın yeni sürümünü veya bir güvenlik düzeltmesini hemen, diğer her şeyi pazartesi günleri alır; bunu da yalnızca blog onunla derlenebiliyorsa yapar. Bir güncelleme başarısız olursa blogun deposunda bunu bildiren bir konu (issue) açılır. Herkese açık bir depoda GitHub, 60 gün boyunca hiçbir etkinlik olmazsa iş akışını kapatır; “Actions” → “Update” → “Enable workflow” yeniden açar.
-- **Yazılımın yeni sürümü:** yönetim paneli bunu fark eder. Oturum açan herkes düğmeli bir bildirim görür; düğme blogunuzun `package.json` dosyasındaki sürümü yükseltir ve bu commit hem herkese açık siteyi hem de yönetim panelini yeniden derler. Elle yapmak için blogunuzun klasöründe `npm install nuxt-gitpress@latest` çalıştırın, ardından commit edip gönderin.
-- **Artık yazmıyorsanız:** blogunuzun `package.json` dosyasında `"build"` değerini `"gitpress generate"` yapın ve `vercel.json` dosyasına `"outputDirectory": ".output/public"` ekleyin. Herkese açık site yönetim paneli olmadan yayında kalır ve eskiyebilecek bir sunucu kalmaz.
+- **Yazılımın yeni sürümü:** yönetim paneli bunu fark eder. Oturum açan herkes düğmeli bir bildirim görür; düğme blogunuzun `package.json` dosyasındaki sürümü yükseltir ve bu commit hem herkese açık siteyi hem de yönetim panelini yeniden derler. Elle yapmak için blogunuzun klasöründe `npm install plainpress@latest` çalıştırın, ardından commit edip gönderin.
+- **Artık yazmıyorsanız:** blogunuzun `package.json` dosyasında `"build"` değerini `"plainpress generate"` yapın ve `vercel.json` dosyasına `"outputDirectory": ".output/public"` ekleyin. Herkese açık site yönetim paneli olmadan yayında kalır ve eskiyebilecek bir sunucu kalmaz.
 - **Yerelde çalışmak:** `git pull`, ardından `npm install`; böylece bilgisayarınızda deponun belirttiği yazılım sürümü bulunur. Yerelde giriş yapmak için `.env.example` dosyasını `.env` adıyla kopyalayıp doldurun.
-- **Kendinize özgü bir görünüm:** `node_modules/nuxt-gitpress/themes/twenty-twenty-four` klasörünü blogunuza `theme/` olarak kopyalayın ve adını `nuxt.config.ts` dosyasında belirtin (nasıl yapılacağı oradaki yorumda yazar). `theme/app/assets/css/main.css` dosyasında `@source "../../../../../layers";` satırını `@source "../../../../node_modules/nuxt-gitpress/layers";` olarak değiştirin: bu satır stil sayfasına yazılımın bileşenlerinin nerede olduğunu söyler. README’nin “Creating a theme” bölümü bir temanın neler sağladığını listeler.
+- **Kendinize özgü bir görünüm:** `node_modules/plainpress/themes/twenty-twenty-four` klasörünü blogunuza `theme/` olarak kopyalayın ve adını `nuxt.config.ts` dosyasında belirtin (nasıl yapılacağı oradaki yorumda yazar). `theme/app/assets/css/main.css` dosyasında `@source "../../../../../layers";` satırını `@source "../../../../node_modules/plainpress/layers";` olarak değiştirin: bu satır stil sayfasına yazılımın bileşenlerinin nerede olduğunu söyler. README’nin “Creating a theme” bölümü bir temanın neler sağladığını listeler.
 
 ## Bir şeyler ters giderse
 
 | Gördüğünüz | Nedeni |
 |---|---|
-| `npm run dev`, "gitpress" bulunamadı diyor | blogun klasöründe `npm install` çalıştırılmamış |
+| `npm run dev`, "plainpress" bulunamadı diyor | blogun klasöründe `npm install` çalıştırılmamış |
 | Yönetim paneli yapılandırılmış bir depo olmadığını söylüyor veya derleme "No repository to save to" hatasıyla duruyor | Vercel’deki proje depoya bağlı değil (“Settings” → “Git”) ya da bağlanmadan önce derlenmiş; bağlayın ve yeniden dağıtın |
 | “GitHub ile giriş yap” hemen başarısız oluyor | GitHub App’te “Enable Device Flow” kapalı ya da `NUXT_OAUTH_GITHUB_CLIENT_ID` eksik veya yanlış. Bir değişkeni değiştirdikten sonra yeniden dağıtın |
 | Giriş sırasında depoya erişime izin vermeniz isteniyor | GitHub App blogun deposuna kurulmamış ya da hesabın bu depoya yazma izni yok |

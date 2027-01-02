@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url'
 import { after, test } from 'node:test'
 
 const script = fileURLToPath(new URL('../template/ignore-build.mjs', import.meta.url))
-const dir = mkdtempSync(join(tmpdir(), 'gitpress-ignore-'))
+const dir = mkdtempSync(join(tmpdir(), 'plainpress-ignore-'))
 after(() => rmSync(dir, { recursive: true, force: true }))
 
 const git = (...args) => execFileSync('git', ['-c', 'user.name=Test', '-c', 'user.email=test@example.org', '-c', 'commit.gpgsign=false', ...args], { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()

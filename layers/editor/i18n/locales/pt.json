@@ -86,11 +86,11 @@
         "which": "Qual quer utilizar?",
         "shared": {
           "title": "Acesso do autor do pacote",
-          "lead": "Com esta opção confia no autor do nuxt-gitpress: dá a um particular acesso aos conteúdos do seu blog. Faça-o apenas se o conhecer pessoalmente.",
+          "lead": "Com esta opção confia no autor do PlainPress: dá a um particular acesso aos conteúdos do seu blog. Faça-o apenas se o conhecer pessoalmente.",
           "easier": "Não é preciso criar nada no GitHub",
           "support": "O autor pode ver o seu blog e ajudar",
           "dependent": "Não fica independente: tecnicamente, o autor pode ler e alterar o repositório que autorizar. Sem este acesso ninguém consegue iniciar sessão, e o autor pode revogá-lo.",
-          "trust": "Conheço pessoalmente o autor do nuxt-gitpress e confio nele.",
+          "trust": "Conheço pessoalmente o autor do PlainPress e confio nele.",
           "button": "Utilizar o acesso do autor"
         },
         "own": {
@@ -693,6 +693,7 @@
       "categoriesChanged": "Árvore de categorias alterada",
       "mediaCleaned": "Ficheiros não usados removidos: {count}",
       "softwareUpdated": "Software da administração atualizado",
+      "softwareMoved": "Mudança do nuxt-gitpress para o PlainPress",
       "importStarted": "Importação iniciada",
       "imported": "Blog importado do WordPress",
       "publishingChanged": "Alterado quem pode publicar",
@@ -749,6 +750,14 @@
       "failedHint": "Tente novamente ou volte a implementar a administração no seu alojamento.",
       "newsFailed": "Não foi possível carregar as novidades.",
       "newsAtGitHub": "Ver no GitHub"
+    },
+    "move": {
+      "title": "O software chama-se agora PlainPress",
+      "description": "O seu blog ainda usa o nome antigo, nuxt-gitpress. Nada depende disso: as atualizações continuam a chegar. A mudança substitui o nome na configuração com um único commit; os seus artigos e imagens ficam como estão.",
+      "action": "Mudar agora",
+      "failed": "A mudança não funcionou",
+      "failedHint": "Nada foi alterado e o seu blog continua a funcionar. O guia explica como fazê-lo à mão.",
+      "guide": "Abrir o guia"
     },
     "languages": {
       "label": "Línguas do blog",
@@ -920,7 +929,7 @@
       },
       "agent": {
         "title": "O mais fácil: com um agente de programação",
-        "text": "Se trabalha com um agente de programação como o Claude Code ou Codex, peça-lhe que porte o tema do WordPress: o pacote nuxt-gitpress traz uma skill precisamente para isso. O próprio agente analisa o original e compara o resultado com ele. Ele precisa do blog no seu computador, com os respetivos pacotes instalados.",
+        "text": "Se trabalha com um agente de programação como o Claude Code ou Codex, peça-lhe que porte o tema do WordPress: o pacote PlainPress traz uma skill precisamente para isso. O próprio agente analisa o original e compara o resultado com ele. Ele precisa do blog no seu computador, com os respetivos pacotes instalados.",
         "copy": "Copiar o pedido",
         "view": "Ver a skill",
         "order": "Porte um tema do WordPress para este blog. Siga a skill que está em {skill}. Pergunte-me primeiro qual deve ser o tema."

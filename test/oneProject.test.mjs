@@ -7,7 +7,7 @@ import { after, test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { ADMIN_NAMES, buildOneProject, mergedConfig, repositoryOfHost } from '../scripts/one-project.mjs'
 
-const site = mkdtempSync(join(tmpdir(), 'gitpress-one-'))
+const site = mkdtempSync(join(tmpdir(), 'plainpress-one-'))
 after(() => rmSync(site, { recursive: true, force: true }))
 
 function write(path, text = path) {

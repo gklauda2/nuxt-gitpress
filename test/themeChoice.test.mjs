@@ -37,16 +37,16 @@ test('every theme of the package has a picture for the choice', () => {
 })
 
 function withSite(run) {
-  const site = mkdtempSync(join(tmpdir(), 'gitpress-themes-'))
-  const before = process.env.GITPRESS_THEME
-  delete process.env.GITPRESS_THEME
+  const site = mkdtempSync(join(tmpdir(), 'plainpress-themes-'))
+  const before = process.env.PLAINPRESS_THEME
+  delete process.env.PLAINPRESS_THEME
   try {
     mkdirSync(join(site, 'content'))
     run(site, text => writeFileSync(join(site, 'content', 'settings.yml'), text))
   }
   finally {
-    if (before === undefined) delete process.env.GITPRESS_THEME
-    else process.env.GITPRESS_THEME = before
+    if (before === undefined) delete process.env.PLAINPRESS_THEME
+    else process.env.PLAINPRESS_THEME = before
     rmSync(site, { recursive: true, force: true })
   }
 }
@@ -87,7 +87,7 @@ test('the environment wins over the settings, to try a look', () => {
   withSite((site, settings) => {
     settings('theme: hiero\n')
     mkdirSync(join(site, 'themes', 'classic'), { recursive: true })
-    process.env.GITPRESS_THEME = 'classic'
+    process.env.PLAINPRESS_THEME = 'classic'
     assert.equal(themeOf({ site }), join(site, 'themes', 'classic'))
   })
 })

@@ -1,11 +1,11 @@
 // Imports a WordPress blog into the blog of the current folder.
 //
-//   gitpress import <export.xml> [--uploads <folder>] [--fetch] [--keep-originals]
+//   plainpress import <export.xml> [--uploads <folder>] [--fetch] [--keep-originals]
 //                   [--dry-run] [--media-only] [--minutes <number>]
 //                   [--megabytes <number>] [--result <file>] [--record <file>]
 //                   [--permalink <pattern>] [--category-base <word>] [--tag-base <word>]
 //
-// (`bin/gitpress.mjs` passes the folder of the blog as the first argument.)
+// (`bin/plainpress.mjs` passes the folder of the blog as the first argument.)
 //
 // <export.xml> is the file WordPress writes under "Tools → Export → All
 // content" (WXR). <folder> is a copy of `wp-content/uploads` of the old blog.
@@ -108,7 +108,7 @@ function fail(message) {
   process.exit(1)
 }
 
-if (!siteDir || !exportFile) fail('Usage: gitpress import <export.xml> [--uploads <folder>] [--fetch] [--keep-originals] [--dry-run] [--media-only] [--minutes <number>] [--megabytes <number>] [--result <file>] [--record <file>] [--permalink <pattern>] [--category-base <word>] [--tag-base <word>]')
+if (!siteDir || !exportFile) fail('Usage: plainpress import <export.xml> [--uploads <folder>] [--fetch] [--keep-originals] [--dry-run] [--media-only] [--minutes <number>] [--megabytes <number>] [--result <file>] [--record <file>] [--permalink <pattern>] [--category-base <word>] [--tag-base <word>]')
 if (!existsSync(join(siteDir, 'nuxt.config.ts'))) fail(`No blog in ${siteDir}: nuxt.config.ts is missing.`)
 if (!existsSync(exportFile)) fail(`No export file at ${exportFile}.`)
 if (uploadsDir && !existsSync(uploadsDir)) fail(`No folder at ${uploadsDir}.`)
